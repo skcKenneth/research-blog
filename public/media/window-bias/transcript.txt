@@ -1,0 +1,285 @@
+一條細波紋的故事 / A ripple that fooled the average
+
+00:00:00.000
+一條大波，加上一串小波紋。你會先看哪一條？
+One broad wave, many ripples. Which would you watch?
+
+00:00:08.000
+只盯著大波，會不會漏掉讓答案改變的線索？
+Watching the large wave alone can hide a clue.
+
+00:00:16.000
+在一條閉合的環上，波形會平移、擴散，也持續受力。
+A wave pattern on a ring drifts, spreads and is driven.
+
+00:00:22.000
+選定起始波形後，大波的餘弦讀數應始終是 0.2。
+For this initial wave, one reading should stay at 0.2.
+
+00:00:29.000
+先只模擬一個時間單位。每次把保留的頻率數加倍。
+Simulate one time unit. Double the number of modes.
+
+00:00:35.000
+把誤差放到對數刻度上，每格相差一千倍。
+Each grid interval here spans a factor of a thousand.
+
+00:00:41.000
+這個短測試愈來愈準。跑得久一點又如何？
+This short test gets better. What if we run longer?
+
+00:00:47.000
+這次保留 256 種頻率，模擬 256 個時間單位。
+Keep 256 modes and run for 256 time units.
+
+00:00:54.000
+藍點原先貼近綠線，然後開始向下偏離。
+The blue reading tracks the green line, then falls.
+
+00:01:01.000
+它沒有失控，反而在較低的位置穩定下來。
+It settles at a lower level without blowing up.
+
+00:01:09.000
+把更多數據放進平均數，這段偏差也會算進去。
+A longer average includes more of this low plateau.
+
+00:01:16.000
+為何偏差要等一段時間才出現？先看波是怎樣組成的。
+Why the delay? First, let’s take the wave apart.
+
+00:01:24.000
+跟著圓點走，沿紙帶記下它的高度。
+Follow the dot. Trace its height as the paper moves.
+
+00:01:31.000
+轉一圈，紙上就畫出一個完整的餘弦波。
+One turn draws one full cosine wave.
+
+00:01:38.000
+換成金色圓點，在同一段距離內轉四圈。
+Let the gold dot make four turns in the same distance.
+
+00:01:45.000
+數一數波峰。這條波的頻率是剛才的四倍。
+Count the crests. The frequency has quadrupled.
+
+00:01:52.000
+在同一個位置，把兩條波的高度加起來。
+At each position, add the two heights.
+
+00:01:59.000
+兩個高度都是負數時，疊加後的波谷更深。
+When both heights are negative, the trough gets deeper.
+
+00:02:05.000
+一正一負時，兩個高度會互相抵消一部分。
+With opposite signs, the heights partly cancel.
+
+00:02:12.000
+沿著波形逐點相加，就能畫出白色的合成波。
+Adding the heights point by point traces the white wave.
+
+00:02:20.000
+只調高金色波的振幅，白色波形就長出更多細節。
+Turn up the gold wave and watch the white curve change.
+
+00:02:27.000
+把金色波調低，原本的大波便重新顯現。
+Turn it down to reveal the original blue wave.
+
+00:02:34.000
+右邊每根直線代表一種頻率的振幅。
+Each stem on the right measures one amplitude.
+
+00:02:41.000
+藍線始終一樣高。哪種計算會連它也改變？
+The blue stem stays put. What could make it move?
+
+00:02:48.000
+電腦只記下有限個位置的波高。
+A computer samples the wave at a finite set of points.
+
+00:02:54.000
+看中間的點。用它左右兩點的高度差估計斜率。
+To estimate the slope, compare its two neighbours.
+
+00:03:01.000
+換成更密的波，左右兩點反而常常差不多高。
+On a finer ripple, the two heights can nearly agree.
+
+00:03:07.000
+這種差分會低估最快的起伏，使它受到的阻尼偏弱。
+The estimated slope is too small, so damping is weak.
+
+00:03:14.000
+回到模擬。最快的波紋起初只有約 0.000018。
+In our run, the last ripple starts at just 0.000018.
+
+00:03:21.000
+數值平移稍稍放大它，微弱的阻尼又壓不住增長。
+A small transport gain wins against weak damping.
+
+00:03:29.000
+縱軸每升一格，振幅就大十倍。它穿過了 0.01。
+Each step up means tenfold growth. It crossed 0.01.
+
+00:03:37.000
+最後它停在約 0.185。波紋還在，振幅卻不再增大。
+The amplitude levels off near 0.185. The ripple survives.
+
+00:03:45.000
+換幾個網格。金點一到門檻，計時就停止。
+Change the grid. Stop each timer at amplitude 0.01.
+
+00:03:52.000
+網格愈密，起始時最後一個分量就愈小。
+A finer grid starts with a tinier final mode.
+
+00:03:59.000
+等得愈久才見到它。短時間測試很容易錯過。
+It takes longer to emerge. A short test can miss it.
+
+00:04:06.000
+但這些波紋為甚麼會影響大波的讀數？
+How does a tiny ripple disturb a larger wave?
+
+00:04:12.000
+把兩個波幅看成直角三角形的兩條直角邊。
+Make a right triangle from two wave amplitudes.
+
+00:04:18.000
+假如只把金色邊拉長，斜邊便會超出綠弧。
+Stretch the gold side. The tip moves beyond the arc.
+
+00:04:26.000
+要恢復原來的斜邊長度，就把兩條邊一起縮短。
+Shrink both sides together to regain the original length.
+
+00:04:35.000
+藍色邊本來沒變，現在也縮短了。
+The blue side shrinks even though only gold grew.
+
+00:04:41.000
+現在看數值模擬。每次平移後，所有波共用一個縮放倍數。
+In the computation every wave shares one scale factor.
+
+00:04:48.000
+下一步還有擴散與外力，因此總長度仍可以改變。
+Diffusion and forcing can still change the total length.
+
+00:04:55.000
+金色波幅升高的同時，藍色波幅開始下降。
+As the gold amplitude grows, the blue one falls.
+
+00:05:03.000
+兩個振幅趨近。只看振幅，容易忽略還在轉動的相位。
+The amplitudes nearly agree. The phase still turns.
+
+00:05:10.000
+只保留首尾兩個分量，就能看見一個特殊的圓。
+Keeping the first and last modes reveals a special circle.
+
+00:05:17.000
+圓上的金色指針每步都轉動，長度卻保持不變。
+At each step the gold pointer turns at constant length.
+
+00:05:24.000
+此時藍色餘弦讀數固定在 0.172527 左右。
+The blue cosine reading stays near 0.172527.
+
+00:05:30.000
+它非常穩定，卻偏離真值。取平均能消除偏差嗎？
+Stable, yet too low. Can taking a mean fix it?
+
+00:05:36.000
+紫色範圍涵蓋全程。金線是平均值，綠線是真值。
+Gold shows the full mean. Green marks the exact value.
+
+00:05:43.000
+把紫色左邊界向右移，逐漸捨去早期的數據。
+Slide the left edge right to drop early readings.
+
+00:05:50.000
+捨去的剛好是最準的一段，金線反而離綠線更遠。
+We lost the most accurate part. The gap grows.
+
+00:05:57.000
+換回全程，平均值升至 0.176512，還是偏低。
+The full mean returns to 0.176512, still too low.
+
+00:06:05.000
+只看後半段，平均值降至 0.172527。
+Keep only the second half. Its mean falls to 0.172527.
+
+00:06:12.000
+再看論文證明的極限。把整段時間分成十六等份。
+For the proven limit, split the run into 16 equal parts.
+
+00:06:20.000
+最初一份的讀數是五分之一，其餘十五份是二十九分之五。
+One part contributes 1/5. The other fifteen contribute 5/29.
+
+00:06:28.000
+按時長加權，全程平均約為 0.174138。
+Weight by duration to get a full mean near 0.174138.
+
+00:06:36.000
+六個網格，兩種平均。十二個數都重現至小數第六位。
+Six grids, two means. All twelve match to six decimals.
+
+00:06:44.000
+金點和紫點各自趨於穩定，卻都沒有回到綠線。
+Both sequences settle below the green line.
+
+00:06:52.000
+換個起始波形，能把偏差出現的時間推遲嗎？
+Could a different initial wave delay the error?
+
+00:07:00.000
+現在改變初始波形。大波不變，細波按四種速度變弱。
+Keep the first wave fixed. Try four rates of decay.
+
+00:07:07.000
+起初最高頻的波愈微弱，讀數愈遲開始下降。
+A weaker starting ripple delays the drop here.
+
+00:07:14.000
+金線的起始波紋最弱，所以它保持近乎水平最久。
+Gold starts with the weakest ripple. Its line stays flat longest.
+
+00:07:21.000
+四條曲線的轉折時間不同，後來卻靠得很近。
+The turns come at different times, but the curves meet again.
+
+00:07:28.000
+金點記下最高頻振幅首次達到 0.01 的時間。
+Gold marks the first time the ripple reaches 0.01.
+
+00:07:35.000
+粉紅點記下大波的餘弦讀數首次偏離真值 1% 的時間。
+Pink marks a 1% error in the instant cosine reading.
+
+00:07:42.000
+從第一組到第四組，粉紅點由 23.44 推遲到 79.58。
+The pink marker shifts from 23.44 to 79.58.
+
+00:07:49.000
+在這個網格只改最後一個分量，也得到相同的達標時刻。
+Here, changing only the final mode gives the same hit times.
+
+00:07:56.000
+把六個網格合起來看，24 組測試都是細波先達標。
+The ripple led in all 24 tests across six grids.
+
+00:08:03.000
+再做對照。改用精確平移，同時調整外力。
+For a control, use exact transport and rebalance the forcing.
+
+00:08:10.000
+綠線留在 0.2。偏差來自這套特定算法的步驟互相影響。
+Green stays at 0.2. The bias depends on how the steps interact.
+
+00:08:17.000
+下次看見模擬吻合，記得問一句，你要用哪一段的平均？
+When a simulation agrees, ask which average you actually need.

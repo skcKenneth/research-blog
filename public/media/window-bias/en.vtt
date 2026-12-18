@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+One broad wave, many ripples. Which would you watch?
+
+00:00:08.000 --> 00:00:16.000
+Watching the large wave alone can hide a clue.
+
+00:00:16.000 --> 00:00:22.000
+A wave pattern on a ring drifts, spreads and is driven.
+
+00:00:22.000 --> 00:00:29.000
+For this initial wave, one reading should stay at 0.2.
+
+00:00:29.000 --> 00:00:35.000
+Simulate one time unit. Double the number of modes.
+
+00:00:35.000 --> 00:00:41.000
+Each grid interval here spans a factor of a thousand.
+
+00:00:41.000 --> 00:00:47.000
+This short test gets better. What if we run longer?
+
+00:00:47.000 --> 00:00:54.000
+Keep 256 modes and run for 256 time units.
+
+00:00:54.000 --> 00:01:01.000
+The blue reading tracks the green line, then falls.
+
+00:01:01.000 --> 00:01:09.000
+It settles at a lower level without blowing up.
+
+00:01:09.000 --> 00:01:16.000
+A longer average includes more of this low plateau.
+
+00:01:16.000 --> 00:01:24.000
+Why the delay? First, let’s take the wave apart.
+
+00:01:24.000 --> 00:01:31.000
+Follow the dot. Trace its height as the paper moves.
+
+00:01:31.000 --> 00:01:38.000
+One turn draws one full cosine wave.
+
+00:01:38.000 --> 00:01:45.000
+Let the gold dot make four turns in the same distance.
+
+00:01:45.000 --> 00:01:52.000
+Count the crests. The frequency has quadrupled.
+
+00:01:52.000 --> 00:01:59.000
+At each position, add the two heights.
+
+00:01:59.000 --> 00:02:05.000
+When both heights are negative, the trough gets deeper.
+
+00:02:05.000 --> 00:02:12.000
+With opposite signs, the heights partly cancel.
+
+00:02:12.000 --> 00:02:20.000
+Adding the heights point by point traces the white wave.
+
+00:02:20.000 --> 00:02:27.000
+Turn up the gold wave and watch the white curve change.
+
+00:02:27.000 --> 00:02:34.000
+Turn it down to reveal the original blue wave.
+
+00:02:34.000 --> 00:02:41.000
+Each stem on the right measures one amplitude.
+
+00:02:41.000 --> 00:02:48.000
+The blue stem stays put. What could make it move?
+
+00:02:48.000 --> 00:02:54.000
+A computer samples the wave at a finite set of points.
+
+00:02:54.000 --> 00:03:01.000
+To estimate the slope, compare its two neighbours.
+
+00:03:01.000 --> 00:03:07.000
+On a finer ripple, the two heights can nearly agree.
+
+00:03:07.000 --> 00:03:14.000
+The estimated slope is too small, so damping is weak.
+
+00:03:14.000 --> 00:03:21.000
+In our run, the last ripple starts at just 0.000018.
+
+00:03:21.000 --> 00:03:29.000
+A small transport gain wins against weak damping.
+
+00:03:29.000 --> 00:03:37.000
+Each step up means tenfold growth. It crossed 0.01.
+
+00:03:37.000 --> 00:03:45.000
+The amplitude levels off near 0.185. The ripple survives.
+
+00:03:45.000 --> 00:03:52.000
+Change the grid. Stop each timer at amplitude 0.01.
+
+00:03:52.000 --> 00:03:59.000
+A finer grid starts with a tinier final mode.
+
+00:03:59.000 --> 00:04:06.000
+It takes longer to emerge. A short test can miss it.
+
+00:04:06.000 --> 00:04:12.000
+How does a tiny ripple disturb a larger wave?
+
+00:04:12.000 --> 00:04:18.000
+Make a right triangle from two wave amplitudes.
+
+00:04:18.000 --> 00:04:26.000
+Stretch the gold side. The tip moves beyond the arc.
+
+00:04:26.000 --> 00:04:35.000
+Shrink both sides together to regain the original length.
+
+00:04:35.000 --> 00:04:41.000
+The blue side shrinks even though only gold grew.
+
+00:04:41.000 --> 00:04:48.000
+In the computation every wave shares one scale factor.
+
+00:04:48.000 --> 00:04:55.000
+Diffusion and forcing can still change the total length.
+
+00:04:55.000 --> 00:05:03.000
+As the gold amplitude grows, the blue one falls.
+
+00:05:03.000 --> 00:05:10.000
+The amplitudes nearly agree. The phase still turns.
+
+00:05:10.000 --> 00:05:17.000
+Keeping the first and last modes reveals a special circle.
+
+00:05:17.000 --> 00:05:24.000
+At each step the gold pointer turns at constant length.
+
+00:05:24.000 --> 00:05:30.000
+The blue cosine reading stays near 0.172527.
+
+00:05:30.000 --> 00:05:36.000
+Stable, yet too low. Can taking a mean fix it?
+
+00:05:36.000 --> 00:05:43.000
+Gold shows the full mean. Green marks the exact value.
+
+00:05:43.000 --> 00:05:50.000
+Slide the left edge right to drop early readings.
+
+00:05:50.000 --> 00:05:57.000
+We lost the most accurate part. The gap grows.
+
+00:05:57.000 --> 00:06:05.000
+The full mean returns to 0.176512, still too low.
+
+00:06:05.000 --> 00:06:12.000
+Keep only the second half. Its mean falls to 0.172527.
+
+00:06:12.000 --> 00:06:20.000
+For the proven limit, split the run into 16 equal parts.
+
+00:06:20.000 --> 00:06:28.000
+One part contributes 1/5. The other fifteen contribute 5/29.
+
+00:06:28.000 --> 00:06:36.000
+Weight by duration to get a full mean near 0.174138.
+
+00:06:36.000 --> 00:06:44.000
+Six grids, two means. All twelve match to six decimals.
+
+00:06:44.000 --> 00:06:52.000
+Both sequences settle below the green line.
+
+00:06:52.000 --> 00:07:00.000
+Could a different initial wave delay the error?
+
+00:07:00.000 --> 00:07:07.000
+Keep the first wave fixed. Try four rates of decay.
+
+00:07:07.000 --> 00:07:14.000
+A weaker starting ripple delays the drop here.
+
+00:07:14.000 --> 00:07:21.000
+Gold starts with the weakest ripple. Its line stays flat longest.
+
+00:07:21.000 --> 00:07:28.000
+The turns come at different times, but the curves meet again.
+
+00:07:28.000 --> 00:07:35.000
+Gold marks the first time the ripple reaches 0.01.
+
+00:07:35.000 --> 00:07:42.000
+Pink marks a 1% error in the instant cosine reading.
+
+00:07:42.000 --> 00:07:49.000
+The pink marker shifts from 23.44 to 79.58.
+
+00:07:49.000 --> 00:07:56.000
+Here, changing only the final mode gives the same hit times.
+
+00:07:56.000 --> 00:08:03.000
+The ripple led in all 24 tests across six grids.
+
+00:08:03.000 --> 00:08:10.000
+For a control, use exact transport and rebalance the forcing.
+
+00:08:10.000 --> 00:08:17.000
+Green stays at 0.2. The bias depends on how the steps interact.
+
+00:08:17.000 --> 00:08:24.000
+When a simulation agrees, ask which average you actually need.

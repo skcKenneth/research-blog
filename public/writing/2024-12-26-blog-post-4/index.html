@@ -1,0 +1,909 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post here, and Problem C is the blog post here. Blog post for Problem C is quite short since the..."><meta name="theme-color" content="#f5f3ed"><link rel="icon" href="/research-blog/favicon.ico?v=woven-c2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/research-blog/favicon-32x32.png?v=woven-c2" sizes="32x32" type="image/png"><link rel="icon" href="/research-blog/favicon.svg?v=woven-c2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/research-blog/apple-touch-icon.png?v=woven-c2" sizes="180x180"><meta data-pagefind-filter="type[content]" content="Writing"><meta data-pagefind-filter="search-kind[content]" content="writing"><meta data-pagefind-filter="archived[content]" content="true"><meta data-pagefind-filter="topic[content]" content="computation-code"><meta data-pagefind-filter="topic[content]" content="risk-decisions"><link rel="canonical" href="https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/"><link rel="alternate" hreflang="en" href="https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/"><link rel="alternate" hreflang="zh-Hant" href="https://skckenneth.github.io/research-blog/zh/writing/2024-12-26-blog-post-4/"><meta property="og:title" content="Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach — Kenneth Cheng"><meta property="og:description" content="It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post here, and Problem C is the blog post here. Blog post for Problem C is quite short since the..."><meta property="og:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><meta property="og:type" content="article"><meta property="og:url" content="https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/"><meta property="og:site_name" content="Kenneth Cheng"><meta property="og:locale" content="en_GB"><meta property="article:published_time" content="2024-12-26T00:00:00.000Z"><meta property="article:modified_time" content="2026-07-13T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach"><meta name="twitter:description" content="It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post here, and Problem C is the blog post here. Blog post for Problem C is quite short since the..."><meta name="twitter:image" content="https://skckenneth.github.io/research-blog/images/og-reader.png"><meta name="twitter:image:alt" content="Kenneth Cheng — Mathematics, models, and ideas"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach","description":"It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post here, and Problem C is the blog post here. Blog post for Problem C is quite short since the...","url":"https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/","image":"https://skckenneth.github.io/research-blog/images/og-reader.png","inLanguage":"en","author":{"@type":"Person","name":"Kenneth Cheng","url":"https://skckenneth.github.io/research-portfolio/about/"},"datePublished":"2024-12-26T00:00:00.000Z","dateModified":"2026-07-13T00:00:00.000Z","mainEntityOfPage":"https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/"}</script><title>Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach — Kenneth Cheng</title><link rel="stylesheet" href="/research-blog/_astro/BaseLayout.RtEEHXwi.css"><link rel="stylesheet" href="/research-blog/_astro/ArticleReader.CsL_npna.css"><link rel="stylesheet" href="/research-blog/_astro/editorial-cards.CO2ih3ed.css"><link rel="stylesheet" href="/research-blog/_astro/reader-paths.C_UKHVPH.css"><link rel="stylesheet" href="/research-blog/_astro/reader.DHJlKZ60.css"><link rel="stylesheet" href="/research-blog/_astro/reader-concepts.BvyHD6DP.css"><link rel="alternate" type="application/rss+xml" title="Research Blog · English" href="/research-blog/rss.xml"><link rel="stylesheet" href="/research-blog/directory/directory.css"></head><body data-site-refresh="reader-20261011"><a class="skip-link" href="#main">Skip to content</a><header class="site-header kc-head" data-pagefind-ignore>
+<div class="kc-bar">
+<a class="kc-brand" href="/research-blog/"><img src="/research-blog/images/kenneth-woven-knot.svg" width="42" height="42" alt=""><span><strong>Research Blog</strong><small>Kenneth Cheng</small></span></a>
+<a class="kc-home" href="/">All sites</a>
+<button class="menu-button kc-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<nav class="kc-nav" id="primary-nav" aria-label="Primary"><a href="/research-blog/writing/">All articles</a><a href="/research-blog/reading-list/">Reading list</a></nav>
+<a class="kc-search" aria-label="Search this site" title="Search this site" href="/research-blog/search/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><span>Search</span></a>
+<a class="kc-lang language-switch" data-language-switch href="/research-blog/zh/writing/2024-12-26-blog-post-4/" lang="zh-Hant" aria-label="閱讀繁體中文版">中文</a>
+</div></header><main id="main" data-pagefind-body><header class="page-head reader-article-head"><div class="container"><nav class="reader-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore><ol><li><a href="/research-blog/">Home</a></li><li><a href="/research-blog/writing/">Writing</a></li><li aria-current="page">Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach</li></ol></nav><p class="eyebrow">Research Notes</p><h1 data-pagefind-meta="title">Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach</h1><p class="lead" data-pagefind-meta="description">It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post here, and Problem C is the blog post here. Blog post for Problem C is quite short since the...</p><p class="reader-article-dates"><span>Published <time datetime="2024-12-26T00:00:00.000Z">26 December 2024</time></span><span>Updated <time datetime="2026-07-13T00:00:00.000Z">13 July 2026</time></span><span>14 min read</span></p><div class="reader-article-tools" data-pagefind-ignore><div class="save-article" data-save-article data-article-id="2024-12-26-blog-post-4" data-title="Water-Saving Basin Optimization in Lock Systems: A Mathematical Modeling Approach" data-href="/research-blog/writing/2024-12-26-blog-post-4/" data-locale="en" data-pagefind-ignore data-astro-cid-46qinrn6><button type="button" class="button secondary" aria-pressed="false" disabled data-astro-cid-46qinrn6>Save for later</button><a href="/research-blog/reading-list/" data-astro-cid-46qinrn6>My reading list</a><span class="small save-status" data-save-status aria-live="polite" data-astro-cid-46qinrn6></span><noscript><span class="small" data-astro-cid-46qinrn6>Saving articles requires JavaScript.</span></noscript></div><script type="module" src="/research-blog/_astro/SaveArticle.astro_astro_type_script_index_0_lang.DsF5xFwM.js"></script><a href="mailto:sokkincheng@gmail.com?subject=Article%20feedback%3A%20Water-Saving%20Basin%20Optimization%20in%20Lock%20Systems%3A%20A%20Mathematical%20Modeling%20Approach&amp;body=Water-Saving%20Basin%20Optimization%20in%20Lock%20Systems%3A%20A%20Mathematical%20Modeling%20Approach%0Ahttps%3A%2F%2Fskckenneth.github.io%2Fwriting%2F2024-12-26-blog-post-4%2F%0A%0AQuestion%20or%20suggestion%3A%0A">Report an error / ask a question</a><button class="button secondary reader-print-button" type="button" data-reader-print data-print-url="https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/" disabled>Print / save PDF</button><script type="module" src="/research-blog/_astro/ReaderPrint.astro_astro_type_script_index_0_lang.Dt_8eBr8.js"></script></div><p class="reader-print-url" data-pagefind-ignore>Article URL: <a href="https://skckenneth.github.io/research-blog/writing/2024-12-26-blog-post-4/">https://skckenneth.github.io/writing/2024-12-26-blog-post-4/</a></p><section class="reading-position" data-reading-position data-article-id="2024-12-26-blog-post-4" data-locale="en" data-headings="[{&quot;depth&quot;:2,&quot;slug&quot;:&quot;tasks&quot;,&quot;text&quot;:&quot;Tasks&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;physical-model&quot;,&quot;text&quot;:&quot;Physical Model&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;economic-model&quot;,&quot;text&quot;:&quot;Economic Model&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;multi-chamber-system&quot;,&quot;text&quot;:&quot;Multi-Chamber System&quot;},{&quot;depth&quot;:2,&quot;slug&quot;:&quot;mathematical-formulation&quot;,&quot;text&quot;:&quot;Mathematical Formulation&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;water-conservation-model&quot;,&quot;text&quot;:&quot;Water Conservation Model&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;hydraulic-head-model&quot;,&quot;text&quot;:&quot;Hydraulic Head Model&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;economic-optimization-model&quot;,&quot;text&quot;:&quot;Economic Optimization Model&quot;},{&quot;depth&quot;:2,&quot;slug&quot;:&quot;single-chamber-analysis&quot;,&quot;text&quot;:&quot;Single Chamber Analysis&quot;},{&quot;depth&quot;:2,&quot;slug&quot;:&quot;multi-chamber-system-1&quot;,&quot;text&quot;:&quot;Multi-Chamber System&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;key-findings&quot;,&quot;text&quot;:&quot;Key Findings&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;practical-implications&quot;,&quot;text&quot;:&quot;Practical Implications&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;model-limitations-and-future-work&quot;,&quot;text&quot;:&quot;Model Limitations and Future Work&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;impact-and-innovation&quot;,&quot;text&quot;:&quot;Impact and Innovation&quot;},{&quot;depth&quot;:3,&quot;slug&quot;:&quot;final-remarks&quot;,&quot;text&quot;:&quot;Final Remarks&quot;}]" data-sections="[]" data-outline="fb4f355d" data-pagefind-ignore aria-label="Reading position"><p data-position-message>Your reading position stays in this browser, separately from your saved reading list.</p><div class="reading-position-actions"><button class="button secondary" type="button" data-position-continue hidden>Continue from last section</button><button class="button secondary" type="button" data-position-clear hidden>Clear this position</button></div><p class="small" data-position-storage role="status"></p><p class="small" data-position-status role="status"></p></section><script type="module" src="/research-blog/_astro/ReadingPosition.astro_astro_type_script_index_0_lang.B4eAdCUN.js"></script></div></header><div class="container reader-layout" data-article-reader data-locale="en"><aside class="reader-aside" data-pagefind-ignore><nav class="reader-desktop-toc" aria-label="On this page"><p class="reader-toc-title">On this page</p><ol><li><a href="#tasks">Tasks</a></li><li class="reader-toc-nested"><a href="#physical-model">Physical Model</a></li><li class="reader-toc-nested"><a href="#economic-model">Economic Model</a></li><li class="reader-toc-nested"><a href="#multi-chamber-system">Multi-Chamber System</a></li><li><a href="#mathematical-formulation">Mathematical Formulation</a></li><li class="reader-toc-nested"><a href="#water-conservation-model">Water Conservation Model</a></li><li class="reader-toc-nested"><a href="#hydraulic-head-model">Hydraulic Head Model</a></li><li class="reader-toc-nested"><a href="#economic-optimization-model">Economic Optimization Model</a></li><li><a href="#single-chamber-analysis">Single Chamber Analysis</a></li><li><a href="#multi-chamber-system-1">Multi-Chamber System</a></li><li class="reader-toc-nested"><a href="#key-findings">Key Findings</a></li><li class="reader-toc-nested"><a href="#practical-implications">Practical Implications</a></li><li class="reader-toc-nested"><a href="#model-limitations-and-future-work">Model Limitations and Future Work</a></li><li class="reader-toc-nested"><a href="#impact-and-innovation">Impact and Innovation</a></li><li class="reader-toc-nested"><a href="#final-remarks">Final Remarks</a></li></ol></nav><div class="reader-aside-meta"><p class="reader-toc-title">Topics</p><div class="reader-topic-links"><a href="/educational-blog/topics/computation-code/">Computation &amp; code</a><a href="/educational-blog/topics/risk-decisions/">Risk &amp; decisions</a></div><p class="small">Evidence record<br><strong>immc2025</strong><br>Technical materials are maintained privately.</p><p class="small">Original Markdown<br><code>_posts/2024-12-26-blog-post-4.md</code></p></div></aside><div class="reader-main"><details class="reader-mobile-toc" data-pagefind-ignore><summary>On this page <span>4 sections</span></summary><nav aria-label="Article sections"><ol><li><a href="#tasks">Tasks</a></li><li class="reader-toc-nested"><a href="#physical-model">Physical Model</a></li><li class="reader-toc-nested"><a href="#economic-model">Economic Model</a></li><li class="reader-toc-nested"><a href="#multi-chamber-system">Multi-Chamber System</a></li><li><a href="#mathematical-formulation">Mathematical Formulation</a></li><li class="reader-toc-nested"><a href="#water-conservation-model">Water Conservation Model</a></li><li class="reader-toc-nested"><a href="#hydraulic-head-model">Hydraulic Head Model</a></li><li class="reader-toc-nested"><a href="#economic-optimization-model">Economic Optimization Model</a></li><li><a href="#single-chamber-analysis">Single Chamber Analysis</a></li><li><a href="#multi-chamber-system-1">Multi-Chamber System</a></li><li class="reader-toc-nested"><a href="#key-findings">Key Findings</a></li><li class="reader-toc-nested"><a href="#practical-implications">Practical Implications</a></li><li class="reader-toc-nested"><a href="#model-limitations-and-future-work">Model Limitations and Future Work</a></li><li class="reader-toc-nested"><a href="#impact-and-innovation">Impact and Innovation</a></li><li class="reader-toc-nested"><a href="#final-remarks">Final Remarks</a></li></ol></nav></details><article class="prose reader-prose" lang="en"><aside class="notice" role="note"><strong>Archived note</strong><br>This page is preserved for reference and is no longer actively maintained. Some methods, links, or conclusions may have been superseded.</aside><p>It has been a while since I last posted a blog; yet, I have finally finished all three problems of IMMC 2025 Autumn. Problem B is the blog post <a href="https://skckenneth.github.io/educational-blog/writing/2024-12-07-blog-post-1/">here</a>, and Problem C is the blog post <a href="https://skckenneth.github.io/educational-blog/writing/2024-12-09-blog-post-2/">here</a>. Blog post for Problem C is quite short since the problem is for junior students. In this blog post, I will discuss Problem A of IMMC 2025 Autumn.</p>
+<p>In here, I also have written the paper for the problem. The paper is as follows:</p>
+<span class="small archived-file" style="display:inline-block;max-width:100%;overflow-wrap:anywhere;white-space:normal;padding:.5em 0">This file is unavailable on the former public site. <span style="font-family:monospace">skcKenneth.github.io/ScienceProject/IMMC2025/ProblemA/IMMC_Autumn_2025_Problem_A.pdf&amp;embedded=true</span></span>
+<h1 id="problem-background"><strong>Problem Background</strong></h1>
+<p>Navigation locks are critical infrastructure components that enable ships to traverse different water levels in rivers and canals. However, traditional lock operations consume substantial amounts of water, as each cycle requires a volume equal to the lock chamber’s capacity to be released downstream. This water consumption poses significant challenges in water-scarce regions.</p>
+<p>To address this issue, water-saving basins (also known as side ponds) have been implemented in modern lock systems, most notably in the Panama Canal expansion project. These basins, positioned at different heights alongside the main lock chamber, serve as intermediate water storage. Instead of being released downstream, water is temporarily stored in these basins during chamber emptying and reused when refilling the chamber.</p>
+<p>The Panama Canal’s expanded locks utilize three water-saving basins at different heights per chamber, achieving approximately 63% water savings compared to conventional locks. This technology is also being adopted in other projects like China’s Pinglu Canal, which is currently under construction.</p>
+<h2 id="tasks">Tasks</h2>
+<p>The task is to develop a mathematical model to optimize water-saving basin configurations in lock systems, considering both water conservation and economic efficiency. The goal is to determine the optimal number of basins, their height positioning, and surface area to maximize water savings while minimizing costs.</p>
+<ol>
+<li>
+<p>For a single-stage lock (with just one chamber), determine what fraction of water is saved per cycle as a function of:</p>
+<ul>
+<li>Number of water-saving basins</li>
+<li>Height of basins</li>
+<li>Area of basins</li>
+</ul>
+</li>
+<li>
+<p>For a single-stage lock, determine the economically optimal configuration:</p>
+<ul>
+<li>Determine optimal parameters as function of “cost of water”</li>
+<li>Estimate “cost of water” for chosen waterway system</li>
+<li>Recommend optimal configuration based on analysis</li>
+</ul>
+</li>
+<li>
+<p>Analyze multi-chamber system optimization:</p>
+<ul>
+<li>Consider three consecutive chambers (like Panama Canal)</li>
+<li>Allow water transfer between chambers and basins</li>
+<li>Update recommendations for basin configuration</li>
+</ul>
+</li>
+</ol>
+<h1 id="analysis"><strong>Analysis</strong></h1>
+<p>The optimization problem involves several key aspects:</p>
+<p>The optimization of water-saving basins in lock systems involves multiple interrelated aspects that require careful mathematical modeling:</p>
+<h3 id="physical-model">Physical Model</h3>
+<ol>
+<li><strong>Water Conservation</strong></li>
+</ol>
+<ul>
+<li>Water savings ratio depends on:
+<ul>
+<li>Number of basins (n)</li>
+<li>Height positioning of basins</li>
+<li>Surface area/volume of basins</li>
+<li>Hydraulic efficiency losses</li>
+<li>Flow dynamics between chamber and basins</li>
+</ul>
+</li>
+</ul>
+<ol start="2">
+<li><strong>Hydraulic Considerations</strong>
+<ul>
+<li>Bernoulli’s equation for flow between levels</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>Head losses in pipes and connections</li>
+<li>Flow velocity constraints</li>
+<li>Operational time requirements</li>
+<li>Temperature effects on water density</li>
+</ul>
+<ol start="3">
+<li><strong>Engineering Constraints</strong>
+<ul>
+<li>Maximum practical number of basins</li>
+<li>Available space for construction</li>
+<li>Structural requirements</li>
+<li>Maintenance accessibility</li>
+<li>Safety factors</li>
+</ul>
+</li>
+</ol>
+<h3 id="economic-model">Economic Model</h3>
+<ol>
+<li><strong>Construction Costs</strong></li>
+</ol>
+<ul>
+<li>Scale with:
+<ul>
+<li>Number of basins</li>
+<li>Total basin volume</li>
+<li>Structural requirements</li>
+<li>Material costs</li>
+<li>Labor costs</li>
+</ul>
+</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>Operational Costs</strong></p>
+<ul>
+<li>Maintenance requirements</li>
+<li>Personnel costs</li>
+<li>Equipment replacement</li>
+<li>Energy consumption</li>
+<li>Insurance costs</li>
+</ul>
+</li>
+<li>
+<p><strong>Water Value</strong></p>
+<ul>
+<li>Regional water scarcity</li>
+<li>Alternative water sources</li>
+<li>Environmental impact</li>
+<li>Seasonal variations</li>
+<li>Long-term climate trends</li>
+</ul>
+</li>
+</ol>
+<h3 id="multi-chamber-system">Multi-Chamber System</h3>
+<ol>
+<li>
+<p><strong>Water Transfer</strong></p>
+<ul>
+<li>Between consecutive chambers</li>
+<li>Between basins and chambers</li>
+<li>Cascading efficiency losses</li>
+<li>Synchronized operations</li>
+<li>Flow control systems</li>
+</ul>
+</li>
+<li>
+<p><strong>Operational Sequence</strong></p>
+<ul>
+<li>Optimal filling/emptying sequence</li>
+<li>Timing constraints</li>
+<li>Traffic management</li>
+<li>Emergency procedures</li>
+<li>Maintenance scheduling</li>
+</ul>
+</li>
+</ol>
+<p>The problem requires developing mathematical models that capture these relationships while remaining computationally tractable for optimization. The solution should provide insights into the trade-offs between water savings and economic efficiency, offering practical recommendations for lock system design.</p>
+<h1 id="solution"><strong>Solution</strong></h1>
+<p>The mathematical modeling approach involves developing comprehensive models to analyze and optimize water-saving basin configurations in lock systems. Here’s the detailed solution:</p>
+<h2 id="mathematical-formulation">Mathematical Formulation</h2>
+<h3 id="water-conservation-model">Water Conservation Model</h3>
+<p>For a single chamber with n basins, the water savings ratio is given by:</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mfrac><msub><mi>V</mi><mi>i</mi></msub><msub><mi>V</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">S = \sum_{i=1}^n \frac{V_i}{V_c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.3335em;vertical-align:-0.4451em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8884em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.2222em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4101em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.2222em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4451em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">V_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is volume of basin <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">V_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is chamber volume</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> is number of basins</li>
+</ul>
+<h3 id="hydraulic-head-model">Hydraulic Head Model</h3>
+<p>The flow between chamber and basins follows Bernoulli’s equation:</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><msub><mi>h</mi><mn>1</mn></msub><mo>−</mo><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>+</mo><msub><mi>h</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">h_f = h_1 - h_2 = \frac{v^2}{2g} + h_L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.499em;vertical-align:-0.4811em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0179em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>Where:</p>
+<ul>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">h_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> is head loss</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> is flow velocity</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">h_L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is local losses</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span> is gravitational acceleration</li>
+</ul>
+<h3 id="economic-optimization-model">Economic Optimization Model</h3>
+<p>The objective function to minimize:</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>t</mi><mi>r</mi><mi>u</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mi>m</mi><mi>a</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>a</mi><mi>n</mi><mi>c</mi><mi>e</mi></mrow></msub><mo>+</mo><msub><mi>C</mi><mrow><mi>o</mi><mi>p</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>B</mi><mrow><mi>w</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{total} = C_{construction} + C_{maintenance} + C_{operation} - B_{water}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">co</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">main</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">nan</span><span class="mord mathnormal mtight">ce</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>Subject to constraints:</p>
+<ul>
+<li>Maximum construction cost</li>
+<li>Minimum water savings</li>
+<li>Physical/geometric constraints</li>
+</ul>
+<p>This mathematical framework allows us to:</p>
+<ol>
+<li>Calculate optimal number and configuration of basins</li>
+<li>Account for hydraulic efficiency losses</li>
+<li>Balance water conservation with economic factors</li>
+<li>Analyze multi-chamber systems</li>
+</ol>
+<h1 id="discussion"><strong>Discussion</strong></h1>
+<p>By developing a comprehensive mathematical model, we can optimize water-saving basin configurations in lock systems to achieve significant water savings while ensuring economic efficiency. The model considers hydraulic, economic, and operational factors to provide practical recommendations for lock system design.</p>
+<p>Therefore, we may have the following results:</p>
+<span class="small archived-file" style="display:inline-block;max-width:100%;overflow-wrap:anywhere;white-space:normal;padding:.5em 0"><strong>Water-Saving Basin Optimization</strong> · This file is unavailable on the former public site. <span style="font-family:monospace">skcKenneth.github.io/ScienceProject/IMMC2025/ProblemA/comprehensive_visualization.png</span></span>
+<h2 id="single-chamber-analysis">Single Chamber Analysis</h2>
+<ol>
+<li><strong>Water Savings Performance</strong></li>
+</ol>
+<p>The water savings analysis reveals a clear non-linear relationship between the number of basins and water savings efficiency:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> _water_savings_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#E1E4E8">    n_basins_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">7</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># More points for smoother curve</span></span>
+<span class="line"><span style="color:#E1E4E8">    water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">    theoretical_max </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> n </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> n_basins_range:</span></span>
+<span class="line"><span style="color:#6A737D">        # Base savings ratio follows diminishing returns formula</span></span>
+<span class="line"><span style="color:#E1E4E8">        base_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">(n </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">)) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Actual savings with efficiency losses</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> n </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span></span>
+<span class="line"><span style="color:#F97583">        else</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.05</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> np.log(n)  </span><span style="color:#6A737D"># Efficiency decreases logarithmically</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        actual_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> base_savings </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings.append(actual_savings)</span></span>
+<span class="line"><span style="color:#E1E4E8">        theoretical_max.append(base_savings)</span></span></code></pre>
+<p>The visualization shows:</p>
+<ul>
+<li>One basin: ~<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">50\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">50%</span></span></span></span> savings</li>
+<li>Two basins: ~<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">58\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">58%</span></span></span></span> savings</li>
+<li>Three basins: ~<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">63\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">63%</span></span></span></span> savings (matches Panama Canal)</li>
+<li>Four+ basins: Diminishing returns above <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>65</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">65\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">65%</span></span></span></span>
+This aligns with real-world data from the Panama Canal, which achieves approximately <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">63\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">63%</span></span></span></span> water savings with three basins.</li>
+</ul>
+<ol>
+<li><strong>Economic Optimization</strong></li>
+</ol>
+<p>The economic sensitivity analysis reveals several key insights:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> _economic_sensitivity_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#E1E4E8">    n_iterations </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#E1E4E8">    construction_costs </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">    water_savings_values </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">    optimal_points </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> _ </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n_iterations):</span></span>
+<span class="line"><span style="color:#E1E4E8">        n_basins </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        avg_height </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        total_area </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Calculate water savings and costs</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> base_savings </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> height_factor </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> area_factor</span></span>
+<span class="line"><span style="color:#E1E4E8">        construction_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> (avg_height </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> total_area)</span></span>
+<span class="line"><span style="color:#E1E4E8">        maintenance_cost </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.1</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> construction_cost</span></span></code></pre>
+<p>The visualization shows:</p>
+<ul>
+<li>Clear cost-benefit tradeoff between number of basins and construction costs</li>
+<li>Optimal configuration cluster around <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> basins with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>−</mo><mn>65</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">60-65\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">65%</span></span></span></span> savings</li>
+<li>Diminishing returns in water savings beyond certain cost thresholds</li>
+</ul>
+<ol start="3">
+<li><strong>Parameter Interaction Analysis</strong></li>
+</ol>
+<p>The parameter interaction heatmap reveals complex relationships:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> _parameter_interaction_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#E1E4E8">    n_basins_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    heights_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    # Create mesh grid</span></span>
+<span class="line"><span style="color:#E1E4E8">    N, H </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.meshgrid(n_basins_range, heights_range)</span></span>
+<span class="line"><span style="color:#E1E4E8">    water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.zeros_like(N)</span></span>
+<span class="line"></span></code></pre>
+<p>Key findings from visualization:</p>
+<ul>
+<li>Optimal height range: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>−</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">1.5-2.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.5</span></span></span></span>m</li>
+<li>Strong interaction between basin height and number</li>
+<li>Sweet spot at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> basins with moderate heights</li>
+</ul>
+<h2 id="multi-chamber-system-1">Multi-Chamber System</h2>
+<ol>
+<li><strong>Water Transfer Analysis</strong></li>
+</ol>
+<p>The multi-chamber transfer analysis shows:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> _multi_chamber_transfer_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#E1E4E8">    chambers_range </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    transfer_efficiencies </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">    theoretical_max </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    for</span><span style="color:#E1E4E8"> n_chambers </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> chambers_range:</span></span>
+<span class="line"><span style="color:#E1E4E8">        transfer_matrix </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.multi_chamber_water_transfer(n_chambers)</span></span>
+<span class="line"><span style="color:#E1E4E8">        avg_efficiency </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.mean(transfer_matrix) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"></span></code></pre>
+<p>Visualization reveals:</p>
+<ul>
+<li>Efficiency drops with each additional chamber</li>
+<li>Three chambers optimal (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">63\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">63%</span></span></span></span> efficiency)</li>
+<li>Four chambers shows minimal additional benefit</li>
+</ul>
+<ol start="2">
+<li><strong>System-Wide Optimization</strong></li>
+</ol>
+<p>The comprehensive analysis indicates:</p>
+<ul>
+<li>Three chambers with three basins each is optimal</li>
+<li>Height distribution should follow geometric progression</li>
+<li>Area distribution should decrease with height</li>
+<li>Overall system efficiency: 65-70% water savings</li>
+</ul>
+<ol start="3">
+<li><strong>Economic Impact</strong></li>
+</ol>
+<ul>
+<li>Construction Costs:
+<ul>
+<li>Linear increase with number of basins</li>
+<li>Exponential increase with basin height</li>
+<li>Sweet spot at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> basins balancing costs/benefits</li>
+</ul>
+</li>
+<li>Maintenance Considerations:
+<ul>
+<li>Higher maintenance costs for more basins</li>
+<li>Optimal maintenance schedule for 3-basin system</li>
+<li>Life-cycle cost analysis supports 3-basin design</li>
+</ul>
+</li>
+<li>Water Value Analysis:
+<ul>
+<li>Regional water scarcity impacts optimal design</li>
+<li>Panama Canal case shows high water value justifies 3 basins</li>
+<li>ROI analysis supports current design choices</li>
+</ul>
+</li>
+</ul>
+<p>The visualization analysis strongly supports the Panama Canal’s choice of three water-saving basins per chamber as an optimal configuration balancing water savings, construction costs, and system complexity.</p>
+<h1 id="conclusion-and-future-perspectives"><strong>Conclusion and Future Perspectives</strong></h1>
+<p>This mathematical modeling study of water-saving lock basins has yielded several important insights into the optimal design and operation of these critical infrastructure components. Through comprehensive analysis and simulation, we have developed a deeper understanding of the relationships between basin configuration, water savings, and economic factors.</p>
+<h3 id="key-findings">Key Findings</h3>
+<p>Our analysis reveals that water savings follow a clear non-linear relationship with diminishing returns as the number of basins increases. The three-basin configuration used in the Panama Canal represents a near-optimal solution, achieving approximately 63% water savings while balancing construction and operational complexity. Specifically:</p>
+<ul>
+<li>Single basin systems achieve around 50% water savings</li>
+<li>Two-basin systems reach approximately 58% savings</li>
+<li>Three-basin systems attain 63% savings (matching Panama Canal performance)</li>
+<li>Additional basins beyond three show minimal marginal benefits with savings plateauing around 65%</li>
+</ul>
+<p>The economic optimization model demonstrates that the optimal configuration depends heavily on local water costs and construction constraints. The model accounts for:</p>
+<ul>
+<li>Construction costs that increase linearly with basin number</li>
+<li>Maintenance costs that rise exponentially with system complexity</li>
+<li>Operational costs including personnel and equipment</li>
+<li>Water value that varies by region and season</li>
+</ul>
+<h3 id="practical-implications">Practical Implications</h3>
+<p>Our findings have several important practical implications for lock system design and operation:</p>
+<ol>
+<li>Design Guidelines</li>
+</ol>
+<ul>
+<li>Three water-saving basins represent the optimal configuration for most applications</li>
+<li>Basin heights should follow a geometric progression</li>
+<li>Basin areas should decrease with height to optimize hydraulic performance</li>
+<li>Standardized designs can reduce construction and maintenance costs</li>
+</ul>
+<ol start="2">
+<li>Operational Recommendations</li>
+</ol>
+<ul>
+<li>Clear operating procedures are essential for maximum efficiency</li>
+<li>Operator training is critical for optimal performance</li>
+<li>Regular monitoring and maintenance schedules should be implemented</li>
+<li>Emergency protocols must be established</li>
+</ul>
+<ol start="3">
+<li>Economic Considerations</li>
+</ol>
+<ul>
+<li>Long-term cost analysis should include maintenance and operational expenses</li>
+<li>Water value assessment must consider regional scarcity</li>
+<li>Risk assessment and mitigation strategies are essential</li>
+<li>Environmental impact must be evaluated</li>
+</ul>
+<h3 id="model-limitations-and-future-work">Model Limitations and Future Work</h3>
+<p>While our model provides valuable insights, several limitations should be acknowledged:</p>
+<ol>
+<li>Physical Assumptions</li>
+</ol>
+<ul>
+<li>Simplified hydraulic calculations</li>
+<li>Ideal flow conditions assumed</li>
+<li>Perfect maintenance assumed</li>
+<li>Static efficiency parameters</li>
+</ul>
+<ol start="2">
+<li>Economic Simplifications</li>
+</ol>
+<ul>
+<li>Linear cost scaling</li>
+<li>Fixed water value</li>
+<li>Simplified maintenance costs</li>
+<li>Limited risk factors</li>
+</ul>
+<p>Future research directions should address these limitations through:</p>
+<ol>
+<li>Model Improvements</li>
+</ol>
+<ul>
+<li>Detailed computational fluid dynamics analysis</li>
+<li>Real-world validation studies</li>
+<li>Uncertainty quantification</li>
+<li>Comprehensive risk assessment</li>
+</ul>
+<ol start="2">
+<li>Additional Considerations</li>
+</ol>
+<ul>
+<li>Climate change impacts on water availability</li>
+<li>Alternative design configurations</li>
+<li>Automation potential</li>
+<li>Environmental factors</li>
+</ul>
+<ol start="3">
+<li>Implementation Support</li>
+</ol>
+<ul>
+<li>Detailed design guidelines</li>
+<li>Operational manuals</li>
+<li>Training programs</li>
+<li>Monitoring systems</li>
+</ul>
+<h3 id="impact-and-innovation">Impact and Innovation</h3>
+<p>This work represents a significant contribution to the field of water infrastructure design by providing:</p>
+<ol>
+<li>A comprehensive mathematical framework for optimizing water-saving basin systems</li>
+<li>Validation of the Panama Canal’s three-basin design through rigorous analysis</li>
+<li>Tools for evaluating new lock system designs and upgrades</li>
+<li>Guidelines for sustainable waterway transportation infrastructure</li>
+</ol>
+<p>The model’s flexibility allows it to be adapted for different contexts and constraints, making it a valuable tool for infrastructure planning globally. As water scarcity becomes an increasingly critical issue worldwide, the ability to optimize water use in navigation systems while maintaining economic viability will become ever more important.</p>
+<h3 id="final-remarks">Final Remarks</h3>
+<p>The mathematical modeling approach developed in this study demonstrates how quantitative analysis can inform critical infrastructure decisions with significant environmental and economic impacts. By providing a robust framework for evaluating water-saving basin configurations, this work contributes to more sustainable waterway transportation systems and better resource management practices.</p>
+<p>The validated approach serves as a foundation for future lock system designs and upgrades, offering a balance between water conservation and economic feasibility. As global trade continues to grow and water resources become increasingly stressed, the importance of optimized lock systems will only increase, making this work particularly relevant for future infrastructure development.</p>
+<h1 id="acknowledgments"><strong>Acknowledgments</strong></h1>
+<p>I would like to express my gratitude to the International Mathematical Modeling Challenge (IMMC) for providing the platform to explore complex real-world problems through mathematical modeling. This project would not have been possible without the provided problem statement and dataset, which sparked our curiosity and creativity.</p>
+<h1 id="appendix"><strong>Appendix</strong></h1>
+<p>The followings are the <code>Python</code> code for the mathematical modeling approach:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> numpy </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> np</span></span>
+<span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> scipy.optimize </span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> minimize, differential_evolution</span></span>
+<span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> scipy </span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> optimize</span></span>
+<span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> matplotlib.pyplot </span><span style="color:#F97583">as</span><span style="color:#E1E4E8"> plt</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Set up random number generator</span></span>
+<span class="line"><span style="color:#E1E4E8">np.random.seed(</span><span style="color:#79B8FF">41</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>Then we create a class <code>AdvancedLockBasinOptimizer</code> to encapsulate the optimization process:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> AdvancedLockBasinOptimizer</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#79B8FF"> __init__</span><span style="color:#E1E4E8">(self, chamber_volume, water_cost):</span></span>
+<span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">.V_chamber </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> chamber_volume</span></span>
+<span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">.water_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> water_cost</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> water_savings_fraction</span><span style="color:#E1E4E8">(self, n_basins, basin_heights, basin_areas):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Calculate water savings fraction with hydraulic efficiency considerations</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Args:</span></span>
+<span class="line"><span style="color:#9ECBFF">            n_basins (int): Number of water-saving basins</span></span>
+<span class="line"><span style="color:#9ECBFF">            basin_heights (list): Heights of each basin</span></span>
+<span class="line"><span style="color:#9ECBFF">            basin_areas (list): Areas of each basin</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Returns:</span></span>
+<span class="line"><span style="color:#9ECBFF">            float: Water savings fraction</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#6A737D">        # Base savings calculation</span></span>
+<span class="line"><span style="color:#E1E4E8">        base_savings_ratio </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> /</span><span style="color:#E1E4E8"> (n_basins </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Account for hydraulic head losses and efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        total_effective_volume </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span></span>
+<span class="line"><span style="color:#E1E4E8">        total_theoretical_volume </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n_basins):</span></span>
+<span class="line"><span style="color:#6A737D">            # Hydraulic efficiency decreases with height due to losses</span></span>
+<span class="line"><span style="color:#E1E4E8">            hydraulic_efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.02</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> basin_heights[i]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Calculate flow velocity using Bernoulli's equation</span></span>
+<span class="line"><span style="color:#E1E4E8">            flow_velocity </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.sqrt(</span><span style="color:#79B8FF">2</span><span style="color:#F97583"> *</span><span style="color:#79B8FF"> 9.81</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> basin_heights[i])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Head loss calculation using Darcy-Weisbach</span></span>
+<span class="line"><span style="color:#E1E4E8">            friction_factor </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.02</span><span style="color:#6A737D">  # Simplified friction factor</span></span>
+<span class="line"><span style="color:#E1E4E8">            pipe_diameter </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 2.0</span><span style="color:#6A737D">     # Assumed pipe diameter in meters</span></span>
+<span class="line"><span style="color:#E1E4E8">            pipe_length </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 10.0</span><span style="color:#6A737D">      # Assumed pipe length in meters</span></span>
+<span class="line"><span style="color:#E1E4E8">            head_loss </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> friction_factor </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> (pipe_length</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">pipe_diameter) </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> \</span></span>
+<span class="line"><span style="color:#E1E4E8">                    (flow_velocity</span><span style="color:#F97583">**</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#F97583"> *</span><span style="color:#79B8FF"> 9.81</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Effective volume considering losses</span></span>
+<span class="line"><span style="color:#E1E4E8">            effective_volume </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> basin_areas[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> basin_heights[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> \</span></span>
+<span class="line"><span style="color:#E1E4E8">                            hydraulic_efficiency </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8"> head_loss</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">basin_heights[i])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            total_effective_volume </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> effective_volume</span></span>
+<span class="line"><span style="color:#E1E4E8">            total_theoretical_volume </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> basin_areas[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> basin_heights[i]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Additional factors affecting efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        height_diversity_factor </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.std(basin_heights) </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> np.mean(basin_heights) \</span></span>
+<span class="line"><span style="color:#F97583">                                if</span><span style="color:#79B8FF"> len</span><span style="color:#E1E4E8">(basin_heights) </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> else</span><span style="color:#79B8FF"> 1.0</span></span>
+<span class="line"><span style="color:#E1E4E8">        area_utilization_factor </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.mean(basin_areas) </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> max</span><span style="color:#E1E4E8">(basin_areas) \</span></span>
+<span class="line"><span style="color:#F97583">                                if</span><span style="color:#79B8FF"> len</span><span style="color:#E1E4E8">(basin_areas) </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 0</span><span style="color:#F97583"> else</span><span style="color:#79B8FF"> 1.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Final water savings calculation</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (total_effective_volume </span><span style="color:#F97583">/</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.V_chamber) </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> \</span></span>
+<span class="line"><span style="color:#E1E4E8">                    (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> +</span><span style="color:#79B8FF"> 0.1</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> height_diversity_factor) </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> \</span></span>
+<span class="line"><span style="color:#E1E4E8">                    area_utilization_factor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> min</span><span style="color:#E1E4E8">(water_savings, </span><span style="color:#79B8FF">0.95</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Cap maximum savings at 95%</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> multi_chamber_water_transfer</span><span style="color:#E1E4E8">(self, chambers</span><span style="color:#F97583">=</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Model water transfer between multiple chambers</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Args:</span></span>
+<span class="line"><span style="color:#9ECBFF">            chambers (int): Number of consecutive chambers</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Returns:</span></span>
+<span class="line"><span style="color:#9ECBFF">            numpy.ndarray: Water transfer efficiency matrix</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#E1E4E8">        transfer_matrix </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.zeros((chambers, chambers))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Create transfer efficiency matrix</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(chambers):</span></span>
+<span class="line"><span style="color:#F97583">            for</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(chambers):</span></span>
+<span class="line"><span style="color:#F97583">                if</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">>=</span><span style="color:#E1E4E8"> i:  </span><span style="color:#6A737D"># Water can only flow downward</span></span>
+<span class="line"><span style="color:#E1E4E8">                    transfer_matrix[i][j] </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.05</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> (j </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> i)  </span><span style="color:#6A737D"># Efficiency decreases with height difference</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> transfer_matrix</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> optimize_configuration</span><span style="color:#E1E4E8">(self, max_budget, min_savings):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Optimize basin configuration considering costs and constraints</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Args:</span></span>
+<span class="line"><span style="color:#9ECBFF">            max_budget (float): Maximum construction budget</span></span>
+<span class="line"><span style="color:#9ECBFF">            min_savings (float): Minimum required water savings</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">        Returns:</span></span>
+<span class="line"><span style="color:#9ECBFF">            tuple: Optimal (n_basins, heights, areas)</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#F97583">        def</span><span style="color:#B392F0"> objective</span><span style="color:#E1E4E8">(x):</span></span>
+<span class="line"><span style="color:#E1E4E8">            n_basins </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> int</span><span style="color:#E1E4E8">(x[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#E1E4E8">            heights </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">            areas </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.water_savings_fraction(n_basins, heights, areas)</span></span>
+<span class="line"><span style="color:#E1E4E8">            cost </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.calculate_total_cost(n_basins, heights, areas)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">savings</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">cost  </span><span style="color:#6A737D"># Maximize savings per cost</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        bounds </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">)]  </span><span style="color:#6A737D"># Number of basins</span></span>
+<span class="line"><span style="color:#E1E4E8">        bounds </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> [(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)] </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 5</span><span style="color:#6A737D">  # Heights</span></span>
+<span class="line"><span style="color:#E1E4E8">        bounds </span><span style="color:#F97583">+=</span><span style="color:#E1E4E8"> [(</span><span style="color:#79B8FF">50</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1000</span><span style="color:#E1E4E8">)] </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 5</span><span style="color:#6A737D">  # Areas</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        result </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> differential_evolution(</span></span>
+<span class="line"><span style="color:#E1E4E8">            objective,</span></span>
+<span class="line"><span style="color:#FFAB70">            bounds</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">bounds,</span></span>
+<span class="line"><span style="color:#FFAB70">            constraints</span><span style="color:#F97583">=</span><span style="color:#79B8FF">self</span><span style="color:#E1E4E8">._get_constraints(max_budget, min_savings),</span></span>
+<span class="line"><span style="color:#FFAB70">            popsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">            maxiter</span><span style="color:#F97583">=</span><span style="color:#79B8FF">100</span></span>
+<span class="line"><span style="color:#E1E4E8">        )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> result.x</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> calculate_total_cost</span><span style="color:#E1E4E8">(self, n_basins, heights, areas):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """Calculate total cost including construction and operation"""</span></span>
+<span class="line"><span style="color:#E1E4E8">        construction_cost </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> sum</span><span style="color:#E1E4E8">([</span><span style="color:#79B8FF">1000</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> heights[i] </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> areas[i] </span><span style="color:#F97583">for</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n_basins)])</span></span>
+<span class="line"><span style="color:#E1E4E8">        maintenance_cost </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.02</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> construction_cost  </span><span style="color:#6A737D"># Annual maintenance</span></span>
+<span class="line"><span style="color:#E1E4E8">        operational_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 50000</span><span style="color:#6A737D">  # Annual operation cost per basin</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> construction_cost </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> maintenance_cost </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> operational_cost</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> _get_constraints</span><span style="color:#E1E4E8">(self, max_budget, min_savings):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """Generate optimization constraints"""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        def</span><span style="color:#B392F0"> budget_constraint</span><span style="color:#E1E4E8">(x):</span></span>
+<span class="line"><span style="color:#E1E4E8">            n_basins </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> int</span><span style="color:#E1E4E8">(x[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#E1E4E8">            heights </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">            areas </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:]</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8"> max_budget </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.calculate_total_cost(n_basins, heights, areas)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        def</span><span style="color:#B392F0"> savings_constraint</span><span style="color:#E1E4E8">(x):</span></span>
+<span class="line"><span style="color:#E1E4E8">            n_basins </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> int</span><span style="color:#E1E4E8">(x[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#E1E4E8">            heights </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">            areas </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> x[n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:]</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.water_savings_fraction(n_basins, heights, areas) </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> min_savings</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Convert to NonlinearConstraint objects</span></span>
+<span class="line"><span style="color:#E1E4E8">        budget_con </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> optimize.NonlinearConstraint(budget_constraint, </span><span style="color:#F97583">-</span><span style="color:#E1E4E8">np.inf, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        savings_con </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> optimize.NonlinearConstraint(savings_constraint, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, np.inf)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> [budget_con, savings_con]</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> comprehensive_visualization</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Enhanced multi-dimensional visualization</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.figure(</span><span style="color:#FFAB70">figsize</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">16</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Multiple subplots for comprehensive analysis</span></span>
+<span class="line"><span style="color:#E1E4E8">        visualization_methods </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._water_savings_plot,</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._multi_chamber_transfer_plot,</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._economic_sensitivity_plot,</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._parameter_interaction_plot</span></span>
+<span class="line"><span style="color:#E1E4E8">        ]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> i, method </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> enumerate</span><span style="color:#E1E4E8">(visualization_methods, </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#E1E4E8">            plt.subplot(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, i)</span></span>
+<span class="line"><span style="color:#E1E4E8">            method()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.tight_layout()</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.savefig(</span><span style="color:#9ECBFF">'comprehensive_visualization.png'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.show()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> _water_savings_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Visualize water savings across different basin configurations with diminishing returns</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#E1E4E8">        n_basins_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">7</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># More points for smoother curve</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">        theoretical_max </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> n </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> n_basins_range:</span></span>
+<span class="line"><span style="color:#6A737D">            # Base savings ratio follows diminishing returns formula</span></span>
+<span class="line"><span style="color:#E1E4E8">            base_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">(n </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">)) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Actual savings with efficiency losses</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> n </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span></span>
+<span class="line"><span style="color:#F97583">            else</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.95</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.05</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> np.log(n)  </span><span style="color:#6A737D"># Efficiency decreases logarithmically</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            actual_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> base_savings </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">            water_savings.append(actual_savings)</span></span>
+<span class="line"><span style="color:#E1E4E8">            theoretical_max.append(base_savings)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Plot actual savings</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.plot(n_basins_range, water_savings, </span><span style="color:#9ECBFF">'b-'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">marker</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'o'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Actual Savings (with losses)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linewidth</span><span style="color:#F97583">=</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Plot theoretical maximum</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.plot(n_basins_range, theoretical_max, </span><span style="color:#9ECBFF">'r--'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Theoretical Maximum'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add reference points from Panama Canal</span></span>
+<span class="line"><span style="color:#E1E4E8">        reference_points </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">            3</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">63</span><span style="color:#E1E4E8">,  </span><span style="color:#6A737D"># Panama Canal achieves ~63% with 3 basins</span></span>
+<span class="line"><span style="color:#79B8FF">            4</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">70</span><span style="color:#6A737D">   # Estimated maximum practical savings</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.scatter(</span><span style="color:#79B8FF">list</span><span style="color:#E1E4E8">(reference_points.keys()), </span><span style="color:#79B8FF">list</span><span style="color:#E1E4E8">(reference_points.values()),</span></span>
+<span class="line"><span style="color:#FFAB70">                    color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'green'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">s</span><span style="color:#F97583">=</span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Reference (Panama Canal)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">zorder</span><span style="color:#F97583">=</span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.title(</span><span style="color:#9ECBFF">'Water Savings vs Number of Basins'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlabel(</span><span style="color:#9ECBFF">'Number of Water-Saving Basins'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylabel(</span><span style="color:#9ECBFF">'Water Savings (%)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.grid(</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.legend()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add annotations</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.annotate(</span><span style="color:#9ECBFF">'Diminishing returns</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">after 3-4 basins'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    xy</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">70</span><span style="color:#E1E4E8">), </span><span style="color:#FFAB70">xytext</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">4.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">60</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#FFAB70">                    arrowprops</span><span style="color:#F97583">=</span><span style="color:#79B8FF">dict</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">facecolor</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'black'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">shrink</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.05</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylim(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlim(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add horizontal asymptote</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axhline(</span><span style="color:#FFAB70">y</span><span style="color:#F97583">=</span><span style="color:#79B8FF">95</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'gray'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">':'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Practical limit (~95%)'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.tight_layout()</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.savefig(</span><span style="color:#9ECBFF">'water_savings.png'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">dpi</span><span style="color:#F97583">=</span><span style="color:#79B8FF">300</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">bbox_inches</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'tight'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> _multi_chamber_transfer_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Visualize water transfer efficiency across multiple chambers with enhanced analysis</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Calculate efficiencies</span></span>
+<span class="line"><span style="color:#E1E4E8">        chambers_range </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        transfer_efficiencies </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">        theoretical_max </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> n_chambers </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> chambers_range:</span></span>
+<span class="line"><span style="color:#6A737D">            # Calculate actual transfer efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">            transfer_matrix </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">.multi_chamber_water_transfer(n_chambers)</span></span>
+<span class="line"><span style="color:#E1E4E8">            avg_efficiency </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.mean(transfer_matrix) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Calculate theoretical maximum efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">            max_efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 100</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">1</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583">/</span><span style="color:#E1E4E8">n_chambers) </span><span style="color:#F97583">if</span><span style="color:#E1E4E8"> n_chambers </span><span style="color:#F97583">></span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> else</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            transfer_efficiencies.append(avg_efficiency)</span></span>
+<span class="line"><span style="color:#E1E4E8">            theoretical_max.append(max_efficiency)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Plot actual efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.plot(chambers_range, transfer_efficiencies,</span></span>
+<span class="line"><span style="color:#FFAB70">                marker</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'s'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linewidth</span><span style="color:#F97583">=</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'blue'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Actual Efficiency'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Plot theoretical maximum</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.plot(chambers_range, theoretical_max,</span></span>
+<span class="line"><span style="color:#FFAB70">                linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'red'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Theoretical Maximum'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add reference points from real systems</span></span>
+<span class="line"><span style="color:#E1E4E8">        reference_points </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">            3</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">63</span><span style="color:#E1E4E8">,  </span><span style="color:#6A737D"># Panama Canal efficiency with 3 chambers</span></span>
+<span class="line"><span style="color:#79B8FF">            4</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">70</span><span style="color:#6A737D">   # Typical maximum practical efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.scatter(</span><span style="color:#79B8FF">list</span><span style="color:#E1E4E8">(reference_points.keys()),</span></span>
+<span class="line"><span style="color:#79B8FF">                    list</span><span style="color:#E1E4E8">(reference_points.values()),</span></span>
+<span class="line"><span style="color:#FFAB70">                    color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'green'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">s</span><span style="color:#F97583">=</span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Reference Systems'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    zorder</span><span style="color:#F97583">=</span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Enhance visualization</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.title(</span><span style="color:#9ECBFF">'Water Transfer Efficiency Across Chambers'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">pad</span><span style="color:#F97583">=</span><span style="color:#79B8FF">15</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlabel(</span><span style="color:#9ECBFF">'Number of Chambers'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylabel(</span><span style="color:#9ECBFF">'Transfer Efficiency (%)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.grid(</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.legend(</span><span style="color:#FFAB70">loc</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'best'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">frameon</span><span style="color:#F97583">=</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Set axis limits and ticks</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylim(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlim(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4.5</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xticks(chambers_range)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add efficiency values as text</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> i, (eff, theo) </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> enumerate</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">zip</span><span style="color:#E1E4E8">(transfer_efficiencies, theoretical_max)):</span></span>
+<span class="line"><span style="color:#E1E4E8">            plt.text(chambers_range[i], eff </span><span style="color:#F97583">+</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">f</span><span style="color:#9ECBFF">'</span><span style="color:#79B8FF">{</span><span style="color:#E1E4E8">eff</span><span style="color:#F97583">:.1f</span><span style="color:#79B8FF">}</span><span style="color:#9ECBFF">%'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    ha</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'center'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">va</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'bottom'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.tight_layout()</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.savefig(</span><span style="color:#9ECBFF">'water_transfer_efficiency.png'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    dpi</span><span style="color:#F97583">=</span><span style="color:#79B8FF">300</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">bbox_inches</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'tight'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> _economic_sensitivity_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Visualize economic sensitivity with multiple random configurations</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#E1E4E8">        n_iterations </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 100</span></span>
+<span class="line"><span style="color:#E1E4E8">        construction_costs </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings_values </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#E1E4E8">        optimal_points </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Generate random configurations</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> _ </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(n_iterations):</span></span>
+<span class="line"><span style="color:#E1E4E8">            n_basins </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">            avg_height </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">            total_area </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.random.uniform(</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Calculate water savings based on number of basins</span></span>
+<span class="line"><span style="color:#6A737D">            # Based on Panama Canal data: ~63% with 3 basins</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.50</span><span style="color:#6A737D">  # 50% for 1 basin</span></span>
+<span class="line"><span style="color:#F97583">            elif</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.58</span><span style="color:#6A737D">  # 58% for 2 basins</span></span>
+<span class="line"><span style="color:#F97583">            elif</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 3</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.63</span><span style="color:#6A737D">  # Panama Canal achieves 63% with 3 basins</span></span>
+<span class="line"><span style="color:#F97583">            else</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.65</span><span style="color:#6A737D">  # Diminishing returns after 3 basins</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Apply efficiency factors</span></span>
+<span class="line"><span style="color:#E1E4E8">            height_factor </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 1.0</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.05</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> (avg_height</span><span style="color:#F97583">/</span><span style="color:#79B8FF">4.0</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Efficiency decreases with height</span></span>
+<span class="line"><span style="color:#E1E4E8">            area_factor </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> min</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1.0</span><span style="color:#E1E4E8">, total_area</span><span style="color:#F97583">/</span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Area utilization factor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> base_savings </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> height_factor </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> area_factor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Calculate total cost including construction and maintenance</span></span>
+<span class="line"><span style="color:#E1E4E8">            construction_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> n_basins </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> (avg_height </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> total_area)</span></span>
+<span class="line"><span style="color:#E1E4E8">            maintenance_cost </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.1</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> construction_cost  </span><span style="color:#6A737D"># 10% annual maintenance</span></span>
+<span class="line"><span style="color:#E1E4E8">            total_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> construction_cost </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> maintenance_cost</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">            construction_costs.append(total_cost)</span></span>
+<span class="line"><span style="color:#E1E4E8">            water_savings_values.append(water_savings)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">            # Track potentially optimal configurations (near Panama Canal efficiency)</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#79B8FF"> 0.60</span><span style="color:#F97583"> &#x3C;=</span><span style="color:#E1E4E8"> water_savings </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 0.65</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                optimal_points.append((total_cost, water_savings))</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Plot all configurations</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.scatter(construction_costs, water_savings_values,</span></span>
+<span class="line"><span style="color:#FFAB70">                alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.6</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'blue'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'All Configurations'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Highlight optimal points</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> optimal_points:</span></span>
+<span class="line"><span style="color:#E1E4E8">            opt_costs, opt_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> zip</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">*</span><span style="color:#E1E4E8">optimal_points)</span></span>
+<span class="line"><span style="color:#E1E4E8">            plt.scatter(opt_costs, opt_savings,</span></span>
+<span class="line"><span style="color:#FFAB70">                    color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'green'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">s</span><span style="color:#F97583">=</span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Optimal Configurations'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add reference line for Panama Canal efficiency</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axhline(</span><span style="color:#FFAB70">y</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.63</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'r'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Panama Canal Efficiency (63%)'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add cost-effectiveness threshold</span></span>
+<span class="line"><span style="color:#E1E4E8">        median_cost </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.median(construction_costs)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axvline(</span><span style="color:#FFAB70">x</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">median_cost, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'gray'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">':'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Median Cost'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add optimal zone</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axhspan(</span><span style="color:#79B8FF">0.60</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.65</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'green'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Optimal Efficiency Zone'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.title(</span><span style="color:#9ECBFF">'Economic Sensitivity Analysis'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">pad</span><span style="color:#F97583">=</span><span style="color:#79B8FF">15</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlabel(</span><span style="color:#9ECBFF">'Total Cost (Construction + Maintenance)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylabel(</span><span style="color:#9ECBFF">'Water Savings Fraction'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.grid(</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.legend(</span><span style="color:#FFAB70">loc</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'best'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">frameon</span><span style="color:#F97583">=</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylim(</span><span style="color:#79B8FF">0.45</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.70</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Set realistic y-axis limits</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add annotation for optimal zone</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.annotate(</span><span style="color:#9ECBFF">'Optimal Zone</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">(60-65</span><span style="color:#79B8FF">% s</span><span style="color:#9ECBFF">avings)'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    xy</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(median_cost, </span><span style="color:#79B8FF">0.63</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#FFAB70">                    xytext</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">(median_cost</span><span style="color:#F97583">*</span><span style="color:#79B8FF">1.2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0.67</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#FFAB70">                    arrowprops</span><span style="color:#F97583">=</span><span style="color:#79B8FF">dict</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">facecolor</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'black'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">shrink</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.05</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.tight_layout()</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.savefig(</span><span style="color:#9ECBFF">'economic_sensitivity.png'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">dpi</span><span style="color:#F97583">=</span><span style="color:#79B8FF">300</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">bbox_inches</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'tight'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> _parameter_interaction_plot</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#9ECBFF">        Visualize parameter interactions between number of basins and height</span></span>
+<span class="line"><span style="color:#9ECBFF">        """</span></span>
+<span class="line"><span style="color:#6A737D">        # Create parameter ranges</span></span>
+<span class="line"><span style="color:#E1E4E8">        n_basins_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        heights_range </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.linspace(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Create mesh grid</span></span>
+<span class="line"><span style="color:#E1E4E8">        N, H </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.meshgrid(n_basins_range, heights_range)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Initialize water savings array</span></span>
+<span class="line"><span style="color:#E1E4E8">        water_savings </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> np.zeros_like(N)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Calculate water savings for each combination</span></span>
+<span class="line"><span style="color:#F97583">        for</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(N.shape[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">]):</span></span>
+<span class="line"><span style="color:#F97583">            for</span><span style="color:#E1E4E8"> j </span><span style="color:#F97583">in</span><span style="color:#79B8FF"> range</span><span style="color:#E1E4E8">(N.shape[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">]):</span></span>
+<span class="line"><span style="color:#6A737D">                # Base savings based on number of basins (Panama Canal data)</span></span>
+<span class="line"><span style="color:#F97583">                if</span><span style="color:#E1E4E8"> N[i,j] </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                    base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.50</span><span style="color:#6A737D">  # 50% for 1 basin</span></span>
+<span class="line"><span style="color:#F97583">                elif</span><span style="color:#E1E4E8"> N[i,j] </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 2</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                    base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.58</span><span style="color:#6A737D">  # 58% for 2 basins</span></span>
+<span class="line"><span style="color:#F97583">                elif</span><span style="color:#E1E4E8"> N[i,j] </span><span style="color:#F97583">&#x3C;=</span><span style="color:#79B8FF"> 3</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                    base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.63</span><span style="color:#6A737D">  # Panama Canal achieves 63% with 3 basins</span></span>
+<span class="line"><span style="color:#F97583">                else</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">                    base_savings </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0.65</span><span style="color:#6A737D">  # Diminishing returns after 3 basins</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">                # Apply efficiency factors</span></span>
+<span class="line"><span style="color:#E1E4E8">                height_efficiency </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 1.0</span><span style="color:#F97583"> -</span><span style="color:#79B8FF"> 0.05</span><span style="color:#F97583"> *</span><span style="color:#E1E4E8"> (H[i,j]</span><span style="color:#F97583">/</span><span style="color:#79B8FF">4.0</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Efficiency decreases with height</span></span>
+<span class="line"><span style="color:#E1E4E8">                area_factor </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> min</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1.0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">50</span><span style="color:#F97583">/</span><span style="color:#79B8FF">int</span><span style="color:#E1E4E8">(N[i,j])</span><span style="color:#F97583">/</span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">)  </span><span style="color:#6A737D"># Area utilization factor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">                water_savings[i,j] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> base_savings </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> height_efficiency </span><span style="color:#F97583">*</span><span style="color:#E1E4E8"> area_factor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Create heatmap</span></span>
+<span class="line"><span style="color:#E1E4E8">        im </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> plt.imshow(water_savings,</span></span>
+<span class="line"><span style="color:#FFAB70">                    extent</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">[n_basins_range.min(), n_basins_range.max(),</span></span>
+<span class="line"><span style="color:#E1E4E8">                            heights_range.min(), heights_range.max()],</span></span>
+<span class="line"><span style="color:#FFAB70">                    origin</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'lower'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    aspect</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'auto'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    cmap</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'viridis'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add colorbar</span></span>
+<span class="line"><span style="color:#E1E4E8">        cbar </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> plt.colorbar(im)</span></span>
+<span class="line"><span style="color:#E1E4E8">        cbar.set_label(</span><span style="color:#9ECBFF">'Water Savings Fraction'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Add optimal zone highlight</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axvline(</span><span style="color:#FFAB70">x</span><span style="color:#F97583">=</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'r'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Optimal Basin Number'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.axhspan(</span><span style="color:#79B8FF">1.5</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2.5</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">color</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'r'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.1</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'Optimal Height Range'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">        # Customize plot</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.title(</span><span style="color:#9ECBFF">'Parameter Interaction: Number of Basins vs Height'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">                fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">pad</span><span style="color:#F97583">=</span><span style="color:#79B8FF">15</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.xlabel(</span><span style="color:#9ECBFF">'Number of Basins'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.ylabel(</span><span style="color:#9ECBFF">'Basin Height (m)'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">fontsize</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.grid(</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">linestyle</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'--'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">alpha</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.legend(</span><span style="color:#FFAB70">loc</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'upper right'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">        plt.tight_layout()</span></span>
+<span class="line"><span style="color:#E1E4E8">        plt.savefig(</span><span style="color:#9ECBFF">'parameter_interaction.png'</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">dpi</span><span style="color:#F97583">=</span><span style="color:#79B8FF">300</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">bbox_inches</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">'tight'</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>Finally, we can run the optimization process and generate the comprehensive visualization:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># Initialize optimizer</span></span>
+<span class="line"><span style="color:#E1E4E8">optimizer </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> AdvancedLockBasinOptimizer(</span></span>
+<span class="line"><span style="color:#FFAB70">    chamber_volume</span><span style="color:#F97583">=</span><span style="color:#79B8FF">10000</span><span style="color:#E1E4E8">,  </span><span style="color:#6A737D"># m3</span></span>
+<span class="line"><span style="color:#FFAB70">    water_cost</span><span style="color:#F97583">=</span><span style="color:#79B8FF">2.0</span><span style="color:#6A737D">        # USD/m3</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Optimize configuration</span></span>
+<span class="line"><span style="color:#E1E4E8">result </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> optimizer.optimize_configuration(</span></span>
+<span class="line"><span style="color:#FFAB70">    max_budget</span><span style="color:#F97583">=</span><span style="color:#79B8FF">5e6</span><span style="color:#E1E4E8">,    </span><span style="color:#6A737D"># 5 million USD</span></span>
+<span class="line"><span style="color:#FFAB70">    min_savings</span><span style="color:#F97583">=</span><span style="color:#79B8FF">0.6</span><span style="color:#6A737D">    # 60% minimum savings</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Extract results</span></span>
+<span class="line"><span style="color:#E1E4E8">n_basins </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> int</span><span style="color:#E1E4E8">(result[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#E1E4E8">heights </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> result[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">areas </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> result[n_basins</span><span style="color:#F97583">+</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">:]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Visualize results</span></span>
+<span class="line"><span style="color:#79B8FF">print</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">f</span><span style="color:#9ECBFF">'Optimal configuration: </span><span style="color:#79B8FF">{</span><span style="color:#E1E4E8">n_basins</span><span style="color:#79B8FF">}</span><span style="color:#9ECBFF"> basins'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#79B8FF">print</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">f</span><span style="color:#9ECBFF">'Heights: </span><span style="color:#79B8FF">{</span><span style="color:#E1E4E8">heights</span><span style="color:#79B8FF">}</span><span style="color:#9ECBFF">'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#79B8FF">print</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">f</span><span style="color:#9ECBFF">'Areas: </span><span style="color:#79B8FF">{</span><span style="color:#E1E4E8">areas</span><span style="color:#79B8FF">}</span><span style="color:#9ECBFF">'</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Comprehensive visualization</span></span>
+<span class="line"><span style="color:#E1E4E8">optimizer.comprehensive_visualization()</span></span></code></pre>
+<p>This code snippet demonstrates the optimization process and visualization of the results. By combining mathematical modeling with advanced visualization techniques, we can gain valuable insights into the optimal design and operation of water-saving lock basins in navigation systems.</p>
+<p>Last but not least, we have the output of the optimization process and the comprehensive visualization:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Optimal configuration: 4 basins</span></span>
+<span class="line"><span>Heights: [9.8478986  2.24846583 2.50721574 3.76977425]</span></span>
+<span class="line"><span>Areas: [  9.60026609 991.33794619 990.26594502 984.52797116 980.74370145</span></span>
+<span class="line"><span> 987.38177647]</span></span></code></pre></article><footer class="reader-article-footer" data-pagefind-ignore><div class="reader-mobile-sources"><div class="reader-topic-links"><a href="/educational-blog/topics/computation-code/">Computation &amp; code</a><a href="/educational-blog/topics/risk-decisions/">Risk &amp; decisions</a></div><p class="small">Evidence record: <strong>immc2025</strong> · Technical materials are maintained privately.</p><p class="small">Original Markdown: <code>_posts/2024-12-26-blog-post-4.md</code></p></div><div class="reader-tags"><p class="reader-toc-title">Explore these tags</p><div class="tag-list"><a class="tag" href="/research-blog/writing/?q=Mathematical%20Modeling">Mathematical Modeling</a><a class="tag" href="/research-blog/writing/?q=Python">Python</a><a class="tag" href="/research-blog/writing/?q="></a></div></div><div class="reader-inline-links"><a href="/research-blog/writing/">← Back to all writing</a><a href="mailto:sokkincheng@gmail.com?subject=Article%20feedback%3A%20Water-Saving%20Basin%20Optimization%20in%20Lock%20Systems%3A%20A%20Mathematical%20Modeling%20Approach&amp;body=Water-Saving%20Basin%20Optimization%20in%20Lock%20Systems%3A%20A%20Mathematical%20Modeling%20Approach%0Ahttps%3A%2F%2Fskckenneth.github.io%2Fwriting%2F2024-12-26-blog-post-4%2F%0A%0AQuestion%20or%20suggestion%3A%0A">Report an error / ask a question</a></div><section class="reader-related" aria-labelledby="reader-related-title"><h2 id="reader-related-title">Read next</h2><div class="reader-card-grid"><article class="reader-card"><div class="reader-card-content"><p class="reader-card-meta"><span>Research Notes</span></p><h2 class="editorial-card-title"><a href="/research-blog/writing/when-sparsification-invents-a-turing-instability/">When Sparsification Invents a Turing Instability: Auditing a Spectral Certificate</a></h2><p class="reader-card-summary">A synthetic network experiment shows how edge sampling can create false linear-instability alarms, while a mathematically sound spectral certificate often cannot settle the original graph&#39;s verdict.</p><p class="reader-card-meta"><time datetime="2026-11-11">11 Nov 2026</time><span>9 min read</span></p><div class="reader-topic-links"><a href="/educational-blog/topics/dynamics-networks/">Dynamics &amp; networks</a><a href="/educational-blog/topics/risk-decisions/">Risk &amp; decisions</a></div></div></article><article class="reader-card"><div class="reader-card-content"><p class="reader-card-meta"><span>Research Notes</span></p><h2 class="editorial-card-title"><a href="/research-blog/writing/when-local-precision-hides-the-wrong-source/">When Local Precision Hides the Wrong Heat Source</a></h2><p class="reader-card-summary">A thermometer can be locally informative while leaving a distant heat-source explanation unresolved. A controlled heat-kernel study separates reflection symmetry, noisy classification and continuous inversion, then compares six ways of spending the same eight-reading budget.</p><p class="reader-card-meta"><time datetime="2026-10-25">25 Oct 2026</time><span>28 min read</span></p><div class="reader-topic-links"><a href="/educational-blog/topics/data-ai/">Data &amp; AI</a><a href="/educational-blog/topics/risk-decisions/">Risk &amp; decisions</a></div></div></article><article class="reader-card"><div class="reader-card-content"><p class="reader-card-meta"><span>Teaching Notes</span></p><h2 class="editorial-card-title"><a href="/educational-blog/writing/keep-the-result-that-changes-the-question/">Keep the Result That Changes the Question</a></h2><p class="reader-card-summary">A failed check can narrow a useful question. Two published numerical studies show why the original failure must remain visible.</p><p class="reader-card-meta"><time datetime="2026-10-11">11 Oct 2026</time><span>1 min read</span></p><div class="reader-topic-links"><a href="/educational-blog/topics/teaching-research-practice/">Teaching &amp; research practice</a><a href="/educational-blog/topics/computation-code/">Computation &amp; code</a></div></div></article></div></section><nav aria-label="Article navigation" class="actions"><a class="button secondary" rel="prev" href="/educational-blog/writing/2024-12-14-blog-post-3/">← The Environmental Footprint of High-Powered Computing: Challenges and Solutions for a Sustainable Digital Future</a><a class="button secondary" rel="next" href="/educational-blog/writing/2024-12-26-blog-post-5/">Blog Post Series of Numerical Analysis 1: Advanced Topics in Scientific Computing →</a></nav></footer></div><dialog class="reader-image-dialog" aria-label="Enlarged figure" data-pagefind-ignore><div class="reader-image-dialog-inner"><button class="button secondary" type="button" data-close-figure>Close figure <span aria-hidden="true">×</span></button><img alt=""><p class="reader-image-caption"></p><p class="small">Press Escape to close.</p></div></dialog></div><script type="module" src="/research-blog/_astro/ArticleReader.astro_astro_type_script_index_0_lang.BzTLaIke.js"></script></main><footer class="site-footer kc-foot" data-pagefind-ignore><div class="kc-wrap">
+<div><strong>Kenneth Cheng</strong><span>Research Blog</span></div>
+<div><a href="/">Site directory</a><a href="/research-blog/rss.xml">RSS feed</a><a href="/rss.xml">Combined RSS</a></div>
+<div><a href="mailto:sokkincheng@gmail.com">Email</a><a href="https://github.com/skcKenneth">GitHub</a><a href="https://github.com/skcKenneth/research-blog">Source</a></div>
+</div></footer><script type="module" src="/research-blog/_astro/BaseLayout.astro_astro_type_script_index_0_lang.Bnvw3UKw.js"></script></body></html>

@@ -1,0 +1,325 @@
+---
+title: "A ripple that fooled the average"
+slug: a-ripple-that-fooled-the-average
+topicIds: ["computation-code", "mathematical-thinking"]
+summary: "A computer seems to find a steady answer. Why does discarding the first half of the run make it worse? Follow a ripple around a ring, then choose which readings to average."
+date: 2026-12-18
+lastUpdated: 2026-12-18
+featured: true
+topics: ["Numerical simulation", "Time averages", "Fourier analysis", "Mathematical modelling"]
+heroImage: /images/window-bias/cover.webp
+type: Research Notes
+archived: false
+redirectFrom: []
+---
+
+import WindowBiasLab from "../../components/WindowBiasLab.astro";
+import WindowBiasFilm from "../../components/WindowBiasFilm.astro";
+
+Suppose someone hands you the last three rows of a table. Each time you move down a row, a computer has simulated twice as much time and can distinguish ripples half as wide. The two columns give averages of the same quantity.
+
+| Time simulated | Whole run | Second half only |
+| --- | --- | --- |
+| 256 | 0.176512 | 0.172527 |
+| 512 | 0.175315 | 0.172459 |
+| 1024 | 0.174722 | 0.172432 |
+
+If you had to put one number on your answer sheet, which column would you trust?
+
+My eye goes to the right. Doubling the duration from 512 to 1024 changes the answer by just 0.000027. On the left, the gap is still 0.000593. Besides, getting a machine up to speed can take a while. It seems reasonable to let things settle before starting to take readings.
+
+Now uncover the heading that went with the table. This problem has an exact solution. The quantity we are tracking starts at **0.2**, passes the halfway mark at **0.2**, and stays at **0.2** every instant of the way.
+
+The column that looks most reassuring is furthest from the truth.
+
+These numbers come from [Table 1 of a preprint by Xiaoming Wang and Haoxuan Xu](https://arxiv.org/html/2612.25760v1#S2). They deliberately built a method that passes several persuasive tests of accuracy, then proved it could get a long-term average wrong.
+
+Keep those last two rows in mind. We will follow a barely visible ripple, try cutting the record in half, then change the size of the ripple to see how long it takes for the error to show up.
+
+<WindowBiasFilm />
+
+## 1. Two clocks
+
+Picture water circulating in a transparent pipe bent into a ring. One side is heated and the opposite side cooled, with a smooth transition between them. The current carries heat along. Heat also spreads from warmer places to cooler ones. Walk around the ring, plot the temperature at each point, and you have a curve.
+
+The pipe is a way of picturing the mathematics. The results here come from equations and computations. We measure temperature relative to the average around the ring, so negative readings are possible. We leave time in model units.
+
+How many thermometers should we place around the pipe? A handful might tell us which side is warmer. We could miss a narrow hot patch between two instruments. Smaller gaps give us a chance to pick out finer detail.
+
+How often should the computer update the temperature? If the water travels halfway round between updates, it will be hard to follow what happened along the way. With shorter steps the computer can work out what comes next a little at a time.
+
+There is another clock. Even if you photograph the ring once a second, you could keep the camera going for a minute or until school lets out. The **time between updates** and the **total time observed** are separate choices.
+
+<WindowBiasFilm part={1} />
+
+Have two computers simulate the same minute, with the second using more positions and shortening each time step according to the paper’s rule, given at the end. Keep refining this way and the error in the simulation will tend to zero. Choose an hour instead, a week, even a century. The guarantee still holds if you choose your stopping time first and keep it fixed as you refine.
+
+[Proposition 2 in the paper](https://arxiv.org/html/2612.25760v1#S3) covers the entire shape around the ring. The authors square the differences from the exact curve, average around the ring and take the square root. Errors of opposite signs cannot cancel. For a fixed starting curve, even the worst step in any such fixed interval improves to arbitrary accuracy with enough refinement.
+
+If a century is fine, what could go wrong?
+
+Imagine asking a print shop how large a photo you can make. For any size you pick, the printer can tell you how many pixels you need for a sharp print. You ask for a poster. By the time the pixels arrive, you want a whole wall. If the print grows every time the pixel count does, will it look sharper up close? That depends on how fast each grows.
+
+Call the number of waves the computer can retain $N$ and the total duration $T$. In our opening table both double together, with $T=N$. Even if the computer does a better job over the first 256 time units, extending the run to 512 gives the new part of the record half the votes.
+
+## 2. Getting one number out of a whole ring
+
+With water moving and heat spreading, which reading could possibly stay at 0.2?
+
+Cut the ring at one point and unroll it on paper, remembering that the ends meet. Draw a wave that starts high, reaches its lowest point halfway round, then climbs back to the top. It makes one cycle in a lap. Give it two peaks and two troughs and it makes two cycles. The number of cycles in a lap is the **wave number**.
+
+<WindowBiasFilm part={2} />
+
+Draw a little wave with eight cycles on the same paper as the broad wave with one. Add their heights at each position. A broad wave with eight ripples emerges. Mixing waves of different heights, wave numbers and sideways shifts can build intricate curves. Part of the art of Fourier analysis is taking a finished curve and working out how much of each wave went into it.
+
+Try it on paper. Mark eight equally spaced dots around a circle, starting on the right. Give each dot a score equal to its horizontal distance from the centre, measured in radii. Count right as positive and left as negative. Going anticlockwise gives
+
+$$
+1,\quad 0.707\ldots,\quad 0,\quad -0.707\ldots,\quad
+-1,\quad -0.707\ldots,\quad 0,\quad 0.707\ldots
+$$
+
+Those are the heights of a cosine wave. Multiply each temperature by its local score and add up. A warm right side and a cold left side both give positive contributions. Heat the whole ring equally and the extra terms cancel.
+
+Try a temperature wave with two cycles. Dots half a lap apart have the same temperature and opposite scores. Every pair cancels. A very prominent wave can contribute exactly zero to this reading.
+
+To get the scale right, divide the sum of products by the sum of squared scores. Feed the scoring wave itself into this recipe and you get 1. The paper uses a slightly taller scoring wave, $\sqrt{2}$ times the cosine, to simplify the arithmetic of squares. We use its scale throughout and call the reading $A$.
+
+Eight dots only work for a few simple waves. Faster ones can impersonate slower ones at those dots. Try a cosine with nine cycles. The walk between two dots covers one whole cycle of this wave plus an eighth of the next. At each dot it has exactly the height of the one-cycle cosine. The eight scores cannot distinguish the two curves, even though the peaks in between would be easy to tell apart on a drawing.
+
+The calculation uses $2N+1$ evenly spaced points for wave numbers 1 through $N$. Each wave needs two numbers, one for the cosine and one for a wave shifted by a quarter cycle. That keeps track of where the peaks are.
+
+Think of a pencil tilted at an angle. Its length represents the strength of a wave, called its amplitude, in the paper's units. Its horizontal reach gives the cosine reading. Turn the pencil and the reach can change while the length stays the same. We will measure the **reach** of the broad wave's pencil and the **length** of the finest ripple's pencil.
+
+### The broad wave is already in balance
+
+The current shifts the wave, heat spreading flattens it, and the heating pattern replenishes the one-cycle wave. Start that wave at just the right height and position and the three effects balance. Its horizontal reach is 0.2. Two short equations at the end will give us this number.
+
+Now add a crowd of ripples. The equation lets us work each wave out separately and add the results. The ripples have no source to sustain them. They shift and fade while the broad wave stays put. An individual thermometer can change throughout, yet the reading $A$ from the whole ring stays fixed.
+
+That gives us a rare luxury. Stop at any step, or average over any stretch, and we know the correct answer. Where does the computer allow two independent waves to start affecting each other?
+
+## 3. Equal temperatures on either side. What about the middle?
+
+Cover one thermometer. Its neighbours read 19 degrees on the left and 21 on the right. You might estimate the slope of the temperature curve by dividing the difference by the distance between those neighbours.
+
+Now try these readings.
+
+$$
+19,\quad 21,\quad 19,\quad 21,\quad 19,\quad 21,\quad 19
+$$
+
+Put a finger over the middle 21. The readings on either side are 19, giving a slope of zero. Move one place. Both neighbours read 21. Zero again. Every step along the pipe brings a change of two degrees, yet the estimate keeps missing it.
+
+<WindowBiasFilm part={3} />
+
+An odd number of thermometers on a ring prevents perfect alternation. Try making a bracelet of five beads, alternating red and blue. Two beads of the same colour will meet at the clasp.
+
+The finest wave comes close. It fits $N$ cycles into just $2N+1$ points. A single step takes us almost half a cycle. Two steps bring us back to nearly the same height.
+
+The computer uses this neighbour comparison to estimate the slope, then does it again on the slopes to work out how strongly heat spreading should flatten the waves. The procedure works well for broad waves. It badly underestimates the flattening of the finest ripple.
+
+In the exact equation, a one-cycle wave left to decay freely keeps about 37% of its amplitude after one time unit. A two-cycle wave keeps about 1.8%. A three-cycle wave keeps barely one part in ten thousand. Yet the computer's spreading step alone, repeated for one time unit on a fine grid, lets the finest ripple keep about **78%**.
+
+With $N=32$, wave 32 gets this lucky break. Move to $N=64$ and the computer gets a better look at wave 32. Now wave 64 gets the break. A test that keeps checking yesterday's problem wave will show genuine improvement.
+
+### Even 78% means the ripple shrinks. How can it grow?
+
+Rewind to the part that moves the water. A pure shift should turn the pencil without changing its length. The tip should travel on a circle. The computer uses the explicit midpoint method. It guesses where the tip will be halfway through the step, then takes a full step from the original point in the direction estimated there.
+
+Here the tip lands just outside the circle. Each step stretches the wave a little. Smaller steps hide the stretch, but we take more steps in the same time. And some pencils turn faster. Move a wave one hundredth of a lap and the broad wave moves through one hundredth of a cycle. A wave with fifty cycles moves through half a cycle.
+
+With the paper's time steps, the stretch at the highest wave number outweighs the weak flattening. On fine grids, while that ripple is tiny and intermediate waves are fading, it grows by a factor of about $e$, or 2.72, every four time units. Getting from one millionth to one hundredth takes just over nine such multiplications. That leaves time for a short test to succeed.
+
+## 4. A reasonable correction
+
+How would you fix a shift that quietly stretches waves? One idea is to measure the combined strength of the waves before and after the shift. If it goes up, shrink every wave by the same factor to restore the total. The computer does this at each step, before applying heat spreading and replenishing the broad wave.
+
+<WindowBiasFilm part={4} />
+
+The strength here is the sum of squared pencil lengths. With the chosen scale, it equals the average squared temperature deviation around the ring. We call this the energy of the curve. It has a different meaning from the heat in the water.
+
+Take exaggerated pencil lengths of 3 and 4. Their squares add up to 25. Say the first stays at 3 and the other accidentally grows to 5. Now the squares add up to 34. How much do we scale both by to get back to 25?
+
+$$
+\sqrt{\frac{25}{34}}\approx 0.857
+$$
+
+The first pencil goes from 3 to about 2.57. It was exactly right, yet it pays part of the cost of correcting the second. Check the total again and it passes perfectly.
+
+Here is the connection we were looking for. While each wave had its own calculation, the finest ripple could go badly wrong without changing the broad wave. Once they share a scale factor, the strength of the ripple affects what happens to the broad wave next. This common rescaling is called **normalisation**.
+
+At first the squared length of the ripple hardly counts. As it grows, repeated corrections pull the broad wave down. The heater now has an extra loss to make up. When supply and loss balance again, the reading is lower.
+
+### Could we detect a wrong resting state?
+
+Watch a clock and record only the length of its second hand. A minute of identical numbers will tell you very little about whether the clock has stopped.
+
+[Section 4 of the paper](https://arxiv.org/html/2612.25760v1#S4) finds a motion where the broad pencil holds still and the ripple's pencil keeps turning at a fixed length. Each step lands on the same circle, hence the name *invariant circle*. The whole state changes while $A$ remains constant.
+
+There are two separate puzzles here. Finding a circle tells us where the tip will go next if it starts on the circle. The initial curve in our table starts with many other waves present. Showing that their contributions die away and that the pencil lengths approach the right values takes a separate argument.
+
+The computer preserves the true resting state exactly and has no other completely stationary state. Yet a starting curve with a tiny ripple can approach a persistent motion that looks steady through the one reading we chose.
+
+Using just the first and last waves, the authors find that the reading on this circle approaches $5/29$, about 0.172414, on successively finer grids. That accounts for the right column. Starting with a crowd of waves, how long does it take to get there?
+
+## 5. Cut away the first half
+
+Look at $A$ before averaging. The lines all run to the right edge of the plot, but halfway along the $N=128$ line means time 64. Halfway along the $N=512$ line means time 256.
+
+<figure class="article-figure">
+  <img src="/images/window-bias/figure-1-en.webp" width="1718" height="984" loading="lazy" alt="Three time traces begin at 0.2 and fall at different fractions of the run, all before the midpoint." />
+  <figcaption><strong>Figure 1.</strong> The same ripple experiment on three grids. Each line joins samples of the simulated reading. Halfway through a longer run means more time has passed.</figcaption>
+</figure>
+
+Find where each line leaves 0.2 visibly and where it settles near the lower level. The time spent on either side of the transition governs the average.
+
+<WindowBiasFilm part={5} />
+
+Draw sixteen equal boxes across a sheet of paper. Fill the first to a height of 0.2 and the remaining fifteen to $5/29$. If the ink could flow like water when you removed the dividers, how high would it stand?
+
+$$
+\frac{1}{16}\times\frac15
++\frac{15}{16}\times\frac5{29}
+=\frac{101}{580}\approx 0.174138
+$$
+
+Cut off the left half. The eight remaining boxes already have equal heights, so the average is $5/29$. Divide each shortfall by 0.2. The whole run comes out **12.93% low**, the second half **13.79% low**. The part we cut away included the one box closest to the truth.
+
+<figure class="article-figure">
+  <img src="/images/window-bias/figure-2-en.webp" width="1718" height="984" loading="lazy" alt="As N doubles from 32 to 1024 the full and second-half averages approach 0.174722 and 0.172432 on the last grid, below 0.2." />
+  <figcaption><strong>Figure 2.</strong> Six grids from the reproduction. The markers are computed means. The dashed black line is the correct value throughout.</figcaption>
+</figure>
+
+Those boxes show the limiting picture. With $N=256$, dividing by sixteen gives 16. Expect a sudden drop at exactly time 16 and the actual record will surprise you. Where did sixteen come from?
+
+### Waiting takes longer too
+
+The authors specify the initial amplitude of every ripple. Advance 64 places in wave number and the amplitude gets divided by $e$. Moving the finest wave from 64 to 128 leaves the new one about 37% as strong initially.
+
+Recovering that factor takes about four time units. Each group of 64 extra waves costs roughly four more units of waiting. Four divided by 64 gives one sixteenth.
+
+There is extra waiting too. Even after recovering the loss due to wave number, the ripple still has an amplitude of only about 0.001. It has further to grow before the broad wave feels it. That extra wait can swallow much of a short recording. Its share shrinks as recordings get longer. [Section 5](https://arxiv.org/html/2612.25760v1#S5) proves the one-sixteenth fraction for the specified starting curve.
+
+This resolves the puzzle about a century. Fix the duration and eventually the wait exceeds it. Set the duration to $T=N$, as in our table. The accurate opening gets longer, but the biased part ultimately takes fifteen sixteenths of the recording.
+
+### Rebuilding the table
+
+We implemented the update rules with all the waves present initially. Each finer grid takes more waves from the same starting curve, from 32 up to 1024. The first 32 keep precisely the initial values they had on the coarsest grid. We never get to choose a starting curve for the next row after seeing the previous answer. This matters because it would be easy to plant a larger ripple on purpose and get a failure much sooner.
+
+A small bookkeeping point matters. Suppose you take a reading every three minutes and hold it until the next update. For a ten-minute average the readings at minutes zero, three, six and nine carry weights of three, three, three and one. The last minute gets just one vote.
+
+We counted the overlap of each step with each averaging window, including partial steps at either end. All twelve means across six grids matched Table 1 to six decimal places.
+
+During the first time unit the largest absolute departure of $A$ from 0.2 fell from about 0.00000065 on the coarsest grid to $5.75\times10^{-13}$ on the finest. Meanwhile the full averages went from 0.193326 to 0.174722. The short test improved by a factor of over a million while the full average missed by nearly four times as much.
+
+## 6. How much time does a weaker ripple buy?
+
+Imagine watching two displays, one showing the amplitude of the finest ripple, the other showing $A$. Which would catch your attention first?
+
+The [paper explains the growth](https://arxiv.org/html/2612.25760v1#S5.SS1) from a tiny starting amplitude. Our follow-up experiment asks how changing the initial ripples affects the timing of both displays on finite grids. If we spotted the ripple growing, how much time would we have to check the calculation?
+
+<WindowBiasFilm part={6} />
+
+### Set the alarms before looking
+
+The first alarm sounds when the finest ripple's amplitude reaches 0.01. The second sounds when $A$ differs from 0.2 by at least 0.002, a 1% error in the instantaneous reading. The cumulative average could still be very close to 0.2.
+
+We kept the broad wave fixed initially and set the starting amplitude of ripple $j$ to
+
+$$
+0.001\,e^{-s j}.
+$$
+
+The larger $s$ is, the faster amplitudes fall with wave number. At the paper's $s=1/64$, getting to wave 256 costs four divisions by $e$. At $1/16$ it costs sixteen.
+
+We tested four starting curves on six grids each, 24 cases in all. Here are the four runs ending at time 256 with $N=256$.
+
+| Decay rate $s$ | Ripple alarm | First 1% error | Whole average |
+| --- | --- | --- | --- |
+| $1/128$ | 17.26 | 23.44 | 0.175652 |
+| $1/64$ | 25.28 | 31.46 | 0.176512 |
+| $1/32$ | 41.32 | 47.50 | 0.178234 |
+| $1/16$ | 73.40 | 79.58 | 0.181676 |
+
+<figure class="article-figure">
+  <img src="/images/window-bias/figure-3-en.webp" width="1718" height="984" loading="lazy" alt="From s = 1/128 to 1/16, the 1% error arrives at 23.44, 31.46, 47.50 and 79.58 time units." />
+  <figcaption><strong>Figure 3.</strong> Our four runs at N = 256. Each segment connects two events in one run. A circle marks a ripple amplitude of 0.01 and a diamond marks the first 1% error in the instantaneous reading.</figcaption>
+</figure>
+
+Cover the last column. Reading down the middle columns, both alarms move about 56 time units later. Read across and the gap between them stays close to 6.18.
+
+Can we estimate that 56? At wave 256 the first row costs two divisions by $e$ and the last costs sixteen. Fourteen extra divisions at about four time units apiece give 56. That early growth rate helps predict the **difference** in waiting times. The actual alarm times also depend on the starting scale, the thresholds and the repeated corrections.
+
+Uncover the averages. The numbers move closer to 0.2. Did the weaker ripple make the later calculation more accurate? Cut away the first half and all four rows give **0.172527** to six decimals.
+
+A longer wait before going wrong improved the full average. Keeping only the second half would erase the most striking difference between the four runs. Imagine trying to infer the initial ripple from those late averages. The strongest started over a million times larger than the weakest. The first alarm time easily distinguishes cases that the late average cannot separate at six decimals.
+
+### Move the averaging window yourself
+
+<WindowBiasLab />
+
+Choose $N=256$ and $s=1/64$. Start at zero and stop at 10% of the run. The mean is about 0.199991. Extend to a quarter and it falls to 0.188468. Go to the end for 0.176512. Now bring the left edge to halfway for the 0.172527 in the opening table.
+
+Here is a check you can do without reading the axis. The two halves last equally long, so their means must average to the full-run value. Double 0.176512 and subtract 0.172527. You get about 0.180497 for the first half. The display can differ by one in the last decimal place because we rounded the numbers before doing this subtraction.
+
+Go back to the first quarter and change $s$ to $1/16$. The mean reads 0.200000 to six decimals. From that screenshot alone, could you tell whether the error was gone or simply had yet to arrive? Extend to the end.
+
+Finally, with $s=1/64$, compare the whole run at $N=128$ with the first half at $N=256$. Both cover time zero to 128. The averages are about 0.178930 and 0.180498. Refinement brings the second answer closer to 0.2. Extend that record to its end and the second answer falls below the first. Moving one endpoint reverses our verdict on whether refinement helped.
+
+The controls read eight precomputed records. Behind the plotted samples is the area accumulated over every simulation step. Subtract the running totals at the two edges and divide by elapsed time to get the mean.
+
+### Would the first alarm be a useful warning?
+
+In all 24 cases the ripple alarm came first, by about 6.17 to 6.50 time units. Those are the smallest and largest gaps observed here. We could make an alarm look early simply by lowering its threshold. So we made the test harder, doubling the ripple threshold to 0.02 and halving the error threshold to 0.5%. The order held in all 24 cases, but the shortest gap shrank to about 1.89.
+
+Changing $s$ changes the intermediate waves too. At $N=256$ we restored waves 2 through 255 to the original settings and varied only wave 256. Both alarms matched the corresponding whole-curve experiment down to the same update step in all four cases. We ran this control on one grid.
+
+What if we remove the finest ripple entirely? The algorithm only multiplies its coefficient, so zero stays zero. No 1% alarm sounded on any of the six grids. The intermediate waves still influenced the shared correction briefly, giving a peak error of about $2.77\times10^{-7}$ across these runs. An extremely small ripple and an exactly absent one behave quite differently here.
+
+Finally we followed [Remark 4](https://arxiv.org/html/2612.25760v1#S4), using an exact shift with the heat input adjusted to preserve the same balance. We left the spreading rule alone and restored all the original ripples. On all six grids $A$ stayed at 0.2 at every step. The approximate shift had boosted the ripple, weak spreading let it grow, and the common correction carried the effect to the broad wave. The authors built these three ingredients into a particular counterexample. It shows that the checks we began with are insufficient to guarantee correct long-term averages. It gives no estimate of how often such failures occur in existing software.
+
+Calling this a reliable warning system would require testing false alarms. In a different model, real physical processes could make fine waves grow. How often would stopping the calculation cost us a genuine discovery? Our 24 cases cannot answer that.
+
+## The next time someone hands you a table
+
+Ask for a graph of each run. First plot them together on a common clock. Then stretch each to the same width. The first view compares like times. The second shows which part of the record carries the most weight.
+
+Circle the stretch you actually care about. Testing the first ten minutes leaves a lot unchecked if you need a seasonal mean. Where an exact answer is unavailable, try another method or vary small initial disturbances and compare the same statistic.
+
+That tiny gap of 0.000027 in the opening table still tells us something useful. It says how closely two computations agree. To tell how close either is to the truth we needed an independent yardstick.
+
+## Further reading | Two pencils and two fractions
+
+Here is the [equation for the ring](https://arxiv.org/html/2612.25760v1#S2), with angle $y$ and time $t$.
+
+$$
+v_t=\tfrac12 v_y+v_{yy}+\tfrac{\sqrt2}{4}\cos y .
+$$
+
+The rate of temperature change on the left comes from motion, spreading and heating on the right. Write the broad wave as $\sqrt{2}(x\cos y-z\sin y)$. Its pencil points to $(x,z)$ and $A=x$.
+
+The current turns the pencil, moving its tip in a perpendicular direction at rates $(-z/2,x/2)$. Spreading pulls inward at $(-x,-z)$. Heating pushes horizontally at $(1/4,0)$. At rest the rates sum to zero, giving
+
+$$
+x+z/2=1/4,\qquad z=x/2.
+$$
+
+The second equation tells us the upward reach of the pencil is half its horizontal reach. Replace $z$ in the first equation by $x/2$. That leaves $x+x/4=1/4$, so $x=1/5$ and $z=1/10$. Now we have the 0.2 that was hidden at the top of our opening table.
+
+The second pencil represents the finest ripple. Without common rescaling its length would multiply by $m_N$ per step. To keep a nonzero length fixed requires a factor $1/m_N$, applied to both pencils. [Equations (7) to (11)](https://arxiv.org/html/2612.25760v1#S4) give an extra damping rate of one quarter in the fine-grid limit on this circle. Hence
+
+$$
+\tfrac54x+\tfrac12z=\tfrac14,\qquad
+\tfrac54z=\tfrac12x .
+$$
+
+Substitute $z=2x/5$ to get $x=5/29$ and $z=2/29$. The same horizontal push now has to balance stronger damping. The tip stops closer to the origin. This fixes the late level. The sixteen boxes explain the full average.
+
+### Numerical checks
+
+Our independent implementation of [equations (2), (3) and (6)](https://arxiv.org/html/2612.25760v1#S3) used $N=32,64,128,256,512,1024$, step $\tau=4N^{-4/3}$ and $T=N$. We set coefficients directly to protect tiny ripples from rounding during decomposition. For the intermediate waves we need only their squared amplitudes, since their directions have no effect on the shared correction. We drop decaying intermediate waves once their squared amplitudes fall below $10^{-200}$ in the main run or $10^{-100}$ in the higher precision check. We always keep the highest frequency.
+
+At $N=1024$ and $s=1/16$ the finest ripple started near $1.60\times10^{-31}$. Repeating with 38 decimal digits gave the same alarm steps as double precision, 684613 and 700523. Each mean differed by less than $5\times10^{-14}$ between precisions. This checks arithmetic. The long-time proof is in [Wang and Xu's preprint, version 1](https://arxiv.org/abs/2612.25760v1).
+
+[Download the 24 runs as CSV](/media/window-bias/runs.csv). The columns give the highest frequency, initial decay rate, both means, the two first crossing times and the largest absolute error in the reading up to time 1.

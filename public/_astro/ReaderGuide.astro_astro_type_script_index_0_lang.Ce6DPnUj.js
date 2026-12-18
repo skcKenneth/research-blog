@@ -1,0 +1,1 @@
+var e=window.matchMedia(`(min-width: 768px)`);document.querySelectorAll(`[data-reader-guide-details]`).forEach(t=>{t.open=e.matches,e.addEventListener(`change`,e=>{t.open=e.matches})});

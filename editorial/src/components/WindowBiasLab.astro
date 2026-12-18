@@ -1,0 +1,126 @@
+---
+interface Props { zh?: boolean }
+const { zh = false } = Astro.props;
+const t = (english:string, chinese:string) => zh ? chinese : english;
+---
+<window-bias-lab lang={zh?'zh-Hant':'en'} data-pagefind-ignore>
+  <div class="head">
+    <b>{t('Choose the part to average','你想取哪一段的平均？')}</b>
+    <button type="button" data-reset>{t('Reset','重設')}</button>
+  </div>
+  <div class="settings">
+    <label>{t('Highest frequency N','最高頻率 N')}
+      <select data-grid><option>128</option><option selected>256</option></select>
+    </label>
+    <label>{t('Initial decay rate s','初始衰減率 s')}
+      <select data-slope>
+        <option value="128">1/128</option><option value="64" selected>{t('1/64 · paper','1/64 · 原文')}</option>
+        <option value="32">1/32</option><option value="16">1/16</option>
+      </select>
+    </label>
+  </div>
+  <div class="legend"><span>{t('Reading','模擬讀數')}</span><span>{t('Mean','所選平均')}</span><span>{t('True value','正確值')}</span></div>
+  <svg role="img" aria-label={t('First cosine reading versus time. The tinted region is the selected window.','第一個餘弦分量隨時間的變化。淡色部分為選取範圍。')} viewBox="0 0 520 252">
+    <rect x="66" y="12" width="440" height="198" fill="#fcfbf8"/>
+    <rect data-band x="66" y="12" width="440" height="198" fill="#f5e4e9"/>
+    {['0.20','0.19','0.18','0.17'].map((label,j)=>
+      <g>
+        <text x="54" y={35+58*j} text-anchor="end">{label}</text>
+        <path d={'M66 '+(30+58*j)+'H506'} stroke={j?'#c6c4be':'#282522'} stroke-dasharray={j?'2 4':'6 4'} stroke-width={j?1:1.6}/>
+      </g>)}
+    {[0,1,2,3,4].map((i)=><text data-tick x={66+110*i} y="235" text-anchor="middle">{64*i}</text>)}
+    <path data-trace fill="none" stroke="#006961" stroke-width="3.8" stroke-linejoin="round"/>
+    <path data-mean stroke="#7a1e3a" stroke-width="3.6" stroke-dasharray="10 4" fill="none"/>
+    <path data-edges stroke="#7a1e3a" stroke-width="1.4" fill="none"/>
+  </svg>
+  <div class="xlabel">{t('Simulation time','模擬時間')}</div>
+  <div class="presets">
+    {([[0,1000,t('Full run','全程')],[0,100,t('First 10%','前 10%')],[0,250,t('First 25%','前 25%')],[0,500,t('First half','前半段')],[500,1000,t('Second half','後半段')]] as const).map(([a,b,label])=>
+      <button type="button" data-range={a+','+b} aria-pressed={b-a===1000}>{label}</button>)}
+  </div>
+  <div class="settings ranges">
+    <label>{t('From','由')} <output data-lo>0</output><input type="range" min="0" max="990" value="0" step="1" data-left/></label>
+    <label>{t('To','至')} <output data-hi>256</output><input type="range" min="10" max="1000" value="1000" step="1" data-right/></label>
+  </div>
+  <div class="readout" aria-live="polite" aria-atomic="true">
+    <span>{t('Selected mean','區間平均值')}<strong data-value>—</strong></span>
+    <span>{t('Relative error','相對誤差')}<strong data-error>—</strong></span>
+  </div>
+  <small data-msg>{t('The shaded window controls the mean. The simulation stays fixed when you move the endpoints.','淡色區間決定平均值。拖動起點或終點時，模擬數據維持不變。')}</small>
+  <noscript>{t('Enable JavaScript to explore. See the static comparison in the article.','開啟 JavaScript 即可操作，也可參閱文中比較圖。')}</noscript>
+</window-bias-lab>
+<script>
+  import data from '../data/window-bias.json';
+  class WindowBiasLab extends HTMLElement {
+    connectedCallback() {
+      if(this.hasAttribute('data-ready'))return;
+      const el=<T extends HTMLElement=HTMLElement>(name:string)=>this.querySelector<T>('[data-'+name+']')!;
+      const left=el<HTMLInputElement>('left'),right=el<HTMLInputElement>('right');
+      const grid=el<HTMLSelectElement>('grid'), slope=el<HTMLSelectElement>('slope');
+      const choices=this.querySelectorAll<HTMLButtonElement>('[data-range]');
+      let prev='';
+      function clock(x:number){return Number(x.toFixed(3)).toString()}
+      const change=(mode='')=>{
+        const n=Number(grid.value), d=Number(slope.value), run=data.find(r=>r.n===n&&r.d===d)!;
+        let i=Number(left.value),j=Number(right.value);
+        if(j-i<10){if(mode==='left')i=j-10;else j=i+10;}
+        left.value=String(i);right.value=String(j);
+        const t0=n*i/1000,t1=n*j/1000;
+        const x=(k:number)=>66+.44*k,y=(a:number)=>30+5800*(.2-a);
+        const mean=(run.f[j]-run.f[i])/(t1-t0);
+        const key=n+'-'+d;
+        if(key!==prev){
+          el('trace').setAttribute('d',run.a.map((a,k)=>(k?'L':'M')+x(k).toFixed(2)+' '+y(a).toFixed(3)).join(''));
+          this.querySelectorAll('[data-tick]').forEach((v,k)=>v.textContent=String(k*n/4));
+          prev=key;
+        }
+        el('band').setAttribute('x',String(x(i)));
+        el('band').setAttribute('width',String(x(j)-x(i)));
+        el('edges').setAttribute('d','M'+x(i)+' 12V210M'+x(j)+' 12V210');
+        el('mean').setAttribute('d','M'+x(i)+' '+y(mean)+'H'+x(j));
+        el('lo').textContent=clock(t0)+' ('+i/10+'%)';el('hi').textContent=clock(t1)+' ('+j/10+'%)';
+        left.setAttribute('aria-valuetext',clock(t0));right.setAttribute('aria-valuetext',clock(t1));
+        el('value').textContent=mean.toFixed(6);
+        const pct=Math.abs(mean-.2)*500;
+        el('error').textContent=(pct<.005?'<0.005':pct.toFixed(2))+'%';
+        choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===i+','+j)));
+      };
+      choices.forEach(b=>b.addEventListener('click',()=>{[left.value,right.value]=b.dataset.range!.split(',');change()}));
+      this.addEventListener('input',e=>change(e.target===left?'left':''));
+      el('reset').addEventListener('click',()=>{grid.value='256';slope.value='64';left.value='0';right.value='1000';change()});
+      change();this.setAttribute('data-ready','');
+    }
+  }
+  if(!customElements.get('window-bias-lab'))customElements.define('window-bias-lab',WindowBiasLab);
+</script>
+<style>
+  window-bias-lab{display:block;margin:2.4rem 0;padding:clamp(.8rem,3vw,1.55rem);border:1px solid #d7c8c6;border-top:4px solid #7a1e3a;background:#fff;color:#241f20;font:500 1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;box-sizing:border-box;min-width:0}
+  .head,.legend,.presets{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .head{justify-content:space-between;gap:.4rem;font-size:1.1rem;line-height:1.3}
+  .settings,.readout{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0}
+  label,small,.xlabel,.legend{font-size:.88rem}
+  label{display:block;min-width:0;font-weight:600}
+  select,button{font:inherit;min-height:44px;color:#3f2028;background:white;border:1px solid #bfacb1;cursor:pointer;border-radius:5px;margin:0;padding:.45rem .65rem;line-height:1.2}
+  select{display:block;margin-top:.45rem;width:100%;font-size:1rem;min-width:0}
+  button[aria-pressed=true]{background:#7a1e3a;border-color:#7a1e3a;color:white}
+  button:hover,select:hover{border-color:#7a1e3a}
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00857b;outline-offset:2px}
+  button[data-reset]{font-size:.9rem;border:0;text-decoration:underline;text-underline-offset:.25em}
+  .presets button{flex:auto;font-size:.95rem}
+  .legend{justify-content:center;gap:.4rem 1rem}
+  .legend span:before{content:"";display:inline-block;width:1.3rem;vertical-align:middle;margin-right:.3rem;border-top:3px solid #006961}
+  .legend span:nth-child(2):before{border-top:3px dashed #7a1e3a}
+  .legend span:nth-child(3):before{border-top:2px dashed #282522}
+  svg{display:block;width:100%;height:auto;overflow:visible;margin:0}
+  svg text{font:18px system-ui,sans-serif;fill:#171616}
+  .xlabel{text-align:center;margin:0 0 1rem}
+  input{display:block;width:100%;height:36px;accent-color:#7a1e3a;margin:.15rem 0 0;cursor:ew-resize}
+  output{color:#7a1e3a;float:right}
+  .ranges{margin:1rem 0 .5rem}
+  .readout{border-block:1px solid #e9dedc;padding-block:1rem;font-size:.9rem;margin:.35rem 0 .8rem}
+  .readout strong{display:block;font-size:clamp(1.3rem,4vw,1.8rem);color:#7a1e3a;font-weight:650}
+  small{display:block;color:#50484a}
+  window-bias-lab:not([data-ready]) > :not(noscript){display:none}
+  @media(max-width:530px){.legend,.presets{gap:.4rem}.legend{font-size:.8rem}.legend span:before{width:1rem}.presets button,select{font-size:.85rem;padding:.35rem}.settings{gap:.6rem}.settings label{font-size:.8rem}svg text{font-size:21px}}
+  @media print{window-bias-lab{display:none}}
+</style>

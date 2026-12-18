@@ -1,0 +1,120 @@
+---
+import chapters from '../data/window-bias-chapters.json';
+interface Props { zh?: boolean; part?: number }
+const {zh=false,part=0}=Astro.props;
+const item=chapters[part-1];
+const start=item?.start??0, end=item?.end??chapters[chapters.length-1].end;
+const t=(en:string,tc:string)=>zh?tc:en;
+const label=part?t(item.en,item.zh):t('A ripple that fooled the average','一條細波紋的故事');
+const clock=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const base='/media/window-bias';
+const file=base+'/film.mp4';
+const href=file+(part?'#t='+start+','+end:'');
+const poster=base+'/p'+(part||1)+'.webp';
+---
+<window-bias-film data-start={start} data-end={end} data-part={part} data-lang={zh?'zh-Hant':'en'} data-pagefind-ignore>
+  <div class="header"><b>{part?t('CHAPTER','第')+' '+String(part).padStart(2,'0')+t('',' 節'):t('FULL FILM','完整影片')}</b>
+    <span>{label}</span><time>{clock(end-start)}</time>
+  </div>
+  {part===0 ?
+    <video id="research-film" controls playsinline preload="none" poster={poster} aria-label={label} width="1280" height="720">
+      <source src={file} type="video/mp4"/>
+      <track kind="captions" src={base+'/zh-Hant.vtt'} srclang="zh-Hant" label="繁體中文"/>
+      <track kind="captions" src={base+'/en.vtt'} srclang="en" label="English"/>
+      <a href={href}>{t('Open MP4','開啟 MP4')}</a>
+    </video> :
+    <div class="inline">
+      <a class="start" href={href} aria-label={t('Play chapter ','播放本節 ')+label}>
+        <img src={poster} alt="" loading="lazy" width="800" height="450"/>
+        <span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 2 18 10 4 18z" fill="currentColor"/></svg>{t('Watch this chapter','只看這一段')}</span>
+      </a>
+    </div>}
+  <div class="cue" hidden></div>
+  <div class="foot">
+    {part===0 ? <><span>{t('Silent · Chinese and English captions','無聲影片 · 繁中英字幕')}</span><span><a href={file}>{t('Open MP4','開啟影片')}</a> · <a href={base+'/transcript.txt'}>{t('Transcript','文字稿')}</a></span></> :
+      <><span>{t('In the full film','全片位置')} {clock(start)} – {clock(end)}</span><a href="#research-film">{t('Full film ↑','回到完整影片 ↑')}</a></>}
+  </div>
+</window-bias-film>
+<script>
+  class WindowBiasFilm extends HTMLElement {
+    connectedCallback(){
+      if(this.dataset.ready)return;
+      this.dataset.ready='yes';
+      const start=Number(this.dataset.start),end=Number(this.dataset.end);
+      const link=this.querySelector<HTMLAnchorElement>('.start');
+      const attach=(v:HTMLVideoElement)=>{
+        const cue=this.querySelector<HTMLElement>('.cue')!;
+        const track=Array.from(v.textTracks).find(t=>t.language===this.dataset.lang);
+        // Native controls can cover the film's own lettering on a narrow phone.
+        // Mirror the active subtitle below the image at the article's text size.
+        if(track){
+          const reflect=()=>{
+            const c=track.activeCues?.[0] as VTTCue|undefined;
+            cue.textContent=c?.text??'';
+            cue.hidden=!c||v.hidden||v.ended;
+          };
+          track.addEventListener('cuechange',reflect);
+          v.addEventListener('play',()=>{if(track.mode==='disabled')track.mode='hidden';reflect()});
+          v.addEventListener('ended',()=>{cue.hidden=true});
+        }
+        v.addEventListener('play',()=>{
+          document.querySelectorAll<HTMLVideoElement>('window-bias-film video').forEach(other=>{if(other!==v)other.pause()});
+          if(link&&(v.currentTime<start||v.currentTime>=end-.03))v.currentTime=start;
+        });
+        if(!link)return;
+        const finish=()=>{
+          if(!v.paused&&v.currentTime>=end-.025){
+            v.pause();v.hidden=true;cue.hidden=true;link.hidden=false;link.focus({preventScroll:true});
+          }
+        };
+        v.addEventListener('timeupdate',finish);
+        v.addEventListener('ended',()=>{v.hidden=true;link.hidden=false});
+        v.addEventListener('seeking',()=>{
+          if(v.currentTime<start-.02)v.currentTime=start;
+          if(v.currentTime>end+.02)v.currentTime=end;
+        });
+        const frame=()=>{if(v.paused||v.ended)return;finish();if(!v.paused)requestAnimationFrame(frame)};
+        v.addEventListener('playing',()=>requestAnimationFrame(frame));
+      };
+      if(!link){attach(this.querySelector('video')!);return}
+      link.addEventListener('click',e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        let v=this.querySelector<HTMLVideoElement>('video');
+        if(!v){
+          const source=document.querySelector<HTMLVideoElement>('#research-film')!;
+          v=source.cloneNode(true) as HTMLVideoElement;
+          v.removeAttribute('id');v.setAttribute('aria-label',link.getAttribute('aria-label')!);
+          v.poster=link.querySelector('img')!.src;link.after(v);
+          attach(v);
+          v.addEventListener('loadedmetadata',()=>{if(Math.abs(v!.currentTime-start)>.15)v!.currentTime=start},{once:true});
+        }
+        link.hidden=true;v.hidden=false;v.currentTime=start;
+        v.focus({preventScroll:true});v.play().catch(()=>{if(v?.error){link.hidden=false;v.hidden=true;window.location.href=link.href}});
+      });
+    }
+  }
+  if(!customElements.get('window-bias-film'))customElements.define('window-bias-film',WindowBiasFilm);
+</script>
+<style>
+  window-bias-film{display:block;margin:2.25rem 0 2.55rem;line-height:1.45;font-family:system-ui,sans-serif}
+  .header,.foot{display:flex;align-items:center;gap:.7rem}
+  .header{color:#282124;padding:0 0 .65rem;font-weight:600;font-size:1.02rem}
+  .header b{font-size:.76rem;color:#7a1e3a;letter-spacing:.065em;white-space:nowrap}
+  .header time{margin-left:auto;font-size:.88rem;color:#625459;font-weight:500;font-variant-numeric:tabular-nums}
+  .foot{font-size:.83rem;justify-content:space-between;color:#645b60;flex-wrap:wrap;padding-top:.6rem}
+  .foot a{color:#7a1e3a;text-underline-offset:.2rem}
+  .cue{font-size:1rem;line-height:1.5;margin:.6rem 0 .2rem;padding:.15rem .8rem;border-left:3px solid #7a1e3a;color:#32242a}
+  .inline,.start,window-bias-film :global(video){display:block;position:relative;background:#0d0c19;aspect-ratio:16/9;width:100%;height:auto;overflow:hidden;border-radius:6px}
+  .start img{display:block;margin:0;width:100%;height:auto;opacity:.89}
+  .start span{display:flex;align-items:center;gap:.5rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.8rem 1.2rem;font-size:.95rem;white-space:nowrap;line-height:1.2;background:#731b39ed;color:white;border:1px solid #ffffffa0;border-radius:3rem;box-shadow:0 2px 18px #0005}
+  .start:hover span,.start:focus-visible span{background:#fff;color:#7a1e3a}
+  .start:focus-visible{outline:4px solid #7a1e3a;outline-offset:-4px}
+  .start[hidden],window-bias-film :global(video[hidden]){display:none}
+  @media(max-width:490px){.header{font-size:.9rem}.header b{font-size:.7rem}.foot{font-size:.78rem}}
+  @media print{window-bias-film{display:none}}
+</style>
+<style is:global>
+  .reader-prose:has(window-bias-film){--accent:#7a1e3a;--accent-dark:#5c142c}
+  .reader-prose:has(window-bias-film) :is(h2,h3){color:#6b1a34}
+</style>

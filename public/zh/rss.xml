@@ -1,0 +1,490 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Kenneth Cheng — 研究網誌</title>
+    <link>https://skckenneth.github.io/research-blog/zh/writing/</link>
+    <description>數學模型、數據分析與可重現的實驗。</description>
+    <language>zh-Hant</language>
+    <atom:link href="https://skckenneth.github.io/research-blog/zh/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>愈算愈準，平均值卻錯了？一條細波紋的故事</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/a-ripple-that-fooled-the-average/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/a-ripple-that-fooled-the-average/</guid>
+      <description>模擬愈精細，答案愈穩定。為甚麼捨去前半段數據，平均值反而離真相更遠？沿着一圈水管追蹤細波紋，親手改變取平均的範圍。</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>mathematical-thinking</category>
+    </item>
+    <item>
+      <title>當網絡稀疏化製造出 Turing 不穩定：一次譜證書的實用性審核</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-sparsification-invents-a-turing-instability/</guid>
+      <description>一項合成網絡實驗顯示，邊抽樣會產生線性失穩的錯誤警報；數學上可靠的譜證書，亦經常未能判定原網絡的失穩狀態。本文逐一區分壓縮、判斷一致與證書有結論三個目標。</description>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>risk-decisions</category>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>局部很精準，為甚麼仍會找錯熱源？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-local-precision-hides-the-wrong-source/</guid>
+      <description>一支溫度計可以在局部提供很好的參數資訊，卻仍未排除另一個相距很遠的熱源解釋。透過受控熱核研究，分開鏡像對稱、帶噪分類與連續反演，再比較六種使用相同八次讀數的感測設計。</description>
+      <pubDate>Sun, 25 Oct 2026 07:15:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>risk-decisions</category>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>多算幾步，就會預測得更準嗎？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/do-more-test-time-steps-make-better-forecasts/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/do-more-test-time-steps-make-better-forecasts/</guid>
+      <description>小型預測模型可以在回答前，多花一些計算擬合眼前的軌跡。但 context 擬合得更好，不自動等於未來預測更準，也不等於唯一辨識了真實動力學。兩個受控合成案例，分開檢查這些問題。</description>
+      <pubDate>Fri, 16 Oct 2026 13:07:20 GMT</pubDate>
+      <category>data-ai</category>
+      <category>dynamics-networks</category>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>兩個網絡，同一組特徵值，不同警報</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/two-networks-one-spectrum-different-alarms/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/two-networks-one-spectrum-different-alarms/</guid>
+      <description>兩個正值運輸網絡，可以有完全相同的特徵值、損失完全相同的總物質，卻對同一個有限時間感測警報給出相反答案。這個受控研究分清頻譜、路徑、精確響應與決策界限，並檢查有效界限何時仍然沒有用。</description>
+      <pubDate>Sun, 11 Oct 2026 02:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>優化器漏掉了多少個平衡態？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/how-many-equilibria-did-the-optimizer-miss/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/how-many-equilibria-did-the-optimizer-miss/</guid>
+      <description>一幅漂亮的最低能量形狀圖，是否已經交代所有重要平衡？以可獨立枚舉的兩模態控制，分清極小值、鞍點、亞穩定態與分支追蹤，再檢查載荷相位、初值及數值細化如何改變解讀。</description>
+      <pubDate>Sat, 03 Oct 2026 08:20:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>computation-code</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>交通模型要記住甚麼？少看一些狀態，會否判錯穩定性？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/what-must-a-traffic-model-remember/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/what-must-a-traffic-model-remember/</guid>
+      <description>在可精確核對的環形道路上，分清被刪去的速度、駕駛員差異與觀測雜訊，如何令過去的資料變得有用。有限歷史可以改善預測，卻不一定代表模型辨認了物理記憶，也不一定仍是有效的降維。</description>
+      <pubDate>Sat, 26 Sep 2026 00:00:00 GMT</pubDate>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>熱點移動了，還是在原地長大？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/did-the-hotspot-move-or-did-it-grow/</guid>
+      <description>兩張空間分布圖可以得到漂亮而精確的最低成本解釋，卻仍然無法辨認真正的生成歷史。這個非平衡最優傳輸合成研究，分開檢查端點擬合、數值收斂，以及搬移與局部生長的機制解讀。</description>
+      <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>risk-decisions</category>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>只見總數，能否框住看不見的疫情？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/can-aggregate-observations-bound-an-epidemic/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/can-aggregate-observations-bound-an-epidemic/</guid>
+      <description>延遲的地區總數可以支持看似精確的估計，卻未必緊緊限制隱藏狀態。透過六區 SIR 合成基準，比較 ensemble 區間與經驗證集合界限，保留界限闊得幾乎失去作用的結果。</description>
+      <pubDate>Sat, 12 Sep 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>risk-decisions</category>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>輪流更新，為甚麼反而令系統不穩定？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-taking-turns-makes-a-system-unstable/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-taking-turns-makes-a-system-unstable/</guid>
+      <description>相同的更新次數，不一定帶來穩定的回饋。透過一個具有資訊延遲的雙選項模型，理解為甚麼容許兩次更新相隔多一個時段，可以穩定系統，以及最小的公平限制放寬為甚麼不等於最快的排程。</description>
+      <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當預警訊號分不清：生態系統變脆弱，還是環境擾動變持久？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-early-warnings-cannot-tell-the-difference/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-early-warnings-cannot-tell-the-difference/</guid>
+      <description>系統恢復變慢，與環境擾動變持久，可以留下相同的統計痕跡。透過精確取樣的隨機模型，本文追問被動監測能識別甚麼，以及哪一種額外量度才能分辨背後機制。</description>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>life-environment</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當太陽能發電急升急跌：預測區間改善了，為甚麼仍不夠可靠？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-solar-power-changes-fast/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-solar-power-changes-fast/</guid>
+      <description>以五個太陽能站點的公開數據，檢查快速功率變化與感測輸入缺失時的預測區間。校準令每個站點都改善，但最困難群組的覆蓋率仍遠低於原來的目標。</description>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate>
+      <category>cities-engineering</category>
+      <category>risk-decisions</category>
+      <category>teaching-research-practice</category>
+    </item>
+    <item>
+      <title>為甚麼重新開始，反而更快找到目標？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-starting-over-finds-the-target-faster/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-starting-over-finds-the-target-faster/</guid>
+      <description>重新開始看似浪費進度，卻可能消除隨機搜尋中最漫長的等待。透過精確首次到達實驗，本文分辨平均速度、尾端風險、重啟成本，以及繼續前進反而更好的情況。</description>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>同化你真正觀察得到的量</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/assimilating-what-you-can-observe/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/assimilating-what-you-can-observe/</guid>
+      <description>一個固定的六區 EnKF benchmark 顯示，明確表示聚合與延遲的 observation operator 能改善合成狀態與峰值預測，但 latent-state coverage 不及預設門檻，因此結論只能是 PARTIAL。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>risk-decisions</category>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>網格能保留事件嗎？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/can-a-mesh-preserve-the-event/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/can-a-mesh-preserve-the-event/</guid>
+      <description>在相同 production work 下，比較 uniform、residual 與 goal-oriented finite-element meshes 能否保留 growing-domain modal-transition time；今次 smoke experiment 反而由 uniform mesh 勝出。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>由模擬走向證書</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/from-simulation-to-certificate/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/from-simulation-to-certificate/</guid>
+      <description>一項凍結的合成雙艙正系統 audit，把有限 parameter sampling、共同 Lyapunov inequality、diagonal restriction 與可容許的 robust-decay claim 逐層分開。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>同一個積分器跨越快慢尺度邊界</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/one-integrator-across-the-fast-slow-boundary/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/one-integrator-across-the-fast-slow-boundary/</guid>
+      <description>一項凍結 Michaelis-Menten audit 把 exact conservation、positivity 與 fixed-step asymptotic limit，同 accuracy、stiffness failure 及 solver-superiority claim 分開驗證。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>隨機壓力測試不是最壞情況證書</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/random-stress-tests-are-not-certificates/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/random-stress-tests-are-not-certificates/</guid>
+      <description>一個 deterministic interval benchmark 說明 worst-case certificate 必須同時有 feasible lower bound 與 valid set-wise upper bound，而固定抽樣與 local search 只能交出 incumbents。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>當降階通風模型離開訓練範圍</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/</guid>
+      <description>一項凍結的 synthetic POD 與 POD-DEIM audit 先驗證 full-order reference，然後因兩個 reduced models 在 nominal holdout 已失敗而停止。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>cities-engineering</category>
+      <category>computation-code</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>當交通求解器製造出一場塞車</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-a-traffic-solver-invents-a-jam/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-a-traffic-solver-invents-a-jam/</guid>
+      <description>一個保留失敗結果的 LWR benchmark 顯示，終點時刻的 shock-grid alignment 可令 cell-average norm 看似近乎精確，但門檻到達時間與排隊核算仍然有偏差。</description>
+      <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>從像素到巡邏：校準如何改變合成巡邏規劃</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/from-pixels-to-patrols/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/from-pixels-to-patrols/</guid>
+      <description>以技術角度閱讀一項 AI4Nature@AVSS 2026 camera-trap 研究，追蹤機率校準如何進入合成巡邏配置，同時分開議程、證據與出版狀態。</description>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+      <category>mathematical-thinking</category>
+    </item>
+    <item>
+      <title>一次翻轉究竟有多罕見？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/how-rare-is-a-flip/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/how-rare-is-a-flip/</guid>
+      <description>帶誤差界的有限狀態計算與固定種子的直接模擬，在一個合成低 copy 數基因開關事件上互相吻合；但這項第一階段結果只是起點，並非 rare-event 方法的勝利。</description>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>life-environment</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當有效擴散係數不再足夠有效</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-effective-diffusivity-stops-being-effective/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-effective-diffusivity-stops-being-effective/</guid>
+      <description>一個經驗證的 24 案例合成週期薄板基準，標出調和有效擴散係數何時能保留釋放曲線，以及有限單元瞬態何時令 t50 與 t90 超出預先鎖定的誤差門檻。</description>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>當多項式混沌跨過折疊點</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-polynomial-chaos-crosses-a-fold/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-polynomial-chaos-crosses-a-fold/</guid>
+      <description>在一個合成 CSTR benchmark 中，全域多項式與 oracle fold-aligned surrogate 各使用 16 次模型評估；局部表示明顯較準，但比較不包括折疊點的發現成本。</description>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>解析度邊緣的拓撲：哪些融池訊號經得起觀測？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/topology-at-the-edge-of-resolution/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/topology-at-the-edge-of-resolution/</guid>
+      <description>一項受控審核，研究模糊、像素尺度、分割誤差與有限視窗如何令北極融池影像看似跨越實際上未曾出現的連通臨界點。</description>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>當糾纏會過期：量子中繼鏈的風險敏感排程</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-entanglement-expires/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-entanglement-expires/</guid>
+      <description>以數學模型研究量子中繼鏈如何在連結生成與糾纏交換均有機會失敗的情況下，權衡速度、退相干、可靠度與長尾延遲。</description>
+      <pubDate>Sun, 09 Aug 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>單靠黏附力能把細胞整理成組織嗎？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/can-adhesion-alone-sort-cells-into-tissues/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/can-adhesion-alone-sort-cells-into-tissues/</guid>
+      <description>以細胞 Potts 模型檢驗差異黏附何時導致分選、包覆、停滯混合，以及外表相似但機制不同的終態。</description>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <category>life-environment</category>
+      <category>computation-code</category>
+    </item>
+    <item>
+      <title>高斯模型隱藏了多少尾部風險？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/how-much-tail-risk-a-gaussian-model-hides/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/how-much-tail-risk-a-gaussian-model-hides/</guid>
+      <description>在波動聚集、槓桿效應、厚尾與跳躍下，以受控壓力測試比較高斯、Student-t、歷史及極值風險預測。</description>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>美式認沽期權應在何時行使？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-an-american-put-should-be-exercised/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-an-american-put-should-be-exercised/</guid>
+      <description>將提早行使寫成自由邊界障礙問題，並以三種數值方法審核價格、希臘字母、收斂與互補條件。</description>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <category>computation-code</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>簡單藥物釋放定律何時不再足夠？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-simple-drug-release-laws-stop-being-enough/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-simple-drug-release-laws-stop-being-enough/</guid>
+      <description>由經驗定律到機理模型的層級研究，揭示熟悉的釋放曲線何時遮蔽有限 sink 傳輸、參數權衡與轉變中的機制。</description>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>噪聲如何翻轉一個基因開關</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/how-noise-flips-a-genetic-switch/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/how-noise-flips-a-genetic-switch/</guid>
+      <description>確定性雙穩態建立兩個記憶狀態，但有限分子數決定隨機基因開關能在每個狀態停留多久。</description>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <category>life-environment</category>
+      <category>computation-code</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>追蹤市電噪聲，同時保留肌電訊號</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/tracking-mains-noise-without-losing-the-muscle-signal/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/tracking-mains-noise-without-losing-the-muscle-signal/</guid>
+      <description>一項可重現的合成實作研究，把因果 sEMG 快速路徑與帶閘門的頻率追蹤器分開，測試諧波消除、包絡保真度與主機 Python 計時，而不冒充參與者或嵌入式裝置驗證。</description>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+    </item>
+    <item>
+      <title>Michaelis-Menten 何時不再有效</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-michaelis-menten-stops-being-valid/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-michaelis-menten-stops-being-valid/</guid>
+      <description>一個 243 組參數圖譜把 Michaelis-Menten 動力學視為可檢驗的模型降階，標示軌跡或事件時間誤差何時變得重要。</description>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <category>mathematical-thinking</category>
+    </item>
+    <item>
+      <title>當同一個反應器有三個溫度</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-one-reactor-has-three-temperatures/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-one-reactor-has-three-temperatures/</guid>
+      <description>非等溫連續攪拌反應器可以記住操作路徑，在冷、熱狀態之間跳轉，並在熱失穩折點前愈來愈慢地恢復。</description>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>cities-engineering</category>
+    </item>
+    <item>
+      <title>當發表數量開始選擇研究方法</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-publication-count-selects-the-method/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-publication-count-selects-the-method/</guid>
+      <description>一個文化演化模型顯示，發表偏差與可見產出如何選擇低投入方法，以及具後果的重複驗證抽查何時會改變這股選擇壓力。</description>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <category>mathematical-thinking</category>
+    </item>
+    <item>
+      <title>當 Turing 圖樣必須跟隨區域一起生長</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/growing-domain-turing-topology/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/growing-domain-turing-topology/</guid>
+      <description>一個經數值核實的反應—擴散實驗，研究組織生長何時保留空間圖樣，何時迫使峰值分裂、合併或消失。</description>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>life-environment</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>用微弱力學異質性引導摺疊</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/heterogeneous-morphoelastic-folding/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/heterogeneous-morphoelastic-folding/</guid>
+      <description>一個簡化形態彈性樑實驗，測試細小的剛度與生長負載空間變化能否引導摺疊數量和位置，而不增加峰值曲率。</description>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 GMT</pubDate>
+      <category>life-environment</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>在穩健 CSTR 安全包絡內生產</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/robust-cstr-safety-envelope/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/robust-cstr-safety-envelope/</guid>
+      <description>一個合成放熱反應器研究，量化在動力學與傳熱不確定下，為保持低於熱風險準則需要放棄多少名義產量。</description>
+      <pubDate>Sun, 26 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>當數值方法創造出負物質</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/positive-conservative-time-stepping/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/positive-conservative-time-stepping/</guid>
+      <description>一個剛性轉移網絡基準，比較標準顯式積分器與保持非負性及總質量的線性隱式更新。</description>
+      <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>teaching-research-practice</category>
+    </item>
+    <item>
+      <title>科學領域能否獎勵新穎性而不失去可靠性？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/scientific-incentives-reliability/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/scientific-incentives-reliability/</guid>
+      <description>一個演化個體為本模型，把新穎性、嚴謹度與重複研究信用視為競爭的制度誘因，並繪出發現—可靠性前沿。</description>
+      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>當永續採收變成陷阱</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-sustainable-harvesting-becomes-a-trap/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-sustainable-harvesting-becomes-a-trap/</guid>
+      <description>具有強 Allee 效應的隨機模型說明：平均永續產量如何掩蓋崩潰門檻，以及帶保護線的回饋政策如何改變有限期風險—產量前沿。</description>
+      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+      <category>dynamics-networks</category>
+      <category>computation-code</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>面對粗糙波動與交易成本的無交易帶</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/rough-volatility-robust-hedging/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/rough-volatility-robust-hedging/</guid>
+      <description>一個合成對沖實驗先凍結不確定性感知的無交易帶，再測試它能否在未見粗糙波動及成本情境降低尾部損失與換手。</description>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>Neural ODE 可以符合物理，卻仍然沒有校準</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/intervention-calibrated-neural-odes/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/intervention-calibrated-neural-odes/</guid>
+      <description>一個合成基因迴路基準在未見介入下比較無約束與符號結構向量場，發現可行性不等於誠實不確定性。</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>當更多 DNA 令錯誤的演化樹更確定</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-more-dna-makes-the-wrong-tree-more-certain/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-more-dna-makes-the-wrong-tree-more-certain/</guid>
+      <description>四物種合成實驗把抽樣誤差與模型誤差分開，顯示一條很長的序列比對仍可對錯誤演化樹產生百分之百 bootstrap 支持度。</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>經得起單位改變的方程發現</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/dimensional-equation-discovery/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/dimensional-equation-discovery/</guid>
+      <description>一個受控 symbolic-regression 基準，研究量綱約束能否改善精確方程恢復、縮小搜尋空間及防止單位脆弱公式。</description>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>teaching-research-practice</category>
+    </item>
+    <item>
+      <title>一個局部脈衝能否阻止行進中的激發波？</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/sparse-wave-blocking-excitable-media/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/sparse-wave-blocking-excitable-media/</guid>
+      <description>一個 FitzHugh–Nagumo 基準凍結事件觸發局部介入，再測試它能否在未見傳導速度與感測延遲下阻擋行進波。</description>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>當隨機性戰勝自然選擇</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-randomness-defeats-natural-selection/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-randomness-defeats-natural-selection/</guid>
+      <description>Wright–Fisher 計算實驗說明：有利等位基因由單一拷貝開始時為何仍多數消失、遷移如何抵消局部適應，以及短暫瓶頸為何會留下長期遺傳缺口。</description>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 GMT</pubDate>
+      <category>life-environment</category>
+    </item>
+    <item>
+      <title>向振盪器提出最能分開模型的實驗</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/sequential-nonlinear-model-discrimination/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/sequential-nonlinear-model-discrimination/</guid>
+      <description>一個 Bayesian sequential-design 基準在六次實驗預算下，選擇能分辨 Van der Pol、Rayleigh 與 Duffing 機制的外力。</description>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當擬合不等於模型本身</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-the-fit-is-not-the-model/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-the-fit-is-not-the-model/</guid>
+      <description>曲線可以非常貼近資料，但參數證據仍然薄弱；可識別性分析說明何時新增量度比再換一個最佳化器更重要。</description>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當處理效應向外溢出</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-treatment-spills-over/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-treatment-spills-over/</guid>
+      <description>網絡干擾改變了「處理效應」的意思；暴露映射把實驗設計、估計目標與可辯護的因果結論連接起來。</description>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 GMT</pubDate>
+      <category>data-ai</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>當時間表對通風系統說謊</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/when-the-timetable-lies/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/when-the-timetable-lies/</guid>
+      <description>一項可重現的課室實驗，研究預測式通風、未通報的轉房、共用風機限制，以及佔用人數緩衝的代價。</description>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
+      <category>cities-engineering</category>
+      <category>risk-decisions</category>
+    </item>
+    <item>
+      <title>為缺失的感測器設計漏水定位</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/designing-for-the-missing-sensor/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/designing-for-the-missing-sensor/</guid>
+      <description>一項合成水網研究的編輯解讀：即使一項量度消失，仍把壓力感測器放在能提供有用證據的位置。</description>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>cities-engineering</category>
+      <category>dynamics-networks</category>
+    </item>
+    <item>
+      <title>熱升高之前的警報</title>
+      <link>https://skckenneth.github.io/research-blog/zh/writing/the-alarm-before-the-heat/</link>
+      <guid isPermaLink="true">https://skckenneth.github.io/zh/writing/the-alarm-before-the-heat/</guid>
+      <description>建立並壓力測試一個圖結構感知的電池熱預警模型，同時避免把合成結果誤當成安全主張。</description>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
+      <category>risk-decisions</category>
+      <category>data-ai</category>
+    </item>
+  </channel>
+</rss>
