@@ -2,9 +2,9 @@
 title: "From Pixels to Patrols: Why Calibration Changes a Synthetic Patrol Plan"
 slug: from-pixels-to-patrols
 topicIds: [mathematical-thinking]
-summary: A technical reading of an AI4Nature@AVSS 2026 camera-trap study, tracing how probability calibration reaches a synthetic patrol allocator while keeping programme, evidence, and publication status separate.
+summary: Why can the same camera observations lead to different patrol plans? This AI4Nature workshop paper in the AVSS 2026 proceedings traces the effect of probability calibration in a simulation.
 date: 2026-08-29
-lastUpdated: 2026-11-28
+lastUpdated: 2026-12-19
 featured: false
 topics: [camera traps, probability calibration, conservation technology, resource allocation, synthetic experiments]
 heroImage: /images/writing/from-pixels-to-patrols/calibration-to-allocation-pipeline.svg
@@ -14,11 +14,13 @@ archived: false
 redirectFrom: []
 ---
 
-> **Presentation status (28 November 2026).** The [official AI4Nature@AVSS 2026 programme](https://www.ai4nature.tech/program.html) lists *From Pixels to Patrols: A Calibration-Aware Sensor Fusion Pipeline for Camera-Trap-Driven Anti-Poaching Resource Allocation* as Paper ID 7 in Oral Session 1A on 31 August 2026. The team completed the English oral presentation on that date, as documented by the [school report](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1902&pa=1). Proceedings publication, an IEEE Xplore record, and a DOI are pending.
+> **Published in the AVSS 2026 proceedings.** The students gave their oral presentation in English at the [AI4Nature@AVSS 2026 workshop](https://www.ai4nature.tech/program.html) on 31 August 2026 (Paper 7, Session 1A). The [IEEE Xplore record](https://ieeexplore.ieee.org/document/11814944) links to the published paper.
 
-> **Evidence boundary.** Every numerical value below is **manuscript-reported** from controlled synthetic experiments over twenty separately seeded networks with 400 cells each. I did not independently rerun the code or reproduce those values for this Blog note. The study contains no real camera-trap images, patrol logs, protected-area deployment, or field-effectiveness validation.
+> **Source of the numbers.** The paper reports controlled experiments on twenty separately seeded synthetic networks of 400 cells each. I have not independently rerun these experiments. The study used no real camera-trap images or patrol logs and did not test deployment or effectiveness in a protected area.
 
-The official programme lists Ka Hin Chan, Long Nam Ao, Weng Kin Loi, Long Tin Tse, and Sok Kin Cheng as the authors. Their study begins with a deceptively simple observation: a classifier score can become an operational quantity even when nobody explicitly calls it one.
+The authors, in publication order, are Ka Hin Chan, Long Nam Ao, Weng Kin Loi, Long Tin Tse, and Sok Kin Cheng. The [school report](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1902&pa=1) identifies Sok Kin Cheng as the research mentor and corresponding author.
+
+A score from an image classifier can influence where a patrol goes.
 
 Suppose a camera-trap model assigns a probability to a human-presence class. A downstream system may sum those probabilities within spatial cells, rank the cells, and allocate a fixed number of patrol hours. If a score of $0.8$ behaves empirically like an event rate of $0.5$, the error does not stop at the classifier. It changes the estimated spatial risk field and can move scarce resources to different cells.
 
@@ -153,37 +155,25 @@ The manuscript itself identifies synthetic evaluation as the main limitation. Th
 - that a deployed classifier is calibrated at a named protected area;
 - that the synthetic utility represents animals saved, incidents prevented, or ranger safety;
 - that the interval has distribution-free coverage;
-- that upper-bound planning is universally robust;
-- that the reported values have been independently reproduced;
-- that the paper has already been published in proceedings, indexed by IEEE Xplore, or assigned a DOI.
+- that upper-bound planning is universally robust.
 
 Real deployment would require lawful and ethical governance of imagery involving people, records of authorised presence, local review, secure handling of sensitive conservation locations, route-aware planning, monitoring for seasonal and hardware shift, and repeated calibration checks. Public communication should never expose patrol routes or vulnerable-species coordinates.
 
 ## Reproducibility and publication status
 
-The supplied six-page PDF says that the implementation is available in a project repository, but it contains no repository URL. I did not verify a public code revision, dependency environment, complete seed list, machine-readable result table, or output manifest. The numerical claims therefore remain manuscript-reported.
+The publication record is available on [IEEE Xplore](https://ieeexplore.ieee.org/document/11814944). The two diagrams were drawn for this article. The [project overview](/research-portfolio/projects/from-pixels-to-patrols/) summarises the methods and limitations, and the [student research studio](/teaching/student-research-studio/) describes the mentoring process.
 
-The PDF metadata states that it was certified by IEEE PDF eXpress. [IEEE's conference guidance](https://events.ieee.org/planning-basics/ieee-conference-publications/publishing-information-for-ieee-conference-authors/) explains that PDF eXpress checks or converts files for IEEE Xplore compatibility; that metadata is not an IEEE Xplore publication record.
-
-The publication pathway is nevertheless stronger than a vague possibility. The [AI4Nature call for papers](https://www.ai4nature.tech/cfp.html) says accepted papers will be included in the AVSS 2026 proceedings and published in IEEE Xplore, with at least one full registration covering each accepted paper. The [AVSS call for papers](https://www.avss2026.org/call-for-papers/) states that accepted papers **presented** at AVSS 2026 will be included, and its camera-ready process also requires a PDF eXpress-compatible file, CMT upload, and IEEE electronic copyright transfer. Public pages cannot verify the user's payment receipt, the paper-registration category, the final CMT state, or the completed eCF, so this Blog records the route as **expected if all author-side conditions are satisfied**, not as already published.
-
-There is no conference-specific Xplore date on the official pages. IEEE's [Xplore conference FAQ](https://xplorestaging.ieee.org/Xplorehelp/administrators-and-librarians/administrator-faqs) says proceedings generally appear about 30–60 days **after IEEE receives the content**, while also warning that organizers may send the proceedings several weeks after the event. A reasonable monitoring window is therefore several weeks to a few months after the conference, not a guaranteed countdown from 31 August.
-
-This page neither uploads the supplied PDF nor extracts its figures. The two diagrams are original editorial graphics created for this explanation. Before any accepted manuscript is hosted, the authors should verify the appropriate version, copyright agreement, required notice, and co-author approval. IEEE distinguishes accepted manuscripts from the version of record in its [conference posting policy](https://conferences.ieeeauthorcenter.ieee.org/author-ethics/guidelines-and-policies/post-publication-policies/).
+The six-page manuscript I consulted mentions a code repository without giving its URL. I could not verify a public code revision, dependency environment, complete seed list, machine-readable result table, or output manifest. The numerical discussion therefore relies on the values reported in the manuscript.
 
 ## What can be updated next
 
-The oral presentation is now confirmed by the school report; proceedings publication is not yet verified.
+To check the figures independently, the next step is to fix a code revision, reconstruct the environment and rerun the declared seeds. If only a subset is available, the checks should identify those seeds. A comparison of the regenerated tables against the paper should record both matches and discrepancies.
 
-When an IEEE Xplore record appears, a later update can add the DOI, full citation, and official abstract link. A technical reproducibility update should be separate: identify a stable code revision, reconstruct the environment, run the declared seeds or a documented subset, compare regenerated tables with the manuscript, and preserve both matches and discrepancies.
-
-The durable lesson does not require pretending that the simulator is a park. A probability score can become a resource-allocation input through aggregation, uncertainty estimation, and optimisation. Calibration therefore belongs not only to model evaluation but also to the audit of any downstream decision that treats probabilities as quantities.
+The simulation shows how an error in a probability estimate can pass through aggregation and optimisation to change where patrol hours go. When checking calibration, it is worth asking which decisions would change as a result.
 
 ## Sources and status record
 
-1. Chan, K. H., Ao, L. N., Loi, W. K., Tse, L. T., & Cheng, S. K. (2026). *From Pixels to Patrols: A Calibration-Aware Sensor Fusion Pipeline for Camera-Trap-Driven Anti-Poaching Resource Allocation*. Author-provided camera-ready manuscript; proceedings record and DOI pending as of 28 November 2026.
-2. [AI4Nature@AVSS 2026 official programme](https://www.ai4nature.tech/program.html) — Paper ID 7, authors, session, and scheduled date.
-3. [AI4Nature call for papers](https://www.ai4nature.tech/cfp.html) — workshop publication plan and dates.
-4. [AVSS 2026 programme](https://www.avss2026.org/programme/) and [camera-ready instructions](https://www.avss2026.org/call-for-papers/) — workshop day and conference publication process.
-5. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html). *Proceedings of Machine Learning Research, 70*, 1321–1330.
-6. [IEEE Xplore conference FAQ](https://xplorestaging.ieee.org/Xplorehelp/administrators-and-librarians/administrator-faqs) — general 30–60-day ingestion guidance after IEEE receives proceedings, not an AVSS-specific promise.
+1. Chan, K. H., Ao, L. N., Loi, W. K., Tse, L. T., & Cheng, S. K. (2026). [From Pixels to Patrols: A Calibration-Aware Sensor Fusion Pipeline for Camera-Trap-Driven Anti-Poaching Resource Allocation](https://ieeexplore.ieee.org/document/11814944). *2026 International Conference on Advanced Visual and Signal-Based Systems (AVSS)*, pp. 1–6. IEEE. [DOI 10.1109/AVSS69871.2026.11814944](https://doi.org/10.1109/AVSS69871.2026.11814944).
+2. The [AI4Nature@AVSS 2026 workshop programme](https://www.ai4nature.tech/program.html) lists the authors and session for Paper 7.
+3. The [school report](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1902&pa=1) documents the oral presentation and identifies the mentor and corresponding author.
+4. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). [On Calibration of Modern Neural Networks](https://proceedings.mlr.press/v70/guo17a.html). *Proceedings of Machine Learning Research, 70*, 1321–1330.
