@@ -1,0 +1,191 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.110
+A pipe is leaking. Which of these two places would you inspect first?
+
+00:00:06.110 --> 00:00:11.325
+Zones 25 and 30 are close. Must they produce similar responses?
+
+00:00:11.325 --> 00:00:16.780
+The synthetic network has room for seven pressure sensors, one reading each.
+
+00:00:16.780 --> 00:00:21.675
+If zone 25 leaks, which of the seven blue bars stand out?
+
+00:00:21.675 --> 00:00:26.730
+Move the leak to zone 30 and compare the gold response.
+
+00:00:26.730 --> 00:00:33.625
+Scale both vectors to unit length. Sensor 30 shows the largest gap.
+
+00:00:33.625 --> 00:00:38.440
+Now sensor 30 is under maintenance. What if its reading disappears?
+
+00:00:38.440 --> 00:00:44.615
+Remove that coordinate. Renormalise the six left. The shapes nearly coincide.
+
+00:00:44.615 --> 00:00:49.910
+We assume one leak is present. The task is to locate it.
+
+00:00:49.910 --> 00:00:56.375
+Would you still choose the same sites if you planned for a missing reading?
+
+00:00:56.375 --> 00:01:02.425
+Where do the bars come from? Start with 36 nodes.
+
+00:01:02.425 --> 00:01:08.120
+The top left is a fixed-head reservoir. The other 35 nodes are possible leak zones.
+
+00:01:08.120 --> 00:01:14.055
+The 68 pipes have different conductances, shown by line weight.
+
+00:01:14.055 --> 00:01:19.110
+Add one unit of demand at one node to represent a leak.
+
+00:01:19.110 --> 00:01:24.565
+Neighbouring responses are coupled by the pipe conductances.
+
+00:01:24.565 --> 00:01:30.820
+Add a small damping term and solve for the steady response pattern.
+
+00:01:30.820 --> 00:01:35.795
+The reveal order is visual only. It does not simulate water travel time.
+
+00:01:35.795 --> 00:01:41.490
+Divide each full map by its peak absolute response, then read the seven sites.
+
+00:01:41.490 --> 00:01:47.265
+Leak size is unknown. A common multiplier preserves the shape.
+
+00:01:47.265 --> 00:01:53.040
+Give each reading its own axis. The bars now describe a vector.
+
+00:01:53.040 --> 00:02:01.825
+Scale each vector to unit length. The gap between the tips compares directions.
+
+00:02:01.825 --> 00:02:07.555
+The 35 leak zones form 595 distinct pairs.
+
+00:02:07.555 --> 00:02:13.810
+Drop the first sensor. Compare every pair using the remaining six coordinates.
+
+00:02:13.810 --> 00:02:20.145
+Sort the distances. The left tail holds the nearly aligned pairs.
+
+00:02:20.145 --> 00:02:25.280
+The minimum alone could let one unusually similar pair dictate the layout.
+
+00:02:25.280 --> 00:02:31.855
+Use the fifth percentile, near the 31st sorted pair.
+
+00:02:31.855 --> 00:02:38.750
+Restore the first sensor and omit the second. Recompute all the distances.
+
+00:02:38.750 --> 00:02:43.965
+Check all seven omissions. The lowest score becomes the layout score.
+
+00:02:43.965 --> 00:02:50.460
+Start empty. Try each available addition and keep the highest-scoring one.
+
+00:02:50.460 --> 00:02:57.595
+The code scores the first two steps intact. Omissions start at step three.
+
+00:02:57.595 --> 00:03:04.730
+The nominal comparison always scores intact data. Four of seven sites coincide.
+
+00:03:04.730 --> 00:03:11.995
+Neither greedy search revisits a choice. A better combination may exist.
+
+00:03:11.995 --> 00:03:19.245
+Now reverse the problem. Recover a leak zone from noisy measurements.
+
+00:03:19.245 --> 00:03:25.660
+In this two-axis example, the dot is an observation and the ray is one template.
+
+00:03:25.660 --> 00:03:31.115
+Moving along the ray changes the fitted leak size. Its minimum is zero.
+
+00:03:31.115 --> 00:03:37.610
+Here the perpendicular lands on the ray. Its length gives the residual.
+
+00:03:37.610 --> 00:03:43.145
+A different template changes the direction. Refit the magnitude and measure again.
+
+00:03:43.145 --> 00:03:48.760
+Compare all 35 templates using every available reading. The smallest residual wins.
+
+00:03:48.760 --> 00:03:54.535
+Draw a leak magnitude and add Gaussian noise at one of five noise levels.
+
+00:03:54.535 --> 00:03:59.990
+There are three probabilities of one missing reading. What does 40% mean?
+
+00:03:59.990 --> 00:04:05.125
+Each trial has a 40% chance of losing one sensor. Otherwise all seven remain.
+
+00:04:05.125 --> 00:04:11.460
+For each condition and layout, 35 trials in each of 35 zones make 1,225.
+
+00:04:11.460 --> 00:04:17.365
+Common random seeds pair the layouts within each condition.
+
+00:04:17.365 --> 00:04:23.415
+Start at 8% relative noise with a 40% chance of one missing sensor.
+
+00:04:23.415 --> 00:04:30.390
+Choosing the highest-degree nodes gives 62.5% first-choice accuracy.
+
+00:04:30.390 --> 00:04:36.405
+The fixed random layout does better here, with 75.2%.
+
+00:04:36.405 --> 00:04:41.780
+The key comparison is between two greedy layouts that both use the signatures.
+
+00:04:41.780 --> 00:04:47.715
+The intact-design layout gets 1,052 first choices right. What about the other?
+
+00:04:47.715 --> 00:04:53.970
+It gets 1,088 right, 36 more hits or about 2.9 percentage points.
+
+00:04:53.970 --> 00:04:59.185
+The two Wilson 95% intervals each describe a single aggregate proportion.
+
+00:04:59.185 --> 00:05:04.400
+Uncertainty in the gap needs a paired analysis. Statistical superiority is unproven.
+
+00:05:04.400 --> 00:05:11.055
+The dropout-aware layout places the true zone in its top three 98.3% of the time.
+
+00:05:11.055 --> 00:05:18.160
+A shortlist may still require several inspections. A correct first choice is stricter.
+
+00:05:18.160 --> 00:05:23.730
+Set aside the aggregate. Find each layout’s least accurate zone.
+
+00:05:23.730 --> 00:05:30.785
+Out of 35 tries per zone, the two minima are 18 and 23 correct.
+
+00:05:30.785 --> 00:05:37.440
+Different zones may produce the minima. We are comparing those two minima.
+
+00:05:37.440 --> 00:05:42.815
+Keep the dropout probability at 40% and follow both curves as noise rises.
+
+00:05:42.815 --> 00:05:50.350
+At 12% noise, dropout-aware accuracy is 73.7%, just below nominal at 74.0%.
+
+00:05:50.350 --> 00:05:55.805
+At 16%, the dropout-aware layout wins overall but loses on the worst zone.
+
+00:05:55.805 --> 00:06:02.060
+Return to the opening pair. Try omitting sensor 30 with the new layout.
+
+00:06:02.060 --> 00:06:08.075
+The directions are still close. A better fifth percentile can leave difficult pairs.
+
+00:06:08.075 --> 00:06:16.010
+This synthetic study has no field validation and does not model pump or valve operation.
+
+00:06:16.010 --> 00:06:25.035
+Hide one reading at a time. Which locations become hardest to tell apart?
+

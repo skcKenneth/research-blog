@@ -19,7 +19,13 @@ Suppose a water utility can install seven sensors. A conventional placement meth
 
 This project asks a narrower question than “can we detect every real leak?” It asks whether a sensor layout can preserve the *shape* of diagnostic evidence after any one selected sensor is removed. The current result is a synthetic pilot, designed to expose the method and its failure modes before attempting a claim about an operational network.
 
+<div data-research-film="11" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/11/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## Research question and claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A missing reading</button>
 
 The research question is:
 
@@ -42,6 +48,8 @@ The study does **not** claim a new hydraulic solver, real-time deployment, or va
 *The complete evidence pipeline. Only the highlighted placement stage is proposed; the surrounding stages make its assumptions and evaluation auditable.*
 
 ## Turning a pipe network into diagnostic signatures
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · From pipes to directions</button>
 
 The experiment uses a 36-node meshed graph. One node is a fixed-head reservoir; the other 35 are candidate leak zones. Conductance-weighted edges represent pipes. A damped graph Laplacian gives a pressure-response proxy for a unit leak at each candidate node:
 
@@ -76,6 +84,8 @@ These omissions are not hidden implementation details. They define the boundary 
 *The nominal greedy layout optimises intact-system signature separation. The proposed layout changes that selection by scoring the evidence left after each possible one-sensor dropout.*
 
 ## Placing sensors for the incomplete observation
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Seven omissions</button>
 
 For a proposed sensor set $S$, the model restricts every leak signature to those sensor locations. It then removes each sensor $d$ in turn, normalises the remaining signatures, and measures pairwise distance:
 
@@ -119,6 +129,8 @@ The degree baseline is also informative for a different reason. Highly connected
 
 ## A deliberately stressed benchmark
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Finding the source</button>
+
 Each simulated observation varies leak magnitude uniformly from 0.65 to 1.35. Gaussian noise is scaled relative to the active leak signature. With a configured probability, one of the seven sensors is removed. The classifier fits a non-negative magnitude for every candidate leak and chooses the template with the smallest residual.
 
 The experiment crosses five noise levels—2%, 5%, 8%, 12%, and 16%—with dropout probabilities of 0%, 20%, and 40%. Every method-condition pair covers all 35 leak zones with 35 trials per zone: 1,225 trials. Common random seeds are used across methods at each condition so that layouts see the same sequence of leak magnitudes, noise, and dropout decisions.
@@ -150,6 +162,8 @@ and ranks candidates by the residual $\|y-\alpha_j^*h_j\|_2$. This is a small, i
 
 ## What the result supports
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · First or shortlisted?</button>
+
 At the designated stress condition—8% relative noise and a 40% probability of losing one sensor—the dropout-aware layout achieved 88.8% top-1 accuracy. The nominal greedy layout achieved 85.9%, random placement 75.2%, and degree placement 62.5%. Top-3 accuracy for the proposed layout was 98.3%.
 
 | Placement | Top-1 | Wilson 95% interval | Top-3 | Worst-zone top-1 |
@@ -170,6 +184,8 @@ The worst-zone result is more revealing. Aggregate accuracy can hide a neighbour
 The result is promising, but it is not uniform. At 12% noise and 40% dropout, aggregate top-1 accuracy was 73.7% for the proposed method and 74.0% for nominal greedy—effectively level. At 16% noise the proposed method recovered an aggregate advantage, yet its worst-zone score fell below nominal. A placement objective built around lower-tail geometric separation does not automatically optimise every fairness or extreme-noise metric.
 
 ### Reading the robustness curves
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Who gets missed?</button>
 
 The left panel of the robustness figure fixes dropout probability at 20% and increases measurement noise. All four methods deteriorate, as expected. The meaningful comparison is not whether accuracy falls, but whether a placement retains a useful margin over baselines as signatures become harder to distinguish.
 

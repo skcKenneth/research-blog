@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少咗一個讀數，漏水喺邊？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#72DEBB}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/designing-for-the-missing-sensor/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 11</span>
+<h1>少咗一個讀數，漏水喺邊？</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>缺少哪一項讀數？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT56.375S">00:56</time><span>由水網到方向</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT121.825S">02:01</time><span>七次移除</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT191.995S">03:11</time><span>由讀數倒推位置</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT257.365S">04:17</time><span>答中一次，還是入圍？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT318.160S">05:18</time><span>哪一區最容易漏？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>缺少哪一項讀數？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT6.110S">00:06.110</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">假設有一條水管漏緊水。眼前有兩個可疑位置，你會先查邊一個？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水管正在滲漏。兩個可疑位置，你會先查哪一處？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT6.110S">00:06.110</time></a> <span class="until">至 <time datetime="PT11.325S">00:11.325</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">睇吓二十五號，同埋三十號。兩點離得近，反應就一定似咩？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 25 區與第 30 區相距很近，反應也一定相似嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT11.325S">00:11.325</time></a> <span class="until">至 <time datetime="PT16.780S">00:16.780</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個合成水網，可以擺七個壓力感測器。每個位置，交一個數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合成水網可裝七個壓力感測器，每個提供一個讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT16.780S">00:16.780</time></a> <span class="until">至 <time datetime="PT21.675S">00:21.675</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果漏水喺二十五號，睇吓七條藍柱，邊幾條特別高？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設第 25 區漏水，七個藍色反應中哪些較高？</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT21.675S">00:21.675</time></a> <span class="until">至 <time datetime="PT26.730S">00:26.730</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果改喺三十號漏水，金色嗰排就係另一幅圖。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為第 30 區漏水，金色柱顯示另一組反應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT26.730S">00:26.730</time></a> <span class="until">至 <time datetime="PT33.625S">00:33.625</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩排都調到一樣長。留意三十號感測器，喺呢度分別最大。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩組向量調至單位長度，感測器 30 的差別最大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT33.625S">00:33.625</time></a> <span class="until">至 <time datetime="PT38.440S">00:38.440</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">偏偏就係呢一個，今日做維修。收唔到個數，會點呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若這個感測器在維修，今天缺少它的讀數呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT38.440S">00:38.440</time></a> <span class="until">至 <time datetime="PT44.615S">00:44.615</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">抽走一對柱，剩低六對，再調一次比例。兩排幾乎疊埋一齊。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除這一項後，將餘下六項重新歸一，兩組形狀幾乎重疊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT44.615S">00:44.615</time></a> <span class="until">至 <time datetime="PT49.910S">00:49.910</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家已經知道有一處漏水。難題係，點樣先分得出喺邊度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">已知有一處漏水，任務是判斷位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT49.910S">00:49.910</time></a> <span class="until">至 <time datetime="PT56.375S">00:56.375</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果一開始就預咗會少一個讀數，你仲會唔會揀同一批位置？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">設計時若已預計會少一個讀數，仍會選同一批位置嗎？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>由水網到方向</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT56.375S">00:56.375</time></a> <span class="until">至 <time datetime="PT62.425S">01:02.425</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先退後一步，睇吓啲柱點樣嚟。成個網有三十六個節點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先追溯柱高的來源。全網有 36 個節點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT62.425S">01:02.425</time></a> <span class="until">至 <time datetime="PT68.120S">01:08.120</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">左上角係固定水頭嘅水源，剩低三十五點，每點都可能漏水。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左上方為固定水頭水源，其餘 35 點都是候選漏水區。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT68.120S">01:08.120</time></a> <span class="until">至 <time datetime="PT74.055S">01:14.055</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">六十八條管連住呢啲點。條線愈粗，代表設定嘅導通能力愈高。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">68 條管道連接各點，線寬表示模型設定的導通能力。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT74.055S">01:14.055</time></a> <span class="until">至 <time datetime="PT79.110S">01:19.110</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">揀定一點，加一個單位嘅用水需求，當做漏水嘅擾動。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在一個位置增加單位需求，作為漏水擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT79.110S">01:19.110</time></a> <span class="until">至 <time datetime="PT84.565S">01:24.565</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每一點嘅反應，都同隔籬點有關。導通能力決定連繫有幾強。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相鄰節點的反應互相關聯，導通量控制連繫強度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT84.565S">01:24.565</time></a> <span class="until">至 <time datetime="PT90.820S">01:30.820</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再加少少阻尼，解晒成組方程，就得到一幅靜態嘅反應圖。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加入小量阻尼，解方程組後得到靜態反應圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT90.820S">01:30.820</time></a> <span class="until">至 <time datetime="PT95.795S">01:35.795</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢度顏色逐點亮起，只係方便睇，唔代表水流傳到嘅時間。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐點亮起是圖解次序，並無模擬水流到達時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT95.795S">01:35.795</time></a> <span class="until">至 <time datetime="PT101.490S">01:41.490</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每次先將最大嘅反應調成一，再攞返七個位置嘅數字。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每幅完整反應圖先按最大絕對值歸一，再取七個位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT101.490S">01:41.490</time></a> <span class="until">至 <time datetime="PT107.265S">01:47.265</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">實際漏幾多水，我哋未必知道。所有柱一齊放大，形狀仍然一樣。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">漏水幅度未知。各項同倍放大，形狀仍然相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT107.265S">01:47.265</time></a> <span class="until">至 <time datetime="PT113.040S">01:53.040</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓用座標軸，代表每一項讀數。成排柱，就可以畫成一支箭嘴。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每項讀數對應一條軸，整組讀數就是一個向量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT113.040S">01:53.040</time></a> <span class="until">至 <time datetime="PT121.825S">02:01.825</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將兩支箭嘴，都調到一個單位咁長。量度兩個箭頭嘅距離，就可以比較方向。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">將向量縮放至單位長度，兩端點的距離便可比較方向。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>七次移除</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT121.825S">02:01.825</time></a> <span class="until">至 <time datetime="PT127.555S">02:07.555</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">三十五個漏水區，每兩個配成一對，合共有五百九十五對。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">35 個漏水區兩兩配對，共 595 對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT127.555S">02:07.555</time></a> <span class="until">至 <time datetime="PT133.810S">02:13.810</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">七個感測器都裝好喇。試吓熄咗第一個，每對都用剩低六個數比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先移除首個感測器，每對只用餘下六項比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT133.810S">02:13.810</time></a> <span class="until">至 <time datetime="PT140.145S">02:20.145</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將距離由細到大排開。左邊嗰批方向最接近，亦最難分辨。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把距離從小到大排列，左端是方向最接近的配對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT140.145S">02:20.145</time></a> <span class="until">至 <time datetime="PT145.280S">02:25.280</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">淨係睇最細嗰個數，可能會俾一對特別似嘅位置牽住走。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只看最小值，可能讓單一極相似配對主導選址。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT145.280S">02:25.280</time></a> <span class="until">至 <time datetime="PT151.855S">02:31.855</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以研究揀第五百分位。由最左邊數，大約去到第三十一對。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究取第 5 百分位，約在第 31 對附近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT151.855S">02:31.855</time></a> <span class="until">至 <time datetime="PT158.750S">02:38.750</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">跟住，裝返第一個，熄第二個。每次都重新計過所有距離。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復首個，再移除第二個。每次都重新計算距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT158.750S">02:38.750</time></a> <span class="until">至 <time datetime="PT163.965S">02:43.965</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">逐個試勻，得到七個分數。最低嗰個，先係成套配置嘅分數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">輪流移除七次，取七個分數之中的最小值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT163.965S">02:43.965</time></a> <span class="until">至 <time datetime="PT170.460S">02:50.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">揀位置就由空白開始。每次試加一個點，邊個分數最高，就留低邊個。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從空集合開始，每輪試加一點，保留得分最高的選擇。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT170.460S">02:50.460</time></a> <span class="until">至 <time datetime="PT177.595S">02:57.595</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">程式頭兩步用齊讀數。由第三步開始，先至逐個試移除。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式在首兩步保留全部讀數，第三步起才逐一試移除。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT177.595S">02:57.595</time></a> <span class="until">至 <time datetime="PT184.730S">03:04.730</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">另一套揀法，由頭到尾都用齊讀數。最後七個位，有四個重疊。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對照方法始終以完整讀數評分。最終七個位置有四個相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT184.730S">03:04.730</time></a> <span class="until">至 <time datetime="PT191.995S">03:11.995</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩套都係逐步揀，揀咗就唔回頭。呢個做法，未必搵到全局最好嗰套。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種貪婪搜尋均不回溯，沒有全局最優保證。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>由讀數倒推位置</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT191.995S">03:11.995</time></a> <span class="until">至 <time datetime="PT199.245S">03:19.245</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">位置揀好，就要試吓倒轉嚟。畀你一組有雜聲嘅讀數，搵返漏水區。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選址後反過來，根據有雜訊的讀數找出漏水區。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT199.245S">03:19.245</time></a> <span class="until">至 <time datetime="PT205.660S">03:25.660</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">圖中只畫兩條軸。呢點係觀測，呢條射線代表一個候選位置。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以二維示例說明。點是觀測，射線是一個候選模板。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT205.660S">03:25.660</time></a> <span class="until">至 <time datetime="PT211.115S">03:31.115</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">沿住條線向前移，就等於增加假設嘅漏水量。最細可以去到零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿射線移動代表調整假設的漏水幅度，最低為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT211.115S">03:31.115</time></a> <span class="until">至 <time datetime="PT217.610S">03:37.610</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">邊度最近呢？由觀測點落條垂線。呢段距離，就係剩低嘅誤差。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏垂足落在射線上，垂線段的長度就是殘差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT217.610S">03:37.610</time></a> <span class="until">至 <time datetime="PT223.145S">03:43.145</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">換另一個位置，方向就變。重新調節幅度，再量一次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換一個模板，方向改變，重新擬合幅度再量距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT223.145S">03:43.145</time></a> <span class="until">至 <time datetime="PT228.760S">03:48.760</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">實際比較三十五個模板，用晒收得到嘅讀數。誤差最細就排第一。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實驗比較 35 個模板，用全部有效讀數，殘差最小者排首位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT228.760S">03:48.760</time></a> <span class="until">至 <time datetime="PT234.535S">03:54.535</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每次模擬，隨機抽一個漏水量，再加入雜聲。雜聲分五個級別。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次隨機取漏水幅度並加入高斯雜訊，共五種雜訊水平。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT234.535S">03:54.535</time></a> <span class="until">至 <time datetime="PT239.990S">03:59.990</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">另外有三種機會，會少咗一個讀數。四成機會，究竟點解呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另設三種缺一項讀數的機率。40% 代表甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT239.990S">03:59.990</time></a> <span class="until">至 <time datetime="PT245.125S">04:05.125</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每次有四成機會，七個入面少一個。其餘六成，七個都喺度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次有 40% 機會缺一項，60% 機會七項齊全。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT245.125S">04:05.125</time></a> <span class="until">至 <time datetime="PT251.460S">04:11.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個條件之下，三十五個區域，每區試三十五次，加埋係一千二百二十五次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個條件下，每套配置有 35 區各 35 次，共 1,225 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT251.460S">04:11.460</time></a> <span class="until">至 <time datetime="PT257.365S">04:17.365</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">唔同配置用同一套隨機抽樣安排，方便逐個條件配對比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各配置共用相同的隨機種子，按條件配對比較。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>答中一次，還是入圍？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT257.365S">04:17.365</time></a> <span class="until">至 <time datetime="PT263.415S">04:23.415</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">研究指定嘅條件，相對雜聲係零點零八，少一個讀數嘅機會係四成。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">指定條件為 8% 相對雜訊，單一感測器缺失機率 40%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT263.415S">04:23.415</time></a> <span class="until">至 <time datetime="PT270.390S">04:30.390</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">淨係揀最多管道連住嘅點，第一次就揀中漏水區，大約有六成。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選連接數最高的位置，首選準確率為 62.5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT270.390S">04:30.390</time></a> <span class="until">至 <time datetime="PT276.405S">04:36.405</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">今次隨機揀出嚟嗰套，反而中到四分三左右，排喺佢前面。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本次固定的隨機配置達 75.2%，高於度數配置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT276.405S">04:36.405</time></a> <span class="until">至 <time datetime="PT281.780S">04:41.780</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">真正想比嘅，係兩套逐步揀嘅方法。兩邊都用過反應圖。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重點是比較兩套都用反應特徵的貪婪選址方法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT281.780S">04:41.780</time></a> <span class="until">至 <time datetime="PT287.715S">04:47.715</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用齊讀數去揀位，答啱一千零五十二次。預咗少一個，又點呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按完整讀數選址，首選答中 1,052 次。考慮缺失後呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT287.715S">04:47.715</time></a> <span class="until">至 <time datetime="PT293.970S">04:53.970</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">新配置中咗一千零八十八次。多咗三十六次，差唔多三個百分點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">考慮缺失後答中 1,088 次，多 36 次，約增 2.9 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT293.970S">04:53.970</time></a> <span class="until">至 <time datetime="PT299.185S">04:59.185</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但係兩條短線，各自表示一個比例嘅不確定程度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條 Wilson 95% 區間各自描述一個整體比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT299.185S">04:59.185</time></a> <span class="until">至 <time datetime="PT304.400S">05:04.400</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">想知道個差距估得有幾準，仲要另外分析配對資料。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">差值的不確定性須另作配對分析，未能宣稱統計優越。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT304.400S">05:04.400</time></a> <span class="until">至 <time datetime="PT311.055S">05:11.055</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果畀三個答案，睇吓真位置有冇入圍。新配置超過九成八。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容許列三個候選，考慮缺失的配置有 98.3% 包含真位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT311.055S">05:11.055</time></a> <span class="until">至 <time datetime="PT318.160S">05:18.160</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">就算入咗頭三名，仲要逐個查。要求第一次就答啱，難度大好多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">入圍仍可能需要逐區檢查，首選命中的要求更高。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>哪一區最容易漏？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT318.160S">05:18.160</time></a> <span class="until">至 <time datetime="PT323.730S">05:23.730</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家收埋總分。每套配置，單獨搵出最少次答啱嗰區。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先收起整體準確率，各自找出首選命中最少的區域。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT323.730S">05:23.730</time></a> <span class="until">至 <time datetime="PT330.785S">05:30.785</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每區都有三十五次機會。原本最差嗰區中十八次，新配置有二十三次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每區 35 次，兩套配置的最低命中數分別為 18 和 23。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT330.785S">05:30.785</time></a> <span class="until">至 <time datetime="PT337.440S">05:37.440</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">最差嘅位置，可以唔同。所以呢度比較緊，係兩邊各自嘅最低分。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最低分可來自不同區域。比較的是兩個最低值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT337.440S">05:37.440</time></a> <span class="until">至 <time datetime="PT342.815S">05:42.815</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">保持四成機會少一個讀數，再將雜聲推高，睇吓兩條線。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定 40% 缺失機率，沿曲線增加雜訊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT342.815S">05:42.815</time></a> <span class="until">至 <time datetime="PT350.350S">05:50.350</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果將雜聲推到百分之十二，兩邊總分好接近，新配置仲低少少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">12% 雜訊下，考慮缺失者為 73.7%，名義配置為 74.0%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT350.350S">05:50.350</time></a> <span class="until">至 <time datetime="PT355.805S">05:55.805</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">推到百分之十六，新配置總分再高啲，但最差嗰區就輸咗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">16% 時，考慮缺失的整體分數較高，最差區分數卻較低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT355.805S">05:55.805</time></a> <span class="until">至 <time datetime="PT362.060S">06:02.060</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">睇返開頭嗰兩個位置。換咗配置，再試吓熄咗三十號感測器。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到開場的兩個位置，換配置後再移除感測器 30。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT362.060S">06:02.060</time></a> <span class="until">至 <time datetime="PT368.075S">06:08.075</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩個方向仍然好近。第五百分位好咗，唔代表每一對都分得開。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個方向仍然接近。改善第 5 百分位仍可留下難分的配對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT368.075S">06:08.075</time></a> <span class="until">至 <time datetime="PT376.010S">06:16.010</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個係合成實驗，未用真實水壓驗證，亦未計水泵同閥門嘅操作。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本研究使用合成水網，沒有現場驗證，也未模擬泵閥運作。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT376.010S">06:16.010</time></a> <span class="until">至 <time datetime="PT385.035S">06:25.035</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">下次見到一套配置，試吓逐個遮住讀數，再問，邊兩個位置最難分？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐一遮住一項讀數，再問哪些位置最難分辨。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/designing-for-the-missing-sensor/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

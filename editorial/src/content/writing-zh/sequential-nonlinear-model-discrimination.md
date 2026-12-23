@@ -25,7 +25,13 @@ redirectFrom: []
 
 候選 family 為 Van der Pol、Rayleigh 與 Duffing。這是封閉世界合成問題；posterior probability 條件於三個 family 與其參數 prior。
 
+<div data-research-film="10" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/10/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
 ## 競爭機制
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 三種回應</button>
 
 代表形式為 Van der Pol：
 
@@ -54,6 +60,8 @@ $$
 
 ## Sequential Bayesian 更新
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 下一次怎樣推？</button>
+
 每一輪前，模型與參數 particles 為所有未用候選實驗定義 predictive distribution。適應性分數相對 within-model 參數變化及 observation noise，獎勵穩健 between-model separation。
 
 系統施行最高分且未用的外力，再以 Bayes rule 更新：
@@ -68,11 +76,15 @@ Fixed baseline 按與觀察無關的 space-filling 次序；oracle 知道 true m
 
 ## 為何要令基準更困難
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 九個時刻，四個數</button>
+
 初版太容易：長、低噪軌跡令所有策略幾乎完美，無法測試 adaptive design。最終版本壓縮觀察並把噪聲提高至 $0.65$，令 predictive distributions 重疊，同時保留可辨識區域。
 
 困難應來自目標 inference problem，而非 bug 或資訊遺漏。現基準仍可由好設計解決，但一般 schedule 留下可量度不確定性。
 
 ## 最終表現
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 六輪之後</button>
 
 每個 true model 各 70 次試驗：
 
@@ -94,17 +106,23 @@ Fixed baseline 按與觀察無關的 space-filling 次序；oracle 知道 true m
 
 ## 設計分數實際做甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 怎樣才算分得開？</button>
+
 若不同模型在積分參數不確定性後仍有分離預測，外力才有資訊。輸出大並不足夠：如果三個 family 都以相似方式 resonance，一條戲劇性軌跡仍可幾乎無法分辨。
 
 分數也避免表面分離只依賴一個狹窄 particle。穩健分離要求不同 model clouds 之間距離大於各自內部 spread，等同實驗設計中不只比較 raw mean，還要相對 uncertainty 比較 effect size。
 
 ## 求解器驗證
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 數值誤差有幾大？</button>
+
 若不同 family 或 forcing regime 的數值積分誤差不同，模型分辨會被污染。Tolerance 由 $10^{-3}$ 收緊至 $2\times10^{-7}$，代表性相對軌跡差降至 $7.72\times10^{-8}$。中間 $10^{-5}$ 附近的非單調數值被保留；adaptive solver 可改變步序，收斂不必每個 tolerance 完全單調。
 
 最終參考誤差遠低於 observation noise，支持把 posterior 差異解讀成模型與資料效果，而非積分 artefact。
 
 ## 封閉世界 posterior
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 三個選項以外</button>
 
 $0.992$ posterior 不表示自然界有 99.2% 機會使用該方程。它表示在以下條件下，觀察序列強烈偏向生成 family：
 
@@ -117,6 +135,8 @@ $0.992$ posterior 不表示自然界有 99.2% 機會使用該方程。它表示�
 真實 model discrimination 需要「所有模型都錯」的出口：posterior predictive checks、discrepancy model、擴展機制，以及可暴露共同失敗的實驗。
 
 ## 聲稱界線
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 只得六次機會</button>
 
 可支持結果是：
 

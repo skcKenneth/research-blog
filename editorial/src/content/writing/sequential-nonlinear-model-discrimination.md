@@ -24,7 +24,13 @@ This benchmark asks:
 
 Three candidate families compete: Van der Pol, Rayleigh, and Duffing. The problem is closed-world and synthetic; posterior probabilities are conditional on these families and their parameter priors.
 
+<div data-research-film="10" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/10/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## Competing mechanisms
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Three responses</button>
 
 Representative forms are
 
@@ -55,6 +61,8 @@ All can sustain or reshape oscillations, but nonlinear damping and nonlinear sti
 
 ## Sequential Bayesian update
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Choosing the next drive</button>
+
 Before each round, model and parameter particles define predictive distributions for every unused candidate experiment. The adaptive score rewards robust between-model separation relative to within-model parameter variation and observation noise.
 
 The highest-scoring unused forcing is applied. Bayes’ rule updates particle and model weights:
@@ -70,11 +78,15 @@ The fixed baseline follows a space-filling schedule independent of observations.
 
 ## Why the benchmark was made harder
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Nine times, four numbers</button>
+
 An initial version was too easy: long, low-noise trajectories made all strategies nearly perfect. That ceiling would not test adaptive design. The final benchmark compresses observations and raises noise to $0.65$, creating overlap among predictive distributions while retaining identifiable regions.
 
 This change illustrates an important principle. Difficulty should come from the intended inference problem, not from bugs or missing information. The benchmark remains solvable by a good design, but a generic schedule has measurable uncertainty.
 
 ## Final performance
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · After six rounds</button>
 
 Across 70 trials for each true model:
 
@@ -96,17 +108,23 @@ Accuracy alone would understate the difference because both methods are strong. 
 
 ## What the design score is really doing
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What counts as separation?</button>
+
 A forcing is informative when different models make separated predictions after integrating over parameter uncertainty. Large output is not enough. If all three families resonate similarly, a dramatic trajectory can be nearly useless for discrimination.
 
 The score also avoids experiments whose apparent separation depends on a narrow particle. Robust separation requires different model clouds to be apart relative to their internal spread. This is the experimental-design analogue of comparing an effect size with uncertainty rather than ranking raw means.
 
 ## Solver verification
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · A numerical spot check</button>
+
 Model discrimination can be corrupted if numerical integration error differs across model families or forcing regimes. Tightening tolerance from $10^{-3}$ to $2\times10^{-7}$ reduces the representative relative trajectory difference to $7.72\times10^{-8}$. The non-monotone middle values around $10^{-5}$ are retained rather than hidden; adaptive solvers can change step sequences, so convergence need not be perfectly monotone at every tolerance.
 
 The final reference error is far below observation noise. This supports interpreting posterior differences as model and data effects rather than integrator artefacts.
 
 ## Closed-world posterior probabilities
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Beyond three options</button>
 
 A posterior of $0.992$ does not mean a 99.2% chance that nature uses the named equation. It means that, conditional on:
 
@@ -121,6 +139,8 @@ the observed sequence strongly favours the generating family.
 Real model discrimination needs an “all models wrong” route: posterior predictive checks, discrepancy models, expanded mechanisms, and experiments that can expose shared failure.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Only six chances</button>
 
 The supported result is:
 
