@@ -38,16 +38,19 @@ This computational benchmark, with a bounded observational case, neither infers 
 
 Follow wet pixels as they join into an edge-to-edge path. Then see how a one-pixel boundary change affects the estimated spanning threshold on paired synthetic images.
 
-<video id="research-film" controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/media/melt-pond-topology.jpg" aria-label="One Pixel Can Connect Two Melt Ponds">
-  <source src="/media/melt-pond-topology.mp4" type="video/mp4" />
-  <track kind="captions" src="/media/melt-pond-topology.zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" />
-  <track kind="captions" src="/media/melt-pond-topology.en.vtt" srclang="en" label="English" />
-  <a href="/media/melt-pond-topology.mp4">Open the MP4</a>
-</video>
+<div data-research-film="03" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/03/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
+<details class="rb-original-film"><summary>Original film resources</summary>
 
 Silent film with Traditional Chinese and English captions. [Full bilingual transcript](/media/melt-pond-topology.transcript.txt) · [Open the MP4](/media/melt-pond-topology.mp4)
 
+</details>
+
 ## Explore the measurement problem first
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Move one pixel</button>
 
 The compact laboratory below is not the evidence engine. It is a teaching-scale model designed to make the discontinuity visible. Choose a synthetic morphology, move the water level, then reduce the effective resolution or add boundary error. Watch the pond fraction change smoothly while component counts, loops, and edge-to-edge spanning can change in a single step.
 
@@ -72,6 +75,8 @@ Hohenegger and colleagues found an area–perimeter transition from simple small
 A fractal-dimension breakpoint need not equal first finite-window spanning; time, pond fraction, and minimum traversable width also index different events. Rather than choose one published threshold as “correct,” the benchmark measures how each operational definition moves under a controlled observation process.
 
 ## Topology in a pixel image
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Counting pools and holes</button>
 
 Topology ignores exact lengths and angles and asks what remains connected under continuous deformation. For a two-dimensional pond mask, the first two Betti numbers supply a compact vocabulary:
 
@@ -153,6 +158,8 @@ Each latent field is generated at $512\times512$ pixels for the main benchmark. 
 
 ## The observation operator is part of the model
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · One ice field, two cameras</button>
+
 Let $Z$ denote a latent continuous-valued field or a distance-like representation of a latent mask. The observed image is constructed by a declared composition,
 
 $$
@@ -183,6 +190,8 @@ The paired design reuses each latent field across all observation settings. Supp
 
 ## Six competing ways to call a transition
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Six ways to decide</button>
+
 **Direct observed spanning** locates the first segmented mask that spans in both horizontal and vertical directions. It matches the primary target most closely, but is maximally exposed to a single bridge or break. Single-direction spanning remains a supporting audit.
 
 **Pond fraction alone** always predicts one constant: the median latent threshold calibrated on discovery fields. It does not inspect each observed image stack. If a universal critical coverage existed across generators and directions, this deliberately information-poor baseline would be hard to beat. Poor performance would show why a coverage value learned in one morphology cannot automatically transfer to another.
@@ -200,6 +209,8 @@ That cap is a computational sensitivity choice, not an observational claim. The 
 No metric is allowed to redefine “truth” in its own image. The estimand is always error relative to the high-resolution latent spanning threshold expressed in latent pond fraction. That separation prevents a topological method from winning simply because truth was defined using the same topological statistic.
 
 ## A frozen experiment rather than a figure hunt
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Freezing the test</button>
 
 The discovery stage contains 96 latent fields and 576 paired observation stacks. It is used to debug estimators, fix smoothing and breakpoint rules, set persistence pruning, and define how a missing threshold is recorded. The held-out stage contains 144 new latent fields and 864 paired stacks, including the unseen Ising family and named high-stress settings. The estimand, configuration, diagnostics, and decision gates are frozen before confirmatory v4. Figure presentation is corrected during audit without changing a metric or selection rule.
 
@@ -233,6 +244,8 @@ The fourth layer targets multiscale geometry. A bounded scalar perturbation is c
 Finally, a six-field latent convergence audit alternates Matérn and germ–grain realizations and compares their both-direction thresholds at $512^2$ and $1024^2$. It does not rerun all 864 observed stacks at the finer grid. Deterministic seeds, the frozen configuration hash, and a claim–evidence ledger connect public results to machine-readable outputs.
 
 ## What survived the camera
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Even the leader falls short</button>
 
 The frozen evidence run compares all six diagnostic families without changing the gate after inspection. The answer is an abstention: **none passed the median, tail-error, and failure limits in every generator-by-observation stratum**. Raw spanning had the lowest pooled median absolute error, $0.0144$, with a 95% field-bootstrap interval of $[0.0124,0.0163]$, but its pooled 90th percentile was $0.0666$, above the $0.05$ gate. A favourable centre did not protect the tail.
 
@@ -275,6 +288,8 @@ The gallery below uses deterministic explanatory selections rather than new perf
 </figure>
 
 ## A bounded MOSAiC case study
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Two real snapshots</button>
 
 Synthetic fields provide controlled truth but cannot show every feature of real sea ice. The observational case uses the Fuchs and Birnbaum PANGAEA release for the MOSAiC Leg 4 floe. It contains 0.5 m orthomosaics and classified surface polygons for 30 June and 22 July 2020. The dataset’s change log matters: the corrected release replaced an erroneous July image, so the evidence record pins the downloaded file hashes rather than citing the DOI alone. Its CC BY 4.0 licence permits reuse with attribution, but the public site publishes only approved, non-geolocating derived diagrams and aggregate measurements.
 

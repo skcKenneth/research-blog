@@ -25,7 +25,13 @@ Nazerian and colleagues' 2026 study of networks as open systems likewise makes t
 
 The held-out comparison found 172 changed alarms among 6,912 paired threshold queries, while 6,740 remained unchanged. The path-specific envelope certified 6,473 unchanged decisions; the basic norm bound certified 3,147. This is a controlled synthetic result, not a new transient theory or an estimate of real-world alarm prevalence.
 
+<div data-research-film="02" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/02/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## What the sensor asks is not what stability asks
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Equal totals</button>
 
 An eigenvalue describes an exponential rate associated with a linear system. For an autonomous model with all eigenvalues strictly in the left half-plane, perturbations eventually decay. This is an important conclusion. It rules out sustained exponential growth in the model. It does not specify how much of a localized release reaches a selected compartment before that decay becomes dominant.
 
@@ -62,6 +68,8 @@ An alarm means $P_A(T)>\theta$. Strict inequality is part of the definition: tou
 
 ## A spectrum can stay fixed while routes change
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · One spectrum</button>
+
 Consider six compartments ordered from source to terminal. Every edge points forward in this ordering, so there are no directed cycles. Each of the first five compartments transfers material onward at total rate $r$. The final compartment has no transfer exit, although the same removal rate $d$ still applies there. Routing probabilities determine which later compartment receives each transfer.
 
 Every such generator is lower triangular. Its diagonal contains five copies of $-(r+d)$ and one copy of $-d$. Triangular matrices have their diagonal entries as eigenvalues. Consequently, changing any allowed routing probability preserves the entire eigenvalue multiset, not merely its largest real part:
@@ -81,6 +89,8 @@ There is a further subtlety: equal eigenvalues do not imply equal eigenvectors, 
 Nonnormality is relevant background, but it is not an isolated causal treatment in this construction. A matrix is nonnormal when it fails to commute with its transpose. Structural nonnormality in networks is already well studied [9]. A commutator norm can summarize that property, yet it discards the identities of the release and sensor. Two networks can have similar diagnostic values and different source-to-sensor responses. Conversely, a changed diagnostic does not tell us which path caused a threshold reversal. The article therefore uses nonnormality as a diagnostic, not a calibrated alarm score.
 
 ## Following material gives an independent exact answer
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · The arrival law</button>
 
 The same model has a probabilistic interpretation. Follow one representative unit of material. At a transient compartment it waits for an exponential clock of rate $r$, then chooses its next compartment according to the routing probabilities. An independent removal clock of rate $d$ can eliminate it anywhere along the journey. Ensemble probabilities become compartment amounts because the model is linear.
 
@@ -111,6 +121,8 @@ The equal exit-rate assumption is also doing real work. If different compartment
 
 ## Why a longer route can avoid an early alarm
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Which alarm fires?</button>
+
 The direct and chain formulas differ only in the arrival distribution. A direct route places more probability on early arrival. A longer route delays and spreads arrival because several waiting stages must finish. Meanwhile, uniform removal reduces the surviving material. The peak therefore depends on a competition between arrival and loss, not simply on a decay eigenvalue.
 
 For the one-stage route, differentiating $e^{-dt}(1-e^{-rt})$ gives an unrestricted peak time of $\log((r+d)/d)/r$. If that time lies beyond the monitoring horizon, the finite-horizon maximum is at the endpoint instead. This small detail illustrates why an infinite-time peak and a peak over the next three time units answer different questions. Neither should be substituted for the other when scoring an alarm.
@@ -127,6 +139,8 @@ Each isospectral comparison fixes source, sensor, mass, removal and rates. Other
 </figure>
 
 ## A reliable comparison needs more than a smooth curve
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two local peaks</button>
 
 Calling a matrix exponential exact refers to the mathematical solution representation. Evaluating it on a computer still introduces floating-point error. Likewise, a closed-form path mixture does not make a sampled peak an exact continuous-time maximum. A narrow peak may lie between grid points, and a root finder can converge to one stationary point without proving that no other maximum exists.
 
@@ -146,6 +160,8 @@ The complete evaluation enclosed all 2,880 continuous-time peaks and all 2,304 m
 </figure>
 
 ## A bound answers a different question from a prediction
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Decision margins</button>
 
 Suppose the nominal routing matrix is $A$, but a revised or uncertain routing gives $B$. Computing the exact response for both matrices can tell us whether their alarms differ. A robustness bound asks a broader question: is the nominal decision far enough from threshold that a declared perturbation cannot change it?
 
@@ -257,6 +273,8 @@ None of these certificates contradicted the verified decisions. The path envelop
 
 ## What should survive a held-out network test?
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Testing the bounds</button>
+
 A single star–chain comparison establishes that eigenvalues are insufficient in principle. It does not establish how frequently the limitation matters in a broader routing family, how conservative a bound will be there, or whether an implementation behaves reliably away from the example that motivated it. Those require a split between development and evaluation.
 
 The structure split holds out routing patterns, not merely new time points on a familiar curve. Development cases can reveal implementation mistakes and inform a predeclared comparison protocol. Held-out cases then ask whether that fixed protocol still works on different mixtures of short and long paths. Choosing the most dramatic held-out examples after seeing every outcome would turn the test into another demonstration set.
@@ -305,6 +323,8 @@ In one complete run, median per-curve times were 36.24 ms for peak verification,
 </figure>
 
 ## What the model leaves outside
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Back to the sensor</button>
 
 The compartment state is an amount. Interpreting it as concentration requires equal compartment volumes or an explicit volume normalization. Interpreting it as dose requires an exposure model. Interpreting it as a safe or unsafe engineering condition requires calibrated parameters, measurement uncertainty and an appropriate decision standard. None follows from a unit-release illustration.
 

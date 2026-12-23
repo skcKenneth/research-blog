@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一組特徵值，兩種警報 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#60DDCA}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/two-networks-one-spectrum-different-alarms/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 02</span>
+<h1>同一組特徵值，兩種警報</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>相同的總量</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT67.080S">01:07</time><span>相同的特徵值</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT130.900S">02:10</time><span>抵達終點</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT197.135S">03:17</time><span>哪邊會響？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT262.410S">04:22</time><span>兩個山峰</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT328.230S">05:28</time><span>決策的餘量</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT402.785S">06:42</time><span>六千多個判定</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT475.900S">07:55</time><span>再看一次警報</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>相同的總量</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT7.470S">00:07.470</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果兩套水槽，入面剩低嘅染料由頭到尾都一樣多，警報會唔會一齊響？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩套水槽的染料總量始終相同，警報會一起響嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT7.470S">00:07.470</time></a> <span class="until">至 <time datetime="PT15.485S">00:15.485</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">不如做個假想實驗。每套有六個水槽，最左邊係起點，最右邊有個感測器。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假想實驗有六個水槽，由左端注入，在右端量度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT15.485S">00:15.485</time></a> <span class="until">至 <time datetime="PT24.460S">00:24.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同一時間，喺兩邊嘅起點，各自注入一個單位嘅染料，之後唔再加。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊同時注入一單位染料，之後停止注入。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.460S">00:24.460</time></a> <span class="until">至 <time datetime="PT31.995S">00:31.995</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">上面嗰套有條直路，染料可以一跳就去到最尾。下面嗰套就要逐格行。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上方直達終點，下方要逐槽通過。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.995S">00:31.995</time></a> <span class="until">至 <time datetime="PT38.250S">00:38.250</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個水槽都會移除染料。無論去到邊，每一刻移除嘅比例速率都相同。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所有水槽都按相同的比例速率移除染料。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT38.250S">00:38.250</time></a> <span class="until">至 <time datetime="PT45.545S">00:45.545</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">望住起點。少咗嘅染料，有啲轉去另一個槽，有啲就離開咗成套系統。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起點減少的染料，一部分轉移，一部分被移除。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.545S">00:45.545</time></a> <span class="until">至 <time datetime="PT52.280S">00:52.280</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家將每個槽剩低嘅份量排埋一條。內部轉移，只會改變分界線嘅位置。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把各槽餘量排成一條。轉移只會改變內部分界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT52.280S">00:52.280</time></a> <span class="until">至 <time datetime="PT59.415S">00:59.415</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩條加埋嘅長度各自點樣縮短，就只係睇移除率，同埋過咗幾耐。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩套系統的總量都只隨移除率和時間衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT59.415S">00:59.415</time></a> <span class="until">至 <time datetime="PT67.080S">01:07.080</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但感測器只係量最後一格，睇吓佢而家有幾多染料。呢一小截，兩邊差幾遠？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">感測器只量最後一槽此刻的存量。兩邊相差多少？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>相同的特徵值</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT67.080S">01:07.080</time></a> <span class="until">至 <time datetime="PT73.530S">01:13.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋由頭再排一次。將水槽編號，由零到五，染料只可以去更大嘅號碼。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水槽編號由 0 到 5，轉移只會向前。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT73.530S">01:13.530</time></a> <span class="until">至 <time datetime="PT81.225S">01:21.225</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先揀零號槽。用矩陣嘅第一欄，記低每個地方因為呢個槽而改變嘅速率。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">矩陣第一欄記錄由水槽 0 引起的變化率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT81.225S">01:21.225</time></a> <span class="until">至 <time datetime="PT88.440S">01:28.440</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每單位染料以速率一轉走，另外以速率零點一被移除。自己嗰格就寫負一點一。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉移率 1 加上移除率 0.1，對角項是 −1.1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT88.440S">01:28.440</time></a> <span class="until">至 <time datetime="PT95.495S">01:35.495</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">轉走嗰份會去邊？直路去五號，長路去一號。正一呢個數就跟住目的地搬。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉移到水槽 5 或水槽 1，正項跟着目的地移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT95.495S">01:35.495</time></a> <span class="until">至 <time datetime="PT102.070S">01:42.070</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將其餘各欄填埋。前面五格離開嘅速率一樣，最尾嗰格就淨係有移除。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">前五槽都有轉移和移除，終端只有移除。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT102.070S">01:42.070</time></a> <span class="until">至 <time datetime="PT108.485S">01:48.485</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所有目的地都排喺來源之後，所以條斜線上面，全部都係零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目的地編號較大，對角線以上全是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT108.485S">01:48.485</time></a> <span class="until">至 <time datetime="PT114.980S">01:54.980</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢種下三角矩陣，沿住對角線讀落去，就係成組特徵值。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下三角矩陣的特徵值就是對角線上的數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.980S">01:54.980</time></a> <span class="until">至 <time datetime="PT122.995S">02:02.995</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">五個負一點一，一個負零點一。就算改晒下面啲路線，呢六個數都唔郁。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩者都有五個 −1.1 和一個 −0.1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT122.995S">02:02.995</time></a> <span class="until">至 <time datetime="PT130.900S">02:10.900</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">全部特徵值都係負數，染料最終會消失。但有幾多會趕得切去到終點呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">負特徵值說明最終衰減。限時內有多少能到達？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>抵達終點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT130.900S">02:10.900</time></a> <span class="until">至 <time datetime="PT137.670S">02:17.670</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">想像跟住一粒染料行。暫時撇開移除，先淨係睇每一跳要等幾耐。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先忽略移除，追蹤一粒染料每一跳的等待時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT137.670S">02:17.670</time></a> <span class="until">至 <time datetime="PT144.565S">02:24.565</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每一跳嘅等待時間，都係獨立嘅指數分佈。有啲好快，有啲就耐好多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每一跳都要經歷獨立的指數等待時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT144.565S">02:24.565</time></a> <span class="until">至 <time datetime="PT151.380S">02:31.380</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將轉移速率定做一。等咗一個時間單位，仲未起步嘅比例，大概係三成七。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉移率為 1，經過一單位時間，約 37% 尚未起步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT151.380S">02:31.380</time></a> <span class="until">至 <time datetime="PT157.715S">02:37.715</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">直路只需要一跳。用一減去仲未郁嗰份，就係已經去到終點嘅比例。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直達只需一跳，扣掉仍在起點的部分就是到達比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT157.715S">02:37.715</time></a> <span class="until">至 <time datetime="PT164.050S">02:44.050</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">行長路呢？跳咗一下，兩下，三下，甚至四下，全部都仲未到。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五步路徑上，跳了 1 至 4 次仍未到達。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT164.050S">02:44.050</time></a> <span class="until">至 <time datetime="PT170.145S">02:50.145</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以今次要由零跳開始，一直扣到四跳。剩番嘅先係已經到達嘅比例。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">扣掉 0 至 4 跳的機率，餘下的才是到達比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT170.145S">02:50.145</time></a> <span class="until">至 <time datetime="PT176.240S">02:56.240</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢條逐段加出嚟嘅式，就係五段指數等待時間加埋嘅累積分佈。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是五段等待時間之和的累積分佈。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT176.240S">02:56.240</time></a> <span class="until">至 <time datetime="PT182.495S">03:02.495</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家開番移除。就算一早到咗終點，染料留喺嗰度，都會繼續減少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復移除機制，抵達終點的染料仍然會減少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT182.495S">03:02.495</time></a> <span class="until">至 <time datetime="PT190.110S">03:10.110</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以兩條到達曲線，都要乘番由開頭到而家嘅存活比例，先係感測器嘅讀數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到達比例乘以整段時間的存活比例，才是感測器讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT190.110S">03:10.110</time></a> <span class="until">至 <time datetime="PT197.135S">03:17.135</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同一個比例乘落去，原本一路向上嘅到達曲線，依家都可以升完再跌。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">累積到達比例一直增加，終端存量卻可以先升後降。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>哪邊會響？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT197.135S">03:17.135</time></a> <span class="until">至 <time datetime="PT205.025S">03:25.025</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家定個規則。由零開始睇到第三個時間單位，記低呢段時間最高嘅讀數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 0 至 3 之間，記錄最高讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT205.025S">03:25.025</time></a> <span class="until">至 <time datetime="PT211.280S">03:31.280</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">峰值一定要高過百分之五十五先響。啱啱相等就唔響。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">峰值須嚴格高於 0.55。剛好相等不觸發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT211.280S">03:31.280</time></a> <span class="until">至 <time datetime="PT218.495S">03:38.495</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">未到第一個時間單位，直路嗰條線已經穿過門檻。長路嗰邊先啱啱起步。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未到時間 1，直達路徑已經超標，長路徑的讀數仍很低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT218.495S">03:38.495</time></a> <span class="until">至 <time datetime="PT224.830S">03:44.830</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">直路開始升得慢。當流入嘅量同移除嘅量啱啱平衡，就去到最高點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直達路徑在流入和移除速率相等時達到峰值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT224.830S">03:44.830</time></a> <span class="until">至 <time datetime="PT230.605S">03:50.605</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">大約喺時間二點四，直路存量去到零點七一五。之後就稍為回落。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">約在時間 2.4，直達路徑的存量達 0.715，然後下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT230.605S">03:50.605</time></a> <span class="until">至 <time datetime="PT236.140S">03:56.140</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">長路嗰條線仲升緊，但到咗期限，最高只係大約零點一三七。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">長路徑到期限時仍在上升，期內峰值約為 0.137。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT236.140S">03:56.140</time></a> <span class="until">至 <time datetime="PT242.155S">04:02.155</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">咁就有咗一個反例。同一組特徵值，連總量都一樣，得直路會響。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">特徵值和總量相同，只有直達路徑觸發警報。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT242.155S">04:02.155</time></a> <span class="until">至 <time datetime="PT247.530S">04:07.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家試吓淨係郁條金線。將門檻降到零點一，兩邊又會點？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只把門檻降至 0.10，兩邊會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT247.530S">04:07.530</time></a> <span class="until">至 <time datetime="PT254.665S">04:14.665</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩邊都響。再將門檻升到八成，兩邊都靜晒。兩條曲線一路都冇變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">降至 0.10 兩邊都響，升至 0.80 兩邊都不響。曲線不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT254.665S">04:14.665</time></a> <span class="until">至 <time datetime="PT262.410S">04:22.410</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">還原門檻，再縮短觀察時間。就算直路最後會越線，早啲收錶都可以睇唔到。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還原門檻，再縮短觀察期限，便可能錯過越線的一刻。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>兩個山峰</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT262.410S">04:22.410</time></a> <span class="until">至 <time datetime="PT270.620S">04:30.620</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">睇曲線好直觀。但如果電腦只係每隔一段時間抄低個數，會唔會漏咗最高嗰點？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">電腦在離散時刻取樣，會漏掉真正峰值嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT270.620S">04:30.620</time></a> <span class="until">至 <time datetime="PT276.795S">04:36.795</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試另一個假想網絡。四分一嘅染料走捷徑，其餘四分三要跳七次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個假想網絡有四分之一走一步，其餘走七步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT276.795S">04:36.795</time></a> <span class="until">至 <time datetime="PT283.770S">04:43.770</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">今次移除率改做四分一。將兩批染料喺終點嘅存量，按同一個時間加埋。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除率改為 0.25，逐時相加兩批染料的終端存量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT283.770S">04:43.770</time></a> <span class="until">至 <time datetime="PT290.665S">04:50.665</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">捷徑嗰批先到，形成第一個山峰。長路嗰批遲啲追上，形成第二個。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">捷徑形成第一個峰，較慢的一批帶出第二個峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT290.665S">04:50.665</time></a> <span class="until">至 <time datetime="PT297.640S">04:57.640</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將門檻定喺百分之十二點五。第一個峰過咗線，第二個就差少少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">門檻為 0.125，第一峰超過，第二峰略低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT297.640S">04:57.640</time></a> <span class="until">至 <time datetime="PT304.535S">05:04.535</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓每隔三個時間單位先讀一次。所有讀數都喺線下面，但中間明明響過。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每隔三單位讀一次，樣本全低於門檻，卻漏掉了一次警報。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT304.535S">05:04.535</time></a> <span class="until">至 <time datetime="PT312.390S">05:12.390</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">抽到嘅最高值，喺讀數可靠嘅前提下，只係話畀我哋知，真峰值起碼有咁高。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可靠取樣的最大值，只給真正峰值一個下界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT312.390S">05:12.390</time></a> <span class="until">至 <time datetime="PT319.925S">05:19.925</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每段用起點嘅存活比例，乘終點嘅到達比例，就有上界。再細分可疑嘅區間。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起點存活率乘終點到達率是上界。再細分有疑問的區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT319.925S">05:19.925</time></a> <span class="until">至 <time datetime="PT328.230S">05:28.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果夾住峰值嘅範圍跨過條線，就要保留未能判定，唔可以靠四捨五入落結論。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">峰值區間跨越門檻時，保留未能判定。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>決策的餘量</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT328.230S">05:28.230</time></a> <span class="until">至 <time datetime="PT335.800S">05:35.800</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返到六個水槽。假如起點有個分流掣，九成半直去，剩低半成行長路。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到六槽示例，95% 走捷徑，5% 走長路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT335.800S">05:35.800</time></a> <span class="until">至 <time datetime="PT342.295S">05:42.295</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">依家較一較個掣，直去嗰份由九成半減到九成。警報會唔會跟住改變？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直達比例由 95% 降到 90%，警報會改變嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT342.295S">05:42.295</time></a> <span class="until">至 <time datetime="PT349.750S">05:49.750</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩條新曲線都係原先一跳同五跳嘅加權平均，只係用嘅比例唔同。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條曲線都由一步和五步的響應加權而成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT349.750S">05:49.750</time></a> <span class="until">至 <time datetime="PT357.045S">05:57.045</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩個純粹路徑嘅讀數，都介乎零同一之間。所以轉走半成，讀數最多差零點零五。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個純路徑讀數都在 0 至 1 之間，差距上限是 0.05。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT357.045S">05:57.045</time></a> <span class="until">至 <time datetime="PT365.780S">06:05.780</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每一刻嘅差距都封得住。就算兩條線最高點唔同時間出現，兩個峰值都差唔過咁多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐時差距有上限，峰值即使在不同時間出現，仍受同一上限約束。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT365.780S">06:05.780</time></a> <span class="until">至 <time datetime="PT375.075S">06:15.075</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原先個峰值，大約係百分之六十八點三。就算減去五個百分點，結果都仲高過百分之五十五。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原峰約 0.683。減去 0.05 仍高於 0.55。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT375.075S">06:15.075</time></a> <span class="until">至 <time datetime="PT380.530S">06:20.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">咁我哋未計新嘅峰，已經可以肯定，改完之後都會響。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未求新峰值，已能確定警報仍然觸發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT380.530S">06:20.530</time></a> <span class="until">至 <time datetime="PT388.225S">06:28.225</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但將門檻推到零點六四，同一個界限就唔夠用。今次個範圍掂到兩邊。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把門檻提高到 0.64，同一個界限就不足以判定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT388.225S">06:28.225</time></a> <span class="until">至 <time datetime="PT395.040S">06:35.040</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">真係計落去，新峰大約係零點六五二，兩邊都響。冇保證，唔等於有變化。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新峰約 0.652，兩邊仍觸發。無法認證不代表警報改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT395.040S">06:35.040</time></a> <span class="until">至 <time datetime="PT402.785S">06:42.785</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果想收窄個範圍，就要記低多啲路線資料，睇吓唔同跳數嘅比例變咗幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">利用各種路徑長度的機率變化，可以建立更細緻的界限。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>六千多個判定</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT402.785S">06:42.785</time></a> <span class="until">至 <time datetime="PT410.995S">06:50.995</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋啱啱淨係試咗幾條路。原文仲預留咗另一批合成網絡，專登用嚟考驗呢啲界限。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原文另設預留合成網絡，檢驗不同界限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT410.995S">06:50.995</time></a> <span class="until">至 <time datetime="PT420.690S">07:00.690</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">有啲網絡好多連線，有啲好疏落，仲有一類可以跨層跳。每類都有三種大小。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">稠密、稀疏和跨層三類，每類有三種規模。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT420.690S">07:00.690</time></a> <span class="until">至 <time datetime="PT427.025S">07:07.025</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每格八個網絡，加埋七十二個。每個再改速率，改期限，同埋改分流比例。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每格八個網絡，共 72 個，再改變速率、期限和路由。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT427.025S">07:07.025</time></a> <span class="until">至 <time datetime="PT434.160S">07:14.160</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">咁就得到二千三百零四對路線。每對試三條門檻，一共六千九百一十二次比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">2,304 對路由各試三個門檻，共 6,912 次配對比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT434.160S">07:14.160</time></a> <span class="until">至 <time datetime="PT442.335S">07:22.335</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">記住，同一對路線重複問三條問題，唔係做咗三次獨立嘅實地實驗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一路由重複查詢，不等於獨立的實地試驗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT442.335S">07:22.335</time></a> <span class="until">至 <time datetime="PT448.990S">07:28.990</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原文報告，當中一百七十二次警報有變，其餘六千七百四十次都一樣。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原文記錄 172 次警報改變，6,740 次不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT448.990S">07:28.990</time></a> <span class="until">至 <time datetime="PT454.205S">07:34.205</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">範數界證實，有三千一百四十七次判定不變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">基本範數上界認證了 3,147 次不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT454.205S">07:34.205</time></a> <span class="until">至 <time datetime="PT460.700S">07:40.700</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用埋路徑長度分佈，路徑包絡就證明到六千四百七十三次唔變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">使用路徑長度分佈，路徑包絡認證了 6,473 次不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT460.700S">07:40.700</time></a> <span class="until">至 <time datetime="PT468.395S">07:48.395</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲有四百三十九次未能認證。拆開睇，一百七十二次真係變咗，另外二百六十七次冇變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">餘下 439 次未能認證，包括 172 次改變和 267 次不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT468.395S">07:48.395</time></a> <span class="until">至 <time datetime="PT475.900S">07:55.900</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">佢要用兩套網絡嘅路徑資料。知道多咗，先至答到多啲，但唔代表計得快啲。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">路徑包絡需要兩組路由資訊。認證更多不代表運算更快。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>再看一次警報</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT475.900S">07:55.900</time></a> <span class="until">至 <time datetime="PT482.270S">08:02.270</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家收埋所有統計，返到一開始嗰兩套水槽。試吓淨係睇總量條線。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到最初兩套水槽，先只看總量曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT482.270S">08:02.270</time></a> <span class="until">至 <time datetime="PT489.085S">08:09.085</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩條總量曲線完全重疊。就算你量得再準，都分唔到染料行咗邊條路。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總量曲線完全重疊，量得再準也不能分辨路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT489.085S">08:09.085</time></a> <span class="until">至 <time datetime="PT495.500S">08:15.500</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">揭開終點嗰一格，你先見到，一邊一早積聚，另一邊仲有好多染料喺途中。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看終端存量才發現，一邊已經積聚，另一邊仍在途中。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT495.500S">08:15.500</time></a> <span class="until">至 <time datetime="PT503.115S">08:23.115</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個結論有條件。假如每格移除率都唔同，改條路，連總量都有可能改變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若各槽移除率不同，改路也可能改變總量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT503.115S">08:23.115</time></a> <span class="until">至 <time datetime="PT508.970S">08:28.970</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲有，感測器量度嘅係存量。要講濃度，就要知道水槽有幾大。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讀數是存量。要換算濃度，還需要體積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT508.970S">08:28.970</time></a> <span class="until">至 <time datetime="PT516.345S">08:36.345</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以，呢度嘅數字只係模型示範，唔可以當成現實世界嘅安全標準。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">此處的數字只作模型示範，並非現實安全標準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT516.345S">08:36.345</time></a> <span class="until">至 <time datetime="PT522.200S">08:42.200</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">下次見到一組好穩定嘅特徵值，不妨追問，喺邊度放，喺邊度量？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看見穩定的特徵值，再問釋放點和觀測點在哪裏。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT522.200S">08:42.200</time></a> <span class="until">至 <time datetime="PT531.065S">08:51.065</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲要問，等幾耐，高過幾多先算？呢四樣嘢講清楚，先知道應該聽邊個警報。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還要問觀察多久、超過多少。四個條件一起決定警報。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/two-networks-one-spectrum-different-alarms/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.990
+From above the Arctic Ocean, two blue pools stand out on white ice.
+
+00:00:06.990 --> 00:00:11.725
+In summer, meltwater gathers in hollows on the ice.
+
+00:00:11.725 --> 00:00:18.780
+On this simple grid, can you cross from left to right on water?
+
+00:00:18.780 --> 00:00:26.155
+One gap stops us. Watch the water pixel sticking out at the top.
+
+00:00:26.155 --> 00:00:32.170
+Slide it into the gap and try the crossing again.
+
+00:00:32.170 --> 00:00:37.625
+We made it across. How much did the water fraction change?
+
+00:00:37.625 --> 00:00:43.720
+Zero. Moving one pixel joined two pools without adding water.
+
+00:00:43.720 --> 00:00:50.265
+If the camera misses that pixel, can we tell when the pools connect?
+
+00:00:50.265 --> 00:00:55.035
+First we have to decide what counts as a step.
+
+00:00:55.035 --> 00:01:01.050
+Do two water pixels touching at a corner count as connected?
+
+00:01:01.050 --> 00:01:07.465
+Water needs a shared edge. Ice may cross a corner.
+
+00:01:07.465 --> 00:01:13.640
+Our first count, β₀, is the number of water components. We have two.
+
+00:01:13.640 --> 00:01:18.615
+The pools meet as water rises. β₀ drops from two to one.
+
+00:01:18.615 --> 00:01:25.590
+A second arm wraps around the ice and closes a loop.
+
+00:01:25.590 --> 00:01:31.925
+β₁ counts holes. Ice connected to the frame does not count.
+
+00:01:31.925 --> 00:01:38.820
+The Euler count is χ = β₀ − β₁. One pool minus one hole gives zero.
+
+00:01:38.820 --> 00:01:45.715
+The hole floods and χ rises again. We still cannot cross vertically.
+
+00:01:45.715 --> 00:01:50.610
+Now the vertical path opens. For the first time both directions span.
+
+00:01:50.610 --> 00:01:57.825
+Record the water fraction at that instant. This is our target φ*.
+
+00:01:57.825 --> 00:02:04.850
+A path alone cannot tell us the direction or speed of flow.
+
+00:02:04.850 --> 00:02:11.940
+Here is a synthetic ice field and a camera view of the same field.
+
+00:02:11.940 --> 00:02:18.915
+Both views are about 46% water. Trace the two crossings on each.
+
+00:02:18.915 --> 00:02:24.450
+Count the pools. Twelve on the left, just eight on the right.
+
+00:02:24.450 --> 00:02:32.065
+Turn off boundary noise first. Then change only the pixel size.
+
+00:02:32.065 --> 00:02:37.440
+At twelve pixels across, the vertical path survives. The other breaks.
+
+00:02:37.440 --> 00:02:42.495
+At eight pixels across, the horizontal crossing comes back.
+
+00:02:42.495 --> 00:02:49.710
+Each block votes by its water content. Connectivity can flip twice.
+
+00:02:49.710 --> 00:02:56.205
+The demo starts with a mask. The study starts with a pond score.
+
+00:02:56.205 --> 00:03:02.140
+Blur, sample and add noise, then adjust boundaries and crop.
+
+00:03:02.140 --> 00:03:10.155
+Threshold last. Lowering the cutoff gives a stack of growing masks.
+
+00:03:10.155 --> 00:03:16.010
+A matched pair shares the same noise. One view expands water by a pixel.
+
+00:03:16.010 --> 00:03:22.555
+Expand both banks and a narrow ice barrier can disappear early.
+
+00:03:22.555 --> 00:03:28.045
+Given the stack, how would you find the threshold? We test six ideas.
+
+00:03:28.045 --> 00:03:32.700
+Trace the paths and take the first mask spanning both directions.
+
+00:03:32.700 --> 00:03:40.795
+A constant guess uses the median threshold from the discovery fields.
+
+00:03:40.795 --> 00:03:46.250
+Consider shape. At the same area, a jagged pond has a longer rim.
+
+00:03:46.250 --> 00:03:54.105
+Estimate dimension at each level. Find the steepest smoothed change.
+
+00:03:54.105 --> 00:04:01.480
+Look for a zero crossing of χ in range, or the sample nearest zero.
+
+00:04:01.480 --> 00:04:08.775
+Track each pool and hole across the score range where it survives.
+
+00:04:08.775 --> 00:04:15.110
+Drop bars shorter than 0.18 units of contrast. Apply the Euler rule.
+
+00:04:15.110 --> 00:04:21.365
+At each step along the water, measure distance to the nearest ice cell centre.
+
+00:04:21.365 --> 00:04:26.660
+Find each path’s narrowest point. Choose the widest bottleneck.
+
+00:04:26.660 --> 00:04:32.675
+Both directions need a bottleneck radius of 1.5 observed pixels.
+
+00:04:32.675 --> 00:04:40.340
+Neither contrast nor width can guarantee recovery of a lost path.
+
+00:04:40.340 --> 00:04:47.030
+How do we get an answer key? Start by generating the ice fields.
+
+00:04:47.030 --> 00:04:53.845
+Order the pixels of each 512 × 512 field to find the exact crossing.
+
+00:04:53.845 --> 00:05:00.820
+Take the absolute gap between the estimate and the latent answer.
+
+00:05:00.820 --> 00:05:07.075
+Two families use textured random fields and overlapping ellipses.
+
+00:05:07.075 --> 00:05:13.730
+Freeze the rules after 96 discovery fields. Save a new family for testing.
+
+00:05:13.730 --> 00:05:19.985
+Random-field Ising patches reflect neighbours and local preferences.
+
+00:05:19.985 --> 00:05:27.120
+Three families, 48 new fields each, six views each. That gives 864 stacks.
+
+00:05:27.120 --> 00:05:33.615
+Views of one field are related. Resample by field, keeping views together.
+
+00:05:33.615 --> 00:05:38.830
+Three families by six views. Every one of the 18 groups must pass.
+
+00:05:38.830 --> 00:05:46.205
+For resolved estimates, median error ≤ 0.02 and 90th percentile ≤ 0.05.
+
+00:05:46.205 --> 00:05:53.790
+At most 5% may go unresolved. Skipping hard cases has a cost.
+
+00:05:53.790 --> 00:06:00.960
+Pool the tests first. A dot farther left means a smaller median error.
+
+00:06:00.960 --> 00:06:07.055
+Direct spanning leads, with a median gap of 1.44 percentage points.
+
+00:06:07.055 --> 00:06:14.590
+At the 90th percentile, the gap reaches 6.66 percentage points.
+
+00:06:14.590 --> 00:06:20.205
+The tail extends past five points. Where does it fail by group?
+
+00:06:20.205 --> 00:06:26.780
+Return to the one-pixel expansion. Focus on the 48 Matérn fields.
+
+00:06:26.780 --> 00:06:33.835
+None came within 0.02. Just five out of 48 came within 0.05.
+
+00:06:33.835 --> 00:06:39.690
+The group’s median gap exceeds 8.5 points. Pooling can hide that.
+
+00:06:39.690 --> 00:06:47.355
+Each alternative also misses a group. None clears the frozen test.
+
+00:06:47.355 --> 00:06:53.965
+Back in the Arctic, how can we compare two aerial surveys from 2020?
+
+00:06:53.965 --> 00:07:00.780
+Align the grids and keep 71,875 floe cells classified on both dates.
+
+00:07:00.780 --> 00:07:07.115
+Each cell is about 3.4 m across. Exclude unclassified areas.
+
+00:07:07.115 --> 00:07:14.650
+On 30 June, water covered about 33%. Neither direction spanned.
+
+00:07:14.650 --> 00:07:20.905
+On 22 July, water covered nearly 44%. Only the horizontal path spanned.
+
+00:07:20.905 --> 00:07:27.880
+Melting, drainage, ice deformation and classification can all matter.
+
+00:07:27.880 --> 00:07:33.175
+Two snapshots cannot date a season’s first crossing in both directions.
+
+00:07:33.175 --> 00:07:40.950
+Next time you see a narrow channel, move one pixel and check again.
+
+00:07:40.950 --> 00:07:48.135
+If it changes, report the pixel size and how you classified water.
+

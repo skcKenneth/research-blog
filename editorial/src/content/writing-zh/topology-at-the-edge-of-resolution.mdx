@@ -39,16 +39,19 @@ import MeltPondTopologyLab from "../../components/MeltPondTopologyLab.astro";
 
 追蹤水面像素如何連成橫跨影像的路徑，再比較同一批合成影像的分割邊界擴張一格後，跨域門檻的估計如何改變。
 
-<video id="research-film" controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/media/melt-pond-topology.jpg" aria-label="一格像素，如何接通兩個融池？">
-  <source src="/media/melt-pond-topology.mp4" type="video/mp4" />
-  <track kind="captions" src="/media/melt-pond-topology.zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" />
-  <track kind="captions" src="/media/melt-pond-topology.en.vtt" srclang="en" label="English" />
-  <a href="/media/melt-pond-topology.mp4">開啟 MP4 影片</a>
-</video>
+<div data-research-film="03" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/03/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
+<details class="rb-original-film"><summary>原版動畫資料</summary>
 
 靜音影片，附繁體中文及英文字幕。 [完整雙語文字稿](/media/melt-pond-topology.transcript.txt) · [開啟 MP4 影片](/media/melt-pond-topology.mp4)
 
+</details>
+
 ## 先親手改變一次觀測
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 搬一格水</button>
 
 以下精簡實驗室並非研究證據引擎，而是一個教學尺度模型，用來呈現連通判定的不連續性。選擇一種合成形態、改變水位，再降低有效解析度或加入邊界錯誤。你會看到融池覆蓋率通常平滑變化，但連通分支數、環洞數及跨域狀態可能在一步之間翻轉。
 
@@ -73,6 +76,8 @@ Hohenegger 等人分析數十萬個融池的面積與周長，具體展示了這
 由單一融池分形維度推斷的轉折，不必與有限影像首次出現跨域路徑的時刻相同。以時間表示的臨界點，不必等於以融池覆蓋率表示的臨界點。臨界融池面積，也不必等於侵蝕後仍可通過的最小水道半徑。因此，本研究並非判斷哪一個已發表臨界點才「正確」，而是量度同一潛在圖樣經受控觀測後，各種操作性定義會移動多少。
 
 ## 像素圖像中的拓撲
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 數水，也數洞</button>
 
 拓撲不重視精確長度或角度，而關心圖形在連續變形下仍然保持的連接關係。對二維融池遮罩而言，前兩個 Betti numbers 提供一套精簡語言：
 
@@ -168,6 +173,8 @@ $$
 
 ## 觀測算子本身就是模型
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 同一幅冰面，兩部相機</button>
+
 令 $Z$ 為潛在連續場，或由潛在遮罩導出的距離表示。觀測影像由預先聲明的合成算子產生：
 
 $$
@@ -198,6 +205,8 @@ $$
 
 ## 六種判定轉變的方法
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 六種判斷方法</button>
+
 **直接觀測跨域**找出分割遮罩首次同時橫向及縱向跨域的時刻。它最接近主要目標，卻亦最容易受單一橋接或斷裂影響。單方向跨域只保留作支持審核。
 
 **只用融池覆蓋率**永遠預測同一常數：由 discovery fields 的潛在臨界值中位數校準而成。它不查看每一個 observed image stack，並刻意捨棄位置資訊。若所有生成器及方向真的共享一個通用臨界覆蓋率，這個簡單基線會很難擊敗；若表現欠佳，則可直接展示在一種形態學得的 coverage threshold，為何不能自動轉移到另一種形態。
@@ -215,6 +224,8 @@ $$
 沒有任何指標可以用自己的影像重新定義真值。估計目標始終是相對於高解析度潛在跨域臨界點的誤差，並以潛在融池覆蓋率表示。這個分離避免拓撲方法只因真值使用同一拓撲統計定義，就在循環論證中勝出。
 
 ## 凍結實驗，而不是看圖找答案
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 鎖定考題與及格線</button>
 
 Discovery stage 包含 96 個潛在場及 576 個配對 observation stacks，用於除錯估計器、固定平滑與 breakpoint 規則、設定 persistence pruning，以及定義如何記錄無法估計的臨界點。Held-out stage 使用全新 144 個潛在場及 864 個配對 stacks，包括未見過的 Ising family 與具名高壓設定。Estimand、configuration、診斷及決策 gates 均在 confirmatory v4 前凍結；圖表呈現可在審核期間更正，但不得改動 metric 或 selection rule。
 
@@ -248,6 +259,8 @@ $$
 最後，一項六場 latent convergence audit 交替使用 Matérn 與 germ–grain realizations，比較它們在 $512^2$ 及 $1024^2$ 的雙方向潛在臨界點；它不會在較細網格重跑全部 864 個 observed stacks。Deterministic seeds、凍結 configuration hash 及 claim–evidence ledger，把公開結果連回機器可讀輸出。
 
 ## 哪些訊號經得起觀測
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 最準的一種也過不了關</button>
 
 Frozen evidence run 在不改動既定門檻下比較六類診斷，答案是選擇 abstain：**沒有任何方法能在每個 generator-by-observation stratum 同時通過 median、tail error 及 failure limits**。直接跨域的 pooled median absolute error 最低，為 $0.0144$，95% field-bootstrap interval 是 $[0.0124,0.0163]$；然而 pooled 90th percentile 達 $0.0666$，超過 $0.05$ gate。換言之，分布中央表現理想，不能抵銷尾部失準。
 
@@ -296,6 +309,8 @@ Persistence pruning 亦不以單一最佳閾值結案。太低的閾值保留像
 </figure>
 
 ## 有明確界線的 MOSAiC 案例
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 兩張真實冰面紀錄</button>
 
 合成場能提供受控真值，卻不能包含真實海冰的所有結構。觀測案例使用 Fuchs 與 Birnbaum 在 PANGAEA 發布的 MOSAiC Leg 4 floe 資料，當中包含 2020 年 6 月 30 日及 7 月 22 日的 0.5 m orthomosaics 與已分類 surface polygons。資料的 change log 不能忽略：修正版曾替換錯誤的七月影像，因此證據紀錄會固定下載檔案 hash，而不只記錄 DOI。CC BY 4.0 容許在署名下再用，但公開網站只放已核准、不暴露地理位置的衍生圖與 aggregate measurements。
 

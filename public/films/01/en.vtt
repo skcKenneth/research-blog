@@ -1,0 +1,245 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.430
+Each of these three simulations runs twice as long as the last.
+
+00:00:06.430 --> 00:00:11.405
+The left column averages the full run. The right uses the second half.
+
+00:00:11.405 --> 00:00:15.900
+Which column would you trust if you had to pick one?
+
+00:00:15.900 --> 00:00:20.715
+The last two entries on the right differ by just 0.000027.
+
+00:00:20.715 --> 00:00:25.850
+Here we know the exact reading. It stays at 0.2 throughout.
+
+00:00:25.850 --> 00:00:30.025
+Why is the steadiest column furthest from the truth?
+
+00:00:30.025 --> 00:00:35.080
+Wang and Xu constructed this numerical counterexample.
+
+00:00:35.080 --> 00:00:41.895
+Imagine a ring of water. Denser sampling reveals finer ripples.
+
+00:00:41.895 --> 00:00:48.070
+Our first clock measures the interval between updates.
+
+00:00:48.070 --> 00:00:52.885
+The second clock measures the total observation time.
+
+00:00:52.885 --> 00:00:59.620
+For a fixed finite horizon, the prescribed refinement drives error to zero.
+
+00:00:59.620 --> 00:01:04.195
+In the table, the highest wave number and the horizon both double.
+
+00:01:04.195 --> 00:01:10.180
+Half of the longer run is new. What happens in that half?
+
+00:01:10.180 --> 00:01:15.990
+Cut the ring and unroll its temperature deviations by position.
+
+00:01:15.990 --> 00:01:22.965
+One oscillation per turn gives the broad wave, mode one.
+
+00:01:22.965 --> 00:01:28.500
+Add a ripple with eight cycles, summing the two heights point by point.
+
+00:01:28.500 --> 00:01:32.355
+How do we recover the broad component from this mixture?
+
+00:01:32.355 --> 00:01:38.050
+In this eight-point example, each score is a signed horizontal coordinate.
+
+00:01:38.050 --> 00:01:43.585
+Warm on the right and cold on the left can both give positive products.
+
+00:01:43.585 --> 00:01:50.320
+For mode two, opposite points have equal temperatures and opposite scores.
+
+00:01:50.320 --> 00:01:56.575
+The products cancel in pairs. This reading is blind to mode two.
+
+00:01:56.575 --> 00:02:02.510
+Divide the sum of products by the sum of squared scores.
+
+00:02:02.510 --> 00:02:08.285
+On the paper’s scale, represent each wave by a vector.
+
+00:02:08.285 --> 00:02:14.540
+Length is amplitude. Our reading A is the broad wave’s horizontal projection.
+
+00:02:14.540 --> 00:02:19.835
+Advection rotates the vector, diffusion shrinks it, and the source pushes right.
+
+00:02:19.835 --> 00:02:27.740
+At balance A = 1/5. In the exact model the ripples decay independently.
+
+00:02:27.740 --> 00:02:34.190
+Look at these illustrative readings, alternating between 19 and 21.
+
+00:02:34.190 --> 00:02:39.885
+Cover the central reading and subtract the left neighbour from the right.
+
+00:02:39.885 --> 00:02:45.020
+Both neighbours read 19. The difference is zero, even one position over.
+
+00:02:45.020 --> 00:02:50.875
+Adjacent readings differ by two, but this two-step comparison misses it.
+
+00:02:50.875 --> 00:02:58.250
+With an odd number of samples on a ring, exact alternation cannot close.
+
+00:02:58.250 --> 00:03:02.745
+At the highest wave number, two steps nearly complete a cycle.
+
+00:03:02.745 --> 00:03:09.320
+Applying the centred difference twice badly underestimates diffusion in that mode.
+
+00:03:09.320 --> 00:03:15.815
+After one time unit of diffusion alone, the finest mode retains about 78%.
+
+00:03:15.815 --> 00:03:21.910
+It still shrinks. To explain growth, look at the transport step.
+
+00:03:21.910 --> 00:03:26.565
+Exact translation carries the tip around a circle.
+
+00:03:26.565 --> 00:03:33.140
+Explicit midpoint predicts a half-step, then takes a full step in that direction.
+
+00:03:33.140 --> 00:03:38.915
+The tip lands outside the circle. Faster rotation makes this stretch larger.
+
+00:03:38.915 --> 00:03:45.940
+Early on, the tiny ripple grows by a factor of about e every four time units.
+
+00:03:45.940 --> 00:03:50.950
+How can growth in one mode drive down a reading in another?
+
+00:03:50.950 --> 00:03:56.725
+Before transport, draw a square on each amplitude.
+
+00:03:56.725 --> 00:04:02.820
+In this example the amplitudes are 3 and 4. Their squares sum to 25.
+
+00:04:02.820 --> 00:04:09.235
+Only the second grows to 5. The total area rises by nine, to 34.
+
+00:04:09.235 --> 00:04:14.450
+One natural correction shrinks both squares in the same proportion.
+
+00:04:14.450 --> 00:04:19.425
+Scale both sides by √(25/34). The areas again sum to 25.
+
+00:04:19.425 --> 00:04:25.200
+The first was correct, but now it has fallen from 3 to about 2.57.
+
+00:04:25.200 --> 00:04:31.535
+This common normalization couples the two modes through one shared factor.
+
+00:04:31.535 --> 00:04:38.510
+Each transport step is normalized before diffusion and forcing.
+
+00:04:38.510 --> 00:04:44.685
+As the ripple grows, the broad wave loses a little extra at every step.
+
+00:04:44.685 --> 00:04:51.580
+In the two-mode limit the broad mode’s damping rises from 1 to 5/4.
+
+00:04:51.580 --> 00:04:58.235
+Under the same forcing, the new balanced projection is 5/29.
+
+00:04:58.235 --> 00:05:05.020
+The ripple still rotates. A constant reading can hide motion on an invariant circle.
+
+00:05:05.020 --> 00:05:10.590
+Plot each simulation against its own progress. The right edge marks its end.
+
+00:05:10.590 --> 00:05:16.525
+Both traces start near 0.2, but they drop at different stages.
+
+00:05:16.525 --> 00:05:21.900
+For N = 256, the mean over the first 10% is about 0.199991.
+
+00:05:21.900 --> 00:05:26.875
+Move the endpoint to a quarter. The mean drops to about 0.188468.
+
+00:05:26.875 --> 00:05:33.530
+The low plateau carries more weight. The full-run mean is 0.176512.
+
+00:05:33.530 --> 00:05:40.585
+Slide the left edge to halfway. You just discarded the most accurate part.
+
+00:05:40.585 --> 00:05:47.080
+The second half gives 0.172527, the number we saw at the start.
+
+00:05:47.080 --> 00:05:52.695
+Why does refinement fail to rescue the mean? Look at the initial ripple.
+
+00:05:52.695 --> 00:05:59.030
+With these initial data, 64 more modes add roughly four units of waiting.
+
+00:05:59.030 --> 00:06:05.525
+The ratio 4/64 gives a limiting fraction, not a jump time on a finite grid.
+
+00:06:05.525 --> 00:06:11.460
+In the limiting picture one cell has height 1/5 and fifteen have height 5/29.
+
+00:06:11.460 --> 00:06:16.995
+Level the cells. The limiting mean is 101/580, about 12.93% too low.
+
+00:06:16.995 --> 00:06:23.060
+Keep the final eight cells. The limiting mean is 5/29, about 13.79% too low.
+
+00:06:23.060 --> 00:06:28.230
+If the initial ripples are weaker, does the error vanish or just arrive later?
+
+00:06:28.230 --> 00:06:34.725
+In the extension, keep N at 256 and compare four initial decay rates.
+
+00:06:34.725 --> 00:06:39.780
+The dot marks when the finest amplitude first reaches 0.01.
+
+00:06:39.780 --> 00:06:47.235
+The diamond marks the first instantaneous error of at least 1%.
+
+00:06:47.235 --> 00:06:54.130
+From the first row to the last, both events move about 56 time units later.
+
+00:06:54.130 --> 00:06:59.585
+Within each row the gap stays close to 6.18.
+
+00:06:59.585 --> 00:07:05.280
+Weaker initial ripples bring the full-run mean closer to 0.2.
+
+00:07:05.280 --> 00:07:13.135
+All four second-half means round to the same six digits, 0.172527.
+
+00:07:13.135 --> 00:07:19.630
+The second-half mean loses the very delay that distinguished the runs.
+
+00:07:19.630 --> 00:07:25.805
+The ripple led in all 24 runs across six grids. The false-alarm rate is unknown.
+
+00:07:25.805 --> 00:07:33.340
+One counterexample cannot tell us how often other methods fail this way.
+
+00:07:33.340 --> 00:07:41.035
+For a fair comparison, hold both windows fixed from 0 to 128.
+
+00:07:41.035 --> 00:07:46.890
+Refinement helps here. Now extend the lower observation window.
+
+00:07:46.890 --> 00:07:52.025
+The verdict reverses. All you changed was the averaging window.
+
+00:07:52.025 --> 00:07:58.600
+When two numbers agree, ask whether they cover the same time interval.
+
+00:07:58.600 --> 00:08:08.345
+Then find an independent yardstick. How far are both from the truth?
+

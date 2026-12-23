@@ -14,7 +14,6 @@ redirectFrom: []
 ---
 
 import WindowBiasLab from "../../components/WindowBiasLab.astro";
-import WindowBiasFilm from "../../components/WindowBiasFilm.astro";
 
 Suppose someone hands you the last three rows of a table. Each time you move down a row, a computer has simulated twice as much time and can distinguish ripples half as wide. The two columns give averages of the same quantity.
 
@@ -36,9 +35,13 @@ These numbers come from [Table 1 of a preprint by Xiaoming Wang and Haoxuan Xu](
 
 Keep those last two rows in mind. We will follow a barely visible ripple, try cutting the record in half, then change the size of the ripple to see how long it takes for the error to show up.
 
-<WindowBiasFilm />
+<div data-research-film="01" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/01/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
 
 ## 1. Two clocks
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two clocks</button>
 
 Picture water circulating in a transparent pipe bent into a ring. One side is heated and the opposite side cooled, with a smooth transition between them. The current carries heat along. Heat also spreads from warmer places to cooler ones. Walk around the ring, plot the temperature at each point, and you have a curve.
 
@@ -50,7 +53,7 @@ How often should the computer update the temperature? If the water travels halfw
 
 There is another clock. Even if you photograph the ring once a second, you could keep the camera going for a minute or until school lets out. The **time between updates** and the **total time observed** are separate choices.
 
-<WindowBiasFilm part={1} />
+
 
 Have two computers simulate the same minute, with the second using more positions and shortening each time step according to the paper’s rule, given at the end. Keep refining this way and the error in the simulation will tend to zero. Choose an hour instead, a week, even a century. The guarantee still holds if you choose your stopping time first and keep it fixed as you refine.
 
@@ -64,11 +67,13 @@ Call the number of waves the computer can retain $N$ and the total duration $T$.
 
 ## 2. Getting one number out of a whole ring
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Projecting the broad wave</button>
+
 With water moving and heat spreading, which reading could possibly stay at 0.2?
 
 Cut the ring at one point and unroll it on paper, remembering that the ends meet. Draw a wave that starts high, reaches its lowest point halfway round, then climbs back to the top. It makes one cycle in a lap. Give it two peaks and two troughs and it makes two cycles. The number of cycles in a lap is the **wave number**.
 
-<WindowBiasFilm part={2} />
+
 
 Draw a little wave with eight cycles on the same paper as the broad wave with one. Add their heights at each position. A broad wave with eight ripples emerges. Mixing waves of different heights, wave numbers and sideways shifts can build intricate curves. Part of the art of Fourier analysis is taking a finished curve and working out how much of each wave went into it.
 
@@ -101,6 +106,8 @@ That gives us a rare luxury. Stop at any step, or average over any stretch, and 
 
 ## 3. Equal temperatures on either side. What about the middle?
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · The missed ripple</button>
+
 Cover one thermometer. Its neighbours read 19 degrees on the left and 21 on the right. You might estimate the slope of the temperature curve by dividing the difference by the distance between those neighbours.
 
 Now try these readings.
@@ -111,7 +118,7 @@ $$
 
 Put a finger over the middle 21. The readings on either side are 19, giving a slope of zero. Move one place. Both neighbours read 21. Zero again. Every step along the pipe brings a change of two degrees, yet the estimate keeps missing it.
 
-<WindowBiasFilm part={3} />
+
 
 An odd number of thermometers on a ring prevents perfect alternation. Try making a bracelet of five beads, alternating red and blue. Two beads of the same colour will meet at the clasp.
 
@@ -133,9 +140,11 @@ With the paper's time steps, the stretch at the highest wave number outweighs th
 
 ## 4. A reasonable correction
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One shared correction</button>
+
 How would you fix a shift that quietly stretches waves? One idea is to measure the combined strength of the waves before and after the shift. If it goes up, shrink every wave by the same factor to restore the total. The computer does this at each step, before applying heat spreading and replenishing the broad wave.
 
-<WindowBiasFilm part={4} />
+
 
 The strength here is the sum of squared pencil lengths. With the chosen scale, it equals the average squared temperature deviation around the ring. We call this the energy of the curve. It has a different meaning from the heat in the water.
 
@@ -165,6 +174,8 @@ Using just the first and last waves, the authors find that the reading on this c
 
 ## 5. Cut away the first half
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Cut the first half</button>
+
 Look at $A$ before averaging. The lines all run to the right edge of the plot, but halfway along the $N=128$ line means time 64. Halfway along the $N=512$ line means time 256.
 
 <figure class="article-figure">
@@ -174,7 +185,7 @@ Look at $A$ before averaging. The lines all run to the right edge of the plot, b
 
 Find where each line leaves 0.2 visibly and where it settles near the lower level. The time spent on either side of the transition governs the average.
 
-<WindowBiasFilm part={5} />
+
 
 Draw sixteen equal boxes across a sheet of paper. Fill the first to a height of 0.2 and the remaining fifteen to $5/29$. If the ink could flow like water when you removed the dividers, how high would it stand?
 
@@ -215,11 +226,13 @@ During the first time unit the largest absolute departure of $A$ from 0.2 fell f
 
 ## 6. How much time does a weaker ripple buy?
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Gone or just delayed?</button>
+
 Imagine watching two displays, one showing the amplitude of the finest ripple, the other showing $A$. Which would catch your attention first?
 
 The [paper explains the growth](https://arxiv.org/html/2612.25760v1#S5.SS1) from a tiny starting amplitude. Our follow-up experiment asks how changing the initial ripples affects the timing of both displays on finite grids. If we spotted the ripple growing, how much time would we have to check the calculation?
 
-<WindowBiasFilm part={6} />
+
 
 ### Set the alarms before looking
 
