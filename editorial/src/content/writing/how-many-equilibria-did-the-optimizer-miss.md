@@ -29,7 +29,13 @@ The extension compares two nonlinear settings, two mode counts and four load pha
 
 The [project overview](/projects/how-many-equilibria-did-the-optimizer-miss/) gives a shorter account. The [earlier folding article](/writing/heterogeneous-morphoelastic-folding/) provides the original shape-steering motivation. Its nonlinear coefficients must be kept separate from those of the smaller benchmark below.
 
+<div data-research-film="18" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/18/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A stationary shape is not necessarily a resting place
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Three maps of a single strip</button>
 
 At a valley floor, small moves go uphill; at a pass, some go downhill; at a hilltop, many do. All three can have zero first derivative.
 
@@ -53,6 +59,8 @@ The flat origin is always stationary in this even energy. After its first instab
 </figure>
 
 ## Start with an energy whose terms can be checked
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Two knobs draw a strip</button>
 
 The shape is represented on the dimensionless interval $0\le x\le1$ by sine modes. The endpoints therefore have zero displacement. These coordinates prescribe a reduced admissible space; the model is not a full geometrically exact rod or a calibrated tissue simulation.
 
@@ -86,6 +94,8 @@ $$
 Every nonzero stationary state therefore has negative energy when the quartic form is positive. Negative energy does not distinguish a minimum from a saddle. The positive radial curvature also does not remove angular downhill directions. These identities are useful checks precisely because they expose an attractive but invalid shortcut: “the root lowers energy, so it must be stable.”
 
 ## Two modes let us count rather than merely search
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Count and classify every root</button>
 
 In two modes write $q=(x_1,x_2)$. For brevity use $u_1,u_2$ for those two coefficients below, reserving $x$ for position along the strip. At zero phase the equilibrium equations reduce to
 
@@ -121,6 +131,8 @@ The four-mode reference is a union of verified discoveries. Coverage one means r
 
 ## A larger load creates a more useful test
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · From five equilibria to nine</button>
+
 The zero-phase two-mode benchmark has a secondary event at $N\approx75.5468884668$. Below it, the first-mode axis pair is saddle-like. Above it, that pair becomes locally stable and four mixed-mode index-1 saddles are present. The signed count changes from five to nine, while the strict-minimum count changes from two to four.
 
 This is qualitatively different from adding two more unstable roots. It introduces another locally stable shape family. Yet it occurs only in the $(4,1)$ setting over the load interval considered. With the earlier $(14000,42)$ coefficients, the two-mode calculation retains five stationary states and two strict minima through load 90. A nonlinear coefficient change can therefore alter the later landscape without changing the initial linear instability.
@@ -130,6 +142,8 @@ The range ends at 90, before the next origin instability in representative highe
 Amplitude increases with load; maximum displacement and slope therefore accompany the energy results. A consistent polynomial model is not proof that a real strip remains within its mechanical assumptions or can realize every computed state.
 
 ## Shift the pattern, but keep track of the remaining symmetry
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Shift the load pattern</button>
 
 Zero-phase heterogeneity preserves spatial reflection. Moving the load pattern away from zero generally breaks that reflection symmetry. It does not break the global sign symmetry: every term in the energy remains even under $q\mapsto-q$. An upward shape and its downward sign partner still have equal energy.
 
@@ -169,6 +183,8 @@ The quick shared event scan missed both small-phase folds. Its near-zero-eigenva
 
 ## More stable states do not necessarily change the best energy
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · The deepest pair stays put</button>
+
 At load 80 in the zero-phase two-mode $(4,1)$ energy, the first-mode minima have energy approximately $-73.97685223$. The second-mode minima have energy approximately $-239.18900751$. At load 90 the corresponding values are $-158.81386915$ and $-396.40585285$. The new family is locally stable but remains higher in energy.
 
 A map showing only the lowest energy would therefore remain on the deeper family. A map recording every strict minimum would change. The highest-minimum curve in Figure 4 is an envelope over that changing set: it can jump when a new family enters, without any energy discontinuity along a connected branch. A transition map would additionally need saddles and paths.
@@ -183,6 +199,8 @@ Metastability is not a measured residence time: large disturbances can leave a l
 </figure>
 
 ## Different workflows acquire different information
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Four returns or five?</button>
 
 Independent multistart solves each load without previous-load information: a baseline for the pointwise atlas, not a branch-aware optimizer initialization.
 
@@ -215,6 +233,8 @@ The extended comparison preserves that negative result. All five workflows recov
 </figure>
 
 ## Starting guesses are part of the scientific comparison
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Different starts, different returns</button>
 
 An initialization is not neutral. A coordinate-axis start in the zero-phase two-mode system lies in an invariant subspace. It can give direct access to a family that a generic random start rarely reaches. After a phase shift introduces coupling, that same vector no longer defines an invariant direction.
 
@@ -278,6 +298,8 @@ Analytic counting, root reconstruction and compatibility with the numerical ener
 </figure>
 
 ## Adding modes changes what stability means
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · When a valley becomes a saddle</button>
 
 Four coefficients describe a richer shape than two, but neither is the continuum beam. Additional modes introduce extra directions in which a stationary state can lower its energy. A minimum in a restricted space can therefore become a saddle in a larger one even when its plotted shape changes only slightly.
 

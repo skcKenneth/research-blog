@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.263
+Imagine compressing a strip from both ends. How might it bend?
+
+00:00:12.263 --> 00:00:19.990
+The computer keeps returning this pair of flipped shapes with equal energy.
+
+00:00:19.990 --> 00:00:26.641
+What if the same load supports nine equilibria? How would you count them?
+
+00:00:26.641 --> 00:00:32.700
+Picture an energy map. Deeper burgundy marks deeper valleys.
+
+00:00:32.700 --> 00:00:39.908
+Finding the lowest point, every valley and every equilibrium are three different tasks.
+
+00:00:39.908 --> 00:00:45.796
+Until we separate them, we do not even know the denominator for a miss rate.
+
+00:00:45.796 --> 00:00:50.396
+How can a single point on a map stand for an entire bent strip?
+
+00:00:50.396 --> 00:00:57.342
+The first knob controls a single arch. Change its sign to flip it.
+
+00:00:57.342 --> 00:01:04.173
+The second controls two opposite half-waves. Its midpoint stays fixed.
+
+00:01:04.173 --> 00:01:10.041
+Add the two waves point by point. Both endpoints still have zero displacement.
+
+00:01:10.041 --> 00:01:16.671
+The two axes are shape coefficients, separate from position along the strip.
+
+00:01:16.671 --> 00:01:22.942
+Bending costs energy. Compression can reward a nonzero slope.
+
+00:01:22.942 --> 00:01:29.395
+Quartic terms become expensive when amplitude or slope grows large.
+
+00:01:29.395 --> 00:01:36.358
+Turn both knobs to zero. The flat strip is the origin.
+
+00:01:36.358 --> 00:01:42.324
+At the origin, the first-order change in energy vanishes in every direction.
+
+00:01:42.324 --> 00:01:48.557
+Zoom in. At this load even a small step can go downhill.
+
+00:01:48.557 --> 00:01:55.224
+An optimizer starting dead centre can stop there without finding a minimum.
+
+00:01:55.224 --> 00:02:02.553
+Use the Hessian of second derivatives to find the two principal directions.
+
+00:02:02.553 --> 00:02:10.020
+Two positive curvatures give a strict minimum. Opposite signs give a saddle.
+
+00:02:10.020 --> 00:02:16.702
+If a curvature approaches zero, the classification may be about to change.
+
+00:02:16.702 --> 00:02:22.471
+To measure omissions, first count all the answers independently.
+
+00:02:22.471 --> 00:02:30.078
+With two modes and zero phase, each equilibrium equation factors.
+
+00:02:30.078 --> 00:02:35.581
+Start with the origin. Fix one knob at zero and solve for the other.
+
+00:02:35.581 --> 00:02:41.634
+A positive square gives two roots, one positive and one negative.
+
+00:02:41.634 --> 00:02:47.921
+When both coefficients are nonzero, both brackets must vanish.
+
+00:02:47.921 --> 00:02:56.753
+Take the two squares as new coordinates. The problem becomes two straight lines.
+
+00:02:56.753 --> 00:03:04.123
+Only an intersection with two positive coordinates gives four sign combinations.
+
+00:03:04.123 --> 00:03:09.980
+At load 74 one coordinate of the intersection is still negative.
+
+00:03:09.980 --> 00:03:16.065
+The origin and four nonzero axis points make five equilibria.
+
+00:03:16.065 --> 00:03:23.479
+Each horizontal-axis state is a valley along that axis but downhill vertically.
+
+00:03:23.479 --> 00:03:29.332
+Near load 75.55 the vertical curvature changes sign.
+
+00:03:29.332 --> 00:03:35.500
+Increase the load further. This pair becomes minima and four mixed saddles appear.
+
+00:03:35.500 --> 00:03:41.619
+At load 80 there are nine equilibria, including two pairs of minima.
+
+00:03:41.619 --> 00:03:49.620
+With the other nonlinear coefficients there are still five equilibria and two minima at 90.
+
+00:03:49.620 --> 00:03:56.515
+The compressive load varies along the strip. Its original pattern is symmetric.
+
+00:03:56.515 --> 00:04:02.586
+Shift just the load pattern. A new term couples the two shape coefficients.
+
+00:04:02.586 --> 00:04:10.131
+Reflection symmetry can disappear. Reversing both signs still preserves energy.
+
+00:04:10.131 --> 00:04:16.184
+The two small phase shifts give two-mode folds near loads 82.69 and 87.52.
+
+00:04:16.184 --> 00:04:22.813
+The first scan flagged neither fold. Separate checks of saved branches confirmed both.
+
+00:04:22.813 --> 00:04:28.879
+Recovering a branch and locating its turn deserve separate scores.
+
+00:04:28.879 --> 00:04:36.899
+Back at zero phase and load 80, which pair would the lowest energy select?
+
+00:04:36.899 --> 00:04:44.491
+The newly stable pair sits near −74. Small displacements cost energy.
+
+00:04:44.491 --> 00:04:50.681
+The original pair lies much lower, near −239.
+
+00:04:50.681 --> 00:04:57.857
+The new pair is locally stable but lies above the global minimum. It is metastable.
+
+00:04:57.857 --> 00:05:05.811
+The ordering remains at 90. A lowest-energy map alone hides the new family.
+
+00:05:05.811 --> 00:05:12.440
+A static energy map cannot predict how long a real strip would stay there.
+
+00:05:12.440 --> 00:05:19.402
+At 80 in the zero-phase two-mode test, the main optimizer found all four minima.
+
+00:05:19.402 --> 00:05:24.586
+Keep all verified stationary outputs and there is a fifth answer, the origin.
+
+00:05:24.586 --> 00:05:32.291
+It missed four saddles out of nine equilibria. It missed none of the four minima.
+
+00:05:32.291 --> 00:05:38.555
+Continuation follows a branch, using the last step to predict the next.
+
+00:05:38.555 --> 00:05:45.680
+Tangent prediction and pseudo-arclength both recovered these saddles in the main test.
+
+00:05:45.680 --> 00:05:52.282
+Extra deflation searches beyond continuation added no accepted roots.
+
+00:05:52.282 --> 00:05:59.682
+The main test used 128 starts, including the origin and signed axes.
+
+00:05:59.682 --> 00:06:06.115
+Drop the load to 76 and use just 32 Gaussian starts.
+
+00:06:06.115 --> 00:06:12.029
+Each small dot is a start. Which minima light up after the runs?
+
+00:06:12.029 --> 00:06:18.689
+Only three of ten banks found all four. Four banks missed the entire shallow pair.
+
+00:06:18.689 --> 00:06:25.988
+At 64 starts, six banks were complete. At 128, all ten were.
+
+00:06:25.988 --> 00:06:32.396
+Include the origin and axis starts and all ten banks succeed with just 32 starts.
+
+00:06:32.396 --> 00:06:38.603
+At load 80, eight banks are complete with 32 purely random starts.
+
+00:06:38.603 --> 00:06:44.669
+The other two each missed one sign partner. Both families were still represented.
+
+00:06:44.669 --> 00:06:51.893
+These are ten sets of starts for one energy model. No specimens were tested.
+
+00:06:51.893 --> 00:06:58.313
+After testing two knobs, could there still be another way downhill?
+
+00:06:58.313 --> 00:07:03.276
+Take the previous shape into a space with twelve available modes.
+
+00:07:03.276 --> 00:07:09.584
+Start from the old solution. Solve nearby again and check the curvatures.
+
+00:07:09.584 --> 00:07:15.625
+At 76 the corrected shallow state has one downhill direction.
+
+00:07:15.625 --> 00:07:20.226
+At 80 the corrected state from the same family is still a minimum.
+
+00:07:20.226 --> 00:07:27.878
+The shift in the secondary event explains the difference. It is near 78 in twelve modes.
+
+00:07:27.878 --> 00:07:35.537
+This is a local correction. It does not count all twelve-mode equilibria.
+
+00:07:35.537 --> 00:07:43.217
+Before counting omissions, specify the map and the space of permitted shapes.
+
+00:07:43.217 --> 00:07:49.774
+Back at a load of eighty, let just these two modes move. All nine of these shapes balance.
+
+00:07:49.774 --> 00:07:57.546
+All four minima were found. One start stayed at the origin.
+
+00:07:57.546 --> 00:08:04.742
+That leaves four points. Go one way and you climb. Turn across the saddle and you head downhill.
+
+00:08:04.742 --> 00:08:10.739
+Four saddles were missed. The twelve-mode count is still open.
+

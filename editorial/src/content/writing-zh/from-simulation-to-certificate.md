@@ -21,7 +21,13 @@ P09 把這個差別縮成一個可以逐項檢查的 Phase-1 benchmark。模型�
 
 最容易被誤讀的數字是 full stress 下的 diagonal relative gap：$0.611148080688841$。它的正確句子是：「在這個凍結的雙艙 family、這個 construction、這個 reference diagnostic 與這個 stress endpoint 下，diagonal certificate 的 relative gap 是 $0.611148080688841$。」它不能改寫成「diagonal LMIs 一般都有六成 conservatism」，也不能證明 full matrices 永遠優勝。後者需要跨 families、dimensions、uncertainty geometries、solvers 和 cost budgets 的獨立 protocol；P09 沒有做那些實驗。
 
+<div data-research-film="19" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/19/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 這張證書真正建立了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩萬個點之間</button>
 
 下表把有限抽樣與涵蓋整段 uncertainty 的 inequality 分開。每一行只說明該項計算真正到達的範圍。
 
@@ -50,6 +56,8 @@ Performance 與 uncertainty 方向同樣已有直接先行研究。Tanaka 與 La
 Positive leakage 使 fixed system 的 stability structurally plausible，所以「成功找到 stable matrices」沒有足夠信息量。真正要驗證的是 reported certificate 是否 feasible、diagonal restriction 是否仍保留 positive decay、full construction 是否有用、結果是否對 declared grid refinement 穩定，以及 finite diagnostics 有沒有被錯標成 guarantee。
 
 ## 由 transfer rates 推導 Metzler matrix
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 交換與流失</button>
 
 令 $x_1(t)$ 與 $x_2(t)$ 是兩個非負 compartments 的 state。$k_{12}$ 表示由第一個 compartment 流向第二個的 transfer rate，$k_{21}$ 表示反向 transfer；$r_1$ 與 $r_2$ 是各自的 removal rates。線性方程是
 
@@ -82,6 +90,8 @@ $$
 
 ## Stress 與 theta 是兩個不同座標
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 拉闊與移動</button>
+
 先把 original endpoints 記為 $A_1$ 與 $A_2$，midpoint 是 $A_m=(A_1+A_2)/2$。Stress $s$ 定義新的 endpoints：
 
 $$
@@ -106,6 +116,8 @@ Convex mixing 也保存 Metzler off-diagonals 與 positive leakage，因為每�
 
 ## Finite spectral checks 能說甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 找出抽樣中最慢的一點</button>
+
 對每個 matrix，spectral abscissa 是 eigenvalues real parts 的最大值。P09 把 decay diagnostic 寫成 spectral abscissa 的負值；數值為正表示該 particular matrix 的 linear asymptotic decay rate 為正。Dense diagnostic 在每個 stress 使用 20,001 個均勻 $\theta$ values，grid spacing 是 $0.00005$。較小的 diagnostic 則使用 25 個預先固定的 $\theta$，並先排序再報 minimum sampled decay。
 
 Dense 與 seeded checks 都很有用。它們可以定位 sampled worst region、顯示 spectral curve 是否平滑、捕捉 endpoints 和 interior 的差別，也可以揭露 sparse sample 有多 optimistic。例如 full stress 的 dense minimum 是 $0.26765867256228715$，位於 theta 約 $0.04935$；25-point seeded minimum 是 $0.267681432313707$。兩者很接近，但 seeded value 較高，正符合有限 sample 可能錯過最差位置的方向。
@@ -115,6 +127,8 @@ Dense 與 seeded checks 都很有用。它們可以定位 sampled worst region�
 Vertex-only eigenvalue checks 更不能取代 common certificate。Full-stress endpoints 的 minimum decay 約 $0.2687804869601953$，而 dense interior minimum略低。差別在今次 family 不大，但已足以示範最差 theta 不必位於 vertex。更一般而言，每個 frozen matrix individually stable 不會自動推出 arbitrary switching stability，也不會自動給出一個 common quadratic decay rate。P09 沒有把所有這些問題合併；它只處理 affine segment 上一個 common quadratic inequality。
 
 ## 由 Lyapunov function 到 decay certificate
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 用橢圓量度衰減</button>
 
 選一個 symmetric positive-definite matrix $P$，定義
 
@@ -228,6 +242,8 @@ Vertex eigenvalue minimum是 $0.2687804869601953$，比 interior dense minimum $
 
 ## 為何這些數值核對可信
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 為何只需驗兩端？</button>
+
 幾項彼此獨立的計算，分別針對不同的失敗方式。由 rate parameterization 重建兩個 original matrices，可核對全部 rates positive、off-diagonals nonnegative，並驗證 negative column sums 等於 declared removal rates；這會揭示 $k_{12}$、$k_{21}$ 放反位置或 diagonal 少減一項的錯誤，而只看 eigenvalues stable 並不足夠。
 
 Known diagonal matrices 則提供可手算 reference。當 $\theta=0.25$，兩個 diagonal endpoints 的 mixture 應是 $\operatorname{diag}(-1.5,-2.5)$，spectral abscissa 必須是 $-1.5$；這個答案不依賴 certificate construction 本身。
@@ -282,6 +298,8 @@ G6 表示 coarser construction grid 沒有 materially 改變 fixed bounds。若 
 沒有 large-network timing。二乘二 vectorized grid search 很快不具 scalability 證據；dimension 增加時，parameterization、candidate count、linear algebra cost 與 solver choice 都會改變。未有 matched hardware、tolerances、failure accounting 和足夠大的 matrices 前，不能比較 computational scaling。
 
 ## 從橢圓幾何理解 diagonal gap
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 限制橢圓的代價</button>
 
 Quadratic function $V(x)=x^\top P x$ 的等值線是橢圓。當 $P$ 為 diagonal，橢圓主軸只能沿着 $x_1,x_2$ 坐標方向；改變兩個 diagonal entries 可以拉長或壓短橢圓，卻不能旋轉。Full symmetric $P$ 多了一個 off-diagonal entry，等值線因而可以傾斜。對單一 matrix，兩種形狀都可能找到可行 decay bound；要求同一個橢圓同時配合兩個方向差異很大的 endpoints 時，旋轉自由度才可能明顯影響 lower bound。
 

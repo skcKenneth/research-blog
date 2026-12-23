@@ -24,7 +24,13 @@ All six predeclared benchmark checks pass. At zero imbalance, the diagonal and f
 
 Those numbers support a narrow conclusion: in this fixed two-state family, allowing an off-diagonal term in the constructed quadratic form retains a much less conservative robust decay lower bound at high imbalance. They do **not** establish a new theorem, a globally optimal semidefinite-program solution, a scaling result, a physical model, a safety guarantee, or a universal superiority law. The study status is **PASS (6/6 benchmark checks)**, and that label goes no further than the six comparisons defined here.
 
+<div data-research-film="19" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/19/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the certificate establishes
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Between the dots</button>
 
 | Question | Result | What it establishes |
 |---|---:|---|
@@ -57,6 +63,8 @@ Prior work rules out the original method-novelty headline. The defensible contri
 That question is useful precisely because it is smaller than the established theory. A reader can follow every matrix, grid choice, residual, and limitation without mistaking the exercise for a new characterization of robust positive systems.
 
 ## The synthetic leaky-transfer family
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Transfer and loss</button>
 
 Let $x(t)=(x_1(t),x_2(t))^\top$ and consider
 
@@ -108,6 +116,8 @@ Every declared transfer and removal rate is positive. The smallest column leakag
 
 ## Two parameters with different jobs
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two different controls</button>
+
 The experiment uses two scalar parameters, and confusing them would change the design.
 
 First define the midpoint
@@ -147,6 +157,8 @@ The certificate at a particular stress must cover every $\theta$ in that closed 
 
 ## What a spectral simulation does and does not show
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The slowest sample</button>
+
 For one fixed matrix $A$, define its asymptotic spectral decay diagnostic as
 
 $$
@@ -168,6 +180,8 @@ Neither finite diagnostic is a certificate. The dense curve and the 25 seeded po
 A grid can become part of a valid certification procedure if it is paired with an interval enclosure, a Lipschitz bound, a monotonicity proof, or another mechanism that covers what lies between nodes. P09 does none of those things for the spectral curve. Its robust proof follows a different route: a common Lyapunov inequality.
 
 ## From a quadratic energy to a decay certificate
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · An ellipse as a measure</button>
 
 Choose a symmetric positive-definite matrix $P$ and define
 
@@ -211,6 +225,8 @@ and takes the smallest generalized eigenvalue of $(Q,P)$. For a two-endpoint fam
 
 ## Why two endpoints cover every theta
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Why two ends suffice</button>
+
 At fixed stress, assume the same $P$ and $\alpha$ satisfy
 
 $$
@@ -233,6 +249,8 @@ The cone of negative-semidefinite matrices is convex. Therefore $L(\theta)\prece
 It also explains why the certificate and the spectral sweep are logically different. The sweep asks for eigenvalues of many individual $A(\theta)$. The certificate verifies a shared $P$ at two endpoint matrices, then uses affinity and convexity to cover the complete segment. More samples may make the first picture smoother. They do not create the second implication.
 
 ## Diagonal versus full quadratic forms
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · The cost of fixing the axes</button>
 
 Scaling $P$ by a positive constant does not change feasibility, so the search fixes
 

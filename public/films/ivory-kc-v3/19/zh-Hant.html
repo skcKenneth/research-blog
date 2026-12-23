@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>由模擬走向證書 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/from-simulation-to-certificate/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 19</span>
+<h1>由模擬走向證書</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩萬個點之間</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT40.210S">00:40</time><span>交換與流失</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT91.182S">01:31</time><span>拉闊與移動</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT135.201S">02:15</time><span>找出抽樣中最慢的一點</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT188.623S">03:08</time><span>用橢圓量度衰減</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT253.557S">04:13</time><span>為何只需驗兩端？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT323.509S">05:23</time><span>限制橢圓的代價</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩萬個點之間</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.108S">00:11.108</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine each point on this line represents a different system. Pick any point you like.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線上每個位置，代表一個不同的系統。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.108S">00:11.108</time></a> <span class="until">至 <time datetime="PT17.356S">00:17.356</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s take twenty-five of those systems and check them one by one. Every single one is stable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先檢查 25 個位置，全部穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.356S">00:17.356</time></a> <span class="until">至 <time datetime="PT21.924S">00:21.924</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What would you say about the systems in between, the ones we haven&#x27;t checked?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可以對中間未檢查的位置下結論嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.924S">00:21.924</time></a> <span class="until">至 <time datetime="PT27.656S">00:27.656</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We could try a finer grid. At twenty thousand and one points, the line looks solid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把網格加密至 20,001 點，看來已填滿整條線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.656S">00:27.656</time></a> <span class="until">至 <time datetime="PT33.143S">00:33.143</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But zoom in near the left end. We still need a way to cover those gaps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大左端，仍要說明如何涵蓋點與點之間的空隙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.143S">00:33.143</time></a> <span class="until">至 <time datetime="PT40.210S">00:40.210</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a curious idea. Test just the two ends, and use the very same measuring stick at both.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次只驗證兩端，條件是共用同一把尺。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>交換與流失</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.210S">00:40.210</time></a> <span class="until">至 <time datetime="PT46.158S">00:46.158</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the system at the left endpoint. Each of these two compartments holds some amount.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看左端的系統。兩個格子各有一個狀態量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT46.158S">00:46.158</time></a> <span class="until">至 <time datetime="PT52.151S">00:52.151</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We made up this example to study the math. Neither amount has a physical unit attached to it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是刻意設計的數學例子，兩個量均無指定物理單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT52.151S">00:52.151</time></a> <span class="until">至 <time datetime="PT58.512S">00:58.512</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the upper arrow. Flow to the right is proportional to how much we have on the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向右的流量，與左邊的存量成正比。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT58.512S">00:58.512</time></a> <span class="until">至 <time datetime="PT64.545S">01:04.545</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The lower arrow works the other way. It carries some of the amount on the right back to the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下方箭頭代表由右至左的回流。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT64.545S">01:04.545</time></a> <span class="until">至 <time datetime="PT71.226S">01:11.226</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now add the two amounts. Each internal transfer shows up once with each sign, so it cancels out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩格相加時，每項內部轉移各自抵消。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT71.226S">01:11.226</time></a> <span class="until">至 <time datetime="PT76.849S">01:16.849</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The total goes down because both compartments also lose some of their contents to the outside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總量下降，來自兩格各自的流失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT76.849S">01:16.849</time></a> <span class="until">至 <time datetime="PT83.911S">01:23.911</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Arrange the rates in a matrix. See those two entries off the main diagonal? They&#x27;re both positive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按這些係數組成矩陣，兩個非對角元素都為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT83.911S">01:23.911</time></a> <span class="until">至 <time datetime="PT91.182S">01:31.182</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If one compartment is empty and the other still holds something, the transfer pushes the empty one back up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若一格為零而另一格為正，轉移只會令空格增加。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>拉闊與移動</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT91.182S">01:31.182</time></a> <span class="until">至 <time datetime="PT97.819S">01:37.819</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the other endpoint. The larger transfer rate used to point left. Now it points right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一端的主導轉移率由向左變成向右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.819S">01:37.819</time></a> <span class="until">至 <time datetime="PT103.614S">01:43.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average the two matrices, entry by entry. That gives us the system right in the middle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐項取兩個矩陣的平均，就得到中點系統。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT103.614S">01:43.614</time></a> <span class="until">至 <time datetime="PT109.019S">01:49.019</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first control sets how far the two endpoints sit from that middle position.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個參數 s 控制兩端離中點的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT109.019S">01:49.019</time></a> <span class="until">至 <time datetime="PT116.196S">01:56.196</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At zero, they land on top of each other. This study used five levels, from zero to one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">s 為零時兩端重合。研究在零至一之間只選了五級。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT116.196S">01:56.196</time></a> <span class="until">至 <time datetime="PT122.730S">02:02.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick one level and leave it there. A second control, theta, moves you along that segment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定一級 s，再用 θ 選取線段上的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT122.730S">02:02.730</time></a> <span class="until">至 <time datetime="PT128.780S">02:08.780</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A quarter of the way across, we give the left end three quarters of the weight and the right end one quarter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">θ 等於 ¼，左端權重為 ¾，右端為 ¼。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT128.780S">02:08.780</time></a> <span class="until">至 <time datetime="PT135.201S">02:15.201</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At each level, a certificate has to cover every possible mixture on that segment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每一級的證書都要涵蓋整段上所有混合比例。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>找出抽樣中最慢的一點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT135.201S">02:15.201</time></a> <span class="until">至 <time datetime="PT142.695S">02:22.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pull the two ends all the way apart. Now move along the segment and compute the eigenvalues at each stop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定 s = 1，沿 θ 軸逐點計算特徵值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT142.695S">02:22.695</time></a> <span class="until">至 <time datetime="PT148.800S">02:28.800</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Of the two eigenvalues, the one with the larger real part sets the long-term rate of decay.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大特徵值實部決定漸近衰減率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT148.800S">02:28.800</time></a> <span class="until">至 <time datetime="PT155.098S">02:35.098</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Flip the sign of that real part. A positive number here means the system at this point is stable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取負號得到 d。若 d 為正，該點的系統便穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT155.098S">02:35.098</time></a> <span class="until">至 <time datetime="PT162.525S">02:42.525</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back our first twenty-five points. A fixed random seed lets us pick exactly the same points again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先標出固定隨機種子選出的 25 點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT162.525S">02:42.525</time></a> <span class="until">至 <time datetime="PT168.215S">02:48.215</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The lowest gold dot marks the slowest decay we saw among those twenty-five systems.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最低的金點是這批樣本中衰減最慢的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT168.215S">02:48.215</time></a> <span class="until">至 <time datetime="PT175.124S">02:55.124</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add the dense grid. Its minimum looks almost identical, so let&#x27;s zoom in on that little dip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加入密網格，兩個最小值幾乎重合。現在放大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT175.124S">02:55.124</time></a> <span class="until">至 <time datetime="PT182.284S">03:02.284</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The gold dot sits slightly to the left. A little farther right, the dense grid picks up a lower value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點稍偏左。密網格在右方找到較低的值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT182.284S">03:02.284</time></a> <span class="until">至 <time datetime="PT188.623S">03:08.623</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Whenever you hear the word minimum, it&#x27;s worth asking, the minimum over which set of points?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">說明最小值時，仍須指明它屬於哪一批樣本。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>用橢圓量度衰減</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT188.623S">03:08.623</time></a> <span class="until">至 <time datetime="PT194.719S">03:14.719</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s change the picture. Use the amounts in our two compartments as the axes of a plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在以兩個狀態量作為平面的橫軸和縱軸。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT194.719S">03:14.719</time></a> <span class="until">至 <time datetime="PT200.672S">03:20.672</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Together those two numbers give us a point. How should we measure its distance from the origin?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一對數值對應一個點。怎樣量度它離原點有多遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT200.672S">03:20.672</time></a> <span class="until">至 <time datetime="PT207.968S">03:27.968</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give both directions the same weight, with no cross term, and points at equal distance trace a circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩軸權重相等且沒有交叉項，等距線是圓。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT207.968S">03:27.968</time></a> <span class="until">至 <time datetime="PT213.493S">03:33.493</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now change the relative weights. Watch that circle stretch into an ellipse.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改變兩軸的權重，圓便伸展成橢圓。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT213.493S">03:33.493</time></a> <span class="until">至 <time datetime="PT219.338S">03:39.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add a term that multiplies the two amounts together. That lets the ellipse tilt as well.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加入兩個狀態量的乘積，橢圓也可以傾斜。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT219.338S">03:39.338</time></a> <span class="until">至 <time datetime="PT226.793S">03:46.793</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We need this quadratic energy to be positive everywhere except the origin. We call that positive definiteness.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除原點外，二次能量 V 都必須為正。這就是正定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT226.793S">03:46.793</time></a> <span class="until">至 <time datetime="PT233.173S">03:53.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the dot along its path. The graph on the right tracks the energy measured with our new scale.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿軌跡移動時，右圖同步記錄二次能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT233.173S">03:53.173</time></a> <span class="until">至 <time datetime="PT238.025S">03:58.025</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;d like an exponential curve that stays above the energy for the entire trip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目標是找出一條指數上界，涵蓋整段能量曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT238.025S">03:58.025</time></a> <span class="until">至 <time datetime="PT244.504S">04:04.504</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the energy falls fast enough at every instant, the derivative inequality keeps it under that curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只要每刻都滿足導數不等式，能量便不會越過上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT244.504S">04:04.504</time></a> <span class="until">至 <time datetime="PT253.557S">04:13.557</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn up the rate, alpha. The upper bound falls faster, so the condition gets harder to meet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">α 越大，能量上界下降越快，要求也越嚴格。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>為何只需驗兩端？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT253.557S">04:13.557</time></a> <span class="until">至 <time datetime="PT262.382S">04:22.382</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Substitute the rate of change of energy into that inequality. The terms combine into this symmetric matrix, called the residual.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">將導數代入能量不等式，得到對稱殘差矩陣 L。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT262.382S">04:22.382</time></a> <span class="until">至 <time datetime="PT268.376S">04:28.376</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Whichever direction we pick, the quadratic form of the residual has to stay at or below zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對任意方向 x，二次式都不可為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT268.376S">04:28.376</time></a> <span class="until">至 <time datetime="PT274.459S">04:34.459</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How do we check every direction at once? Look at the largest eigenvalue of that matrix.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要同時檢查所有方向，可看 L 的最大特徵值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT274.459S">04:34.459</time></a> <span class="until">至 <time datetime="PT280.730S">04:40.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the left endpoint first. Its largest residual eigenvalue comes in just below zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先驗左端，最大特徵值略低於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT280.730S">04:40.730</time></a> <span class="until">至 <time datetime="PT287.853S">04:47.853</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the right endpoint, we have to keep the same energy matrix and the same rate. That check passes too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用相同的 P 和 α 驗證右端，同樣通過。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT287.853S">04:47.853</time></a> <span class="until">至 <time datetime="PT295.618S">04:55.618</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now mix the two endpoints. The residual matrix in between is a mixture with exactly the same weights.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">混合兩端時，殘差矩陣也按相同比例混合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT295.618S">04:55.618</time></a> <span class="until">至 <time datetime="PT303.143S">05:03.143</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Hold one direction fixed. A weighted average of two numbers at or below zero stays at or below zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定方向後，兩個非正數的加權平均仍然非正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT303.143S">05:03.143</time></a> <span class="until">至 <time datetime="PT310.057S">05:10.057</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That works in every direction. In one step, we&#x27;ve covered the entire segment, including all those gaps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個推理適用於每個方向，因而涵蓋整段 θ。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT310.057S">05:10.057</time></a> <span class="until">至 <time datetime="PT316.496S">05:16.496</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s try something. Take the minimum from the dense grid and use it as our target decay rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試把密網格的最小值當作要求的衰減率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT316.496S">05:16.496</time></a> <span class="until">至 <time datetime="PT323.509S">05:23.509</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the same measuring stick, and the left endpoint fails. Even that tiny change matters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿用原來的 P，左端已不通過。兩個數值接近，證據卻不同。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>限制橢圓的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT323.509S">05:23.509</time></a> <span class="until">至 <time datetime="PT330.208S">05:30.208</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So how did we choose that measuring stick? First, make the two diagonal entries add up to one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎樣選 P？先規定兩個對角元素的和為 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT330.208S">05:30.208</time></a> <span class="until">至 <time datetime="PT335.692S">05:35.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One search keeps the ellipse lined up with the axes. The other lets it tilt.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對角矩陣令橢圓沿坐標軸，完整對稱矩陣容許傾斜。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT335.692S">05:35.692</time></a> <span class="until">至 <time datetime="PT342.088S">05:42.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both searches start on a coarse grid, then look more closely around the most promising candidate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種做法都先搜尋粗網格，再細查較佳候選附近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT342.088S">05:42.088</time></a> <span class="until">至 <time datetime="PT347.774S">05:47.774</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each candidate, check the rate each endpoint allows. We have to take the smaller of the two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個候選的共同衰減率，取兩端容許值中較小的一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT347.774S">05:47.774</time></a> <span class="until">至 <time datetime="PT355.359S">05:55.359</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back off by one ten-billionth. Then check both residual matrices directly, using that slightly smaller rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把候選值減去 10⁻¹⁰，再直接檢查兩端的殘差矩陣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT355.359S">05:55.359</time></a> <span class="until">至 <time datetime="PT361.217S">06:01.217</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the endpoints coincide, the two searches give us almost exactly the same rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩端重合時，兩種構造給出的衰減率幾乎相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT361.217S">06:01.217</time></a> <span class="until">至 <time datetime="PT368.879S">06:08.879</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the ends apart, one level at a time. At the final level, the two lower bounds are far apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐級拉開兩端。在 s = 1 時，兩條下界明顯分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT368.879S">06:08.879</time></a> <span class="until">至 <time datetime="PT375.401S">06:15.401</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this example, letting the ellipse tilt gives a bound very close to the minimum on the dense grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個例子，完整構造的下界接近密網格的最小值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT375.401S">06:15.401</time></a> <span class="until">至 <time datetime="PT382.050S">06:22.050</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The diagonal bound is still positive, but it comes in about sixty-one percent below that sampled minimum.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對角下界仍為正，但比密網格最小值低約 61%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT382.050S">06:22.050</time></a> <span class="until">至 <time datetime="PT389.092S">06:29.092</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All six checks set in advance passed. Even a coarser search grid changed the bounds very little.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六項預設檢查均通過。調疏搜尋網格，兩條下界變化很小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT389.092S">06:29.092</time></a> <span class="until">至 <time datetime="PT395.497S">06:35.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We found a measuring stick that works. Whether it&#x27;s the best possible one is still an open question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些檢查支持可行性，仍未證明全域最優。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT395.497S">06:35.497</time></a> <span class="until">至 <time datetime="PT402.370S">06:42.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These two matrices were picked to show a gap. With a different pair, we&#x27;d have to check all over again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這對矩陣特意選來展示差距。其他系統必須另作檢驗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT402.370S">06:42.370</time></a> <span class="until">至 <time datetime="PT410.067S">06:50.067</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the next time you see a dense curve, ask yourself, which step covers the points in between?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次看到密集曲線，問一問哪一步涵蓋了未畫出的點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT410.067S">06:50.067</time></a> <span class="until">至 <time datetime="PT415.218S">06:55.218</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take away the sample dots. What holds our bound in place between them?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把取樣點移開。兩點之間，還有甚麼能保住這條界線？</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT415.218S">06:55.218</time></a> <span class="until">至 <time datetime="PT421.358S">07:01.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the same ellipse and the same rate. Pick any direction and check the two ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定同一個橢圓和同一個速率。選一個方向，看兩端的值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT421.358S">07:01.358</time></a> <span class="until">至 <time datetime="PT430.605S">07:10.605</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both values are at or below zero. Slide along the segment. Their weighted average stays at or below zero too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩端都 ≤ 0。沿途的加權平均也 ≤ 0。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT430.605S">07:10.605</time></a> <span class="until">至 <time datetime="PT437.544S">07:17.544</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s what covers every gap for this pair. We have a rate that works. Could we do better? That&#x27;s still open.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整段都滿足這個能量界，最佳速率仍未確定。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/from-simulation-to-certificate/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

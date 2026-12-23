@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>優化器漏了幾個平衡？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/how-many-equilibria-did-the-optimizer-miss/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 18</span>
+<h1>優化器漏了幾個平衡？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一個成功訊號，三張地圖</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT45.796S">00:45</time><span>兩個旋鈕畫出一條薄帶</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT89.395S">01:29</time><span>誰是谷底？逐個數清楚</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT184.123S">03:04</time><span>從五個平衡變成九個</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT229.620S">03:49</time><span>平移壓力圖案，改變了甚麼？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT268.879S">04:28</time><span>最低的一對沒換人</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT312.440S">05:12</time><span>四個還是五個？</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT352.282S">05:52</time><span>改一改起點，結果就不同</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT411.893S">06:51</time><span>加多幾個方向，谷底變山口</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一個成功訊號，三張地圖</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT12.263S">00:12.263</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine holding a thin strip between your hands. Push the ends together just a little. Which way will it bend?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像從兩端壓縮一條薄帶，你猜它會如何彎曲？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.263S">00:12.263</time></a> <span class="until">至 <time datetime="PT19.990S">00:19.990</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The computer keeps finding these two shapes. Flip one upside down and you get the other, with exactly the same energy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">電腦反覆找到這對上下翻轉、能量相同的形狀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT19.990S">00:19.990</time></a> <span class="until">至 <time datetime="PT26.641S">00:26.641</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now, what if I told you that at this same load, there are nine equilibria? How would you count them?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若同一載荷下有 9 個平衡，你會怎樣數？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT26.641S">00:26.641</time></a> <span class="until">至 <time datetime="PT32.700S">00:32.700</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture a contour map of energy. The deeper the shade of burgundy, the deeper the valley.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像一幅等能量線圖，酒紅色越深，谷地越深。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT32.700S">00:32.700</time></a> <span class="until">至 <time datetime="PT39.908S">00:39.908</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Finding the lowest point, finding every valley, and finding every equilibrium are three different jobs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">找最低點、找所有谷底、找所有平衡，是三個問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.908S">00:39.908</time></a> <span class="until">至 <time datetime="PT45.796S">00:45.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we can ask how many we missed, we need to know what belongs in the count.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若不先分清，計算遺漏率時連分母都無法確定。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>兩個旋鈕畫出一條薄帶</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.796S">00:45.796</time></a> <span class="until">至 <time datetime="PT50.396S">00:50.396</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How can one dot on this map tell us the shape of an entire strip?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地圖上的一點，怎樣代表一整條彎曲的薄帶？</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.396S">00:50.396</time></a> <span class="until">至 <time datetime="PT57.342S">00:57.342</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Think of the first coordinate as a dial that controls a single arch. Turn it the other way and the arch flips over.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個旋鈕控制單拱，換符號便上下翻轉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.342S">00:57.342</time></a> <span class="until">至 <time datetime="PT64.173S">01:04.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The second dial controls two opposite half waves. Right in the middle, that wave stays at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個旋鈕控制兩個相反的半波，該模態的中點不動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT64.173S">01:04.173</time></a> <span class="until">至 <time datetime="PT70.041S">01:10.041</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add the two waves at each point along the strip. The ends of the new curve still sit at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐點相加，得到兩端位移仍為零的新曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.041S">01:10.041</time></a> <span class="until">至 <time datetime="PT76.671S">01:16.671</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The axes on this map show the two dial settings. Position along the strip is a separate variable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩軸表示形狀係數，與薄帶上的空間位置不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.671S">01:16.671</time></a> <span class="until">至 <time datetime="PT82.942S">01:22.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bending costs energy. But under compression, giving the strip a slope can also save energy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">彎曲提高能量，壓縮項則可讓有斜率的形狀降低能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT82.942S">01:22.942</time></a> <span class="until">至 <time datetime="PT89.395S">01:29.395</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And those fourth power terms get expensive in a hurry when the height or slope gets large.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另有四次項，振幅或斜率過大時，代價迅速增加。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>誰是谷底？逐個數清楚</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT89.395S">01:29.395</time></a> <span class="until">至 <time datetime="PT96.358S">01:36.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s turn both dials back to zero. Now the strip is flat, and we&#x27;re at the origin on the map.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個旋鈕歸零，平直薄帶便對應原點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.358S">01:36.358</time></a> <span class="until">至 <time datetime="PT102.324S">01:42.324</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look in any direction from the origin. The rate of change of energy starts out at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在原點，能量沿任何方向的一階變化都是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.324S">01:42.324</time></a> <span class="until">至 <time datetime="PT108.557S">01:48.557</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in. At this load, you can take a tiny step away from the center and go downhill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大附近，在這個載荷下，稍移一步便可下坡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT108.557S">01:48.557</time></a> <span class="until">至 <time datetime="PT115.224S">01:55.224</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So an optimizer that starts right in the middle can stop there, even though it hasn&#x27;t found a valley.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從正中心開始，優化器即使停下，也未必找到谷底。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT115.224S">01:55.224</time></a> <span class="until">至 <time datetime="PT122.553S">02:02.553</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To see why, put the second derivatives in a matrix called the Hessian. It gives us two principal directions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用二階導數組成 Hessian 矩陣，找出兩個主方向。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT122.553S">02:02.553</time></a> <span class="until">至 <time datetime="PT130.020S">02:10.020</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If both curvatures are positive, we have a strict minimum. If one is positive and the other negative, we have a saddle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個主曲率皆正是嚴格極小值，一正一負是鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT130.020S">02:10.020</time></a> <span class="until">至 <time datetime="PT136.702S">02:16.702</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch what happens when one curvature gets close to zero. The classification may be about to change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若一個曲率接近零，分類便有可能改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT136.702S">02:16.702</time></a> <span class="until">至 <time datetime="PT142.471S">02:22.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To find out what the computer missed, we need a way to count every solution independently.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要判斷遺漏數目，先用另一個方法獨立清點所有答案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT142.471S">02:22.471</time></a> <span class="until">至 <time datetime="PT150.078S">02:30.078</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take two modes and leave the load pattern in its original position. Now both equilibrium equations factor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩模態、零相位時，兩條平衡方程都可提出公因式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT150.078S">02:30.078</time></a> <span class="until">至 <time datetime="PT155.581S">02:35.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the origin first. Then hold one dial at zero and solve for the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先數原點，再把一個係數固定為零，單獨求另一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT155.581S">02:35.581</time></a> <span class="until">至 <time datetime="PT161.634S">02:41.634</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the square comes out positive, we get two solutions. One positive and one negative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只要平方為正，開方就得到一對正負解。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT161.634S">02:41.634</time></a> <span class="until">至 <time datetime="PT167.921S">02:47.921</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if neither dial is at zero? Then both expressions in parentheses have to vanish.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若兩個係數都非零，兩個括號便須同時為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT167.921S">02:47.921</time></a> <span class="until">至 <time datetime="PT176.753S">02:56.753</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the trick. Use the squares of the two coordinates as new axes. All we have to do now is intersect two straight lines.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個平方當作新座標，原本的問題便化成兩條直線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT176.753S">02:56.753</time></a> <span class="until">至 <time datetime="PT184.123S">03:04.123</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only when both coordinates of that intersection are positive do we get all four combinations of signs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交點的兩個座標都為正，才會有四種正負組合。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>從五個平衡變成九個</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT184.123S">03:04.123</time></a> <span class="until">至 <time datetime="PT189.980S">03:09.980</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start at a load of seventy four. One coordinate of the intersection is still negative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看載荷 74，直線交點仍有一個負座標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT189.980S">03:09.980</time></a> <span class="until">至 <time datetime="PT196.065S">03:16.065</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves the origin and four other points on the axes. Five equilibria in all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原點加上兩軸的 4 個非零解，共有 5 個平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT196.065S">03:16.065</time></a> <span class="until">至 <time datetime="PT203.479S">03:23.479</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the pair on the horizontal axis. Each one is a valley along that axis, but you can go downhill vertically.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">橫軸的一對沿橫向是谷底，沿縱向卻可下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT203.479S">03:23.479</time></a> <span class="until">至 <time datetime="PT209.332S">03:29.332</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">As the load climbs past about seventy five and a half, the vertical curvature changes sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">載荷升至約 75.55，縱向曲率變號。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT209.332S">03:29.332</time></a> <span class="until">至 <time datetime="PT215.500S">03:35.500</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Push a little farther. Both points turn into minima, and four new saddles appear nearby.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再增加載荷，這一對變成極小值，同時出現 4 個混合鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT215.500S">03:35.500</time></a> <span class="until">至 <time datetime="PT221.619S">03:41.619</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At eighty, we have nine equilibria. Four are minima, grouped into two pairs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到載荷 80，共 9 個平衡，當中 4 個極小值分成兩對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT221.619S">03:41.619</time></a> <span class="until">至 <time datetime="PT229.620S">03:49.620</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch to the other set of nonlinear coefficients. Even at ninety, we still have just five equilibria and two minima.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換用另一組非線性係數，到載荷 90 仍只有 5 個平衡和 2 個極小值。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>平移壓力圖案，改變了甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT229.620S">03:49.620</time></a> <span class="until">至 <time datetime="PT236.515S">03:56.515</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So far the compression has varied slightly along the strip, in a pattern that&#x27;s symmetric from left to right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">薄帶的壓縮載荷隨位置略變，原本的圖案左右對稱。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT236.515S">03:56.515</time></a> <span class="until">至 <time datetime="PT242.586S">04:02.586</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide just the load pattern a little. A new term in the energy couples our two dials.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只平移載荷圖案，兩個形狀係數之間便多了一項耦合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT242.586S">04:02.586</time></a> <span class="until">至 <time datetime="PT250.131S">04:10.131</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can lose that left to right symmetry. But reverse both signs together, and the energy stays the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左右反射對稱可消失，但兩個係數一起反號仍保持能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT250.131S">04:10.131</time></a> <span class="until">至 <time datetime="PT256.184S">04:16.184</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For two small shifts, the two mode branches turn at loads of about eighty three and eighty eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個小相位的兩模態折點分別在載荷約 82.69 和 87.52。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT256.184S">04:16.184</time></a> <span class="until">至 <time datetime="PT262.813S">04:22.813</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first scan didn&#x27;t flag either turn. A separate check of the saved branches confirmed them both.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">初步掃描漏報兩個折點，另查已存分支才確認。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT262.813S">04:22.813</time></a> <span class="until">至 <time datetime="PT268.879S">04:28.879</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So let&#x27;s keep two scores. Did we recover the branch? And did we locate its turn?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">找回分支與定位轉向事件，應分開評分。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>最低的一對沒換人</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT268.879S">04:28.879</time></a> <span class="until">至 <time datetime="PT276.899S">04:36.899</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to the original pattern at a load of eighty. If you kept only the lowest energy, which pair would you choose?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到零相位、載荷 80。若只留最低能量，你會選哪一對？</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT276.899S">04:36.899</time></a> <span class="until">至 <time datetime="PT284.491S">04:44.491</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The newly stable pair has an energy around negative seventy four. A small step in any direction takes you uphill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新穩定的一對能量約為 −74，小幅偏移都要上坡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT284.491S">04:44.491</time></a> <span class="until">至 <time datetime="PT290.681S">04:50.681</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But the original pair sits much farther down, at about negative two hundred thirty nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原來一對的能量卻低至約 −239。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT290.681S">04:50.681</time></a> <span class="until">至 <time datetime="PT297.857S">04:57.857</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes the new pair metastable. Both points are stable nearby, even though a deeper valley exists.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新的一對局部穩定，能量卻高於全域最低值，稱為亞穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT297.857S">04:57.857</time></a> <span class="until">至 <time datetime="PT305.811S">05:05.811</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the load to ninety and the order stays the same. A map of the lowest energy alone would hide the new family.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到載荷 90，深淺次序不變，只看最低能量便看不到新家族。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT305.811S">05:05.811</time></a> <span class="until">至 <time datetime="PT312.440S">05:12.440</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This static picture can&#x27;t tell us how long a real strip would stay in one of those valleys.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單靠靜態能量圖，無法推斷實物在谷中停留多久。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>四個還是五個？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT312.440S">05:12.440</time></a> <span class="until">至 <time datetime="PT319.402S">05:19.402</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let&#x27;s count the returns. At a load of eighty, our main optimizer test found all four minima.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">零相位兩模態、載荷 80，主測試的優化器找齊 4 個極小值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT319.402S">05:19.402</time></a> <span class="until">至 <time datetime="PT324.586S">05:24.586</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep every verified equilibrium it returned, and there&#x27;s a fifth one. The origin.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若保留所有通過核對的平衡，還有第 5 個答案，原點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT324.586S">05:24.586</time></a> <span class="until">至 <time datetime="PT332.291S">05:32.291</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So it missed four saddles out of nine equilibria. How many of the four minima did it miss? Zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">9 個平衡中漏了 4 個鞍點。4 個谷底全部找齊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT332.291S">05:32.291</time></a> <span class="until">至 <time datetime="PT338.555S">05:38.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now try following a branch. At each step we use what we already know to predict the next point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用延續法追蹤分支，每一步都用之前的資料預測下一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT338.555S">05:38.555</time></a> <span class="until">至 <time datetime="PT345.680S">05:45.680</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the main test, tangent prediction and pseudo arc length continuation both recovered those four saddles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">切線預測延續和偽弧長延續在主測試都補回這些鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT345.680S">05:45.680</time></a> <span class="until">至 <time datetime="PT352.282S">05:52.282</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An extra search that steered away from known solutions didn&#x27;t add a single accepted root.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在延續結果上再做消去已知根的搜尋，沒有新增獲接受的根。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>改一改起點，結果就不同</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT352.282S">05:52.282</time></a> <span class="until">至 <time datetime="PT359.682S">05:59.682</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep in mind, the main test used a hundred twenty eight starting points, including the origin and points on the axes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主測試用 128 個起點，包含原點及軸向起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT359.682S">05:59.682</time></a> <span class="until">至 <time datetime="PT366.115S">06:06.115</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s back off to seventy six and try just thirty two starting points drawn from a Gaussian distribution.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把載荷降至 76，只用 32 個高斯隨機起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT366.115S">06:06.115</time></a> <span class="until">至 <time datetime="PT372.029S">06:12.029</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each little dot marks a start. As we replay the results, watch which valleys light up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個小點代表一次起步。結束後，哪些谷底亮起來？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT372.029S">06:12.029</time></a> <span class="until">至 <time datetime="PT378.689S">06:18.689</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only three of ten groups found all four minima. Four groups missed both of the shallower ones.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">10 組中只有 3 組找齊，4 組漏掉整對較淺的極小值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT378.689S">06:18.689</time></a> <span class="until">至 <time datetime="PT385.988S">06:25.988</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With sixty four starts, six groups got all four. Double the budget again and all ten groups did.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組增至 64 個起點，有 6 組找齊。增至 128 個，10 組都齊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT385.988S">06:25.988</time></a> <span class="until">至 <time datetime="PT392.396S">06:32.396</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Include the origin and axis points, and all ten groups got all four with just thirty two starts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若保留原點和軸向起點，每組 32 個就已經 10 組全齊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT392.396S">06:32.396</time></a> <span class="until">至 <time datetime="PT398.603S">06:38.603</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a load of eighty, even thirty two Gaussian starts were enough for eight of the ten groups.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在載荷 80，每組 32 個純隨機起點，已有 8 組找齊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT398.603S">06:38.603</time></a> <span class="until">至 <time datetime="PT404.669S">06:44.669</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other two groups each missed just one sign partner. Both families still showed up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另外兩組各漏掉一個符號夥伴，兩個家族仍有代表。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT404.669S">06:44.669</time></a> <span class="until">至 <time datetime="PT411.893S">06:51.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s ten sets of starting points for one energy model. We haven&#x27;t tested ten physical strips.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是同一能量模型的 10 組起點，沒有測試 10 件實物。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>加多幾個方向，谷底變山口</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT411.893S">06:51.893</time></a> <span class="until">至 <time datetime="PT418.313S">06:58.313</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve tried both dials. What if there&#x27;s another way to go downhill that neither dial can reach?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個旋鈕都試過，還會有其他下坡方向嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT418.313S">06:58.313</time></a> <span class="until">至 <time datetime="PT423.276S">07:03.276</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s take our old shape and allow up to twelve modes to describe the strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把之前的形狀放入一個容許 12 個模態的空間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT423.276S">07:03.276</time></a> <span class="until">至 <time datetime="PT429.584S">07:09.584</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with that shape, solve for a nearby equilibrium, and check the curvatures all over again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從原解出發，在附近重求平衡，再檢查各方向的曲率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT429.584S">07:09.584</time></a> <span class="until">至 <time datetime="PT435.625S">07:15.625</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At seventy six, the shallower minimum now has one direction that takes us downhill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">載荷 76，較淺的極小值修正後有一個下降方向。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT435.625S">07:15.625</time></a> <span class="until">至 <time datetime="PT440.226S">07:20.226</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At eighty, the corrected shape from that same family is still a minimum.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">載荷 80，同一家族的形狀修正後仍是極小值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT440.226S">07:20.226</time></a> <span class="until">至 <time datetime="PT447.878S">07:27.878</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The shift in the secondary event helps explain why. With twelve modes, that change in stability happens near seventy eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉變位置可以解釋差別，12 模態的次級事件接近 78。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT447.878S">07:27.878</time></a> <span class="until">至 <time datetime="PT455.537S">07:35.537</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We checked nearby solutions. A complete count of twelve mode equilibria is still out of reach here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是局部修正，沒有枚舉 12 模態中的全部平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT455.537S">07:35.537</time></a> <span class="until">至 <time datetime="PT463.217S">07:43.217</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So before you ask how many were missed, ask which map we&#x27;re drawing, and which shapes we&#x27;ve allowed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再問漏掉多少個，先說清楚是哪張地圖、容許哪些形狀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT463.217S">07:43.217</time></a> <span class="until">至 <time datetime="PT469.774S">07:49.774</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back at a load of eighty, let just these two modes move. All nine of these shapes balance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到載荷 80，只讓這兩個模態改變。九個點都能平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT469.774S">07:49.774</time></a> <span class="until">至 <time datetime="PT477.546S">07:57.546</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Light up the four valleys. Our search found them all. One starting point also stayed right at the origin.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個極小點都找到，另有一次停在原點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT477.546S">07:57.546</time></a> <span class="until">至 <time datetime="PT484.742S">08:04.742</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves four points. Go one way and you climb. Turn across the saddle and you head downhill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有四個點。沿一個方向往上，換個方向就往下。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT484.742S">08:04.742</time></a> <span class="until">至 <time datetime="PT490.739S">08:10.739</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those four saddles are the ones we missed. With twelve modes, we still don&#x27;t know the full count.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">漏掉四個鞍點。十二模態的總數仍然未知。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/how-many-equilibria-did-the-optimizer-miss/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

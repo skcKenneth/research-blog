@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.108
+Each position on this line represents a different system.
+
+00:00:11.108 --> 00:00:17.356
+Pick 25 positions. Every system you check is stable.
+
+00:00:17.356 --> 00:00:21.924
+What can you say about the gaps between those points?
+
+00:00:21.924 --> 00:00:27.656
+With 20,001 grid points, the entire line looks filled in.
+
+00:00:27.656 --> 00:00:33.143
+Zoom in near the left end. How will we cover the remaining gaps?
+
+00:00:33.143 --> 00:00:40.210
+We will test just the two ends, using the same measure at both.
+
+00:00:40.210 --> 00:00:46.158
+Start at the left endpoint. Two compartments each hold a state value.
+
+00:00:46.158 --> 00:00:52.151
+This is a synthetic mathematical example with no assigned physical units.
+
+00:00:52.151 --> 00:00:58.512
+The rightward flow is proportional to the amount on the left.
+
+00:00:58.512 --> 00:01:04.545
+The lower arrow carries flow in the opposite direction.
+
+00:01:04.545 --> 00:01:11.226
+Add both compartments. Each internal transfer cancels out.
+
+00:01:11.226 --> 00:01:16.849
+Only the two outward losses decrease the total.
+
+00:01:16.849 --> 00:01:23.911
+Arrange the rates in a matrix. Both off-diagonal entries are positive.
+
+00:01:23.911 --> 00:01:31.182
+If one state reaches zero while the other is positive, transfer points back in.
+
+00:01:31.182 --> 00:01:37.819
+At the other endpoint the larger transfer rate points to the right.
+
+00:01:37.819 --> 00:01:43.614
+Average matching entries of the two matrices to find the midpoint.
+
+00:01:43.614 --> 00:01:49.019
+The first control, s, sets each endpoint’s distance from the midpoint.
+
+00:01:49.019 --> 00:01:56.196
+At zero the endpoints coincide. The benchmark uses five levels from zero to one.
+
+00:01:56.196 --> 00:02:02.730
+Fix one level of s. The second control, θ, selects a position along its segment.
+
+00:02:02.730 --> 00:02:08.780
+At θ = ¼, the weights are ¾ on the left and ¼ on the right.
+
+00:02:08.780 --> 00:02:15.201
+At each level a certificate must cover every mixture along its segment.
+
+00:02:15.201 --> 00:02:22.695
+Set s = 1. Compute eigenvalues at successive points along θ.
+
+00:02:22.695 --> 00:02:28.800
+The largest real part sets the asymptotic decay rate.
+
+00:02:28.800 --> 00:02:35.098
+Reverse its sign to get d. A positive d means stability at that point.
+
+00:02:35.098 --> 00:02:42.525
+Plot the 25 points chosen with a fixed random seed.
+
+00:02:42.525 --> 00:02:48.215
+The lowest gold dot marks the slowest decay in this sample.
+
+00:02:48.215 --> 00:02:55.124
+The dense grid gives an almost identical minimum. Zoom in.
+
+00:02:55.124 --> 00:03:02.284
+The gold dot sits just left of a lower value found by the dense grid.
+
+00:03:02.284 --> 00:03:08.623
+A sampled minimum only has meaning with its set of sample points.
+
+00:03:08.623 --> 00:03:14.719
+Switch to a plane whose axes are the two state values.
+
+00:03:14.719 --> 00:03:20.672
+The two numbers give a point. How far is it from the origin?
+
+00:03:20.672 --> 00:03:27.968
+Equal weights and no cross term give circular contours.
+
+00:03:27.968 --> 00:03:33.493
+Change the relative weights and the circle stretches into an ellipse.
+
+00:03:33.493 --> 00:03:39.338
+Add a cross term and the ellipse can tilt.
+
+00:03:39.338 --> 00:03:46.793
+The quadratic energy V must be positive away from zero. That is positive definiteness.
+
+00:03:46.793 --> 00:03:53.173
+As the point moves, the right panel traces its energy.
+
+00:03:53.173 --> 00:03:58.025
+We want an exponential upper bound on the whole energy curve.
+
+00:03:58.025 --> 00:04:04.504
+A derivative inequality at every instant keeps the energy below the bound.
+
+00:04:04.504 --> 00:04:13.557
+A larger α makes the envelope fall faster and the requirement stricter.
+
+00:04:13.557 --> 00:04:22.382
+Substitute the derivative to obtain the symmetric residual matrix L.
+
+00:04:22.382 --> 00:04:28.376
+The quadratic form must be nonpositive in every direction x.
+
+00:04:28.376 --> 00:04:34.459
+The largest eigenvalue of L checks all directions at once.
+
+00:04:34.459 --> 00:04:40.730
+At the left endpoint the largest eigenvalue is just below zero.
+
+00:04:40.730 --> 00:04:47.853
+The right endpoint passes with the same P and the same α.
+
+00:04:47.853 --> 00:04:55.618
+The interior residual is the same weighted mixture of the endpoint residuals.
+
+00:04:55.618 --> 00:05:03.143
+In any fixed direction, averaging two nonpositive numbers keeps the result nonpositive.
+
+00:05:03.143 --> 00:05:10.057
+The argument holds in every direction, covering the entire θ interval.
+
+00:05:10.057 --> 00:05:16.496
+Try using the dense minimum itself as the target rate.
+
+00:05:16.496 --> 00:05:23.509
+With the same P the left endpoint fails. Close numbers have different support.
+
+00:05:23.509 --> 00:05:30.208
+How do we choose P? Fix the sum of the diagonal entries at one.
+
+00:05:30.208 --> 00:05:35.692
+A diagonal matrix fixes the axes. A full symmetric matrix allows tilt.
+
+00:05:35.692 --> 00:05:42.088
+Both searches use a coarse grid, then refine around the best candidate.
+
+00:05:42.088 --> 00:05:47.774
+Each candidate takes the smaller of the two admissible endpoint rates.
+
+00:05:47.774 --> 00:05:55.359
+Subtract 10⁻¹⁰ and check both endpoint residual matrices directly.
+
+00:05:55.359 --> 00:06:01.217
+When the endpoints coincide the two rates are nearly identical.
+
+00:06:01.217 --> 00:06:08.879
+Separate the endpoints in stages. At s = 1 the two lower bounds are far apart.
+
+00:06:08.879 --> 00:06:15.401
+Here the full construction comes close to the dense sampled minimum.
+
+00:06:15.401 --> 00:06:22.050
+The diagonal bound is positive but about 61% below the dense minimum.
+
+00:06:22.050 --> 00:06:29.092
+All six checks pass. A coarser search changes the bounds very little.
+
+00:06:29.092 --> 00:06:35.497
+The checks establish feasibility. Global optimality remains open.
+
+00:06:35.497 --> 00:06:42.370
+The example was selected to show a gap. Other systems need their own tests.
+
+00:06:42.370 --> 00:06:50.067
+Next time you see a dense curve, ask which step covers the points in between.
+
+00:06:50.067 --> 00:06:55.218
+Take away the sample dots. What holds our bound in place between them?
+
+00:06:55.218 --> 00:07:01.358
+Keep the same ellipse and the same rate. Pick any direction and check the two ends.
+
+00:07:01.358 --> 00:07:10.605
+Both ends are ≤ 0. Every weighted average here is also ≤ 0.
+
+00:07:10.605 --> 00:07:17.544
+The energy bound holds throughout. The best rate remains open.
+
