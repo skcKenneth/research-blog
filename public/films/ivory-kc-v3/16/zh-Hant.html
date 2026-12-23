@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六個點之間的懸崖 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-polynomial-chaos-crosses-a-fold/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 16</span>
+<h1>十六個點之間的懸崖</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>十六個點都對，為何估錯？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT41.372S">00:41</time><span>一條會回頭的曲線</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT89.217S">01:29</time><span>同一個輸入，三個答案</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT134.721S">02:14</time><span>把機率畫成長度</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT181.547S">03:01</time><span>一條多項式的代價</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT231.666S">03:51</time><span>把跳躍交給分界</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT277.449S">04:37</time><span>用獨立答案量誤差</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT314.830S">05:14</time><span>平均數會收埋甚麼？</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT364.397S">06:04</time><span>遲過線，少算多少？</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT410.670S">06:50</time><span>十六次之外的資料</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>十六個點都對，為何估錯？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.221S">00:11.221</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are sixteen points. Eight sit at the foot of a hill and eight sit at the top.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">給你 16 個點，左邊 8 個在山腳，右邊 8 個在山頂。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.221S">00:11.221</time></a> <span class="until">至 <time datetime="PT16.073S">00:16.073</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If a curve went right through every point, would you trust the slope it drew?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一條線穿過所有點，你會相信它描出的山坡嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.073S">00:16.073</time></a> <span class="until">至 <time datetime="PT21.255S">00:21.255</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a closer look at the gap in the middle. One more step and you&#x27;ve found a cliff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看看中間的空隙，再走一步，腳下竟是懸崖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.255S">00:21.255</time></a> <span class="until">至 <time datetime="PT28.634S">00:28.634</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The global fit, shown in burgundy, draws a ramp across the gap and adds little hills on both sides.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">酒紅色的全域擬合線畫出斜坡，還在兩側添上小山丘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.634S">00:28.634</time></a> <span class="until">至 <time datetime="PT33.950S">00:33.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s use a synthetic model to see how much those ripples can change a decision.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用一個合成數學模型，看看這些起伏怎樣影響判斷。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.950S">00:33.950</time></a> <span class="until">至 <time datetime="PT41.372S">00:41.372</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we knew exactly where the cliff was, how much better could we do with the same sixteen calculations?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若預先知道跳躍位置，同樣 16 次擬合計算可以多準？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>一條會回頭的曲線</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.372S">00:41.372</time></a> <span class="until">至 <time datetime="PT47.768S">00:47.768</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Set the global fit aside for a minute. Where does that jump in the original model come from?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先收起全域擬合線，看看模型中的跳躍從何而來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.768S">00:47.768</time></a> <span class="until">至 <time datetime="PT54.118S">00:54.118</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This stirred tank model uses two dimensionless numbers to describe concentration and the rise in temperature.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">攪拌槽模型以兩個無因次量表示濃度和溫升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.118S">00:54.118</time></a> <span class="until">至 <time datetime="PT61.836S">01:01.836</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At equilibrium, add eight times the concentration equation to the temperature equation. The reaction terms cancel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平衡時，把濃度方程乘 8 再加上溫升方程，反應項抵消。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT61.836S">01:01.836</time></a> <span class="until">至 <time datetime="PT68.392S">01:08.392</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves a simple relationship. Concentration plus one eighth of the temperature rise equals one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">於是濃度加上溫升的八分之一，剛好等於 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT68.392S">01:08.392</time></a> <span class="until">至 <time datetime="PT75.925S">01:15.925</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Substitute back into the equation. Each temperature rise gives a corresponding input on the horizontal axis.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">代回方程，每個溫升都對應到橫軸的一個輸入 Da。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT75.925S">01:15.925</time></a> <span class="until">至 <time datetime="PT81.877S">01:21.877</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace the curve from the bottom up. The pen goes right, then left, then right again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由下往上畫，筆尖先向右，再向左，最後又向右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT81.877S">01:21.877</time></a> <span class="until">至 <time datetime="PT89.217S">01:29.217</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At each turn, the horizontal rate of change drops to zero. We call those points folds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個轉向處的橫向變化率都為零，稱為折疊點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>同一個輸入，三個答案</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT89.217S">01:29.217</time></a> <span class="until">至 <time datetime="PT96.491S">01:36.491</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a vertical line through the middle. Count the intersections. One input gives us three equilibria.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">垂直線穿過曲線三次，同一輸入有三個平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.491S">01:36.491</time></a> <span class="until">至 <time datetime="PT102.720S">01:42.720</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The upper and lower points are stable. The middle one is a saddle, where some disturbances grow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上下兩點穩定，中間是鞍點，沿某些方向會偏離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.720S">01:42.720</time></a> <span class="until">至 <time datetime="PT107.345S">01:47.345</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To pick an answer, we first have to say which path brought us here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選哪個答案，要先說明之前沿哪條路走來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT107.345S">01:47.345</time></a> <span class="until">至 <time datetime="PT114.169S">01:54.169</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We start at the lower left, where there&#x27;s only one equilibrium, and increase the input very slowly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 Da = 0.020 的唯一低溫平衡出發，準靜態增加輸入。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT114.169S">01:54.169</time></a> <span class="until">至 <time datetime="PT120.744S">02:00.744</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the lower branch to the fold on the right. That branch can&#x27;t take us any farther to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿低溫分支走到右方折疊點，原來的路無法再往右延伸。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT120.744S">02:00.744</time></a> <span class="until">至 <time datetime="PT127.485S">02:07.485</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s our rule. Choose the upper branch starting at the fold, including the boundary point itself.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按右連續約定，從折疊點本身起就選上方分支。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT127.485S">02:07.485</time></a> <span class="until">至 <time datetime="PT134.721S">02:14.721</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That rule tells us which equilibrium to use. We haven&#x27;t modeled how long the switch takes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是選擇平衡的規則，沒有模擬轉換需時。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把機率畫成長度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT134.721S">02:14.721</time></a> <span class="until">至 <time datetime="PT140.855S">02:20.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the temperature rise by eight to get our output. Now zoom in on the fold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用溫升除以 8 作為輸出 y，放大折疊點附近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT140.855S">02:20.855</time></a> <span class="until">至 <time datetime="PT148.178S">02:28.178</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">From the left, the output approaches point one seven. Right at the center, it jumps to about point nine three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從左側趨近時，y 約為 0.17，到正中間就跳至約 0.93。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT148.178S">02:28.178</time></a> <span class="until">至 <time datetime="PT153.412S">02:33.412</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let the input vary by as much as eight thousandths on either side of the fold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓輸入在折疊點兩側各 0.008 的範圍變動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT153.412S">02:33.412</time></a> <span class="until">至 <time datetime="PT159.829S">02:39.829</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rescale the whole interval to run from negative one to positive one. Zero marks the fold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把整段縮放至負 1 到 1，零標記原來的分界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT159.829S">02:39.829</time></a> <span class="until">至 <time datetime="PT166.312S">02:46.312</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A uniform input makes the next part easy. Equal lengths carry equal amounts of probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">輸入均勻分佈，等長區間有相同機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT166.312S">02:46.312</time></a> <span class="until">至 <time datetime="PT172.453S">02:52.453</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a horizontal line at point eight. We&#x27;ll call any output on or above that line hot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 y ≥ 0.8 定義為高溫事件。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT172.453S">02:52.453</time></a> <span class="until">至 <time datetime="PT181.547S">03:01.547</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only the right half qualifies. Without drawing a single sample, we know the probability is exactly fifty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有右半段符合條件，高溫機率正好是 50%。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>一條多項式的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT181.547S">03:01.547</time></a> <span class="until">至 <time datetime="PT188.933S">03:08.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If solving for equilibrium takes a long time, could a formula fill in between a few carefully chosen points?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若每次求平衡很慢，可否只求幾點，再用公式估算？</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT188.933S">03:08.933</time></a> <span class="until">至 <time datetime="PT195.938S">03:15.938</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A polynomial chaos expansion combines a set of polynomial shapes, giving each one its own weight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多項式混沌展開把不同形狀的多項式加權相加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT195.938S">03:15.938</time></a> <span class="until">至 <time datetime="PT203.299S">03:23.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a uniform input, we&#x27;ll use Legendre polynomials, starting with a constant and going up to degree fifteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">配合均勻輸入，選用 0 至 15 次的勒讓德多項式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT203.299S">03:23.299</time></a> <span class="until">至 <time datetime="PT211.159S">03:31.159</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Solve for equilibrium at sixteen Gauss nodes. A weighted sum at those nodes gives each coefficient.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 16 個高斯節點各求一次平衡，以求積投影計算係數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT211.159S">03:31.159</time></a> <span class="until">至 <time datetime="PT218.339S">03:38.339</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now add all the terms. Look back at the sixteen nodes. The curve matches almost perfectly at every one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全部相加後，16 個節點的重建誤差幾乎為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT218.339S">03:38.339</time></a> <span class="until">至 <time datetime="PT225.329S">03:45.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But a polynomial is continuous. Somewhere between those two middle nodes, it has to join the two levels.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多項式連續，必須在兩個節點之間連接高低兩側。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT225.329S">03:45.329</time></a> <span class="until">至 <time datetime="PT231.666S">03:51.666</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the global fit past the ramp. See how the ripples extend in both directions?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿全域擬合線看，除了斜坡，振盪還延伸到遠處。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>把跳躍交給分界</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT231.666S">03:51.666</time></a> <span class="until">至 <time datetime="PT237.825S">03:57.825</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s try again with an extra clue. This time we know exactly where the jump occurs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再試一次，額外提供準確的跳躍位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT237.825S">03:57.825</time></a> <span class="until">至 <time datetime="PT244.330S">04:04.330</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut the interval in two and place eight new nodes on each side. We still have sixteen total.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把區間分成兩段，每段重設 8 個節點，總數不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT244.330S">04:04.330</time></a> <span class="until">至 <time datetime="PT251.047S">04:11.047</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Map each half to the interval from negative one to one. Fit a seventh degree polynomial on each.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩段各自映到負 1 至 1，各擬合一條七次多項式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT251.047S">04:11.047</time></a> <span class="until">至 <time datetime="PT257.705S">04:17.705</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One pen follows the cold branch and the other follows the hot branch. Their tips never have to meet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左段跟隨低溫，右段跟隨高溫，兩條曲線無須相接。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT257.705S">04:17.705</time></a> <span class="until">至 <time datetime="PT263.852S">04:23.852</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in near the end of the left piece. That steep turn still leaves a small error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大左段的末端，原曲線急轉，近似仍有偏差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT263.852S">04:23.852</time></a> <span class="until">至 <time datetime="PT271.080S">04:31.080</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the cursor to zero. Which dot gives us the answer here, the hollow one or the solid one?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把游標移到零，空心點和實心點，哪個才是此處的答案？</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT271.080S">04:31.080</time></a> <span class="until">至 <time datetime="PT277.449S">04:37.449</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our rule says to read the solid dot. The hollow dot shows the limit from the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按右連續約定，讀右方實心點，空心點只代表左極限。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>用獨立答案量誤差</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT277.449S">04:37.449</time></a> <span class="until">至 <time datetime="PT282.356S">04:42.356</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To check the two fits, we need a reference that doesn&#x27;t depend on either one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">驗算時不能以其中一條近似曲線充當參考。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT282.356S">04:42.356</time></a> <span class="until">至 <time datetime="PT289.262S">04:49.262</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the original equilibrium curve. Choose the right branch and repeatedly cut the search interval in half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到原平衡曲線，先選分支，再用二分法縮小搜尋範圍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT289.262S">04:49.262</time></a> <span class="until">至 <time datetime="PT294.754S">04:54.754</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See which side of the target the midpoint lands on. That tells us which half to discard.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看中點在目標左方或右方，就知道可捨棄哪一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT294.754S">04:54.754</time></a> <span class="until">至 <time datetime="PT301.173S">05:01.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study does this independently at the center of each of thirty two thousand seven hundred sixty eight cells.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細網格有 32,768 格，每格中點都獨立求解。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT301.173S">05:01.173</time></a> <span class="until">至 <time datetime="PT307.490S">05:07.490</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use half as many cells and both main error measures change by less than one millionth for either fit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">與半數格點比較，兩種方法的 RMSE 和 W₁ 變化均小於 10⁻⁶。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT307.490S">05:07.490</time></a> <span class="until">至 <time datetime="PT314.830S">05:14.830</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the nearest midpoint misses the jump. At the jump itself, we need to check each side separately.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最近的中點仍有距離，跳躍處要分別量度兩側極限誤差。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>平均數會收埋甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT314.830S">05:14.830</time></a> <span class="until">至 <time datetime="PT321.541S">05:21.541</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the reference value. Now the error in the global fit swings above and below zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">減去參考值後，全域擬合的誤差時而高於零，時而低於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT321.541S">05:21.541</time></a> <span class="until">至 <time datetime="PT328.064S">05:28.064</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After those errors cancel, the global and reference averages differ by only about two ten thousandths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正負抵消後，全域預測與參考的平均值只相差約 0.00023。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT328.064S">05:28.064</time></a> <span class="until">至 <time datetime="PT336.074S">05:36.074</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square each error first, take the average, then take the square root. Now the signs can&#x27;t cancel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐點平方，取平均再開方，均方根誤差不受正負抵消影響。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT336.074S">05:36.074</time></a> <span class="until">至 <time datetime="PT342.621S">05:42.621</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By that measure, the global error is about three hundred fifteen times the error from the two pieces.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全域的均方根誤差約為分段的 315 倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT342.621S">05:42.621</time></a> <span class="until">至 <time datetime="PT349.912S">05:49.912</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s ask another question. Set aside the order of the inputs and compare the distributions of the outputs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換個問題，忽略輸入次序，只比較輸出分佈。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT349.912S">05:49.912</time></a> <span class="until">至 <time datetime="PT356.566S">05:56.566</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort each set from smallest to largest. Pair equal ranks and find the average distance between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各自從小到大排序，同名次配對，量度平均絕對距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT356.566S">05:56.566</time></a> <span class="until">至 <time datetime="PT364.397S">06:04.397</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a transport distance in one dimension. The global error here is about eight hundred seventy three times as large.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按一維 W₁ 距離，全域誤差約為分段的 873 倍。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>遲過線，少算多少？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT364.397S">06:04.397</time></a> <span class="until">至 <time datetime="PT370.168S">06:10.168</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to our line at point eight. Where do you think the global fit will cross?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 y = 0.8，猜猜全域擬合線在哪裏才越過門檻？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT370.168S">06:10.168</time></a> <span class="until">至 <time datetime="PT376.651S">06:16.651</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the center, the reference is already hot. But the global fit still sits below the threshold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從中點起，參考已屬高溫，全域預測仍低於門檻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT376.651S">06:16.651</time></a> <span class="until">至 <time datetime="PT383.153S">06:23.153</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It doesn&#x27;t reach the line until here. Drop straight down to see how much of the interval it missed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到這裏才達標，垂直投影可見漏掉的輸入長度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT383.153S">06:23.153</time></a> <span class="until">至 <time datetime="PT389.024S">06:29.024</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the missing length by the full width. That costs us almost three percentage points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把漏掉的長度除以全長，機率低估約 2.89 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT389.024S">06:29.024</time></a> <span class="until">至 <time datetime="PT395.696S">06:35.696</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The global estimate comes to about forty seven percent. The split fit gives us exactly fifty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全域估計約 47.11%，分段估計正好是 50%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT395.696S">06:35.696</time></a> <span class="until">至 <time datetime="PT402.272S">06:42.272</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now look higher. Part of the global fit rises above one, beyond anything this model can produce.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全域擬合線有一段超過 1，模型不可能給出這些輸出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT402.272S">06:42.272</time></a> <span class="until">至 <time datetime="PT410.670S">06:50.670</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On this grid, just over five percent of the global predictions fall outside the range. The split fit stays inside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">評估網格中，全域約 5.31% 越界，分段未見越界。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>十六次之外的資料</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT410.670S">06:50.670</time></a> <span class="until">至 <time datetime="PT418.338S">06:58.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both fits used sixteen model evaluations. Remember, though, that the split fit had an extra clue.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雙方各用 16 次擬合計算，分段法另獲一項提示。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT418.338S">06:58.338</time></a> <span class="until">至 <time datetime="PT424.177S">07:04.177</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We supplied the fold location ahead of time. The cost of finding it wasn&#x27;t part of the comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分界由解析折疊點預先給定，定位成本未計入。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT424.177S">07:04.177</time></a> <span class="until">至 <time datetime="PT431.703S">07:11.703</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move just the event boundary to the right. With uniform input, twice the shift costs twice the probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只把事件邊界右移，均勻輸入下損失的機率與位移成正比。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT431.703S">07:11.703</time></a> <span class="until">至 <time datetime="PT439.338S">07:19.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Would we see other errors if we moved the split and actually refit the curves? We haven&#x27;t tested that yet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若實際移動分界再擬合，會否出現額外誤差？仍待測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT439.338S">07:19.338</time></a> <span class="until">至 <time datetime="PT446.796S">07:26.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is one synthetic example. The probability of being hot refers to a mathematical event in the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這只是單一合成案例，高溫機率是模型中的數學事件。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT446.796S">07:26.796</time></a> <span class="until">至 <time datetime="PT454.250S">07:34.250</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time you see a curve hit every point, take a look at what might be hiding in the gaps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次看見曲線穿過所有節點，記得看看兩點之間還藏着甚麼。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT454.250S">07:34.250</time></a> <span class="until">至 <time datetime="PT461.329S">07:41.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to those sixteen dots. Peel away the smooth curve. See the jump between two of them?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到這 16 個點。把平滑曲線拉開，看看中間的跳躍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT461.329S">07:41.329</time></a> <span class="until">至 <time datetime="PT467.651S">07:47.651</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw the threshold at point eight. On the true curve, exactly half the inputs reach it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把門檻放在 0.8。真實曲線上，剛好一半的輸入達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT467.651S">07:47.651</time></a> <span class="until">至 <time datetime="PT476.083S">07:56.083</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The smooth curve crosses a little late. That narrow strip brings us down to about forty seven point one percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全域擬合越過門檻較遲，機率降至約 47.11%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT476.083S">07:56.083</time></a> <span class="until">至 <time datetime="PT481.819S">08:01.819</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Split the fit at the fold and we&#x27;re back to half. This time, we knew right where to split.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿已知摺點分段，機率回到 50%。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-polynomial-chaos-crosses-a-fold/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

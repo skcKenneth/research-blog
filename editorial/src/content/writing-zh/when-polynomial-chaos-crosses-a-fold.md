@@ -25,7 +25,13 @@ redirectFrom: []
 
 這些數值只屬於單一固定的第一階段 benchmark，不是新 multi-element PCE 方法的發明。文獻審查把研究結論定為 **REFRAME**，因為 polynomial chaos、分岔不確定性、random-space partition、automatic discontinuity detection 與 uncertain CSTR 都有直接先行研究。這個標記指比較一個精確的 matched-fit 問題，而不是宣稱發明 multi-element polynomial chaos。
 
+<div data-research-film="16" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/16/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 折疊點附近發生了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 十六個點都對，為何估錯？</button>
 
 | 問題 | 結果 | 為何重要 |
 |---|---:|---|
@@ -107,6 +113,8 @@ $$
 
 ## 解析推導兩個 folds
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 一條會回頭的曲線</button>
+
 Fold 是 $Da(\theta)$ 的 stationary point。對其 logarithm 微分較簡潔：
 
 $$
@@ -149,6 +157,8 @@ $$
 
 ## 沒有 history，就沒有唯一 response
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 同一個輸入，三個答案</button>
+
 在 bistable interval 內，同一 $Da$ 可同時有 cold 與 hot 兩個 stable equilibria。若只叫 nonlinear root solver 回傳「一個 equilibrium」，答案會依初值、求解器 basin 或 continuation direction 而變。因此 branch history 不是事後解釋，而是 response definition 的一部分。
 
 第一階段固定以下規則：
@@ -182,6 +192,8 @@ Cold branch 在 fold 的左極限是 $0.1726850208$，右連續 hot value 是 $0
 
 ## 以 fold 為中心的不確定性
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 把機率畫成長度</button>
+
 輸入固定為
 
 $$
@@ -205,6 +217,8 @@ $$
 
 ## 全域 degree-15 Legendre surrogate
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 一條多項式的代價</button>
+
 因為 $\xi$ 在 $[-1,1]$ uniform，Legendre basis 是自然選擇。全域近似為
 
 $$
@@ -216,6 +230,8 @@ $$
 這項結果很關鍵：全域 surrogate 的問題不是明顯的 linear algebra bug，也不是節點資料沒有重建。它正確擬合自己看到的 nodes，但 continuous polynomial 必須跨越 discontinuous response，因此代表能力才是瓶頸。它在 jump 附近產生 oscillation，並把 $y=0.8$ 的 surrogate crossing 移至 $Da=0.05779260412$，較真實 transition 高約 $4.63\times10^{-4}$。對 uniform input 而言，這個 shift 會直接變成 probability bias。
 
 ## Oracle fold-aligned degree-7+7 surrogate
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 把跳躍交給分界</button>
 
 局部方法用已知解析 ignition fold 把 interval 分成
 
@@ -246,6 +262,8 @@ $\eta_-$ 與 $\eta_+$ 分別把兩個 physical elements 映到 $[-1,1]$。每個
 
 ## Reference 如何與 surrogate 分離
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 用獨立答案量誤差</button>
+
 Reference response 不使用兩個 surrogate 之一。對每個 evaluation input，都在 exact scalar steady curve 上按指定 branch 進行 deterministic bisection。Cold root 的 bracket 位於 ignition temperature 以下；middle root 位於兩個 fold temperatures 之間；hot root 位於 extinction temperature 以上。這種 branch-explicit 求解可避免 Newton method 因初值而落到錯誤 equilibrium。
 
 Fine reference 用 32,768 個 midpoint cells，coarse check 用 16,384。由 coarse 到 fine，全域 RMSE 只改變 $9.49\times10^{-9}$，全域 Wasserstein-1 改變 $1.56\times10^{-9}$；fold-aligned 的相應變化為 $8.02\times10^{-8}$ 與 $2.65\times10^{-9}$。全部低於預先固定的 $10^{-6}$ reference-grid tolerance。
@@ -253,6 +271,8 @@ Fine reference 用 32,768 個 midpoint cells，coarse check 用 16,384。由 coa
 在 sampled outer branches 中，最大的 real eigenvalue 是 $-0.0026092$，仍為負。代表 middle branch 的 Jacobian determinant 是 $-0.6880$，符合 saddle；saved maximum steady-state residual 為 $1.294\times10^{-11}$，低於 $10^{-10}$ gate。這些 checks 驗證數學分支與 numerical reference，並不驗證某個實際反應器。
 
 ## Matched-fit result：四組互補指標
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 平均數會收埋甚麼？</button>
 
 完整核心結果如下：
 
@@ -300,6 +320,8 @@ Response 在 fold 右連續且不連續。Dense grid 通常靠近 jump，卻不�
 因此 frozen decision rule 沒有把 dense-grid max error 當 pass/fail gate。Result 仍保存它：global 為 $0.389750045$，fold-aligned 為 $0.00747760805$；但 one-sided fold maximum 才是較穩定 diagnostic。這是 metric design 尊重數學結構的例子，而不是選擇對某方法最有利的數字。
 
 ### Event probability 與 valid support
+
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 遲過線，少算多少？</button>
 
 解析 history-conditioned hot probability 是 $0.5$。全域 polynomial 的 $y=0.8$ crossing 太遲，得到 $0.4710647474$。Fold-aligned representation 在 split 使用右側 element，threshold calculation 得到 $0.5$。
 
@@ -453,6 +475,8 @@ Split-location sensitivity 至少要在多個 held-out fold offsets 上重複，
 列出這些方向不代表工作已開始。本文沒有 automatic split result、沒有 total-cost conclusion、沒有 calibrated physical reactor、沒有 safety conclusion，也沒有 final sweep。
 
 ## 結論
+
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 十六次之外的資料</button>
 
 Canonical model 的兩個 simple folds 經 analytic formula 與 independent scan/bisection 互相核對。Frozen initial point 位於 unique stable cold regime。Branch-explicit reference 落實右連續 cold-start history，並通過 residual、stability 與 grid-convergence checks。
 

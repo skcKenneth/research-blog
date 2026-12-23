@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.221
+Eight points sit at the foot of a hill and eight at the top.
+
+00:00:11.221 --> 00:00:16.073
+Would you trust the slope drawn by a curve through every point?
+
+00:00:16.073 --> 00:00:21.255
+Look in the gap. One more step reveals a cliff.
+
+00:00:21.255 --> 00:00:28.634
+The global fit in burgundy draws a ramp and adds little hills on both sides.
+
+00:00:28.634 --> 00:00:33.950
+In a synthetic model, how far do those ripples shift a decision?
+
+00:00:33.950 --> 00:00:41.372
+How accurate are 16 fit calls if we already know the jump location?
+
+00:00:41.372 --> 00:00:47.768
+Set the global fit aside. Where does the jump come from?
+
+00:00:47.768 --> 00:00:54.118
+A stirred-tank model uses dimensionless concentration and temperature rise.
+
+00:00:54.118 --> 00:01:01.836
+At equilibrium, add eight times the first equation to the second. The reaction terms cancel.
+
+00:01:01.836 --> 00:01:08.392
+Concentration plus one eighth of the temperature rise equals one.
+
+00:01:08.392 --> 00:01:15.925
+Substitute back. Each rise gives one input Da on the horizontal axis.
+
+00:01:15.925 --> 00:01:21.877
+Trace upward. The pen moves right, then left, then right again.
+
+00:01:21.877 --> 00:01:29.217
+At both turns the horizontal derivative vanishes. These are folds.
+
+00:01:29.217 --> 00:01:36.491
+A vertical line meets the curve three times. One input gives three equilibria.
+
+00:01:36.491 --> 00:01:42.720
+The outer two are stable. At the middle saddle, some disturbances grow.
+
+00:01:42.720 --> 00:01:47.345
+To choose an answer, we must specify the path taken to get here.
+
+00:01:47.345 --> 00:01:54.169
+Start at the only equilibrium at Da = 0.020. Increase Da quasi-statically.
+
+00:01:54.169 --> 00:02:00.744
+Follow the lower branch. At the right fold it cannot continue to the right.
+
+00:02:00.744 --> 00:02:07.485
+By right continuity, choose the upper branch at the fold itself and beyond.
+
+00:02:07.485 --> 00:02:14.721
+This rule selects equilibria. It does not model the time taken to switch.
+
+00:02:14.721 --> 00:02:20.855
+Take y as the rise divided by eight. Zoom into the fold.
+
+00:02:20.855 --> 00:02:28.178
+From the left y approaches 0.17. At the centre it jumps to about 0.93.
+
+00:02:28.178 --> 00:02:33.412
+Let Da vary up to 0.008 on either side of the fold.
+
+00:02:33.412 --> 00:02:39.829
+Rescale to the interval from −1 to 1. Zero marks the fold.
+
+00:02:39.829 --> 00:02:46.312
+Under uniform input, equal lengths carry equal probability.
+
+00:02:46.312 --> 00:02:52.453
+Define the hot event by a horizontal line at y ≥ 0.8.
+
+00:02:52.453 --> 00:03:01.547
+Only the right half qualifies. The exact hot probability is 50%.
+
+00:03:01.547 --> 00:03:08.933
+If every solve is slow, can a formula stand in after a few calls?
+
+00:03:08.933 --> 00:03:15.938
+A polynomial chaos expansion adds polynomial shapes with different weights.
+
+00:03:15.938 --> 00:03:23.299
+For uniform input we use Legendre polynomials of degrees 0 to 15.
+
+00:03:23.299 --> 00:03:31.159
+Solve at 16 Gauss nodes. Quadrature projection gives the coefficients.
+
+00:03:31.159 --> 00:03:38.339
+Add all terms. At all 16 nodes the reconstruction errors are tiny.
+
+00:03:38.339 --> 00:03:45.329
+A polynomial is continuous. It has to join the two levels between nodes.
+
+00:03:45.329 --> 00:03:51.666
+Follow the global fit past the ramp. Ripples extend in both directions.
+
+00:03:51.666 --> 00:03:57.825
+Try again with an extra piece of information, the exact jump location.
+
+00:03:57.825 --> 00:04:04.330
+Split the interval. Place eight new nodes on each half, still 16 in total.
+
+00:04:04.330 --> 00:04:11.047
+Map each half separately to [−1, 1]. Fit a degree-seven polynomial on each.
+
+00:04:11.047 --> 00:04:17.705
+One pen follows the cold branch and one the hot. Their tips need never meet.
+
+00:04:17.705 --> 00:04:23.852
+Zoom into the end of the left piece. The steep turn still leaves an error.
+
+00:04:23.852 --> 00:04:31.080
+Move the cursor to zero. Which dot counts here, hollow or filled?
+
+00:04:31.080 --> 00:04:37.449
+Read the filled dot on the right. The hollow dot marks a left limit.
+
+00:04:37.449 --> 00:04:42.356
+Neither fit can serve as the reference for the other.
+
+00:04:42.356 --> 00:04:49.262
+Return to the equilibrium curve. Choose the branch and bisect the search interval.
+
+00:04:49.262 --> 00:04:54.754
+Check which side of the target the midpoint lands on. Discard the other half.
+
+00:04:54.754 --> 00:05:01.173
+Solve independently at the midpoint of each of 32,768 cells.
+
+00:05:01.173 --> 00:05:07.490
+Halving the grid changes RMSE and W₁ by less than 10⁻⁶ for both fits.
+
+00:05:07.490 --> 00:05:14.830
+The nearest midpoint still misses the jump. Check the two one-sided errors there.
+
+00:05:14.830 --> 00:05:21.541
+Subtract the reference. The error in the global fit swings above and below zero.
+
+00:05:21.541 --> 00:05:28.064
+After cancellation the global and reference means differ by only about 0.00023.
+
+00:05:28.064 --> 00:05:36.074
+Square each error, average, then take the square root. RMSE avoids cancellation.
+
+00:05:36.074 --> 00:05:42.621
+The global RMSE is about 315 times the split RMSE.
+
+00:05:42.621 --> 00:05:49.912
+Ask a different question. Ignore input order and compare output distributions.
+
+00:05:49.912 --> 00:05:56.566
+Sort each sample. Pair equal ranks and average their absolute distances.
+
+00:05:56.566 --> 00:06:04.397
+By this one-dimensional W₁ distance the global error is about 873 times as large.
+
+00:06:04.397 --> 00:06:10.168
+Return to y = 0.8. Where will the global fit cross?
+
+00:06:10.168 --> 00:06:16.651
+At the centre the reference is already hot. The global fit is still below the line.
+
+00:06:16.651 --> 00:06:23.153
+Only here does it qualify. Project down to see the missed input length.
+
+00:06:23.153 --> 00:06:29.024
+Divide the missed length by the full width. The loss is about 2.89 percentage points.
+
+00:06:29.024 --> 00:06:35.696
+The global estimate is about 47.11%. The aligned fit gives exactly 50%.
+
+00:06:35.696 --> 00:06:42.272
+Look higher. Part of the global fit exceeds one, outside the model range.
+
+00:06:42.272 --> 00:06:50.670
+On this grid about 5.31% fall outside the range globally. None do for the split fit.
+
+00:06:50.670 --> 00:06:58.338
+Each fit spent 16 calls. The split fit also received a clue.
+
+00:06:58.338 --> 00:07:04.177
+The analytic fold supplied the boundary. Its discovery cost was excluded.
+
+00:07:04.177 --> 00:07:11.703
+Shift just the event boundary right. For uniform input the lost probability grows linearly.
+
+00:07:11.703 --> 00:07:19.338
+Would moving the split and refitting add other errors? That remains untested.
+
+00:07:19.338 --> 00:07:26.796
+This is one synthetic case. The hot probability refers to a mathematical event.
+
+00:07:26.796 --> 00:07:34.250
+Next time a curve hits every point, look for what might hide in the gap.
+
+00:07:34.250 --> 00:07:41.329
+Back to those sixteen dots. Peel away the smooth curve. See the jump between two of them?
+
+00:07:41.329 --> 00:07:47.651
+Draw the threshold at point eight. On the true curve, exactly half the inputs reach it.
+
+00:07:47.651 --> 00:07:56.083
+The global fit crosses late. The probability drops to about 47.11%.
+
+00:07:56.083 --> 00:08:01.819
+Splitting at the known fold restores 50%.
+

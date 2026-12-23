@@ -24,7 +24,13 @@ Within that narrow boundary, the Phase-1 outcome is clear. The global surrogate 
 
 Those numbers belong to one fixed benchmark. They do not establish an adaptive multi-element method, a cheaper end-to-end workflow, physical reactor fidelity, industrial safety, finite-rate ignition behavior, or a theorem about polynomial chaos. The literature review led to **REFRAME** because polynomial chaos near bifurcations, multi-element partitioning, discontinuity detection, and uncertain CSTR analysis are established research areas. That label means testing a precise matched-fit question rather than claiming to invent multi-element polynomial chaos.
 
+<div data-research-film="16" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/16/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What happened near the fold
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Right at all 16 points?</button>
 
 | Question | Finding | Why it matters |
 |---|---:|---|
@@ -108,6 +114,8 @@ Rather than trusting a nonlinear time integrator to reveal steady branches, the 
 
 ## Deriving the two folds
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · A curve that turns back</button>
+
 A fold is a stationary point of $Da(\theta)$. It is numerically cleaner to differentiate its logarithm:
 
 $$
@@ -152,6 +160,8 @@ The analytic fold values were cross-checked by an independent scan for sign chan
 
 ## History is part of the response definition
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · One input, three equilibria</button>
+
 An S-curve does not define a unique response in the bistable interval. At one $Da$, both cold and hot stable equilibria may exist. Asking a root solver for “the equilibrium” without declaring a branch rule is therefore incomplete.
 
 Phase 1 declares an idealized history:
@@ -185,6 +195,8 @@ This is not a dynamic ramp. The code does not integrate a finite-rate increase i
 
 ## The fold-centered uncertainty law
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Probability as length</button>
+
 The uncertain input is
 
 $$
@@ -209,6 +221,8 @@ This exact $0.5$ provides a particularly transparent event check. It is not a di
 
 ## The global construction
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · One polynomial across the gap</button>
+
 For $\xi\sim U[-1,1]$, Legendre polynomials are a natural orthogonal basis. The global surrogate takes the form
 
 $$
@@ -222,6 +236,8 @@ That is important: the global result does not fail because the linear algebra is
 The global approximation therefore oscillates near the jump. Its surrogate threshold occurs at $Da=0.05779260412$, about $4.63\times10^{-4}$ above the true right-continuous transition. That shift turns directly into event-probability error under a uniform input.
 
 ## The oracle fold-aligned construction
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Let the boundary jump</button>
 
 The local surrogate splits the physical input interval at the known analytic ignition fold:
 
@@ -254,6 +270,8 @@ However, the split is not discovered from those values. It is supplied by the an
 
 ## Building an independent reference
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · An independent ruler</button>
+
 The reference response does not come from either surrogate. For each evaluation input, the named branch is solved by deterministic bisection on the exact scalar steady curve. Branch intervals are explicit: cold roots lie below the ignition temperature, middle roots between the fold temperatures, and hot roots above the extinction temperature. This prevents Newton iteration from converging to whichever nearby root happens to attract it.
 
 The fine reference uses 32,768 midpoint cells; the coarse check uses 16,384. Moving from coarse to fine changes the global RMSE by $9.49\times10^{-9}$ and the global Wasserstein-1 error by $1.56\times10^{-9}$. The corresponding fold-aligned changes are $8.02\times10^{-8}$ and $2.65\times10^{-9}$. Every change is below the frozen $10^{-6}$ reference-convergence tolerance.
@@ -261,6 +279,8 @@ The fine reference uses 32,768 midpoint cells; the coarse check uses 16,384. Mov
 Across sampled outer branches, the largest real eigenvalue is $-0.0026092$, remaining negative. A representative middle-branch Jacobian determinant is $-0.6880$, consistent with a saddle. The maximum saved steady-state residual is $1.294\times10^{-11}$, below the $10^{-10}$ gate. These diagnostics do not validate reactor physics; they verify that the numerical reference implements the declared mathematical branches.
 
 ## What the matched-fit comparison found
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · What can an average hide?</button>
 
 The core metric table is:
 
@@ -308,6 +328,8 @@ The response is right-continuous and discontinuous at the fold. A dense grid usu
 For this reason, the decision rule does not use dense-grid maximum error as a pass/fail criterion. The measured values are $0.389750045$ globally and $0.00747760805$ locally, while the one-sided fold maximum is treated as the more stable diagnostic. This is a small but important example of designing a metric around the mathematics rather than selecting whichever number looks most impressive.
 
 ### Event and support behavior
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · How much does a late crossing cost?</button>
 
 The analytic history-conditioned hot probability is $0.5$. The global polynomial crosses $y=0.8$ too late, giving $0.4710647474$. The fold-aligned representation uses the declared right element at the split and gives exactly $0.5$ under the implemented threshold calculation.
 
@@ -409,6 +431,8 @@ The next experiments should address several questions:
 Listing these steps does not claim they have begun. They remain future work. In particular, there is no automatic split, no total-cost result, no calibrated physical reactor, no safety conclusion, and no final sweep hidden behind the Phase-1 figures.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · Beyond the 16 calls</button>
 
 Several conclusions do survive careful qualification.
 
