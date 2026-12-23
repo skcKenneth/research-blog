@@ -29,7 +29,7 @@ Watch the two peaks trade places, then rewind and let one fade while the other g
 
 <span id="hotspot-film" aria-hidden="true"></span><div data-research-film="05" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/05/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-motion-v2/05/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 <details class="rb-original-film"><summary>Original film resources</summary>
 

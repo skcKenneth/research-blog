@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱點移動了，還是長大了？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 05</span>
+<h1>熱點移動了，還是長大了？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩張快照</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT54.022S">00:54</time><span>兩種改變</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT116.624S">01:56</time><span>配對的代價</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT180.921S">03:00</time><span>同一個終點</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT249.333S">04:09</time><span>價格改變了甚麼</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT307.149S">05:07</time><span>甚麼也沒有動</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT368.666S">06:08</time><span>只可以多量一次</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩張快照</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT6.458S">00:06.458</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the tall peak on the left. In the next picture it&#x27;s on the right. Are you sure it moved?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊的高峰出現在右邊。你敢說它移動過嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT6.458S">00:06.458</time></a> <span class="until">至 <time datetime="PT12.796S">00:12.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cover up the time between those pictures. You can see how things started and ended. What happened in between?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩張快照保留了起點和終點，中間的過程卻看不見。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT12.796S">00:12.796</time></a> <span class="until">至 <time datetime="PT18.550S">00:18.550</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine a channel that runs in a circle. Follow it to the end and you&#x27;re right back where you started.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像一條環形水道。走到盡頭，就回到起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT18.550S">00:18.550</time></a> <span class="until">至 <time datetime="PT25.695S">00:25.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the loop into two hundred and fifty-six cells. The height of the curve shows the density in each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圓環分成 256 格，曲線高度代表密度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT25.695S">00:25.695</time></a> <span class="until">至 <time datetime="PT31.855S">00:31.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply that height by the width of a cell to get its mass. Add those masses for the total.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">密度乘格寬，才是每格的量。全部相加得到總量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT31.855S">00:31.855</time></a> <span class="until">至 <time datetime="PT39.061S">00:39.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay the two pictures on top of each other. The loss on the left exactly balances the gain on the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩圖重疊，左側減少，右側增加，兩者剛好抵消。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT39.061S">00:39.061</time></a> <span class="until">至 <time datetime="PT45.497S">00:45.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If all we know is that the total stayed the same, can we rule out local growth and loss?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總量不變，就能排除原地生長和消失嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.497S">00:45.497</time></a> <span class="until">至 <time datetime="PT54.022S">00:54.022</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s find out by building two different histories. We&#x27;re making these examples ourselves, using entirely synthetic data.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">我們構造兩段歷史，使用合成數據，沒有實地量度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>兩種改變</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.022S">00:54.022</time></a> <span class="until">至 <time datetime="PT62.118S">01:02.118</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in on one cell. If more flows in on the left than flows out on the right, the cell gains mass.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若流入多於流出，這一格的存量就會增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT62.118S">01:02.118</time></a> <span class="until">至 <time datetime="PT68.504S">01:08.504</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now close both edges. Growth inside that cell could still add exactly the same amount.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使邊界沒有流動，原地生長也能產生相同增量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT68.504S">01:08.504</time></a> <span class="until">至 <time datetime="PT76.229S">01:16.229</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So keep two separate accounts. One records net inflow. The other records what&#x27;s created or lost right here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把變化分為淨流入和原地增減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.229S">01:16.229</time></a> <span class="until">至 <time datetime="PT82.886S">01:22.886</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add up all the cells around the circle. Whatever flows out of one flows straight into the next.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對所有格求和，每格的流出正是下一格的流入。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT82.886S">01:22.886</time></a> <span class="until">至 <time datetime="PT89.055S">01:29.055</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The internal flows cancel. And it&#x27;s possible for the local gains and losses to balance each other too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">內部流動抵消，局部增減的總和也可能是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT89.055S">01:29.055</time></a> <span class="until">至 <time datetime="PT94.856S">01:34.856</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we knew the whole history, we could track the velocity and the relative growth rate at every point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若知道整段歷史，就可以記錄速度和相對增長率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT94.856S">01:34.856</time></a> <span class="until">至 <time datetime="PT102.338S">01:42.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square the speed, weight it by density, and add it up across space and time. That&#x27;s the transport action.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把速度平方按密度加權，再對時空積分，得到搬移作用量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.338S">01:42.338</time></a> <span class="until">至 <time datetime="PT108.689S">01:48.689</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Do the same for the relative growth rate. Weight the two actions and calculate the share due to motion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對相對增長率作同樣計算，再加權求搬移佔比。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT108.689S">01:48.689</time></a> <span class="until">至 <time datetime="PT116.624S">01:56.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That share depends on how we count activity. Double the speed, and its squared contribution goes up fourfold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是作用量佔比。速度加倍，速度平方變為四倍。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>配對的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT116.624S">01:56.624</time></a> <span class="until">至 <time datetime="PT123.172S">02:03.172</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s hide the history again. What can a computer work out from just the first picture and the last?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在隱藏過程。只憑兩幅端點圖，電腦可以算出甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT123.172S">02:03.172</time></a> <span class="until">至 <time datetime="PT129.841S">02:09.841</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up the starting cells above the ending cells. Each link tells us how much mass gets paired.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把起點和終點各排一行，連線表示配對的量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT129.841S">02:09.841</time></a> <span class="until">至 <time datetime="PT136.576S">02:16.576</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On a circle, there are two ways around. Take the shorter arc and square its length for the cost per unit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿圓環取較短的路徑，單位成本是距離平方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT136.576S">02:16.576</time></a> <span class="until">至 <time datetime="PT142.924S">02:22.924</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If every cell has to match up exactly at both ends, the two maps need equal totals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若兩端每格都要完全配對，總量必須相等。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT142.924S">02:22.924</time></a> <span class="until">至 <time datetime="PT150.176S">02:30.176</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unbalanced transport gives us some room. The farther the matched amounts stray from either map, the more we pay.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">非平衡傳輸容許偏差，並對配對總和偏離原圖施加懲罰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT150.176S">02:30.176</time></a> <span class="until">至 <time datetime="PT158.233S">02:38.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study adds a third term called entropy regularization. It encourages the matches to spread across nearby cells.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究加入熵正則化，使配對傾向分散。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT158.233S">02:38.233</time></a> <span class="until">至 <time datetime="PT166.559S">02:46.559</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Find the pairing with the lowest combined cost. Those links tell us nothing about when or where anything traveled.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三項相加求最低成本。連線沒有記錄沿途的位置和時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT166.559S">02:46.559</time></a> <span class="until">至 <time datetime="PT174.545S">02:54.545</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the static share, divide transport cost by the sum of transport cost and the penalty for mismatched totals at each cell.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">靜態成本佔比是搬移成本除以搬移成本與邊際懲罰之和。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT174.545S">02:54.545</time></a> <span class="until">至 <time datetime="PT180.921S">03:00.921</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We leave the entropy term out of that fraction. It still helped decide which cells got paired.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正則項雖然不在分式內，仍然影響配對。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>同一個終點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT180.921S">03:00.921</time></a> <span class="until">至 <time datetime="PT187.595S">03:07.595</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s uncover the first history. Give each peak a label and let the two move toward each other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一段歷史把兩個成分標記起來，讓它們相向移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT187.595S">03:07.595</time></a> <span class="until">至 <time datetime="PT194.375S">03:14.375</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Halfway through, their centers meet. Add their heights point by point and you see one taller peak.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中途兩個中心相遇。逐點相加，就出現一個更高的峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.375S">03:14.375</time></a> <span class="until">至 <time datetime="PT200.982S">03:20.982</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where they overlap, add the two flows together and divide by the total density to get the overall velocity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重疊時，兩股通量之和除以總密度，才是整體速度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.982S">03:20.982</time></a> <span class="until">至 <time datetime="PT208.170S">03:28.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep going and the peaks trade places. With no local growth or loss, the motion share is one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩峰交換位置。全程沒有原地增減，搬移作用量佔比是 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT208.170S">03:28.170</time></a> <span class="until">至 <time datetime="PT213.564S">03:33.564</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rewind to the first frame. This time, nothing moves from one cell to the next.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到起點。第二段歷史沒有任何跨格搬移。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.564S">03:33.564</time></a> <span class="until">至 <time datetime="PT221.563S">03:41.563</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each cell uses its own starting and ending densities. At the halfway mark it takes their geometric mean.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每格只用自己的首尾密度，中途取兩者的幾何平均。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT221.563S">03:41.563</time></a> <span class="until">至 <time datetime="PT228.553S">03:48.553</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The left side fades in place. The right side grows in place. Now the motion share is zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左側減少，右側增長，搬移作用量佔比是 0。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT228.553S">03:48.553</time></a> <span class="until">至 <time datetime="PT234.199S">03:54.199</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay those last two frames on top of each other. They match all the way around the circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重疊最後一幀。兩段歷史在每個位置都完全吻合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT234.199S">03:54.199</time></a> <span class="until">至 <time datetime="PT241.232S">04:01.232</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fixed method sees the same two pictures and gives one estimate. The true share could be zero or one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一組端點只給出一個固定估計，兩個真值卻分別是 0 和 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT241.232S">04:01.232</time></a> <span class="until">至 <time datetime="PT249.333S">04:09.333</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Measure from that estimate to both ends. The distances add to one, so the longer one is at least a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩段距離之和是 1，所以較長的一段至少是 1/2。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>價格改變了甚麼</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.333S">04:09.333</time></a> <span class="until">至 <time datetime="PT257.805S">04:17.805</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across three hundred and sixty ambiguous fits with equal totals, even the smallest worst error came in just over a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">360 組等總量歧義擬合中，最小的最壞差距仍略高於一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT257.805S">04:17.805</time></a> <span class="until">至 <time datetime="PT264.867S">04:24.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s one of those fits. The static share lands near the middle, with the two histories at opposite ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一例的靜態佔比接近一半，兩段歷史各在一端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT264.867S">04:24.867</time></a> <span class="until">至 <time datetime="PT272.008S">04:32.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now try a pure shift. Slide the whole pattern to the right, keeping its shape and its total mass.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把同一幅圖向右平移，保留形狀和總量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT272.008S">04:32.008</time></a> <span class="until">至 <time datetime="PT278.225S">04:38.225</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If mismatches are cheap, the algorithm can save on transport by paying a small penalty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若偏離原圖的代價很低，算法可以選擇少搬一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT278.225S">04:38.225</time></a> <span class="until">至 <time datetime="PT285.082S">04:45.082</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise that penalty one step at a time. The two pictures stay fixed while the transport share changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐級提高懲罰，端點相同，搬移成本佔比卻改變了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT285.082S">04:45.082</time></a> <span class="until">至 <time datetime="PT290.710S">04:50.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this study, a share of one quarter or less gets the label reaction dominated.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究把佔比不超過 1/4 定為反應主導。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT290.710S">04:50.710</time></a> <span class="until">至 <time datetime="PT298.651S">04:58.651</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three quarters or more counts as motion dominated. In between, we call it mixed. Those thresholds are a convention.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 3/4 起為搬移主導，中間為混合。這是分類約定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT298.651S">04:58.651</time></a> <span class="until">至 <time datetime="PT307.149S">05:07.149</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Leave out the unchanged controls. Labels switched in three hundred and sixty-four of the five hundred and twenty-two penalty sweeps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排除無變化案例後，364 / 522 組懲罰尺度比較曾改變標籤。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>甚麼也沒有動</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT307.149S">05:07.149</time></a> <span class="until">至 <time datetime="PT314.807S">05:14.807</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s try an extreme case. Make two copies of one map and use them as our starting and ending pictures.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把同一張圖複製兩次，起點和終點完全相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT314.807S">05:14.807</time></a> <span class="until">至 <time datetime="PT323.518S">05:23.518</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In our chosen history, everything stays perfectly still. Both actions are zero, so their share is undefined.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">指定歷史完全靜止。兩項作用量均為零，佔比無定義。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT323.518S">05:23.518</time></a> <span class="until">至 <time datetime="PT330.752S">05:30.752</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pair every cell with itself. The matching diagram becomes a diagonal line, and the travel cost is zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若每格只與自己配對，配對矩陣只有對角線，搬移成本為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT330.752S">05:30.752</time></a> <span class="until">至 <time datetime="PT339.195S">05:39.195</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now add entropy regularization. That line spreads out. Even a match to the next cell covers a positive distance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">熵正則化令配對分散，鄰格之間的距離大於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT339.195S">05:39.195</time></a> <span class="until">至 <time datetime="PT344.854S">05:44.854</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In one setting, transport accounts for more than ninety-nine percent of the two costs combined.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其中一個設定的搬移成本佔比達 99.29%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT344.854S">05:44.854</time></a> <span class="until">至 <time datetime="PT351.902S">05:51.902</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the denominator. Both costs are tiny. A large percentage here tells us very little about how much actually moved.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分母由兩項很小的算法成本組成，不能解讀為大量物質移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT351.902S">05:51.902</time></a> <span class="until">至 <time datetime="PT360.723S">06:00.723</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All four thousand three hundred and twenty unbalanced fits converged. Fourteen of the five hundred and forty balanced comparisons fell short.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主研究 4,320 次非平衡擬合全收斂，540 次平衡對照有 14 次未達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT360.723S">06:00.723</time></a> <span class="until">至 <time datetime="PT368.666S">06:08.666</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A solver that falls short needs a numerical check. Two histories with identical endpoints call for more evidence.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未收斂要檢查運算。若相同端點仍有多種解釋，就需要額外資訊。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>只可以多量一次</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT368.666S">06:08.666</time></a> <span class="until">至 <time datetime="PT375.362S">06:15.362</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a probe, and you get just one extra reading. Where would you put it, and when would you measure?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果探針只可以多量一次，你會選哪個位置和時刻？</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT375.362S">06:15.362</time></a> <span class="until">至 <time datetime="PT380.838S">06:20.838</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put it between the peaks. Take that reading too early and both histories give you very little.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把探針放在兩峰之間。量得太早，兩個讀數都很低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT380.838S">06:20.838</time></a> <span class="until">至 <time datetime="PT387.399S">06:27.399</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Wait until the moving peaks meet. At this spot, their combined density is about eight point seven seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">等到兩峰相遇，搬移歷史在這一格的密度約為 8.77。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT387.399S">06:27.399</time></a> <span class="until">至 <time datetime="PT395.293S">06:35.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Same place, same time, with growth and loss happening locally, the density is only about point zero five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一時間、同一位置，原地增減的密度約為 0.05。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT395.293S">06:35.293</time></a> <span class="until">至 <time datetime="PT399.709S">06:39.709</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Wait for the peaks to finish their trip and the two readings match up again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">等到終點才量，兩個讀數又會完全相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT399.709S">06:39.709</time></a> <span class="until">至 <time datetime="PT406.942S">06:46.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try it yourself. Hold the time fixed and slide the probe farther away. What happens to the gap?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定時間，改變探針位置。移遠一點，差距如何改變？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT406.942S">06:46.942</time></a> <span class="until">至 <time datetime="PT414.668S">06:54.668</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our ideal probe measures one point without noise. Real sensors have measurement errors and may cover a wider area.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">理想探針沒有雜訊。實測有誤差，也可能覆蓋很大的範圍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT414.668S">06:54.668</time></a> <span class="until">至 <time datetime="PT420.939S">07:00.939</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One well-chosen reading can tell these two histories apart. Other pairs could take more work.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一次合適的觀測能區分這一對歷史，未必足以區分其他情況。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT420.939S">07:00.939</time></a> <span class="until">至 <time datetime="PT429.162S">07:09.162</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time a hot spot seems to move, ask which observation would let you rule out the other explanation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">熱點看似移動時，哪一次量度可以排除另一個解釋？</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

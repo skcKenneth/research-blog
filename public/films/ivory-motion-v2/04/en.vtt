@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.630
+Eight temperatures on a strip of paper. Which side was heated?
+
+00:00:05.630 --> 00:00:10.343
+A thermometer sits at the centre of a rod with insulated ends.
+
+00:00:10.343 --> 00:00:15.939
+Each experiment has one pulse. Left and right are alternatives.
+
+00:00:15.939 --> 00:00:22.203
+Both pulses have the same onset, strength and diffusivity.
+
+00:00:22.203 --> 00:00:27.849
+Watch the left pulse spread. Its peak falls and widens.
+
+00:00:27.849 --> 00:00:33.828
+The area under the profile stays constant across the rod.
+
+00:00:33.828 --> 00:00:40.515
+Run the right-hand experiment below it. The peaks are far apart.
+
+00:00:40.515 --> 00:00:46.922
+At the centre, each pair of readings agrees as the strip advances.
+
+00:00:46.922 --> 00:00:52.992
+Even a continuous midpoint record cannot tell left from right.
+
+00:00:52.992 --> 00:01:00.405
+This is a dimensionless model. Where did the clue disappear?
+
+00:01:00.405 --> 00:01:07.135
+Reflect the rod. The left pulse lands at the other candidate location.
+
+00:01:07.135 --> 00:01:13.133
+Both ends obey the same rule, so the whole profile reflects too.
+
+00:01:13.133 --> 00:01:19.376
+Only the midpoint stays put under reflection.
+
+00:01:19.376 --> 00:01:24.456
+Average the two curves to isolate their shared part.
+
+00:01:24.456 --> 00:01:30.512
+In the remainder, a rise on one side matches a dip on the other.
+
+00:01:30.512 --> 00:01:36.276
+The difference must vanish at the centre. Move away and a gap can appear.
+
+00:01:36.276 --> 00:01:40.672
+Would two symmetrically placed thermometers be blind too?
+
+00:01:40.672 --> 00:01:47.118
+Order simultaneous readings by side. Reflection swaps the entries.
+
+00:01:47.118 --> 00:01:52.923
+With sensor labels intact, the order can distinguish these alternatives.
+
+00:01:52.923 --> 00:01:58.945
+Record just their sum and the distinction disappears again.
+
+00:01:58.945 --> 00:02:04.247
+Use only the midpoint strip and begin the search on the left.
+
+00:02:04.247 --> 00:02:10.848
+Hold diffusivity fixed. Increase pulse strength and all eight predictions scale up.
+
+00:02:10.848 --> 00:02:17.592
+Move the pulse towards the centre instead. Early and late readings react differently.
+
+00:02:17.592 --> 00:02:24.943
+The two local response vectors are not proportional.
+
+00:02:24.943 --> 00:02:30.660
+Nearby, we can distinguish a strength change from a position change.
+
+00:02:30.660 --> 00:02:38.052
+For each candidate location, fit the best allowed strength.
+
+00:02:38.052 --> 00:02:44.908
+Square and sum the eight residuals to trace the fitting error.
+
+00:02:44.908 --> 00:02:51.446
+The left valley is narrow. Even a small move raises the error.
+
+00:02:51.446 --> 00:02:57.123
+Zoom out. A second valley on the right also reaches zero.
+
+00:02:57.123 --> 00:03:05.066
+The solutions are 0.54 apart. A precise local fit can still pick the wrong side.
+
+00:03:05.066 --> 00:03:11.953
+How far should the probe move? Start with a choice between two candidates.
+
+00:03:11.953 --> 00:03:18.420
+The alternatives are equally likely. Both positions, strengths and diffusivities are known.
+
+00:03:18.420 --> 00:03:24.755
+Each reading has independent Gaussian noise of fixed standard deviation.
+
+00:03:24.755 --> 00:03:32.737
+The square root of the sum of eight squared gaps gives the distance.
+
+00:03:32.737 --> 00:03:40.471
+Measure that separation in units of the noise standard deviation.
+
+00:03:40.471 --> 00:03:47.373
+At the midpoint even the optimal choice is wrong half the time.
+
+00:03:47.373 --> 00:03:54.590
+Move left by 0.5% of the rod length. Error falls to about 9.70%.
+
+00:03:54.590 --> 00:04:00.977
+At 1% left of centre, theoretical error is about 0.47%.
+
+00:04:00.977 --> 00:04:08.134
+The article reports 47 mistakes in 10,000 simulated decisions at this location.
+
+00:04:08.134 --> 00:04:16.947
+At 0.48 the simulation saw no mistakes. Is the risk zero?
+
+00:04:16.947 --> 00:04:25.047
+The Gaussian distributions still overlap. The theoretical risk stays positive.
+
+00:04:25.047 --> 00:04:33.071
+If strength and diffusivity must be fitted, this two-choice formula no longer applies.
+
+00:04:33.071 --> 00:04:40.774
+Now use two labelled probes. Four readings each still give eight in total.
+
+00:04:40.774 --> 00:04:47.299
+Read both together. Choose two of 11 sites and four of seven times.
+
+00:04:47.299 --> 00:04:53.977
+That gives 1,925 possible layouts for each delay.
+
+00:04:53.977 --> 00:05:01.957
+Two controls use equal spacing or a central probe plus an off-centre one.
+
+00:05:01.957 --> 00:05:08.043
+Four other criteria consider local information or competing explanations farther away.
+
+00:05:08.043 --> 00:05:16.259
+Strength and diffusivity are unknown. Each explanation uses one pair throughout.
+
+00:05:16.259 --> 00:05:20.738
+A location error of at least 20% of the rod counts as a large mistake.
+
+00:05:20.738 --> 00:05:29.387
+All six methods share 64 held-out truths and 32 noise samples per truth.
+
+00:05:29.387 --> 00:05:37.561
+With no delay and noise SD 0.05, all six record 0 large errors in 2,048 fits each.
+
+00:05:37.561 --> 00:05:43.947
+Equal spacing has the smallest median location error in this setting.
+
+00:05:43.947 --> 00:05:50.853
+Wait four time units before starting. All six now make large mistakes.
+
+00:05:50.853 --> 00:05:59.153
+The low count of 29 is just two below 31. It establishes no general winner.
+
+00:05:59.153 --> 00:06:05.558
+How far is a finite test from ruling out every distant rival?
+
+00:06:05.558 --> 00:06:11.450
+Untested positions and diffusivities remain between grid points.
+
+00:06:11.450 --> 00:06:18.721
+All eight continuous certification jobs reached their work limits.
+
+00:06:18.721 --> 00:06:26.930
+Five have positive separation bounds. Three are unresolved. A zero bound does not prove a tie.
+
+00:06:26.930 --> 00:06:34.133
+Even for an ideal global fit, none of the eight certified the 5% target.
+
+00:06:34.133 --> 00:06:40.736
+Return to the two known candidates. Fix the probe at 0.49.
+
+00:06:40.736 --> 00:06:47.119
+Shift all eight times later and watch the predicted readings draw together.
+
+00:06:47.119 --> 00:06:54.446
+Delays of 4 and 8 give theoretical errors of about 37.86% and 48.29%.
+
+00:06:54.446 --> 00:07:02.707
+Noise and total heat are unchanged. Diffusion erases the contrast between sides.
+
+00:07:02.707 --> 00:07:11.048
+When an answer looks precise, ask which other locations still fit the readings.
+

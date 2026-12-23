@@ -28,7 +28,7 @@ archived: false
 
 <div data-research-film="04" lang="zh" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/04/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-motion-v2/04/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
 
 <details class="rb-original-film"><summary>原版動畫資料</summary>
 

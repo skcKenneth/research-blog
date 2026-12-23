@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.458
+The tall peak is now on the right. Are you sure it moved?
+
+00:00:06.458 --> 00:00:12.796
+Two snapshots preserve the endpoints. The interval is missing.
+
+00:00:12.796 --> 00:00:18.550
+Imagine a circular channel. The far end joins the beginning.
+
+00:00:18.550 --> 00:00:25.695
+Divide the circle into 256 cells. Height represents density.
+
+00:00:25.695 --> 00:00:31.855
+Multiply density by cell width before summing the cell masses.
+
+00:00:31.855 --> 00:00:39.061
+Overlay the maps. The loss on the left cancels the gain on the right.
+
+00:00:39.061 --> 00:00:45.497
+Can equal totals rule out local growth and loss?
+
+00:00:45.497 --> 00:00:54.022
+We construct two synthetic histories without field observations.
+
+00:00:54.022 --> 00:01:02.118
+If more enters than leaves, this cell gains mass.
+
+00:01:02.118 --> 00:01:08.504
+With no flow across the edges, local growth can add just as much.
+
+00:01:08.504 --> 00:01:16.229
+Separate net inflow from local production or loss.
+
+00:01:16.229 --> 00:01:22.886
+Sum around the circle. Each outflow enters the next cell.
+
+00:01:22.886 --> 00:01:29.055
+Internal flows cancel. Local gains and losses can also sum to zero.
+
+00:01:29.055 --> 00:01:34.856
+A known history gives velocity and relative growth rate over time.
+
+00:01:34.856 --> 00:01:42.338
+Integrate density times squared speed over space and time.
+
+00:01:42.338 --> 00:01:48.689
+Do the same for growth rates, then weight the two actions.
+
+00:01:48.689 --> 00:01:56.624
+This share measures weighted activity. Double the speed, quadruple its square.
+
+00:01:56.624 --> 00:02:03.172
+Hide the history. What can we compute from the endpoints alone?
+
+00:02:03.172 --> 00:02:09.841
+Line up sources and destinations. Each link represents paired mass.
+
+00:02:09.841 --> 00:02:16.576
+Take the shorter arc. Its squared length is the unit cost.
+
+00:02:16.576 --> 00:02:22.924
+Exact matching in every cell requires equal totals.
+
+00:02:22.924 --> 00:02:30.176
+Unbalanced transport penalizes deviations from each map.
+
+00:02:30.176 --> 00:02:38.233
+Entropy regularization encourages the pairing to spread out.
+
+00:02:38.233 --> 00:02:46.559
+Minimize all three terms. The links carry no travel times or paths.
+
+00:02:46.559 --> 00:02:54.545
+The static share divides transport cost by transport plus marginal penalty.
+
+00:02:54.545 --> 00:03:00.921
+The regularizer stays outside that ratio but still shapes the pairing.
+
+00:03:00.921 --> 00:03:07.595
+In the first history, two labelled components approach each other.
+
+00:03:07.595 --> 00:03:14.375
+Halfway through, the centres meet. Adding the curves produces a taller peak.
+
+00:03:14.375 --> 00:03:20.982
+In the overlap, divide the combined flux by the total density for velocity.
+
+00:03:20.982 --> 00:03:28.170
+The peaks trade places. With no reaction, the motion share is one.
+
+00:03:28.170 --> 00:03:33.564
+Rewind. In the second history, nothing crosses between cells.
+
+00:03:33.564 --> 00:03:41.563
+Each cell uses its own endpoints. At halfway it takes their geometric mean.
+
+00:03:41.563 --> 00:03:48.553
+The left fades and the right grows in place. The motion share is zero.
+
+00:03:48.553 --> 00:03:54.199
+Overlay the last frames. Every location agrees.
+
+00:03:54.199 --> 00:04:01.232
+One endpoint estimate faces two possible true shares, zero and one.
+
+00:04:01.232 --> 00:04:09.333
+The distances sum to one. The longer one must be at least one half.
+
+00:04:09.333 --> 00:04:17.805
+Among 360 ambiguous fits, the smallest worst discrepancy still exceeds half.
+
+00:04:17.805 --> 00:04:24.867
+Here the static share is near half. The histories sit at opposite ends.
+
+00:04:24.867 --> 00:04:32.008
+Translate the map to the right, keeping shape and total fixed.
+
+00:04:32.008 --> 00:04:38.225
+When mismatches are cheap, the model can pay a penalty and move less.
+
+00:04:38.225 --> 00:04:45.082
+Raise the penalty in steps. The same endpoints now yield different shares.
+
+00:04:45.082 --> 00:04:50.710
+The study calls a share at or below one quarter reaction-dominated.
+
+00:04:50.710 --> 00:04:58.651
+At least three quarters means motion-dominated. The middle is labelled mixed.
+
+00:04:58.651 --> 00:05:07.149
+Excluding unchanged controls, labels changed in 364 of 522 penalty sweeps.
+
+00:05:07.149 --> 00:05:14.807
+Now use two copies of the very same map.
+
+00:05:14.807 --> 00:05:23.518
+The declared history is still. Both actions vanish and their ratio is undefined.
+
+00:05:23.518 --> 00:05:30.752
+Matching each cell only to itself gives a diagonal plan with zero travel cost.
+
+00:05:30.752 --> 00:05:39.195
+Entropy spreads the plan. Neighbouring cells are a positive distance apart.
+
+00:05:39.195 --> 00:05:44.854
+In one setting the transport cost share reaches 99.29%.
+
+00:05:44.854 --> 00:05:51.902
+Two small costs form the denominator. A large share does not imply massive motion.
+
+00:05:51.902 --> 00:06:00.723
+All 4,320 unbalanced fits converged. Fourteen of 540 balanced fits missed the target.
+
+00:06:00.723 --> 00:06:08.666
+Convergence needs numerical checks. Ambiguous histories need extra evidence.
+
+00:06:08.666 --> 00:06:15.362
+You can take one extra reading. Where and when would you sample?
+
+00:06:15.362 --> 00:06:20.838
+Place the probe between the peaks. Too early and both readings are low.
+
+00:06:20.838 --> 00:06:27.399
+Wait until the peaks meet. The moving history gives a density near 8.77.
+
+00:06:27.399 --> 00:06:35.293
+At the same time and place, local change gives about 0.05.
+
+00:06:35.293 --> 00:06:39.709
+Wait until the end and the two readings coincide again.
+
+00:06:39.709 --> 00:06:46.942
+Hold time fixed and move the probe. How does the gap change?
+
+00:06:46.942 --> 00:06:54.668
+Our ideal point probe is noiseless. Real sensors have errors and finite footprints.
+
+00:06:54.668 --> 00:07:00.939
+One well-placed reading separates this pair. Others may need more evidence.
+
+00:07:00.939 --> 00:07:09.162
+When a hotspot seems to move, which observation could rule out the alternative?
+

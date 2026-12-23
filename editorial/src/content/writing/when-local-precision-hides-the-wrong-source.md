@@ -27,7 +27,7 @@ A midpoint thermometer draws the same trace for two reflected heat pulses. Watch
 
 <div data-research-film="04" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/04/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-motion-v2/04/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 <details class="rb-original-film"><summary>Original film resources</summary>
 
