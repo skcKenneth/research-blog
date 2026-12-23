@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the flow changes · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 23</span>
+<h1>Before the flow changes</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>When will the rings light up?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT50.881S">00:50</time><span>Hold out the center</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT89.966S">01:29</time><span>Six patterns, four samples</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT153.811S">02:33</time><span>Three tests for the control</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT207.136S">03:27</time><span>One line, three durations</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT275.687S">04:35</time><span>What if the source moves?</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT323.804S">05:23</time><span>When the warning gets it backward</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT370.844S">06:10</time><span>The number in the middle</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>When will the rings light up?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT9.924S">00:09.924</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch those two rings on the right. Which one will pick up the pulse first?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Which ring on the right picks up the pulse first?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT9.924S">00:09.924</time></a> <span class="until">to <time datetime="PT15.213S">00:15.213</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The source sits right between their heights. Both rings light up at the same time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The source is halfway between them. Both light up together.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT15.213S">00:15.213</time></a> <span class="until">to <time datetime="PT21.087S">00:21.087</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now imagine predicting those signals with just six numbers. How much detail could you keep?</dd></div>
+<div><dt>English captions</dt><dd lang="en">How much detail can six numbers preserve?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.087S">00:21.087</time></a> <span class="until">to <time datetime="PT27.423S">00:27.423</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s rewind. Each little square holds a concentration in a two dimensional simulation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Rewind. Each cell holds a simulated concentration.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.423S">00:27.423</time></a> <span class="until">to <time datetime="PT32.824S">00:32.824</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The current carries the pulse to the right. Diffusion spreads it out in every direction.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Flow carries the pulse right. Diffusion spreads it out.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.824S">00:32.824</time></a> <span class="until">to <time datetime="PT38.477S">00:38.477</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the same time, each cell loses a fixed fraction of its concentration per unit time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Removal is proportional to the local concentration.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.477S">00:38.477</time></a> <span class="until">to <time datetime="PT44.141S">00:44.141</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each ring averages nearby cells, giving the most weight to the ones near its center.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each ring averages cells with more weight near its center.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT44.141S">00:44.141</time></a> <span class="until">to <time datetime="PT50.881S">00:50.881</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are two mathematical probes. All the readings come from a synthetic transport equation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both probes measure a synthetic field, with no building data.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Hold out the center</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT50.881S">00:50.881</time></a> <span class="until">to <time datetime="PT56.214S">00:56.214</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s the catch. The model never saw that middle source while it was learning.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Training never used the source at the center.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT56.214S">00:56.214</time></a> <span class="until">to <time datetime="PT60.374S">01:00.374</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We gave it four runs, one at each corner of this little rectangle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The four training sources form a rectangle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT60.374S">01:00.374</time></a> <span class="until">to <time datetime="PT67.345S">01:07.345</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At two opposite corners the pulse starts four minutes in. At the other two, twelve minutes in.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One diagonal starts at 4 minutes. The other starts at 12.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT67.345S">01:07.345</time></a> <span class="until">to <time datetime="PT72.415S">01:12.415</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every pulse lasts six minutes, with the same gentle rise and fall at either end.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All pulses have a 6-minute width and smooth edges.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT72.415S">01:12.415</time></a> <span class="until">to <time datetime="PT77.673S">01:17.673</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For our first test, put the source in the middle and start it at eight minutes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Test the center with an 8-minute start.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT77.673S">01:17.673</time></a> <span class="until">to <time datetime="PT83.612S">01:23.612</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the flow and removal rates exactly where they were in training. That&#x27;s our control.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The nominal control keeps the training flow and removal rates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT83.612S">01:23.612</time></a> <span class="until">to <time datetime="PT89.966S">01:29.966</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before blaming a change in ventilation, can we even predict this case between the corners?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can the reduced models predict this in-between case?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Six patterns, four samples</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT89.966S">01:29.966</time></a> <span class="until">to <time datetime="PT95.252S">01:35.252</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start with a single training run. Save the whole grid every twelve seconds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Save the whole training field every 12 seconds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT95.252S">01:35.252</time></a> <span class="until">to <time datetime="PT102.384S">01:42.384</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Stack all eight hundred sixty four cells into a column. Each new snapshot adds another column.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each snapshot becomes a column of 864 values.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT102.384S">01:42.384</time></a> <span class="until">to <time datetime="PT107.614S">01:47.614</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Across all four runs, that gives us six hundred four columns to work with.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The four runs give 604 columns.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT107.614S">01:47.614</time></a> <span class="until">to <time datetime="PT114.188S">01:54.188</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Proper orthogonal decomposition finds spatial patterns we can mix in different amounts to rebuild a snapshot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Proper orthogonal decomposition (POD) mixes spatial modes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT114.188S">01:54.188</time></a> <span class="until">to <time datetime="PT119.481S">01:59.481</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the same snapshot take shape as we add one weighted pattern at a time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add one weighted mode at a time to rebuild this snapshot.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT119.481S">01:59.481</time></a> <span class="until">to <time datetime="PT126.276S">02:06.276</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Six patterns capture over ninety nine point nine percent of the squared signal in the training snapshots.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Six modes capture 99.94% of training snapshot energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT126.276S">02:06.276</time></a> <span class="until">to <time datetime="PT132.734S">02:12.734</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To predict a new run, we project the transport equation onto those six patterns and evolve their weights.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Project the equation onto six modes and evolve the weights.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT132.734S">02:12.734</time></a> <span class="until">to <time datetime="PT139.229S">02:19.229</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That first model still calculates the source at every cell. The second takes another shortcut.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD still evaluates the source at every cell.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT139.229S">02:19.229</time></a> <span class="until">to <time datetime="PT146.136S">02:26.136</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It samples the source at just four cells and reconstructs it using four learned source patterns.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD-DEIM reconstructs the source from four sampled cells.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT146.136S">02:26.136</time></a> <span class="until">to <time datetime="PT153.811S">02:33.811</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those samples reproduce all four training sources. Look what happens when the peak sits between them.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All four training sources fit. Does the center fit too?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Three tests for the control</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT153.811S">02:33.811</time></a> <span class="until">to <time datetime="PT160.194S">02:40.194</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First we need a reference. The full grid advances in two second steps for half an hour.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The full grid advances in 2-second steps for 30 minutes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT160.194S">02:40.194</time></a> <span class="until">to <time datetime="PT166.932S">02:46.932</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Halving that step changes the control field by about a quarter of one percent, well within three percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Halving the step gives a 0.25% difference, below 3%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT166.932S">02:46.932</time></a> <span class="until">to <time datetime="PT172.822S">02:52.822</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The reference stays nonnegative in all five tests. We can use it for this numerical comparison.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All five reference runs stay nonnegative.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT172.822S">02:52.822</time></a> <span class="until">to <time datetime="PT179.467S">02:59.467</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now compare the full movies, across every cell and time step. Allow five percent relative error.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Relative field error over space and time must stay within 5%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT179.467S">02:59.467</time></a> <span class="until">to <time datetime="PT186.230S">03:06.230</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For each ring, measure the area under its curve. The larger relative error must stay within eight percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The worse of the two integral errors must stay within 8%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT186.230S">03:06.230</time></a> <span class="until">to <time datetime="PT193.213S">03:13.213</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Finally, count seconds at or above the marked level. Each ring gets forty seconds of leeway.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each ring allows 40 seconds of error in time at or above 0.12.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT193.213S">03:13.213</time></a> <span class="until">to <time datetime="PT199.708S">03:19.708</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide each error by its own limit. Now a single line at one works for all three tests.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Divide by each limit. All three cutoffs now sit at 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT199.708S">03:19.708</time></a> <span class="until">to <time datetime="PT207.136S">03:27.136</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The rules were set in advance. Both reduced models need to clear every test on this control.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both reduced models must pass all three nominal tests.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>One line, three durations</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT207.136S">03:27.136</time></a> <span class="until">to <time datetime="PT213.713S">03:33.713</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the lower ring as the pulse arrives. Its reference trace crosses the line on the way up.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow the lower ring as the reference crosses 0.12.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT213.713S">03:33.713</time></a> <span class="until">to <time datetime="PT220.501S">03:40.501</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each qualifying sample adds two seconds. Keep counting until the signal falls back below the line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Count 2 seconds per sample at or above the line.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT220.501S">03:40.501</time></a> <span class="until">to <time datetime="PT226.878S">03:46.878</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The reference clock stops at four hundred ten seconds. Both rings give the same result.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both reference rings record 410 seconds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT226.878S">03:46.878</time></a> <span class="until">to <time datetime="PT232.763S">03:52.763</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The six mode model peaks a little higher and spends eighteen extra seconds above the line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD peaks higher and counts 428 seconds, 18 extra.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT232.763S">03:52.763</time></a> <span class="until">to <time datetime="PT238.307S">03:58.307</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That passes the duration test. But look at the extra area under the curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD passes on duration. What about the excess area?</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT238.307S">03:58.307</time></a> <span class="until">to <time datetime="PT244.687S">04:04.687</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The integral error tops ten percent. Across the whole field, the error exceeds eighteen percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD misses the integral by 10.39% and the field by 18.19%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT244.687S">04:04.687</time></a> <span class="until">to <time datetime="PT251.104S">04:11.104</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Switch to the four point source. Now the signal peaks much lower and drops away sooner.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Sampling the source at four points lowers the predicted peak.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT251.104S">04:11.104</time></a> <span class="until">to <time datetime="PT256.811S">04:16.811</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The clock stops a full minute short. That&#x27;s twenty seconds past the allowed error.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD-DEIM counts 350 seconds. A 60-second miss exceeds 40.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT256.811S">04:16.811</time></a> <span class="until">to <time datetime="PT262.978S">04:22.978</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its integral misses by about a third. Its field error is more than seven times the limit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Integral error is 32.47%. Field error is 7.29 times its limit.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT262.978S">04:22.978</time></a> <span class="until">to <time datetime="PT269.851S">04:29.851</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even replaying a projected training run gets the duration close while putting the pulse in the wrong place.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A stored trajectory misses duration by at most 22 s but misplaces the pulse.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT269.851S">04:29.851</time></a> <span class="until">to <time datetime="PT275.687S">04:35.687</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both reduced models have already failed the control. That&#x27;s where we stop assigning blame.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both reduced models fail before any declared shift.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>What if the source moves?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT275.687S">04:35.687</time></a> <span class="until">to <time datetime="PT281.773S">04:41.773</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We can still inspect the other runs. Start by comparing the same instant halfway through each pulse.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare the saved fields at the midpoint of each pulse.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT281.773S">04:41.773</time></a> <span class="until">to <time datetime="PT287.969S">04:47.969</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Delay the pulse by nine minutes. The two curves slide right, with almost the same field error.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A 9-minute delay barely changes the POD-DEIM field error.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT287.969S">04:47.969</time></a> <span class="until">to <time datetime="PT293.993S">04:53.993</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now restore the timing and move the source toward the upper ring. Watch the reference climb.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Restore the timing and move the source near the upper ring.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT293.993S">04:53.993</time></a> <span class="until">to <time datetime="PT299.336S">04:59.336</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those four sampling points are far away now. They barely register the source.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The moved source is barely visible at the four sample points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT299.336S">04:59.336</time></a> <span class="until">to <time datetime="PT305.127S">05:05.127</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The upper ring records four hundred eighteen seconds. The four point model records zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Upper ring duration is 418 s in the reference and 0 in POD-DEIM.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT305.127S">05:05.127</time></a> <span class="until">to <time datetime="PT311.365S">05:11.365</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move the source back and increase both flow and removal. That&#x27;s the separate ventilation test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The ventilation case increases both flow and removal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT311.365S">05:11.365</time></a> <span class="until">to <time datetime="PT317.326S">05:17.326</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Change several things together and the first model misses duration by just six seconds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the combined case, POD misses duration by just 6 s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT317.326S">05:17.326</time></a> <span class="until">to <time datetime="PT323.804S">05:23.804</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Yet its field error exceeds fifty percent. This combined case has no pass line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD field error reaches 55.67%. The combined case has no gate.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>When the warning gets it backward</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT323.804S">05:23.804</time></a> <span class="until">to <time datetime="PT328.969S">05:28.969</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Could we spot a bad prediction without running the full grid alongside it?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can we flag a bad prediction without the full grid?</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT328.969S">05:28.969</time></a> <span class="until">to <time datetime="PT334.902S">05:34.902</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At twenty four fixed cells, check how far the reduced solution misses the transport equation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Check the equation residual at 24 fixed cells.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT334.902S">05:34.902</time></a> <span class="until">to <time datetime="PT340.445S">05:40.445</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are separate from the four source samples. Notice how low they sit on the grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The monitor cells differ from the four source samples.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT340.445S">05:40.445</time></a> <span class="until">to <time datetime="PT346.773S">05:46.773</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Scale that mismatch by the source signal at the monitors. A larger score should warn us sooner.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Normalize by sampled source strength and rank the warnings.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT346.773S">05:46.773</time></a> <span class="until">to <time datetime="PT352.775S">05:52.775</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Line up the five cases by actual field error. Now sort them by warning score.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare actual POD-DEIM errors with the warning ranks.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT352.775S">05:52.775</time></a> <span class="until">to <time datetime="PT357.394S">05:57.394</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The two worst errors land at the bottom. We needed both in the top three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both worst errors miss the warning&#x27;s top three.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT357.394S">05:57.394</time></a> <span class="until">to <time datetime="PT363.851S">06:03.851</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The rank correlation is negative one half. We needed at least positive zero point six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Spearman rank correlation is −0.50. The minimum was +0.60.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT363.851S">06:03.851</time></a> <span class="until">to <time datetime="PT370.844S">06:10.844</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a failure for this particular warning on five cases. It leaves other warnings open to testing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This five-case result tests one specific warning rule.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>The number in the middle</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-8">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT370.844S">06:10.844</time></a> <span class="until">to <time datetime="PT376.640S">06:16.640</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s one more ranking worth checking. How much time did the four point model actually save?</dd></div>
+<div><dt>English captions</dt><dd lang="en">How much faster was POD-DEIM in these five runs?</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT376.640S">06:16.640</time></a> <span class="until">to <time datetime="PT382.576S">06:22.576</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide the full solver time by the reduced solver time, leaving out the cost of training.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Online speedup divides full solve time by reduced solve time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT382.576S">06:22.576</time></a> <span class="until">to <time datetime="PT388.470S">06:28.470</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One run came close to nine times as fast. But the target applied to the middle run.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One case approached 9 times the speed. The target used the median.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT388.470S">06:28.470</time></a> <span class="until">to <time datetime="PT394.217S">06:34.217</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this implementation, the median came in just under three. The target was five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Median speedup was 2.98 times, below the target of 5.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT394.217S">06:34.217</time></a> <span class="until">to <time datetime="PT399.560S">06:39.560</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to the two rings. We saw a prediction fail with the flow still unchanged.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reduced models failed with the original flow still in place.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT399.560S">06:39.560</time></a> <span class="until">to <time datetime="PT407.267S">06:47.267</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To study what a shift adds, first pass a fresh control that nobody used for tuning.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First pass a fresh nominal control, kept out of tuning.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT407.267S">06:47.267</time></a> <span class="until">to <time datetime="PT413.610S">06:53.610</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back to our two rings. Keep the flow exactly as it was. Watch ring A.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Back to our two rings. Keep the flow exactly as it was. Watch ring A.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT413.610S">06:53.610</time></a> <span class="until">to <time datetime="PT420.115S">07:00.115</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Line up the moments at or above the threshold. The reference adds up to four hundred and ten seconds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reference counts 410 seconds at or above the threshold.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT420.115S">07:00.115</time></a> <span class="until">to <time datetime="PT427.042S">07:07.042</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The interpolation model counts three hundred and fifty. That&#x27;s sixty seconds short. We allowed forty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">POD-DEIM counts 350 seconds. The 60-second gap exceeds 40.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT427.042S">07:07.042</time></a> <span class="until">to <time datetime="PT435.737S">07:15.737</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We missed the target before the flow ever changed. Try a fresh control first. Then ask what changing the flow adds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The original flow already fails the test. Check a fresh control first.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

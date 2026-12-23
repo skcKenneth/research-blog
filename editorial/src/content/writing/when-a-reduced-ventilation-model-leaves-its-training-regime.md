@@ -26,6 +26,10 @@ Two additional hypotheses fail. A 24-point sampled-residual warning is anti-corr
 
 This is a deterministic synthetic transport benchmark. It is not a calibrated room, a computational-fluid-dynamics validation, a carbon-dioxide exposure study, an infection-risk model, a building-control safety assessment, or a deployment claim.
 
+<div data-research-film="23" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/23/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What was tested and what stopped
 
 | Question | Finding | Why it matters |
@@ -62,6 +66,8 @@ The literature search is targeted, not systematic. It does not prove that no pap
 
 ## The synthetic transport equation
 
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · When will the rings light up?</button>
+
 Let $c(x,y,t)$ denote a passive scalar in the rectangle
 
 $$
@@ -88,6 +94,8 @@ The word “exposure” in the figures means the time integral of this synthetic
 
 ## Training cases and the order of comparison
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Hold out the center</button>
+
 The four training cases all use the nominal velocity and removal rate. Their source locations and pulse starts are:
 
 | Training case | Source $(x,y)$ m | Pulse start s |
@@ -106,6 +114,8 @@ Only the schedule, source, and ventilation cases are declared single shifts. The
 This ladder creates a causal ordering. First verify the numerical reference. Then require both ROMs to pass nominal gates. Only if nominal admissibility holds may a single-shift failure be described as a shift-induced loss under this benchmark. Phase 1 stops at the second step.
 
 ## What POD compresses
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Six patterns, four samples</button>
 
 Collect centered training snapshots as columns of a matrix $X$. Its singular value decomposition is
 
@@ -136,6 +146,8 @@ The lookup is not expected to preserve shifted spatial fields, especially for a 
 That mismatch illustrates why several metrics are necessary. A method can miss the field while approximating one integral through cancellation. It can approximate exposure but move the threshold crossing. It can reproduce duration but miss the peak. No single endpoint stands in for the others.
 
 ## Trust thresholds fixed before evaluation
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Three tests for the control</button>
 
 Nominal admissibility requires each reduced model to satisfy all three:
 
@@ -172,6 +184,8 @@ The source-DEIM result is more severe. Hyper-reduction does not merely preserve 
 
 ## The nominal time series show the failure mechanism
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · One line, three durations</button>
+
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_03_nominal_timeseries.svg" alt="Two person-zone concentration traces and instantaneous field error for the nominal holdout, with redundant encodings for the reference, POD, POD-DEIM, static lookup, and threshold." loading="lazy" />
   <figcaption>On the nominal holdout, POD overshoots the reference peaks, POD-DEIM undershoots them, and the static lookup shifts the plume response. Field error remains above the frozen 0.05 line for most of the active trajectory.</figcaption>
@@ -186,6 +200,8 @@ The static lookup illustrates accidental endpoint agreement. Its two stored zone
 Panel (c) shows time-resolved field error on a logarithmic scale. During the active plume, the ROM errors are not isolated spikes that integrate away. POD and POD-DEIM remain above the 0.05 field threshold over substantial intervals, while the lookup error becomes much larger. The nominal failure is structural enough to trigger the declared stop.
 
 ## Shifted results are diagnostics, not attributed effects
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What if the source moves?</button>
 
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_02_shift_metrics.svg" alt="Field, exposure, and duration errors for POD, POD-DEIM, and static lookup across five fixed cases, with nominal and single-shift thresholds marked." loading="lazy" />
@@ -211,6 +227,8 @@ Schedule shift produces almost the same ROM errors as nominal because the system
 The combined case has no acceptance gate. Its six-second POD duration error looks excellent beside large field and exposure errors. This is another cancellation warning: a threshold duration can match while the trajectory and spatial field do not.
 
 ## The cheap warning points in the wrong direction
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · When the warning gets it backward</button>
 
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_04_diagnostic_failure.svg" alt="Actual POD-DEIM field-error ranking compared with the 24-point sampled-residual warning ranking; Spearman correlation is minus 0.50 against a plus 0.60 gate." loading="lazy" />
@@ -251,6 +269,8 @@ These checks justify treating the finite-volume trajectory as the declared Phase
 That boundary is important. A reduced model can be accurately compared with a synthetic full-order model even when neither represents a building. Numerical-model reduction fidelity and physical-model validity are separate layers.
 
 ## Why the speed target also falls short
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · The number in the middle</button>
 
 The median POD-DEIM online speedup is 2.978205301 relative to the full-order finite-volume solve. The gate is five. Individual values vary: roughly 2.80 for nominal, 8.99 for schedule, 3.61 for source, 2.93 for ventilation, and 2.98 for combined.
 

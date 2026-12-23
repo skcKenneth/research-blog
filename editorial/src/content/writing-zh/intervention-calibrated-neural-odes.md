@@ -25,7 +25,13 @@ redirectFrom: []
 
 答案是混合的。結構改善物理可行性並稍為降低軌跡誤差，但在留出介入下，不確定區間校準很差。
 
+<div data-research-film="22" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/22/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 合成 toggle-switch 世界
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 六個預測，一次落空</button>
 
 資料生成器是兩狀態互相抑制開關：
 
@@ -51,6 +57,8 @@ $$
 
 ## 結構改變 hypothesis class
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 零線兩邊</button>
+
 無約束網絡可表示靈活局部導數，包括生物上不合理符號。結構模型分開產生與衰減，並以正值變換限制權重。這不證明找到真生成器，只排除部分已知違反定性機制的向量場。
 
 留出介入下，結構模型平均 RMSE 為 $0.237$，無約束為 $0.259$。結構模型最小預測保持 $0.0146$；無約束最低達 $-1.178$，在模擬器中是不可能濃度。
@@ -63,6 +71,8 @@ $$
 誤差改善不大，較強結果是可行性：結構 architecture 防止負值 rollout。但可行性不足；一條正值但錯誤的軌跡仍然錯誤。
 
 ## 校準帶來負面發現
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 少加了一項</button>
 
 Ensemble standard deviation 乘上一個由 in-domain 校準軌跡選出的尺度。無約束 ensemble 需要 $3.52$ 倍，留出 coverage 達 $0.983$；結構 ensemble 需要更大的 $39.57$ 倍，coverage 仍只有 $0.721$。
 
@@ -77,17 +87,23 @@ Ensemble standard deviation 乘上一個由 in-domain 校準軌跡選出的尺�
 
 ## 分開檢查求解器誤差
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 算得夠細嗎？</button>
+
 Neural ODE 預測混合向量場誤差與數值積分誤差。Tolerance 由 $10^{-3}$ 收緊至 $2\times10^{-6}$ 時，相對軌跡差由約 $9.55\times10^{-4}$ 降至 $3.09\times10^{-6}$，遠低於模型 RMSE。
 
 改變 ODE solver 不能修補錯誤外推向量場；相反，好的向量場若積分太粗也會看似很差。兩類誤差必須分開。
 
 ## 「介入校準」應要求甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 逐格核數</button>
+
 有科學用途的介入區間應在目標介入 family 評估，而非只看觀察軌跡。理想協議會預先聲明介入類別、分開弱校準與強測試介入、報告邊際及整條軌跡 coverage、檢查 interval width 與失敗位置、加入機制錯設模擬，並在支持不足時容許 abstention。
 
 標題描述研究目標，結果則顯示目標尚未完全達成。這個負面發現比只報告 RMSE 更有資訊。
 
 ## 聲稱界線
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 三條問題</button>
 
 所有軌跡均為合成，學習權重不辨認真實基因網絡。可支持結論是：
 

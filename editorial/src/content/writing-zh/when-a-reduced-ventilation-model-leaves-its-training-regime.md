@@ -27,6 +27,10 @@ Terminal verdict 因而是 **STOP_REFERENCE_OR_ROM_INADMISSIBLE**。其中 refer
 
 這是一個 deterministic synthetic transport benchmark。它不是 calibrated room、CFD validation、carbon-dioxide exposure study、infection-risk model、building-controller safety assessment 或 deployment evidence。圖中「person zone」與「exposure」只代表數學 functionals，不代表人或健康風險。
 
+<div data-research-film="23" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/23/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 測試了甚麼，又在哪裏停止
 
 | 問題 | 結果 | 為何重要 |
@@ -65,6 +69,8 @@ Hyper-reduction 的基礎更清楚。Chaturantabut 與 Sorensen 提出 DEIM for 
 
 ## Synthetic transport equation
 
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩個圈，幾時變色？</button>
+
 令 $c(x,y,t)$ 是矩形內的 passive scalar：
 
 $$
@@ -91,6 +97,8 @@ Figures 中的「exposure」只指 synthetic zone average 的時間積分。它�
 
 ## Training cases 與比較順序
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 留起正中一點</button>
+
 四個 training cases 全部使用 nominal velocity 與 removal rate，只改 source location 與 pulse start：
 
 | Training case | Source $(x,y)$ m | Pulse start s |
@@ -109,6 +117,8 @@ Schedule shift 保留 nominal source 與 transport parameters，只把 pulse sta
 這個 ladder 有嚴格順序。第一步驗證 numerical reference；第二步要求 POD 與 POD-DEIM 都通過 nominal gates；第三步才容許把 single-shift failure 描述為本 benchmark 內的 shift-induced loss。Phase 1 在第二步停止。後面數值仍被保存，是 diagnostics，不是把 stop rule 繞過去的 evidence。
 
 ## POD 壓縮的是 training snapshots
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 六個圖案，四個取樣點</button>
 
 把 centered training snapshots 逐欄放入 matrix $X$，其 singular value decomposition 是
 
@@ -139,6 +149,8 @@ Lookup 當然不預期保存 shifted spatial fields，尤其 source 已移動時
 這個 mismatch 解釋為何需要多個 metrics。Method 可以錯整個 field，卻因正負 cancellation 得到接近的 integral；可以 exposure 接近但 threshold timing 錯；亦可 duration 剛好一致而 peak 完全不同。任何一個 endpoint 都不能代表其餘全部。
 
 ## 在評估前固定的信任門檻
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 誤差先過三關</button>
 
 Nominal admissibility 要求每一個 reduced model 同時滿足
 
@@ -173,6 +185,8 @@ Source-DEIM 的結果更嚴重。Hyper-reduction 並非只以較低 cost 保持 
 
 ## Nominal time series 顯示 failure mechanism
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 一條線，三段時間</button>
+
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_03_nominal_timeseries.svg" alt="名義留出個案兩個合成人區的濃度時間序列與瞬時場誤差，包含參考、兩個降階模型及靜態查表。" loading="lazy" />
   <figcaption>圖二：POD 高估 reference peaks，POD-DEIM 低估，static lookup 則移動 plume response；active interval 大部分時間的 field error 高於 0.05。</figcaption>
@@ -187,6 +201,8 @@ Static lookup 展示 accidental endpoint agreement。兩條 stored zone trajecto
 Panel (c) 以 logarithmic scale 顯示 time-resolved field error。在 active plume 期間，ROM errors 並非幾個可被 integration 抵消的 spikes。POD 與 POD-DEIM 在長時間內高於 0.05 line，lookup 更大。Nominal failure 足夠持續，因此觸發 declared stop。
 
 ## Shifted results 只能作 diagnostics
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 移動源頭會怎樣？</button>
 
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_02_shift_metrics.svg" alt="五個凍結個案中三種方法的場誤差、積分誤差和門檻持續時間誤差，並標出名義與單一轉移門檻。" loading="lazy" />
@@ -212,6 +228,8 @@ Schedule shift 與 nominal errors 幾乎相同，因 system time invariant，而
 Combined case 的 POD duration error 只有六秒，看起來非常好，但 field 0.5567、exposure 1.1821。這再次顯示 cancellation：threshold duration 可以剛好接近，trajectory 與 spatial field 卻嚴重錯誤。沒有一個單一 metric 可升格為全面 pass。
 
 ## Cheap warning 指向錯誤方向
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 預警次序倒轉了</button>
 
 <figure class="article-figure">
   <img src="/science/when-a-reduced-ventilation-model-leaves-its-training-regime/p05_04_diagnostic_failure.svg" alt="實際降階場誤差排序與二十四點殘差警告排序的對照；秩相關為負零點五，未達正零點六。" loading="lazy" />
@@ -304,6 +322,8 @@ Worst-two-within-top-three rule 提供另一種不依賴相關值的 operational
 最重要的是，warning 層次位於 accuracy 之後。即使 warning 完美排序，一個 nominally inadmissible ROM 也不會因「知道自己可能錯」而自動變可信。可靠使用需要先有可接受 base model，再有能辨認離域風險的監測，最後才有 fallback action。此研究只測到前兩層，且兩層都未達門檻。
 
 ## 速度目標亦未達到
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 中間那個數</button>
 
 Median POD-DEIM online speedup 是 2.978205301，相對 full-order finite-volume solve；gate 是五。Individual ratios 約為 nominal 2.80、schedule 8.99、source 3.61、ventilation 2.93、combined 2.98。
 

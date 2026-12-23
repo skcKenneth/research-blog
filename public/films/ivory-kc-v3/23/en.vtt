@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:09.924
+Which ring on the right picks up the pulse first?
+
+00:00:09.924 --> 00:00:15.213
+The source is halfway between them. Both light up together.
+
+00:00:15.213 --> 00:00:21.087
+How much detail can six numbers preserve?
+
+00:00:21.087 --> 00:00:27.423
+Rewind. Each cell holds a simulated concentration.
+
+00:00:27.423 --> 00:00:32.824
+Flow carries the pulse right. Diffusion spreads it out.
+
+00:00:32.824 --> 00:00:38.477
+Removal is proportional to the local concentration.
+
+00:00:38.477 --> 00:00:44.141
+Each ring averages cells with more weight near its center.
+
+00:00:44.141 --> 00:00:50.881
+Both probes measure a synthetic field, with no building data.
+
+00:00:50.881 --> 00:00:56.214
+Training never used the source at the center.
+
+00:00:56.214 --> 00:01:00.374
+The four training sources form a rectangle.
+
+00:01:00.374 --> 00:01:07.345
+One diagonal starts at 4 minutes. The other starts at 12.
+
+00:01:07.345 --> 00:01:12.415
+All pulses have a 6-minute width and smooth edges.
+
+00:01:12.415 --> 00:01:17.673
+Test the center with an 8-minute start.
+
+00:01:17.673 --> 00:01:23.612
+The nominal control keeps the training flow and removal rates.
+
+00:01:23.612 --> 00:01:29.966
+Can the reduced models predict this in-between case?
+
+00:01:29.966 --> 00:01:35.252
+Save the whole training field every 12 seconds.
+
+00:01:35.252 --> 00:01:42.384
+Each snapshot becomes a column of 864 values.
+
+00:01:42.384 --> 00:01:47.614
+The four runs give 604 columns.
+
+00:01:47.614 --> 00:01:54.188
+Proper orthogonal decomposition (POD) mixes spatial modes.
+
+00:01:54.188 --> 00:01:59.481
+Add one weighted mode at a time to rebuild this snapshot.
+
+00:01:59.481 --> 00:02:06.276
+Six modes capture 99.94% of training snapshot energy.
+
+00:02:06.276 --> 00:02:12.734
+Project the equation onto six modes and evolve the weights.
+
+00:02:12.734 --> 00:02:19.229
+POD still evaluates the source at every cell.
+
+00:02:19.229 --> 00:02:26.136
+POD-DEIM reconstructs the source from four sampled cells.
+
+00:02:26.136 --> 00:02:33.811
+All four training sources fit. Does the center fit too?
+
+00:02:33.811 --> 00:02:40.194
+The full grid advances in 2-second steps for 30 minutes.
+
+00:02:40.194 --> 00:02:46.932
+Halving the step gives a 0.25% difference, below 3%.
+
+00:02:46.932 --> 00:02:52.822
+All five reference runs stay nonnegative.
+
+00:02:52.822 --> 00:02:59.467
+Relative field error over space and time must stay within 5%.
+
+00:02:59.467 --> 00:03:06.230
+The worse of the two integral errors must stay within 8%.
+
+00:03:06.230 --> 00:03:13.213
+Each ring allows 40 seconds of error in time at or above 0.12.
+
+00:03:13.213 --> 00:03:19.708
+Divide by each limit. All three cutoffs now sit at 1.
+
+00:03:19.708 --> 00:03:27.136
+Both reduced models must pass all three nominal tests.
+
+00:03:27.136 --> 00:03:33.713
+Follow the lower ring as the reference crosses 0.12.
+
+00:03:33.713 --> 00:03:40.501
+Count 2 seconds per sample at or above the line.
+
+00:03:40.501 --> 00:03:46.878
+Both reference rings record 410 seconds.
+
+00:03:46.878 --> 00:03:52.763
+POD peaks higher and counts 428 seconds, 18 extra.
+
+00:03:52.763 --> 00:03:58.307
+POD passes on duration. What about the excess area?
+
+00:03:58.307 --> 00:04:04.687
+POD misses the integral by 10.39% and the field by 18.19%.
+
+00:04:04.687 --> 00:04:11.104
+Sampling the source at four points lowers the predicted peak.
+
+00:04:11.104 --> 00:04:16.811
+POD-DEIM counts 350 seconds. A 60-second miss exceeds 40.
+
+00:04:16.811 --> 00:04:22.978
+Integral error is 32.47%. Field error is 7.29 times its limit.
+
+00:04:22.978 --> 00:04:29.851
+A stored trajectory misses duration by at most 22 s but misplaces the pulse.
+
+00:04:29.851 --> 00:04:35.687
+Both reduced models fail before any declared shift.
+
+00:04:35.687 --> 00:04:41.773
+Compare the saved fields at the midpoint of each pulse.
+
+00:04:41.773 --> 00:04:47.969
+A 9-minute delay barely changes the POD-DEIM field error.
+
+00:04:47.969 --> 00:04:53.993
+Restore the timing and move the source near the upper ring.
+
+00:04:53.993 --> 00:04:59.336
+The moved source is barely visible at the four sample points.
+
+00:04:59.336 --> 00:05:05.127
+Upper ring duration is 418 s in the reference and 0 in POD-DEIM.
+
+00:05:05.127 --> 00:05:11.365
+The ventilation case increases both flow and removal.
+
+00:05:11.365 --> 00:05:17.326
+In the combined case, POD misses duration by just 6 s.
+
+00:05:17.326 --> 00:05:23.804
+POD field error reaches 55.67%. The combined case has no gate.
+
+00:05:23.804 --> 00:05:28.969
+Can we flag a bad prediction without the full grid?
+
+00:05:28.969 --> 00:05:34.902
+Check the equation residual at 24 fixed cells.
+
+00:05:34.902 --> 00:05:40.445
+The monitor cells differ from the four source samples.
+
+00:05:40.445 --> 00:05:46.773
+Normalize by sampled source strength and rank the warnings.
+
+00:05:46.773 --> 00:05:52.775
+Compare actual POD-DEIM errors with the warning ranks.
+
+00:05:52.775 --> 00:05:57.394
+Both worst errors miss the warning's top three.
+
+00:05:57.394 --> 00:06:03.851
+Spearman rank correlation is −0.50. The minimum was +0.60.
+
+00:06:03.851 --> 00:06:10.844
+This five-case result tests one specific warning rule.
+
+00:06:10.844 --> 00:06:16.640
+How much faster was POD-DEIM in these five runs?
+
+00:06:16.640 --> 00:06:22.576
+Online speedup divides full solve time by reduced solve time.
+
+00:06:22.576 --> 00:06:28.470
+One case approached 9 times the speed. The target used the median.
+
+00:06:28.470 --> 00:06:34.217
+Median speedup was 2.98 times, below the target of 5.
+
+00:06:34.217 --> 00:06:39.560
+The reduced models failed with the original flow still in place.
+
+00:06:39.560 --> 00:06:47.267
+First pass a fresh nominal control, kept out of tuning.
+
+00:06:47.267 --> 00:06:53.610
+Back to our two rings. Keep the flow exactly as it was. Watch ring A.
+
+00:06:53.610 --> 00:07:00.115
+The reference counts 410 seconds at or above the threshold.
+
+00:07:00.115 --> 00:07:07.042
+POD-DEIM counts 350 seconds. The 60-second gap exceeds 40.
+
+00:07:07.042 --> 00:07:15.737
+The original flow already fails the test. Check a fresh control first.
+

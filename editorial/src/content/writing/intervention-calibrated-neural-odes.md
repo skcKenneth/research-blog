@@ -24,7 +24,13 @@ This benchmark asks:
 
 The answer is mixed. Structure improves physical feasibility and slightly lowers trajectory error, but its uncertainty intervals are poorly calibrated under the held-out interventions.
 
+<div data-research-film="22" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/22/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Synthetic toggle-switch world
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Six close guesses</button>
 
 The data generator is a two-state mutually repressing switch:
 
@@ -50,6 +56,8 @@ Six bootstrap members form each ensemble. Calibration uses only in-domain data; 
 
 ## Structure changes the hypothesis class
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Crossing zero</button>
+
 The unconstrained network can represent flexible local derivatives, including biologically implausible sign patterns. The structured model builds production and decay separately and constrains weights through positive transforms. This does not prove the true generator has been identified. It only excludes some vector fields known to violate the declared qualitative mechanism.
 
 On held-out interventions, structured mean RMSE is $0.237$, compared with $0.259$ for the unconstrained family. Its minimum prediction remains positive at $0.0146$. The unconstrained model reaches $-1.178$, an impossible concentration in the simulator.
@@ -62,6 +70,8 @@ On held-out interventions, structured mean RMSE is $0.237$, compared with $0.259
 The error improvement is modest. The stronger result is feasibility: the structural architecture prevents negative rollouts in this benchmark. Yet feasibility alone is insufficient. A positive wrong trajectory is still wrong.
 
 ## Calibration delivers the negative finding
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · A missing term</button>
 
 Ensemble standard deviations are multiplied by a scale chosen on in-domain calibration trajectories. The unconstrained ensemble needs scale $3.52$ and reaches held-out coverage $0.983$. The structured ensemble needs a much larger scale, $39.57$, yet reaches only $0.721$ coverage.
 
@@ -76,11 +86,15 @@ The structured error–uncertainty correlation is $0.514$, whereas the unconstra
 
 ## Solver error is checked separately
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Refining the solver</button>
+
 Neural ODE predictions combine vector-field error with numerical integration error. Tightening solver tolerance reduces relative trajectory difference from about $9.55\times10^{-4}$ at $10^{-3}$ tolerance to $3.09\times10^{-6}$ at $2\times10^{-6}$. This places integration error well below the reported model RMSE.
 
 That separation matters. Changing the ODE solver cannot repair a learned vector field that extrapolates incorrectly; conversely, a good learned field can look poor if integrated too coarsely.
 
 ## What “intervention-calibrated” should require
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Counting the misses</button>
 
 A scientifically useful interval under intervention should be evaluated on the intervention family of interest, not only observational trajectories. Ideally the protocol would:
 
@@ -94,6 +108,8 @@ A scientifically useful interval under intervention should be evaluated on the i
 The present title describes the goal, while the result shows it has not been fully achieved. That negative finding is more informative than quietly reporting only RMSE.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Three questions</button>
 
 All trajectories are synthetic. The learned weights do not identify a real gene circuit. The supported conclusion is:
 

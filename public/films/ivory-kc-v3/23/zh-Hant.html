@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通風改變之前 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 23</span>
+<h1>通風改變之前</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩個圈，幾時變色？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT50.881S">00:50</time><span>留起正中一點</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT89.966S">01:29</time><span>六個圖案，四個取樣點</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT153.811S">02:33</time><span>誤差先過三關</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT207.136S">03:27</time><span>一條線，三段時間</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT275.687S">04:35</time><span>移動源頭會怎樣？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT323.804S">05:23</time><span>預警次序倒轉了</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT370.844S">06:10</time><span>中間那個數</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩個圈，幾時變色？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT9.924S">00:09.924</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch those two rings on the right. Which one will pick up the pulse first?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右邊兩個圓圈，哪一個先接收到脈衝？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT9.924S">00:09.924</time></a> <span class="until">至 <time datetime="PT15.213S">00:15.213</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The source sits right between their heights. Both rings light up at the same time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">源頭的高度在兩圈正中，兩圈同時亮起。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT15.213S">00:15.213</time></a> <span class="until">至 <time datetime="PT21.087S">00:21.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now imagine predicting those signals with just six numbers. How much detail could you keep?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只用六個數預測兩條訊號，能保留多少細節？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.087S">00:21.087</time></a> <span class="until">至 <time datetime="PT27.423S">00:27.423</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s rewind. Each little square holds a concentration in a two dimensional simulation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒帶看，每格儲存二維模擬中的濃度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.423S">00:27.423</time></a> <span class="until">至 <time datetime="PT32.824S">00:32.824</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The current carries the pulse to the right. Diffusion spreads it out in every direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水平方向的流動向右輸送脈衝，擴散令它向四周散開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.824S">00:32.824</time></a> <span class="until">至 <time datetime="PT38.477S">00:38.477</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the same time, each cell loses a fixed fraction of its concentration per unit time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每格同時按當地濃度，以固定比例移除標量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.477S">00:38.477</time></a> <span class="until">至 <time datetime="PT44.141S">00:44.141</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each ring averages nearby cells, giving the most weight to the ones near its center.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每圈對附近各格取加權平均，愈近中心權重愈高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT44.141S">00:44.141</time></a> <span class="until">至 <time datetime="PT50.881S">00:50.881</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are two mathematical probes. All the readings come from a synthetic transport equation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩圈是數學觀測區，所有讀數均來自合成傳輸方程。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>留起正中一點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT50.881S">00:50.881</time></a> <span class="until">至 <time datetime="PT56.214S">00:56.214</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the catch. The model never saw that middle source while it was learning.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">關鍵在於，模型訓練時從未見過中央的源頭。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT56.214S">00:56.214</time></a> <span class="until">至 <time datetime="PT60.374S">01:00.374</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We gave it four runs, one at each corner of this little rectangle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四次訓練的源頭，分別設在小矩形的四角。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT60.374S">01:00.374</time></a> <span class="until">至 <time datetime="PT67.345S">01:07.345</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At two opposite corners the pulse starts four minutes in. At the other two, twelve minutes in.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一對對角在第 4 分鐘啟動，另一對在第 12 分鐘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT67.345S">01:07.345</time></a> <span class="until">至 <time datetime="PT72.415S">01:12.415</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every pulse lasts six minutes, with the same gentle rise and fall at either end.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個脈衝寬 6 分鐘，起落都經過平滑處理。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT72.415S">01:12.415</time></a> <span class="until">至 <time datetime="PT77.673S">01:17.673</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For our first test, put the source in the middle and start it at eight minutes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首次測試將源頭放在中央，於第 8 分鐘啟動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT77.673S">01:17.673</time></a> <span class="until">至 <time datetime="PT83.612S">01:23.612</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the flow and removal rates exactly where they were in training. That&#x27;s our control.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">流速及移除率保持訓練設定，這是名義對照個案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT83.612S">01:23.612</time></a> <span class="until">至 <time datetime="PT89.966S">01:29.966</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before blaming a change in ventilation, can we even predict this case between the corners?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要歸因於通風改變，先要看模型能否預測這個中央個案。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>六個圖案，四個取樣點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT89.966S">01:29.966</time></a> <span class="until">至 <time datetime="PT95.252S">01:35.252</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with a single training run. Save the whole grid every twelve seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先取一次訓練模擬，每 12 秒儲存整幅網格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT95.252S">01:35.252</time></a> <span class="until">至 <time datetime="PT102.384S">01:42.384</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stack all eight hundred sixty four cells into a column. Each new snapshot adds another column.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 864 格排成一欄，每個新快照再加一欄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT102.384S">01:42.384</time></a> <span class="until">至 <time datetime="PT107.614S">01:47.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across all four runs, that gives us six hundred four columns to work with.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四次訓練合共有 604 欄快照。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT107.614S">01:47.614</time></a> <span class="until">至 <time datetime="PT114.188S">01:54.188</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Proper orthogonal decomposition finds spatial patterns we can mix in different amounts to rebuild a snapshot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正交模態分解找出空間圖案，按不同權重重建快照。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT114.188S">01:54.188</time></a> <span class="until">至 <time datetime="PT119.481S">01:59.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the same snapshot take shape as we add one weighted pattern at a time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐一加入帶權重的模態，看同一幅快照如何重組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT119.481S">01:59.481</time></a> <span class="until">至 <time datetime="PT126.276S">02:06.276</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six patterns capture over ninety nine point nine percent of the squared signal in the training snapshots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六個模態保留了超過 99.9% 的訓練快照平方能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT126.276S">02:06.276</time></a> <span class="until">至 <time datetime="PT132.734S">02:12.734</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To predict a new run, we project the transport equation onto those six patterns and evolve their weights.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測新個案時，把方程投影到六個模態，再推進各權重。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT132.734S">02:12.734</time></a> <span class="until">至 <time datetime="PT139.229S">02:19.229</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That first model still calculates the source at every cell. The second takes another shortcut.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個模型仍計算每格的源項，第二個模型再簡化一步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT139.229S">02:19.229</time></a> <span class="until">至 <time datetime="PT146.136S">02:26.136</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It samples the source at just four cells and reconstructs it using four learned source patterns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個模型只在四格取樣，用四個源項模態重建源項。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT146.136S">02:26.136</time></a> <span class="until">至 <time datetime="PT153.811S">02:33.811</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those samples reproduce all four training sources. Look what happens when the peak sits between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四點能重建四個訓練源項。若峰值移到它們中間呢？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>誤差先過三關</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT153.811S">02:33.811</time></a> <span class="until">至 <time datetime="PT160.194S">02:40.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">First we need a reference. The full grid advances in two second steps for half an hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全階網格每次推進 2 秒，模擬半小時，作為參考。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT160.194S">02:40.194</time></a> <span class="until">至 <time datetime="PT166.932S">02:46.932</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Halving that step changes the control field by about a quarter of one percent, well within three percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">步長減半，對照場相對差約 0.25%，低於 3% 上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT166.932S">02:46.932</time></a> <span class="until">至 <time datetime="PT172.822S">02:52.822</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The reference stays nonnegative in all five tests. We can use it for this numerical comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五個測試的參考值均非負，通過這次數值比較的要求。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT172.822S">02:52.822</time></a> <span class="until">至 <time datetime="PT179.467S">02:59.467</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now compare the full movies, across every cell and time step. Allow five percent relative error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">將所有格和時刻一併比較，場相對誤差上限為 5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT179.467S">02:59.467</time></a> <span class="until">至 <time datetime="PT186.230S">03:06.230</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each ring, measure the area under its curve. The larger relative error must stay within eight percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各圈分別計算曲線下面積，較大的相對誤差不得超過 8%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT186.230S">03:06.230</time></a> <span class="until">至 <time datetime="PT193.213S">03:13.213</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Finally, count seconds at or above the marked level. Each ring gets forty seconds of leeway.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">計算達到或高於標線的秒數，每圈可相差最多 40 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT193.213S">03:13.213</time></a> <span class="until">至 <time datetime="PT199.708S">03:19.708</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide each error by its own limit. Now a single line at one works for all three tests.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各誤差除以本身上限，三項便共用數值 1 的界線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT199.708S">03:19.708</time></a> <span class="until">至 <time datetime="PT207.136S">03:27.136</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The rules were set in advance. Both reduced models need to clear every test on this control.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規則事先訂明，兩個降階模型都要在對照個案通過全部三項。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>一條線，三段時間</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT207.136S">03:27.136</time></a> <span class="until">至 <time datetime="PT213.713S">03:33.713</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the lower ring as the pulse arrives. Its reference trace crosses the line on the way up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跟着下方圓圈，參考曲線隨脈衝到達而向上越線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT213.713S">03:33.713</time></a> <span class="until">至 <time datetime="PT220.501S">03:40.501</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each qualifying sample adds two seconds. Keep counting until the signal falls back below the line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個達標樣本加 2 秒，直至訊號回落到標線以下。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT220.501S">03:40.501</time></a> <span class="until">至 <time datetime="PT226.878S">03:46.878</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The reference clock stops at four hundred ten seconds. Both rings give the same result.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">參考計時停在 410 秒，兩個觀測區相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT226.878S">03:46.878</time></a> <span class="until">至 <time datetime="PT232.763S">03:52.763</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The six mode model peaks a little higher and spends eighteen extra seconds above the line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六模態模型的峰值略高，達標時間多了 18 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT232.763S">03:52.763</time></a> <span class="until">至 <time datetime="PT238.307S">03:58.307</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That passes the duration test. But look at the extra area under the curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">時間誤差過關，但留意曲線下方多出的面積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT238.307S">03:58.307</time></a> <span class="until">至 <time datetime="PT244.687S">04:04.687</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The integral error tops ten percent. Across the whole field, the error exceeds eighteen percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">積分誤差超過 10%，全場相對誤差超過 18%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT244.687S">04:04.687</time></a> <span class="until">至 <time datetime="PT251.104S">04:11.104</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch to the four point source. Now the signal peaks much lower and drops away sooner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換上四點源項近似，訊號峰值低得多，亦更早回落。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT251.104S">04:11.104</time></a> <span class="until">至 <time datetime="PT256.811S">04:16.811</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The clock stops a full minute short. That&#x27;s twenty seconds past the allowed error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">計時少了整整 1 分鐘，超出容許誤差 20 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT256.811S">04:16.811</time></a> <span class="until">至 <time datetime="PT262.978S">04:22.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its integral misses by about a third. Its field error is more than seven times the limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">積分偏差約三分之一，場誤差超過上限七倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT262.978S">04:22.978</time></a> <span class="until">至 <time datetime="PT269.851S">04:29.851</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even replaying a projected training run gets the duration close while putting the pulse in the wrong place.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重播投影後的訓練軌跡，達標時長相近，脈衝位置卻錯了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT269.851S">04:29.851</time></a> <span class="until">至 <time datetime="PT275.687S">04:35.687</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both reduced models have already failed the control. That&#x27;s where we stop assigning blame.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個降階模型均未通過名義對照，歸因分析到此停止。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>移動源頭會怎樣？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT275.687S">04:35.687</time></a> <span class="until">至 <time datetime="PT281.773S">04:41.773</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can still inspect the other runs. Start by comparing the same instant halfway through each pulse.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">仍可檢視其餘個案，先比較各次脈衝的中點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT281.773S">04:41.773</time></a> <span class="until">至 <time datetime="PT287.969S">04:47.969</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Delay the pulse by nine minutes. The two curves slide right, with almost the same field error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">脈衝延後 9 分鐘，兩條曲線右移，場誤差幾乎不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT287.969S">04:47.969</time></a> <span class="until">至 <time datetime="PT293.993S">04:53.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now restore the timing and move the source toward the upper ring. Watch the reference climb.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復原來時間，再將源頭移近上圈，留意參考曲線上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT293.993S">04:53.993</time></a> <span class="until">至 <time datetime="PT299.336S">04:59.336</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those four sampling points are far away now. They barely register the source.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個源項取樣點離新位置很遠，讀數極小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT299.336S">04:59.336</time></a> <span class="until">至 <time datetime="PT305.127S">05:05.127</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The upper ring records four hundred eighteen seconds. The four point model records zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上圈參考達標時間有 418 秒，四點模型錄得零秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT305.127S">05:05.127</time></a> <span class="until">至 <time datetime="PT311.365S">05:11.365</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the source back and increase both flow and removal. That&#x27;s the separate ventilation test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">源頭回到中央，同時加快流動及移除，構成通風轉移測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT311.365S">05:11.365</time></a> <span class="until">至 <time datetime="PT317.326S">05:17.326</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change several things together and the first model misses duration by just six seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同時改變多項條件，第一個模型的時間誤差僅 6 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT317.326S">05:17.326</time></a> <span class="until">至 <time datetime="PT323.804S">05:23.804</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Yet its field error exceeds fifty percent. This combined case has no pass line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但場誤差超過 50%。合併個案並沒有合格界線。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>預警次序倒轉了</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT323.804S">05:23.804</time></a> <span class="until">至 <time datetime="PT328.969S">05:28.969</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Could we spot a bad prediction without running the full grid alongside it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可否無須同步計算全階網格，也察覺預測失準？</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT328.969S">05:28.969</time></a> <span class="until">至 <time datetime="PT334.902S">05:34.902</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At twenty four fixed cells, check how far the reduced solution misses the transport equation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 24 個固定格點，檢查降階解偏離傳輸方程的程度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT334.902S">05:34.902</time></a> <span class="until">至 <time datetime="PT340.445S">05:40.445</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are separate from the four source samples. Notice how low they sit on the grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些格點有別於四個源項取樣點，而且全在網格下方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT340.445S">05:40.445</time></a> <span class="until">至 <time datetime="PT346.773S">05:46.773</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Scale that mismatch by the source signal at the monitors. A larger score should warn us sooner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用監測點的源項訊號作尺度，分數愈高應愈值得警惕。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT346.773S">05:46.773</time></a> <span class="until">至 <time datetime="PT352.775S">05:52.775</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up the five cases by actual field error. Now sort them by warning score.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先按實際場誤差排出五個個案，再按預警分數重排。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT352.775S">05:52.775</time></a> <span class="until">至 <time datetime="PT357.394S">05:57.394</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two worst errors land at the bottom. We needed both in the top three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">誤差最大的兩例跌到末兩位，原要求兩者皆在前三位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT357.394S">05:57.394</time></a> <span class="until">至 <time datetime="PT363.851S">06:03.851</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The rank correlation is negative one half. We needed at least positive zero point six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">秩相關為 −0.50，低於預先設定的 +0.60 下限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT363.851S">06:03.851</time></a> <span class="until">至 <time datetime="PT370.844S">06:10.844</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a failure for this particular warning on five cases. It leaves other warnings open to testing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這套預警在五例中失效，其他預警方法有待另行測試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>中間那個數</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT370.844S">06:10.844</time></a> <span class="until">至 <time datetime="PT376.640S">06:16.640</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s one more ranking worth checking. How much time did the four point model actually save?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有一項排名值得檢查。四點模型實際節省多少時間？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT376.640S">06:16.640</time></a> <span class="until">至 <time datetime="PT382.576S">06:22.576</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the full solver time by the reduced solver time, leaving out the cost of training.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以全階求解時間除以降階求解時間，訓練成本另計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT382.576S">06:22.576</time></a> <span class="until">至 <time datetime="PT388.470S">06:28.470</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One run came close to nine times as fast. But the target applied to the middle run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其中一例快近 9 倍，但目標看的是中位數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT388.470S">06:28.470</time></a> <span class="until">至 <time datetime="PT394.217S">06:34.217</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this implementation, the median came in just under three. The target was five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個實作的加速中位數略低於 3 倍，目標是 5 倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT394.217S">06:34.217</time></a> <span class="until">至 <time datetime="PT399.560S">06:39.560</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the two rings. We saw a prediction fail with the flow still unchanged.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩個圓圈，流速仍未改變，預測已經失準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT399.560S">06:39.560</time></a> <span class="until">至 <time datetime="PT407.267S">06:47.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To study what a shift adds, first pass a fresh control that nobody used for tuning.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要研究轉移新增的誤差，須先通過未用於調校的新對照個案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT407.267S">06:47.267</time></a> <span class="until">至 <time datetime="PT413.610S">06:53.610</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to our two rings. Keep the flow exactly as it was. Watch ring A.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩個圓環，保持原本的流場。只看 A 區。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT413.610S">06:53.610</time></a> <span class="until">至 <time datetime="PT420.115S">07:00.115</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up the moments at or above the threshold. The reference adds up to four hundred and ten seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">參考結果達到或超過門檻的時長為 410 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT420.115S">07:00.115</time></a> <span class="until">至 <time datetime="PT427.042S">07:07.042</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The interpolation model counts three hundred and fifty. That&#x27;s sixty seconds short. We allowed forty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">插值模型只算到 350 秒。少了 60 秒，容差為 40 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT427.042S">07:07.042</time></a> <span class="until">至 <time datetime="PT435.737S">07:15.737</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We missed the target before the flow ever changed. Try a fresh control first. Then ask what changing the flow adds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">流場未變就已超標。先用新對照檢查。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

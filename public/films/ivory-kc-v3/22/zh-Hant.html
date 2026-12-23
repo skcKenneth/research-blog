@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六個預測，一致就準嗎？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/intervention-calibrated-neural-odes/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 22</span>
+<h1>六個預測，一致就準嗎？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>六個預測，一次落空</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT73.401S">01:13</time><span>零線兩邊</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT145.231S">02:25</time><span>少加了一項</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT272.167S">04:32</time><span>算得夠細嗎？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT327.321S">05:27</time><span>逐格核數</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT417.223S">06:57</time><span>三條問題</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>六個預測，一次落空</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.813S">00:10.813</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six forecasters have marked their answers on this line. Where would you put the next observation?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六個預測都標在數線上。你會把下一個觀測值放在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.813S">00:10.813</time></a> <span class="until">至 <time datetime="PT17.318S">00:17.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the forecasts closer together. Does their agreement make you any more confident about your guess?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把六點拉近。它們彼此吻合，會令你更有信心嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.318S">00:17.318</time></a> <span class="until">至 <time datetime="PT24.069S">00:24.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the answer. Every single forecast is positive, and all six miss in the same direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">揭開答案。六個預測全是正數，卻全都偏向同一邊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.069S">00:24.069</time></a> <span class="until">至 <time datetime="PT30.324S">00:30.324</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep that picture in mind. Agreement among models tells us very little about a mistake they all share.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型彼此接近，仍可能看不見共同的偏差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.324S">00:30.324</time></a> <span class="until">至 <time datetime="PT36.767S">00:36.767</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study follows a simulated switch with two readings. Each can slow the growth of the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究模擬一個雙穩態開關。兩個讀數可互相抑制對方的增長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.767S">00:36.767</time></a> <span class="until">至 <time datetime="PT43.404S">00:43.404</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put one reading on each axis. A point traces their history as it moves across this plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個讀數分別放在兩軸，移動的點就描出一條軌跡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.404S">00:43.404</time></a> <span class="until">至 <time datetime="PT50.696S">00:50.696</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A neural differential equation learns arrows like these. Following the arrows gives us a forecast over time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">神經微分方程學習各點的變化方向和速率。沿箭頭走就得到預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.696S">00:50.696</time></a> <span class="until">至 <time datetime="PT58.775S">00:58.775</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty training paths supplied forty five samples apiece. That&#x27;s thirteen hundred and fifty examples of local motion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">30 條訓練軌跡各提供 45 個樣本，共 1,350 個局部變化樣本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT58.775S">00:58.775</time></a> <span class="until">至 <time datetime="PT66.662S">01:06.662</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The researchers resampled those examples to fit six versions of each model. Together, they form an ensemble.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每類模型都從樣本重抽，擬合六個成員，組成一個集成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT66.662S">01:06.662</time></a> <span class="until">至 <time datetime="PT73.401S">01:13.401</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three more paths set the interval scales. Four unfamiliar cases stayed out of that calculation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另用三條軌跡校準區間尺度。四個陌生案例留待測試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>零線兩邊</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT73.401S">01:13.401</time></a> <span class="until">至 <time datetime="PT80.440S">01:20.440</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a line at zero. In this simulation, a reading below that line is physically impossible.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在零畫一條線。模擬中的讀數不可能是負數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT80.440S">01:20.440</time></a> <span class="until">至 <time datetime="PT87.387S">01:27.387</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One family can learn arrows pointing either way. We&#x27;ll mark that unconstrained family with a circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">無約束模型可學到不同方向的箭頭。用圓點代表這一類。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT87.387S">01:27.387</time></a> <span class="until">至 <time datetime="PT94.490S">01:34.490</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other family restricts the signs of several effects. Look for a diamond wherever that structured model appears.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一類限制若干作用的正負方向。菱形代表結構模型。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT94.490S">01:34.490</time></a> <span class="until">至 <time datetime="PT100.641S">01:40.641</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now replace our sketch with the lowest individual prediction from each family in each test case.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換上測試記錄。每個符號代表該類在該案例的最低成員預測值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT100.641S">01:40.641</time></a> <span class="until">至 <time datetime="PT107.072S">01:47.072</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two circles drop below zero. The lowest unconstrained prediction comes in a little below minus one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個圓點跌到零以下。無約束模型最低為 −1.178。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT107.072S">01:47.072</time></a> <span class="until">至 <time datetime="PT114.513S">01:54.513</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All four diamonds stay above zero. That&#x27;s what happened here. Other inputs could give us different results.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個菱形全在零以上。結構模型最低為 0.0146，結論限於這些測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.513S">01:54.513</time></a> <span class="until">至 <time datetime="PT122.955S">02:02.955</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now score the average prediction. Square its errors across both readings and all times, average them, then take the square root.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改看集成平均。兩個讀數在全部時點的誤差平方取平均，再開方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT122.955S">02:02.955</time></a> <span class="until">至 <time datetime="PT130.153S">02:10.153</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Shorter is better. The structured model loses both pulse cases and wins the other two comparisons.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越短越準。結構模型在兩個脈衝案例較差，在另外兩例較好。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT130.153S">02:10.153</time></a> <span class="until">至 <time datetime="PT138.698S">02:18.698</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each case equal weight. The structured average comes out a little lower, about point two four against point two six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四例等權平均。結構模型為 0.237，無約束模型為 0.259。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT138.698S">02:18.698</time></a> <span class="until">至 <time datetime="PT145.231S">02:25.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Would you also trust the structured model to draw a band that catches the truth ninety five percent of the time?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">那麼，結構模型畫出的區間能覆蓋 95% 真值嗎？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>少加了一項</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT145.231S">02:25.231</time></a> <span class="until">至 <time datetime="PT151.645S">02:31.645</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the six dots. Mark their average, and measure how tightly they cluster around it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到六個點。先找平均值，再量度六點圍繞平均值的分散程度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT151.645S">02:31.645</time></a> <span class="until">至 <time datetime="PT158.132S">02:38.132</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That spread is a standard deviation. We want to turn it into a distance on either side of the average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用標準差量度分散程度，再換算成平均值兩邊的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT158.132S">02:38.132</time></a> <span class="until">至 <time datetime="PT163.894S">02:43.894</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each calibration value, start with the distance from the forecast mean to the known answer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個校準值先計算預測平均與真值的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT163.894S">02:43.894</time></a> <span class="until">至 <time datetime="PT173.116S">02:53.116</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide by the spread plus two thousandths. That extra term keeps the denominator positive even when every model agrees.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除以標準差加 0.002。即使六個預測完全相同，分母仍為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT173.116S">02:53.116</time></a> <span class="until">至 <time datetime="PT180.596S">03:00.596</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each of three paths gives us two readings at ninety one times. That makes five hundred forty six scores per family.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三條軌跡各有 91 個時點、兩個讀數。每類得到 546 個分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT180.596S">03:00.596</time></a> <span class="until">至 <time datetime="PT187.045S">03:07.045</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort those scores and take the ninety fifth percentile. That gives each family its own multiplier.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分數排序後取第 95 百分位，得到各自的倍數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT187.045S">03:07.045</time></a> <span class="until">至 <time datetime="PT192.960S">03:12.960</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The unconstrained multiplier is about three and a half. The structured one is nearly forty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">無約束模型的倍數約 3.52，結構模型約 39.57。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT192.960S">03:12.960</time></a> <span class="until">至 <time datetime="PT200.046S">03:20.046</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even a large multiplier can leave a tiny spread looking small. Watch this example with the structured multiplier.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">標準差很小時，大倍數也未必給出寬區間。用結構模型倍數示範。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT200.046S">03:20.046</time></a> <span class="until">至 <time datetime="PT207.564S">03:27.564</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the catch. The original test multiplied the spread alone. The extra two thousandths had disappeared.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原版測試只把標準差乘以倍數。校準時的 0.002 消失了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT207.564S">03:27.564</time></a> <span class="until">至 <time datetime="PT214.858S">03:34.858</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That puts our example just outside the band. Keep all six predictions fixed and put the missing term back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">示例真值落在區間外。固定六個預測，把漏掉的一項加回去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT214.858S">03:34.858</time></a> <span class="until">至 <time datetime="PT221.321S">03:41.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both ends move outward. The answer now lies inside, even though the average hasn&#x27;t moved at all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩端向外移，真值現在落在區間內。平均值完全沒有移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT221.321S">03:41.321</time></a> <span class="until">至 <time datetime="PT227.855S">03:47.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the structured family, the correction adds about sixteen hundredths to the full width of every interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結構模型每個區間的總寬度增加約 0.158。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT227.855S">03:47.855</time></a> <span class="until">至 <time datetime="PT234.918S">03:54.918</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On the calibration paths, both corrected bands cover five hundred eighteen out of five hundred forty six values.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">校準資料上，兩類修正區間各覆蓋 546 個值中的 518 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT234.918S">03:54.918</time></a> <span class="until">至 <time datetime="PT242.376S">04:02.376</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now open the test set. Each case has a hundred and eleven times and two coordinates. Count each coordinate separately.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">測試每例有 111 個時點、兩個座標。逐個座標分開計算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT242.376S">04:02.376</time></a> <span class="until">至 <time datetime="PT248.933S">04:08.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across all four cases, the original article reports about seventy two percent coverage for the structured model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原文四例合計，結構模型覆蓋率約為 72.07%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT248.933S">04:08.933</time></a> <span class="until">至 <time datetime="PT256.596S">04:16.596</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The October review scored the same saved predictions both ways. Restoring that term covers ninety more values.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">十月複核對同一批保存的預測套用兩種公式。修正後多覆蓋 90 個值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT256.596S">04:16.596</time></a> <span class="until">至 <time datetime="PT263.430S">04:23.430</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Coverage rises to about eighty two percent. Look at the distance still left to our ninety five percent target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">覆蓋率升至 82.21%，距離 95% 目標仍有差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT263.430S">04:23.430</time></a> <span class="until">至 <time datetime="PT272.167S">04:32.167</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The unconstrained family stays near ninety eight percent. Its bands are wider on average, so coverage alone can&#x27;t pick a winner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">無約束模型仍約 98.31%，但平均區間較寬。單靠覆蓋率難分優劣。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>算得夠細嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT272.167S">04:32.167</time></a> <span class="until">至 <time datetime="PT279.853S">04:39.853</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are two ways to end up off course. You can follow the wrong arrows, or follow good arrows too roughly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">偏離有兩個來源。方向場有誤，或沿正確方向場積分得太粗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT279.853S">04:39.853</time></a> <span class="until">至 <time datetime="PT286.461S">04:46.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here the arrows stay fixed. Watch the corners of this teaching example round out as the steps get smaller.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">教學示例中，方向場固定。縮小步長，折線就越接近曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT286.461S">04:46.461</time></a> <span class="until">至 <time datetime="PT292.783S">04:52.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The actual check took one structured member in the first test case and tightened the solver tolerance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際檢查只用第一個測試案例及一個結構模型成員，逐步收緊容差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT292.783S">04:52.783</time></a> <span class="until">至 <time datetime="PT300.268S">05:00.268</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compare each numerical path to a much tighter solution of that same learned field. Measure the relative difference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條數值軌跡與同一方向場下容差更緊的解比較，量度相對差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT300.268S">05:00.268</time></a> <span class="until">至 <time datetime="PT306.905S">05:06.905</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read these five points from left to right. Each grid line down means another factor of ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由左到右讀五個點。縱軸每往下一格，差異就縮小十倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT306.905S">05:06.905</time></a> <span class="until">至 <time datetime="PT313.069S">05:13.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The relative difference falls from roughly one part in a thousand to about three parts in a million.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相對差由約千分之一降至約百萬分之三。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT313.069S">05:13.069</time></a> <span class="until">至 <time datetime="PT320.936S">05:20.936</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a useful consistency check. It gives us no error bound, and the trajectory scores use a different scale.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是數值一致性檢查，沒有給出誤差上界。軌跡誤差另用絕對尺度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT320.936S">05:20.936</time></a> <span class="until">至 <time datetime="PT327.321S">05:27.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A perfectly traced arrow can still point the wrong way. Let&#x27;s go back to where the intervals missed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使精確跟隨箭頭，方向仍可能錯。回頭看區間漏掉了哪些值。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>逐格核數</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT327.321S">05:27.321</time></a> <span class="until">至 <time datetime="PT334.614S">05:34.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Choose the structured family and the second test case. Each column in these two rows represents one time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選結構模型及測試 B。兩排方格每一欄代表一個時點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT334.614S">05:34.614</time></a> <span class="until">至 <time datetime="PT341.513S">05:41.513</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A mark above the line means the band covered that coordinate. Below the line means it missed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線上方表示該座標在區間內，線下方表示漏失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT341.513S">05:41.513</time></a> <span class="until">至 <time datetime="PT348.824S">05:48.824</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the original rule. Count eighty seven hits across both rows, out of two hundred twenty two possible.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先用原公式。兩排合起來共 222 格，命中 87 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT348.824S">05:48.824</time></a> <span class="until">至 <time datetime="PT355.631S">05:55.631</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the offset up to two thousandths. We&#x27;re changing the scoring rule and leaving every forecast alone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把加項推至 0.002。只改區間公式，所有預測保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT355.631S">05:55.631</time></a> <span class="until">至 <time datetime="PT362.028S">06:02.028</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty six more marks move above the line. That&#x27;s still barely over half the values in this case.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另有 36 格升到線上。這個案例仍只覆蓋略多於一半的值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT362.028S">06:02.028</time></a> <span class="until">至 <time datetime="PT368.164S">06:08.164</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now count a time only when both readings make it inside. Watch the two rows line up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在要兩個讀數同時在區間內才算命中。沿欄對齊兩排。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT368.164S">06:08.164</time></a> <span class="until">至 <time datetime="PT374.710S">06:14.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That happens at forty seven of the hundred and eleven times. A full path would need every single column.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">111 個時點只有 47 個同時命中。覆蓋整條軌跡需要每一欄都符合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT374.710S">06:14.710</time></a> <span class="until">至 <time datetime="PT381.563S">06:21.563</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch to case A. It gains fifty four hits. That accounts for the rest of the improvement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉到測試 A。這裏增加 54 格，正好是其餘改善。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT381.563S">06:21.563</time></a> <span class="until">至 <time datetime="PT387.904S">06:27.904</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The last two cases already covered every coordinate. Adding width can&#x27;t lift those scores any higher.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後兩例本來就覆蓋全部座標。再加寬也不會提高覆蓋率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT387.904S">06:27.904</time></a> <span class="until">至 <time datetime="PT395.582S">06:35.582</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Could the spread still warn us about costly mistakes? Compare the size of each error with the spread at that time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">標準差還能提示較大誤差嗎？比較每個時點的誤差大小和分散程度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT395.582S">06:35.582</time></a> <span class="until">至 <time datetime="PT402.023S">06:42.023</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The average correlation is about one half for the structured model. In the last case it even turns negative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結構模型四例平均相關約為 0.514，最後一例更是負相關。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT402.023S">06:42.023</time></a> <span class="until">至 <time datetime="PT408.426S">06:48.426</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Within each case, keep the eighty nine times with the least uncertainty and score both readings again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每例保留不確定性最低的 89 個時點，再計算兩個讀數的誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT408.426S">06:48.426</time></a> <span class="until">至 <time datetime="PT417.223S">06:57.223</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The structured average improves, but two cases get worse. This was a retrospective check with a separate cutoff per case.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結構模型平均改善，卻有兩例變差。這是事後分析，每例單獨定門檻。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>三條問題</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT417.223S">06:57.223</time></a> <span class="until">至 <time datetime="PT424.978S">07:04.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s put three questions side by side. Did the individual predictions stay within the physical limits?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把三個問題並排。第一，個別預測有否符合物理限制？</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT424.978S">07:04.978</time></a> <span class="until">至 <time datetime="PT430.449S">07:10.449</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How close was the average forecast? And how much of the truth fit inside the interval?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二，平均預測有多準？第三，區間覆蓋了多少真值？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT430.449S">07:10.449</time></a> <span class="until">至 <time datetime="PT438.231S">07:18.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this study the structured forecasts stayed positive and the average error fell. The intervals still missed too often.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次結構模型預測保持正值，平均誤差較低，區間仍經常漏失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT438.231S">07:18.231</time></a> <span class="until">至 <time datetime="PT446.503S">07:26.503</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A shared bias could explain why six fits agree and still miss. These results don&#x27;t establish the cause.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共同偏差可令六次擬合一致卻同時出錯。這些結果未能確立原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT446.503S">07:26.503</time></a> <span class="until">至 <time datetime="PT455.117S">07:35.117</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We have one random seed and four fixed tests. Neighboring times share a history, so these dots aren&#x27;t independent trials.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只用一個隨機種子及四個固定測試。相鄰時點彼此相關。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT455.117S">07:35.117</time></a> <span class="until">至 <time datetime="PT463.947S">07:43.947</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This switch is entirely synthetic. The results tell us how forecasts behaved here, without identifying a real biological circuit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開關完全合成。結果只描述這次預測表現，不能辨認真實生物迴路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT463.947S">07:43.947</time></a> <span class="until">至 <time datetime="PT473.650S">07:53.650</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time six forecasts agree, ask one more question. How often did their intervals work on cases like yours?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次見六個預測一致，記得追問。在同類新案例上，區間覆蓋率有多高？</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT473.650S">07:53.650</time></a> <span class="until">至 <time datetime="PT479.752S">07:59.752</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep all six forecasts still. This time, move just the ends of the interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把六個預測固定。這次只移動區間兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT479.752S">07:59.752</time></a> <span class="until">至 <time datetime="PT485.863S">08:05.863</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put back the small offset we used for calibration. Watch the interval widen on both sides.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">補回校準時用的偏移量，區間向兩邊擴闊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT485.863S">08:05.863</time></a> <span class="until">至 <time datetime="PT494.243S">08:14.243</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We started with six hundred and forty hits. Now seven hundred and thirty of those same eight hundred and eighty eight readings fall inside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一批 888 個讀數，涵蓋數目由 640 增至 730。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT494.243S">08:14.243</time></a> <span class="until">至 <time datetime="PT502.552S">08:22.552</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now separate the four tests. Two still have plenty of misses. The pooled score hides that difference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個案例分開看，其中兩個仍然漏掉很多。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/intervention-calibrated-neural-odes/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

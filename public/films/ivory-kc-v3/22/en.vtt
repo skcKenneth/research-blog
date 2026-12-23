@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.813
+Here are six forecasts. Where would you put the next observation?
+
+00:00:10.813 --> 00:00:17.318
+If the six forecasts agree more closely, do you feel more confident?
+
+00:00:17.318 --> 00:00:24.069
+All six predictions are positive. All six miss on the same side.
+
+00:00:24.069 --> 00:00:30.324
+Close agreement can hide a shared error.
+
+00:00:30.324 --> 00:00:36.767
+The study uses a synthetic bistable switch with two mutually inhibiting states.
+
+00:00:36.767 --> 00:00:43.404
+Plot one reading on each axis. The moving point traces a path.
+
+00:00:43.404 --> 00:00:50.696
+A neural differential equation learns a velocity field. Follow it to forecast.
+
+00:00:50.696 --> 00:00:58.775
+30 training paths × 45 samples gave 1,350 local motion samples.
+
+00:00:58.775 --> 00:01:06.662
+Each ensemble has six fits from resampled examples.
+
+00:01:06.662 --> 00:01:13.401
+Three other paths set the scales. Four unfamiliar cases were held out.
+
+00:01:13.401 --> 00:01:20.440
+In this simulation, values below zero are physically impossible.
+
+00:01:20.440 --> 00:01:27.387
+Circles mark the unconstrained family, U. Its arrows can point either way.
+
+00:01:27.387 --> 00:01:34.490
+Diamonds mark the sign-structured family, S.
+
+00:01:34.490 --> 00:01:40.641
+Each marker now shows the minimum across members in one test case.
+
+00:01:40.641 --> 00:01:47.072
+Two circles fall below zero. The unconstrained minimum is −1.178.
+
+00:01:47.072 --> 00:01:54.513
+All four diamonds stay positive. The observed minimum for S is 0.0146.
+
+00:01:54.513 --> 00:02:02.955
+Compute RMSE from both coordinates at every time, using the ensemble mean.
+
+00:02:02.955 --> 00:02:10.153
+Shorter is better. S loses both pulse cases and wins both other cases.
+
+00:02:10.153 --> 00:02:18.698
+Average the four RMSEs equally. S scores 0.237 and U scores 0.259.
+
+00:02:18.698 --> 00:02:25.231
+Will the intervals from S also cover 95% of the test values?
+
+00:02:25.231 --> 00:02:31.645
+Mark the mean of the six dots and measure their spread.
+
+00:02:31.645 --> 00:02:38.132
+Use the standard deviation to set a distance on each side of the mean.
+
+00:02:38.132 --> 00:02:43.894
+Start with the absolute error of each calibration value.
+
+00:02:43.894 --> 00:02:53.116
+Divide by the spread plus 0.002. Even identical predictions give a positive denominator.
+
+00:02:53.116 --> 00:03:00.596
+3 paths × 91 times × 2 coordinates give 546 scores per family.
+
+00:03:00.596 --> 00:03:07.045
+Use the empirical 95th percentile as the multiplier for each family.
+
+00:03:07.045 --> 00:03:12.960
+The multipliers are about 3.52 for U and 39.57 for S.
+
+00:03:12.960 --> 00:03:20.046
+A small spread can still give a narrow band. Try the multiplier for S.
+
+00:03:20.046 --> 00:03:27.564
+The original test used the spread alone. The calibration offset of 0.002 was missing.
+
+00:03:27.564 --> 00:03:34.858
+The example misses. Hold all six predictions fixed and restore the offset.
+
+00:03:34.858 --> 00:03:41.321
+The band now covers the answer. The mean has not moved.
+
+00:03:41.321 --> 00:03:47.855
+Each interval for S gains about 0.158 in full width.
+
+00:03:47.855 --> 00:03:54.918
+Both corrected bands cover 518 of 546 calibration values.
+
+00:03:54.918 --> 00:04:02.376
+Each test case has 111 times and two coordinates. Count 222 scalar values.
+
+00:04:02.376 --> 00:04:08.933
+The article reports 72.07% coverage for S across all four cases.
+
+00:04:08.933 --> 00:04:16.596
+The October review rescored the same saved forecasts. The correction adds 90 hits.
+
+00:04:16.596 --> 00:04:23.430
+Coverage reaches 82.21%, still short of the nominal 95%.
+
+00:04:23.430 --> 00:04:32.167
+U stays at 98.31% with wider bands on average. Coverage alone cannot rank them.
+
+00:04:32.167 --> 00:04:39.853
+Errors can come from the learned field or from numerical integration.
+
+00:04:39.853 --> 00:04:46.461
+In this illustration, smaller steps follow the same field more closely.
+
+00:04:46.461 --> 00:04:52.783
+The check used one member of S in case A and tightened the solver tolerance.
+
+00:04:52.783 --> 00:05:00.268
+Measure relative discrepancy from a tighter solution of the same learned field.
+
+00:05:00.268 --> 00:05:06.905
+Read the five runs from left to right. Each grid step down divides the discrepancy by ten.
+
+00:05:06.905 --> 00:05:13.069
+The relative difference falls from roughly 0.001 to 0.000003.
+
+00:05:13.069 --> 00:05:20.936
+This checks numerical consistency. It gives no bound, and RMSE uses an absolute scale.
+
+00:05:20.936 --> 00:05:27.321
+Accurate integration can still follow the wrong field. Where do the intervals miss?
+
+00:05:27.321 --> 00:05:34.614
+Select S and case B. Each column represents one time.
+
+00:05:34.614 --> 00:05:41.513
+Above the line means covered. Below it means missed.
+
+00:05:41.513 --> 00:05:48.824
+The original rule covers 87 of 222 values.
+
+00:05:48.824 --> 00:05:55.631
+Move the offset to 0.002. Keep all predictions fixed.
+
+00:05:55.631 --> 00:06:02.028
+36 more values are covered. Case B still reaches only 55.41%.
+
+00:06:02.028 --> 00:06:08.164
+Now count times when both coordinates are covered together.
+
+00:06:08.164 --> 00:06:14.710
+Both are covered at 47 of 111 times. A full path needs every column.
+
+00:06:14.710 --> 00:06:21.563
+Case A gains 54 hits. That accounts for the rest of the increase.
+
+00:06:21.563 --> 00:06:27.904
+Cases C and D already cover every value. Wider intervals cannot raise those scores.
+
+00:06:27.904 --> 00:06:35.582
+Does spread flag large errors? Compare the two magnitudes at each time.
+
+00:06:35.582 --> 00:06:42.023
+S has mean correlation 0.514. Its correlation in D is negative.
+
+00:06:42.023 --> 00:06:48.426
+Retain the 89 least uncertain times per case and rescore both coordinates.
+
+00:06:48.426 --> 00:06:57.223
+Mean RMSE for S falls, but two cases worsen. Each cutoff was retrospective.
+
+00:06:57.223 --> 00:07:04.978
+First, did the individual predictions stay feasible?
+
+00:07:04.978 --> 00:07:10.449
+How accurate was the mean? How often did the band cover the truth?
+
+00:07:10.449 --> 00:07:18.231
+Here S stayed positive and reduced mean error, yet its intervals missed too often.
+
+00:07:18.231 --> 00:07:26.503
+Shared bias could explain agreement and misses. The cause remains open.
+
+00:07:26.503 --> 00:07:35.117
+One seed, four fixed tests. Neighboring times are dependent.
+
+00:07:35.117 --> 00:07:43.947
+The switch is synthetic. These results cannot identify a real biological circuit.
+
+00:07:43.947 --> 00:07:53.650
+When forecasts agree, ask how often the bands worked on cases like yours.
+
+00:07:53.650 --> 00:07:59.752
+Keep all six forecasts still. This time, move just the ends of the interval.
+
+00:07:59.752 --> 00:08:05.863
+Restoring the calibration offset widens both ends.
+
+00:08:05.863 --> 00:08:14.243
+Same 888 readings. Coverage rises from 640 to 730 hits.
+
+00:08:14.243 --> 00:08:22.552
+Two of the four tests still have many misses.
+
