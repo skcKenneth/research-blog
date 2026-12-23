@@ -21,7 +21,13 @@ redirectFrom: []
 
 合成基準的答案令人鼓舞，但應保持克制。在感測器漂移與丟失同時出現時，graph-CUSUM 在研究邊界前偵測到 94.4% 故障，獨立 CUSUM 為 90.0%；其假警報率略高，分別是 6.25% 與 5.0%，而置信區間互相重疊。這是一個值得進一步測試的取捨，不代表問題已解決。
 
+<div data-research-film="30" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/30/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 研究主張，以及我們拒絕作出的主張
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 讀數升高，熱從何來？</button>
 
 精確問題是：
 
@@ -39,6 +45,8 @@ redirectFrom: []
 這項界線是研究核心，不是最後補上的免責聲明。數值模型可測試演算法是否表現一致，不能認證電池管理系統。
 
 ## 把熱電池組表示成圖
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 把電芯連起來</button>
 
 模擬模組包含排列成正方網格的 16 個電芯，每個電芯最多與四個鄰居交換熱量。狀態方程是一個精簡能量平衡代理：
 
@@ -63,6 +71,8 @@ $q_i^k$ 是依負載而定的基線熱，$h_i$ 控制向環境溫度 $T_a^k$ 冷
 它省略的內容遠多於保留的內容。只要省略保持可見，下一項實驗亦刻意挑戰它們，這對演算法先導研究仍然合理。
 
 ## 從溫度讀數走到序列證據
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 鄰居怎樣作證？</button>
 
 偵測器不直接使用絕對溫度，而先計算一階差分：
 
@@ -100,6 +110,8 @@ $$
 
 ## 先校準，後比較
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 門檻放在哪裡？</button>
+
 若每種方法有不同的過度擬合機會，偵測器比較便失去意義。本實驗採用同一套校準協議：
 
 | 設計項目 | 設定 |
@@ -124,6 +136,8 @@ $$
 
 ## 基準發現
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 警報的代價</button>
+
 完整結果可分成兩個問題：每個偵測器多常及時預警？預警時還剩多少時間？
 
 ![各壓力條件下的偵測機率與預警提前時間。](/science/battery-pack-thermal-early-warning/benchmark-performance.svg)
@@ -147,6 +161,8 @@ $$
 
 ## 消融實驗揭示甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 拆開兩項設計</button>
+
 建議方法不能只因捆綁了多個操作便獲得功勞。消融實驗獨立校準每個變體，再評估相同綜合壓力軌跡。
 
 ![感測器漂移穩健度與 graph-CUSUM 消融。](/science/battery-pack-thermal-early-warning/drift-robustness-and-ablation.svg)
@@ -160,6 +176,8 @@ $$
 漂移掃描再帶來一項警告。Graph-CUSUM 假警報由零漂移時的 3.1%，升至每秒 0.016 °C 時的 10.0%；獨立 CUSUM 在同一掃描保持約 4.4% 至 7.5%。圖方法仍維持很高故障偵測，卻不是對漂移不變。稱它為「不受漂移影響」會直接違反資料。
 
 ## 四項效度威脅
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 這個結果能走多遠？</button>
 
 ### 構念效度
 
@@ -190,6 +208,8 @@ ScienceProject 目錄是技術真實來源；`run.py` 重新產生機器可讀�
 這些來源提供模型與評估問題的動機，沒有一項驗證本文數值；數值只來自專案的可重現合成基準。
 
 ## 結語
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 回到第一個讀數</button>
 
 圖視角帶來一個有用想法：局部熱預警應得到熱量實際傳播鄰域的支持。在本基準中，面對漂移與丟失同時出現，這個想法相對獨立 CUSUM 溫和提高及時偵測，代價是小量假警報增加。它沒有消除漂移敏感度，在所有條件下亦沒有統計上決定性的優勢。
 

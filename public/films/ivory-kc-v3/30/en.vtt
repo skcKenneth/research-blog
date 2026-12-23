@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.623
+One reading keeps climbing. What about the cell beneath it?
+
+00:00:12.623 --> 00:00:18.577
+The cell could be warming up, or the sensor could be drifting.
+
+00:00:18.577 --> 00:00:23.657
+A single reading can look identical in both cases.
+
+00:00:23.657 --> 00:00:30.850
+Heat can travel between neighbors. A measurement error needn't.
+
+00:00:30.850 --> 00:00:37.832
+Can that difference buy us time without frequent false alarms?
+
+00:00:37.832 --> 00:00:43.970
+In a simulated pack, we know when the hidden change begins.
+
+00:00:43.970 --> 00:00:50.615
+We also know the deadline. What can we see in between?
+
+00:00:50.615 --> 00:00:57.386
+Connect the 16 cells along shared sides.
+
+00:00:57.386 --> 00:01:05.030
+A corner has 2 neighbors, an edge cell 3, an interior cell 4.
+
+00:01:05.030 --> 00:01:11.955
+The load adds heat. Cooling draws the temperature toward ambient.
+
+00:01:11.955 --> 00:01:18.604
+Each cell moves toward its neighbors’ mean temperature.
+
+00:01:18.604 --> 00:01:27.047
+At 90 s a random cell gains an extra heat source in the simulation.
+
+00:01:27.047 --> 00:01:34.944
+The source grows exponentially at first. The first true 60°C sets the deadline.
+
+00:01:34.944 --> 00:01:41.053
+This simulation endpoint cannot tell us when a real battery would fail.
+
+00:01:41.053 --> 00:01:49.764
+Hide the truth. Add measurement noise, upward drift and a missing channel.
+
+00:01:49.764 --> 00:01:57.088
+Subtract consecutive readings on one channel to get a signed change.
+
+00:01:57.088 --> 00:02:01.978
+When the pack warms together, most differences rise together.
+
+00:02:01.978 --> 00:02:08.129
+Use channels with both readings. Shift their median change to zero.
+
+00:02:08.129 --> 00:02:15.319
+A missing pair starts at 0 and is excluded from the median. Links stay.
+
+00:02:15.319 --> 00:02:22.559
+Scale the centered differences using the healthy median absolute deviation.
+
+00:02:22.559 --> 00:02:28.750
+Keep the positive part. Taller marks mean larger relative increases.
+
+00:02:28.750 --> 00:02:35.037
+Average over the grid links. A corner cell has just two neighbors.
+
+00:02:35.037 --> 00:02:41.853
+Give the cell 38% of the weight and its neighbors’ mean 62%.
+
+00:02:41.853 --> 00:02:48.509
+Add the evidence to the running total, then subtract 0.38.
+
+00:02:48.509 --> 00:02:55.070
+The sum can drain to 0. Repeated small gains can accumulate.
+
+00:02:55.070 --> 00:03:04.258
+Track the largest of 16 sums. This graph CUSUM has no optimality guarantee.
+
+00:03:04.258 --> 00:03:09.843
+Move the alarm line over these two teaching examples.
+
+00:03:09.843 --> 00:03:17.071
+Lower the line and a brief disturbance on the healthy run triggers an alarm.
+
+00:03:17.071 --> 00:03:24.119
+Raise it and the solid curve crosses later, leaving less warning time.
+
+00:03:24.119 --> 00:03:30.403
+Only the first score above the line counts. It must fall inside this window.
+
+00:03:30.403 --> 00:03:36.004
+An alarm before onset or at the deadline earns no credit.
+
+00:03:36.004 --> 00:03:42.370
+Each detector calibrates on the same 220 healthy benchmark runs.
+
+00:03:42.370 --> 00:03:49.571
+Skip the first 20 samples. Keep one peak score per run.
+
+00:03:49.571 --> 00:03:55.541
+Sort the peaks. Each method uses its own 95th percentile.
+
+00:03:55.541 --> 00:04:03.389
+The target is about 5% per calibration run. It can shift under stress.
+
+00:04:03.389 --> 00:04:11.063
+All methods now face the same new healthy runs and the same new faults.
+
+00:04:11.063 --> 00:04:18.066
+With drift and dropout together, each group contains 160 runs.
+
+00:04:18.066 --> 00:04:26.470
+The maximum reading catches 158 faults in time. Median lead is 76 s.
+
+00:04:26.470 --> 00:04:33.336
+It also sounds the alarm on 152 healthy runs.
+
+00:04:33.336 --> 00:04:39.641
+Drift can defeat this particular threshold calibrated without drift.
+
+00:04:39.641 --> 00:04:47.618
+Smoothing positive changes gives 148 timely warnings and 13 false alarms.
+
+00:04:47.618 --> 00:04:55.674
+Independent CUSUM gives 144 timely warnings and 8 false alarms.
+
+00:04:55.674 --> 00:05:02.010
+With graph pooling and centering, the counts become 151 and 10.
+
+00:05:02.010 --> 00:05:07.925
+The totals rise by 7 timely warnings and 2 false alarms.
+
+00:05:07.925 --> 00:05:15.270
+Median lead rises from 40 s to 41 s among potentially different timely runs.
+
+00:05:15.270 --> 00:05:22.719
+Detection rises from 90.0% to 94.4%. The uncertainty intervals overlap.
+
+00:05:22.719 --> 00:05:29.927
+Separate intervals don't identify the runs that switched outcomes.
+
+00:05:29.927 --> 00:05:37.942
+Recalibrate each variant, then compare it on the same runs.
+
+00:05:37.942 --> 00:05:45.852
+Centering alone gives 153 timely warnings and a median lead of 50 s.
+
+00:05:45.852 --> 00:05:53.537
+Healthy alarms rise from 10 with the full rule to 15.
+
+00:05:53.537 --> 00:06:00.502
+Pooling alone gives 151 timely warnings and 12 false alarms.
+
+00:06:00.502 --> 00:06:08.897
+The same detection count hides a shorter median lead, 34 s versus 41 s.
+
+00:06:08.897 --> 00:06:14.222
+A separate sweep varies the amount of sensor drift.
+
+00:06:14.222 --> 00:06:22.388
+Across the sweep, healthy alarms rise from 5 to 16 out of 160.
+
+00:06:22.388 --> 00:06:28.874
+The graph remains sensitive to drift. The surrounding conditions matter.
+
+00:06:28.874 --> 00:06:36.049
+The same project designed the detector and simulator. Other heat flows could favor other rules.
+
+00:06:36.049 --> 00:06:42.932
+Change the 4 × 4 geometry and the neighbors change, too.
+
+00:06:42.932 --> 00:06:50.639
+The endpoint omits failure chemistry. The numbers cannot certify a battery.
+
+00:06:50.639 --> 00:06:58.007
+Several comparisons and limited samples call for a prespecified test on independent data.
+
+00:06:58.007 --> 00:07:04.535
+Neighbors let us ask whether that first rising reading belongs to a wider pattern.
+
+00:07:04.535 --> 00:07:10.781
+Move the threshold in the experiment. Watch both first crossings.
+
+00:07:10.781 --> 00:07:16.142
+Return to the separate benchmark. Judging a warning takes both groups.
+
+00:07:16.142 --> 00:07:24.633
+In this simulation the graph rule catches more faults in time and raises more false alarms.
+
+00:07:24.633 --> 00:07:31.608
+With drift and dropout, pooling and centering add 7 timely warnings.
+
+00:07:31.608 --> 00:07:38.023
+False alarms rise from 8 to 10 across 160 healthy runs.
+
+00:07:38.023 --> 00:07:45.737
+Median leads differ by 1 s. The sets of timely warnings may differ.
+
+00:07:45.737 --> 00:07:54.096
+Would this tradeoff hold in a real pack? We need independent measurements.
+

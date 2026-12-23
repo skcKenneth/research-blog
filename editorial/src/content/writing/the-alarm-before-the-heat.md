@@ -21,7 +21,13 @@ This study starts from a different clue: heat has geometry. Cells in a module ex
 
 The answer from the synthetic benchmark is encouraging but deliberately modest. Under combined sensor drift and dropout, the proposed graph-CUSUM detected 94.4% of faults before the study boundary, compared with 90.0% for independent CUSUM. Its false-alarm rate was slightly higher, 6.25% versus 5.0%, and the intervals overlap. That is a trade-off worth testing further, not a declaration that the problem is solved.
 
+<div data-research-film="30" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/30/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The research claim—and the claim we refuse to make
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Which one is heating up?</button>
 
 The precise question is:
 
@@ -39,6 +45,8 @@ The study does not reproduce electrochemical thermal runaway. It does not contai
 This boundary is central, not a disclaimer added at the end. A numerical model can test whether an algorithm behaves coherently. It cannot certify a battery-management system.
 
 ## A thermal pack as a graph
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · A graph of sixteen cells</button>
 
 The simulated module contains 16 cells arranged on a square grid. Each cell exchanges heat with up to four neighbours. The state equation is a compact energy-balance proxy:
 
@@ -63,6 +71,8 @@ The proxy preserves four structures relevant to the detector:
 It omits far more than it preserves. That is acceptable for an algorithmic pilot if the omissions remain visible and the next experiment is designed to challenge them.
 
 ## From temperature readings to sequential evidence
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · How neighbors contribute</button>
 
 The detector does not work directly on absolute temperature. It begins with the first difference
 
@@ -100,6 +110,8 @@ An alarm occurs when $G^k$ exceeds a threshold selected from healthy calibration
 
 ## Calibration before comparison
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Where to draw the line</button>
+
 Detector comparisons become meaningless when each method receives a different chance to overfit. This experiment uses one common calibration protocol:
 
 | Design item | Setting |
@@ -124,6 +136,8 @@ The primary metric is the probability of alarming after fault onset but before t
 
 ## What the benchmark found
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · The cost of an alarm</button>
+
 The complete result is easier to read as two questions: how often did each detector warn in time, and how much time remained when it did?
 
 ![Detection probability and warning lead time across stress conditions.](/science/battery-pack-thermal-early-warning/benchmark-performance.svg)
@@ -147,6 +161,8 @@ The comparison between the two CUSUM methods is more informative. Graph-CUSUM im
 
 ## What the ablation reveals
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Taking the rule apart</button>
+
 A proposed method should not receive credit merely because several operations were bundled together. The ablation calibrates each variant independently, then evaluates the same combined-stress trajectories.
 
 ![Sensor-drift robustness and graph-CUSUM ablation.](/science/battery-pack-thermal-early-warning/drift-robustness-and-ablation.svg)
@@ -160,6 +176,8 @@ There is no component that wins every metric. Common-mode correction changes sen
 The drift sweep adds another caution. Graph-CUSUM false alarms rise from 3.1% at zero drift to 10.0% at 0.016 °C s⁻¹. Independent CUSUM remains between roughly 4.4% and 7.5% in the same sweep. The graph method retains very high fault detection, but it is not invariant to sensor drift. Calling it “drift-proof” would contradict the data.
 
 ## Four threats to validity
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What can we infer?</button>
 
 ### Construct validity
 
@@ -190,6 +208,8 @@ The thermal proxy is motivated by the battery energy balance developed by [Berna
 These sources motivate the model and evaluation question. None validates the numerical results reported here; those values come only from this project's reproducible synthetic benchmark.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Back to the first reading</button>
 
 The graph view contributes one useful idea: a local thermal warning should be supported by the neighbourhood in which heat physically moves. In this benchmark, that idea modestly improves timely detection over independent CUSUM under combined drift and dropout, at a small false-alarm cost. It also fails to eliminate drift sensitivity, and its advantage is not statistically decisive across every condition.
 
