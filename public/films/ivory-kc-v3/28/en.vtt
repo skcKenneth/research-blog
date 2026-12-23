@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.066
+Follow the gold dot. How many crossings do you see?
+
+00:00:11.066 --> 00:00:16.424
+Three crossings. How many of these states are stable?
+
+00:00:16.424 --> 00:00:23.044
+This stirred-tank experiment is entirely synthetic.
+
+00:00:23.044 --> 00:00:29.407
+A reaction releases heat. Warming can speed it up.
+
+00:00:29.407 --> 00:00:35.729
+Track temperature and the reactant that remains.
+
+00:00:35.729 --> 00:00:41.856
+At equilibrium, inflow balances outflow and consumption.
+
+00:00:41.856 --> 00:00:48.622
+Temperature fixes the remaining fraction. The rest is conversion.
+
+00:00:48.622 --> 00:00:55.341
+The conversion limit flattens the heat-release curve.
+
+00:00:55.341 --> 00:01:01.639
+Restore net heat removal on the same scale.
+
+00:01:01.639 --> 00:01:09.373
+All three satisfy both balances. How should we score a result?
+
+00:01:09.373 --> 00:01:16.390
+A separate grid compares 144 candidates.
+
+00:01:16.390 --> 00:01:22.408
+Yield equals conversion divided by residence time.
+
+00:01:22.408 --> 00:01:28.387
+A has the highest nominal yield.
+
+00:01:28.387 --> 00:01:35.297
+A yields about 1.793 per minute. Now stress-test it.
+
+00:01:35.297 --> 00:01:42.732
+160 scenarios vary the reaction rate and heat transfer.
+
+00:01:42.732 --> 00:01:49.819
+For A, 142 scenarios trigger the equilibrium rule.
+
+00:01:49.819 --> 00:01:55.271
+At most 5% of this circle means 8 places.
+
+00:01:55.271 --> 00:01:59.934
+38 candidates qualify. How do we choose among them?
+
+00:01:59.934 --> 00:02:05.801
+Maximize the 10th percentile of yield among the eligible candidates.
+
+00:02:05.801 --> 00:02:13.961
+B scores about 1.26 at the 10th percentile. It uses 3 places.
+
+00:02:13.961 --> 00:02:20.885
+Each mark carries exactly 1/160 of the weight.
+
+00:02:20.885 --> 00:02:28.100
+3 of 160 gives 1.875% of the synthetic tests.
+
+00:02:28.100 --> 00:02:35.251
+A stable temperature at or above the cutoff triggers a mark.
+
+00:02:35.251 --> 00:02:41.670
+Multiple stable states count. So does finding none.
+
+00:02:41.670 --> 00:02:49.677
+Count each flagged scenario once, even with several reasons.
+
+00:02:49.677 --> 00:02:56.166
+This synthetic fraction cannot estimate accident frequency.
+
+00:02:56.166 --> 00:03:03.042
+Does finding three crossings mean three stable states?
+
+00:03:03.042 --> 00:03:10.962
+Subtract the curves. All crossings land on one line.
+
+00:03:10.962 --> 00:03:17.353
+A state starting at an equilibrium stays there.
+
+00:03:17.353 --> 00:03:25.518
+Both variables move. One slope cannot decide stability.
+
+00:03:25.518 --> 00:03:34.045
+The Jacobian's eigenvalues describe small disturbances.
+
+00:03:34.045 --> 00:03:42.907
+Negative means decay. A positive largest real part allows growth.
+
+00:03:42.907 --> 00:03:50.673
+Only the left crossing is stable in this slice.
+
+00:03:50.673 --> 00:03:57.228
+In another slice, the only crossing is unstable.
+
+00:03:57.228 --> 00:04:03.353
+Local stability leaves transient peaks unmeasured.
+
+00:04:03.353 --> 00:04:09.399
+A separate numerical check uses one stable root.
+
+00:04:09.399 --> 00:04:16.394
+Scan 500 points and narrow the interval with a sign change.
+
+00:04:16.394 --> 00:04:21.358
+Each scan through 5,000 samples finds one root.
+
+00:04:21.358 --> 00:04:28.271
+The residual is tiny. A close pair elsewhere could escape a scan.
+
+00:04:28.271 --> 00:04:35.015
+Start away from the root. Integrate both equations in time.
+
+00:04:35.015 --> 00:04:41.390
+Follow the path as it settles near the same equilibrium.
+
+00:04:41.390 --> 00:04:46.477
+The recorded temperature gap is below one billionth of a degree.
+
+00:04:46.477 --> 00:04:52.739
+One path can miss other branches. This checks one point.
+
+00:04:52.739 --> 00:04:59.045
+A root check and a fresh test of a decision answer different questions.
+
+00:04:59.045 --> 00:05:07.001
+Pick a winner here. Then draw an independent sample.
+
+00:05:07.001 --> 00:05:13.147
+Freeze the choice before checking for optimism.
+
+00:05:13.147 --> 00:05:19.506
+The article describes separate samples. What do the records show?
+
+00:05:19.506 --> 00:05:27.100
+All candidates face the same set of scenarios.
+
+00:05:27.100 --> 00:05:33.778
+Both reported fractions use that same sample.
+
+00:05:33.778 --> 00:05:40.713
+Leave the second circle empty. An independent check is still open.
+
+00:05:40.713 --> 00:05:47.818
+Return to A, chosen solely for nominal yield.
+
+00:05:47.818 --> 00:05:55.225
+A earned the best score. That score ignored flags.
+
+00:05:55.225 --> 00:06:00.700
+Measure both candidates on one nominal yield scale.
+
+00:06:00.700 --> 00:06:07.464
+B yields 1.293 per minute. A yields 1.793.
+
+00:06:07.464 --> 00:06:13.793
+The uncovered segment is about 0.5 per minute.
+
+00:06:13.793 --> 00:06:19.760
+The gap divided by the original length gives a 27.88% loss.
+
+00:06:19.760 --> 00:06:26.482
+The 10th percentile selects B. Nominal yields measure the cost.
+
+00:06:26.482 --> 00:06:33.024
+Does a tighter limit immediately change the winner?
+
+00:06:33.024 --> 00:06:40.682
+Keep the best 10th percentile at each exact flag count.
+
+00:06:40.682 --> 00:06:47.507
+Teaching experiment. Tighten the limit one place at a time.
+
+00:06:47.507 --> 00:06:55.143
+At 3, fewer candidates qualify. B still wins.
+
+00:06:55.143 --> 00:07:00.738
+At 2, B drops out. Another candidate takes over.
+
+00:07:00.738 --> 00:07:07.425
+11 candidates have zero flags in this particular sample.
+
+00:07:07.425 --> 00:07:15.351
+Restore the limit. The grid and the sample determine the steps.
+
+00:07:15.351 --> 00:07:20.919
+A different sampling distribution could change the flags.
+
+00:07:20.919 --> 00:07:26.749
+A different temperature cutoff could move the boundary.
+
+00:07:26.749 --> 00:07:33.683
+This finite test offers no guidance for operating a real plant.
+
+00:07:33.683 --> 00:07:41.217
+What did the eight-place limit buy, and what did it cost?
+
+00:07:41.217 --> 00:07:48.201
+Only one of the three crossings was stable. Root counts alone miss that.
+
+00:07:48.201 --> 00:07:54.892
+The limit was 8. The count fell from 142 flags to 3.
+
+00:07:54.892 --> 00:08:02.016
+The gap is 27.88% of the original nominal yield.
+
+00:08:02.016 --> 00:08:11.076
+Both use the same 160 synthetic cases. A fresh test is still open.
+

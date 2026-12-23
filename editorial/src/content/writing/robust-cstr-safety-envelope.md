@@ -24,7 +24,13 @@ The study asks:
 
 This wording contains two safeguards. “Declared proxy” means the risk event is a mathematical criterion, not an accident probability. “Synthetic” means the distributions and parameters are stress-test devices, not a fitted plant uncertainty model.
 
+<div data-research-film="28" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/28/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Coupled material and energy balances
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Three crossings</button>
 
 For concentration $C$ and reactor temperature $T$, a first-order Arrhenius CSTR can be written
 
@@ -49,6 +55,8 @@ At steady state, the material balance gives concentration as a function of tempe
 
 ## Nominal optimum versus robust choice
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Eight places</button>
+
 The nominal optimum uses residence time $0.55$ and coolant temperature $326$. Its nominal conversion is $0.986$, nominal yield $1.793$, and equilibrium temperature about $434.25$. Across the uncertainty ensemble, its declared risk is $0.8875$.
 
 The robust rule evaluates each candidate over uncertain heat-transfer and kinetic scenarios. A scenario is counted as risky if the declared hot-state or multiplicity criterion is triggered. The selected point uses residence time $0.75$ and coolant temperature approximately $319.82$. Its nominal temperature falls to $411.67$, conversion to $0.970$, and yield to $1.293$. Its ensemble risk is $0.01875$.
@@ -61,6 +69,8 @@ That movement costs approximately $27.88\%$ of nominal yield. It is not a free r
 </figure>
 
 ## What probability means here
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Count the denominator</button>
 
 The value $0.01875$ is the fraction of 160 synthetic parameter scenarios that fail the declared equilibrium criterion. It is not a frequency estimate of fires, runaway, injuries, or loss. Such a claim would require plant-specific failure definitions, parameter posteriors, operating histories, protection layers, transient disturbances, and consequence models.
 
@@ -76,11 +86,15 @@ Changing any of those can move the envelope.
 
 ## Equilibrium multiplicity is not the whole safety problem
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Do nearby states return?</button>
+
 A stable “cold” equilibrium and a stable “hot” equilibrium separated by an unstable branch produce classical ignition–extinction behaviour. Yet real reactor safety also depends on transients. Feed composition may jump; coolant can fail; controllers saturate; heat-transfer surfaces foul; mixing may be imperfect.
 
 The current experiment uses equilibrium multiplicity and high stable temperature because they are auditable nonlinear markers. It does not simulate every disturbance trajectory. Consequently the robust choice should be read as robust against the declared parameter ensemble **within an equilibrium model**, not as a certified safe operating point.
 
 ## Numerical verification
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Checking one point two ways</button>
 
 Root finding was repeated with 500, 1,200, 2,400 and 5,000 scan points. Each resolution found the same root for the verification configuration, with maximum residual about $5.68\times10^{-14}$. Independent time integration approached the same equilibrium with temperature difference approximately $4.65\times10^{-10}$.
 
@@ -92,6 +106,8 @@ Root finding was repeated with 500, 1,200, 2,400 and 5,000 scan points. Each res
 The scalar reduction and time integration fail differently. Root scanning can miss a narrow pair of equilibria if resolution is inadequate; time integration normally approaches only a stable equilibrium in the basin of its initial condition. Agreement therefore gives more information than repeating the same algorithm with a tighter tolerance.
 
 ## The role of a held-out ensemble
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Where is the second sample?</button>
 
 Robust optimization can overfit scenarios just as a predictive model can overfit observations. If one repeatedly chooses a decision on the same random scenarios used to describe performance, the apparent risk can be optimistic.
 
@@ -107,6 +123,8 @@ The current calculation demonstrates the workflow but does not claim full statis
 
 ## Why the nominal optimum is a useful failure case
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What did the screen cost?</button>
+
 It would be easy to dismiss the nominal optimum because its equilibrium temperature already exceeds the study threshold. That misses its methodological purpose. It is the result of optimizing exactly the production metric under nominal parameters. Its poor scenario performance shows what the objective omits.
 
 A good baseline should be plausible and allowed to fail clearly. The robust method earns meaning only relative to that baseline:
@@ -119,6 +137,8 @@ A good baseline should be plausible and allowed to fail clearly. The robust meth
 Without the yield sacrifice, “robust is safer” would be a one-sided claim. Without the nominal baseline, the robust point would have no decision context.
 
 ## Sensitivity of the conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Moving the eight-place limit</button>
 
 The numerical values are sensitive to the synthetic parameter distributions and unsafe-temperature line. The structural conclusion is narrower and more stable: in a nonlinear exothermic CSTR, optimizing nominal yield can select a point with poor performance under uncertain heat removal and kinetics, and a scenario constraint exposes a measurable yield–risk frontier.
 
@@ -134,6 +154,8 @@ Important ablations for future work include:
 Each ablation changes a modeling choice rather than merely adding a larger optimizer.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · What can the circle tell us?</button>
 
 The experiment supports a reproducible mathematical statement about a synthetic reactor:
 
