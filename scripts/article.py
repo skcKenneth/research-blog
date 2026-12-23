@@ -8,7 +8,8 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
-from merge_feeds import LOCALES, SITES, SLUG, make_feed, prefix, read_feed, require, save_files
+from topic_counts import counts
+from merge_feeds import LOCALES, SITES, SLUG, make_feed, prefix, relative, read_feed, require, save_files
 
 
 def read(file):
@@ -36,7 +37,7 @@ def render(template, site, lang, slug, meta, body):
     doc = read(template/lang/'writing'/sample/'index.html').replace('/writing/'+sample+'/', '/writing/'+slug+'/')
     title, desc = escape(meta['title']), escape(meta['summary'])
     url = prefix(site,lang)+'writing/'+slug+'/'
-    other = prefix(site, '' if lang else 'zh/')+'writing/'+slug+'/'
+    other = '/' + relative(site, '' if lang else 'zh/')+'writing/'+slug+'/'
     positions = extract('<section class="reading-position".*?</section>',doc)
     save = extract('<div class="save-article".*?</div>',doc)
     headings = [{'depth':2,'slug':k,'text':unescape(re.sub('<[^>]+>','',v)).strip()}
@@ -74,8 +75,9 @@ def render(template, site, lang, slug, meta, body):
     minutes = str(meta['minutes']) + (' 分鐘' if lang else ' min read')
     page = (before + '<main id="main" data-pagefind-body data-editorial-entry>'
             '<header class="page-head reader-article-head"><div class="container measure">'
-            f'<a href="{prefix(site,lang)}writing/">{index}</a> · <a href="{other}">{switch}</a>'
+            f'<a href="/{relative(site,lang)}writing/">{index}</a> · <a data-reader-language href="{other}">{switch}</a>'
             f'<h1 data-pagefind-meta="title">{title}</h1><p class="lead">{desc}</p>'
+            f'<p class="reader-print-url" data-pagefind-ignore><a href="{url}">{url}</a></p>'
             f'<p><time datetime="{meta["date"]}">{meta["date"]}</time> · {minutes}</p>'
             f'{save}{positions}</div></header><div class="container measure" data-article-reader data-locale="{locale}">'
             f'<article class="prose reader-prose" lang="{locale}">{body}</article></div>{scripts}</main>'+after)
@@ -165,6 +167,8 @@ def publish(root, slug):
         files[feed] = make_feed(site,lang,list(posts.values()),[last,date_value(updated)])
         read_feed(files[feed],site,lang)
     require(outlines['']==outlines['zh/'] and ownership['']==ownership['zh/'], 'Compare the bilingual pair.')
+    files[public / 'directory/topics.json'] = counts(site, (
+        files[public / lang / 'writing/index.html'].decode('utf8') for lang in LOCALES))
     return save_files(files)
 
 

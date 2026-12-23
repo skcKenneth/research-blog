@@ -1,0 +1,3550 @@
+{
+  "2026-02-23-blog-post-2": [
+    {
+      "id": "paired-1",
+      "en": "1-problem-framing-and-stakes",
+      "zh-Hant": "1-問題與假設"
+    },
+    {
+      "id": "paired-2",
+      "en": "2-mathematical-formulation",
+      "zh-Hant": "2-數學模型"
+    },
+    {
+      "id": "paired-3",
+      "en": "21-the-dimensionless-delay-duffing-equation",
+      "zh-Hant": "21-無因次-delayduffing-方程"
+    },
+    {
+      "id": "paired-4",
+      "en": "22-stochastic-langevin-dynamics-sdde",
+      "zh-Hant": "22-隨機動力學"
+    },
+    {
+      "id": "paired-5",
+      "en": "23-linear-stability--hopf-bifurcation",
+      "zh-Hant": "23-線性穩定與-hopf-邊界"
+    },
+    {
+      "id": "paired-6",
+      "en": "24-theoretical-analysis-of-phase-diffusion",
+      "zh-Hant": "24-相位擴散"
+    },
+    {
+      "id": "paired-7",
+      "en": "3-algorithm-design-and-implementation",
+      "zh-Hant": "3-數值方法"
+    },
+    {
+      "id": "paired-8",
+      "en": "31-srk4-sdde-solver-with-delay-interpolation",
+      "zh-Hant": "31-歷史與延遲插值"
+    },
+    {
+      "id": "paired-9",
+      "en": "32-high-resolution-spectral-analysis",
+      "zh-Hant": "32-譜估計"
+    },
+    {
+      "id": "paired-10",
+      "en": "33-lorentzian-curve-fitting",
+      "zh-Hant": "33-lorentzian-擬合"
+    },
+    {
+      "id": "paired-11",
+      "en": "34-model-evaluation-pipeline",
+      "zh-Hant": "34-評估流程"
+    },
+    {
+      "id": "paired-12",
+      "en": "4-experimental-protocol",
+      "zh-Hant": "4-實驗協議"
+    },
+    {
+      "id": "paired-13",
+      "en": "5-results-and-figure-by-figure-interpretation",
+      "zh-Hant": "5-結果解讀"
+    },
+    {
+      "id": "paired-14",
+      "en": "51-model-evaluation-eval_physical_validitypng--eval_thermodynamicspng",
+      "zh-Hant": "51-近似與熱平衡檢查"
+    },
+    {
+      "id": "paired-15",
+      "en": "52-deterministic-phase-portrait-phase_portraitpng",
+      "zh-Hant": "52-相圖"
+    },
+    {
+      "id": "paired-16",
+      "en": "53-bifurcation-diagram-bifurcation_diagrampng",
+      "zh-Hant": "53-分岔圖"
+    },
+    {
+      "id": "paired-17",
+      "en": "54-stochastic-psd--lorentzian-fit-stochastic_psdpng--lorentzian_fitpng",
+      "zh-Hant": "54-psd-與-lorentzian"
+    },
+    {
+      "id": "paired-18",
+      "en": "55-phase-diffusion-scaling-law-phase_diffusion_scalingpng",
+      "zh-Hant": "55-相位擴散尺度"
+    },
+    {
+      "id": "paired-19",
+      "en": "6-phase-diffusion-harmonics-and-what-they-really-mean",
+      "zh-Hant": "6-諧波與線寬"
+    },
+    {
+      "id": "paired-20",
+      "en": "7-limitations-and-scientific-validity",
+      "zh-Hant": "7-限制"
+    },
+    {
+      "id": "paired-21",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    }
+  ],
+  "a-ripple-that-fooled-the-average": [
+    {
+      "id": "paired-1",
+      "en": "1-two-clocks",
+      "zh-Hant": "一先把兩個時鐘分開"
+    },
+    {
+      "id": "paired-2",
+      "en": "2-getting-one-number-out-of-a-whole-ring",
+      "zh-Hant": "二怎樣從一整圈溫度讀出一個數"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-broad-wave-is-already-in-balance",
+      "zh-Hant": "大波已經平衡細波還在變"
+    },
+    {
+      "id": "paired-4",
+      "en": "3-equal-temperatures-on-either-side-what-about-the-middle",
+      "zh-Hant": "三兩邊的溫度一樣中間就平坦嗎"
+    },
+    {
+      "id": "paired-5",
+      "en": "even-78-means-the-ripple-shrinks-how-can-it-grow",
+      "zh-Hant": "光是消失得慢還不足以令它長大"
+    },
+    {
+      "id": "paired-6",
+      "en": "4-a-reasonable-correction",
+      "zh-Hant": "四一次很合理的修正"
+    },
+    {
+      "id": "paired-7",
+      "en": "could-we-detect-a-wrong-resting-state",
+      "zh-Hant": "一張相片和一條影片的分別"
+    },
+    {
+      "id": "paired-8",
+      "en": "5-cut-away-the-first-half",
+      "zh-Hant": "五把前半段剪掉"
+    },
+    {
+      "id": "paired-9",
+      "en": "waiting-takes-longer-too",
+      "zh-Hant": "等候時間也在加長"
+    },
+    {
+      "id": "paired-10",
+      "en": "rebuilding-the-table",
+      "zh-Hant": "把論文的表格重新算一次"
+    },
+    {
+      "id": "paired-11",
+      "en": "6-how-much-time-does-a-weaker-ripple-buy",
+      "zh-Hant": "六把最初的波紋調小錯誤會遲多少才出現"
+    },
+    {
+      "id": "paired-12",
+      "en": "set-the-alarms-before-looking",
+      "zh-Hant": "開始前先定好響鈴的條件"
+    },
+    {
+      "id": "paired-13",
+      "en": "move-the-averaging-window-yourself",
+      "zh-Hant": "親手改動取平均的範圍"
+    },
+    {
+      "id": "paired-14",
+      "en": "would-the-first-alarm-be-a-useful-warning",
+      "zh-Hant": "第一聲鈴可以當作預警嗎"
+    },
+    {
+      "id": "paired-15",
+      "en": "the-next-time-someone-hands-you-a-table",
+      "zh-Hant": "下一次有人交來一張平均值表"
+    },
+    {
+      "id": "paired-16",
+      "en": "further-reading--two-pencils-and-two-fractions",
+      "zh-Hant": "延伸閱讀用兩支鉛筆算出-02-和-529"
+    },
+    {
+      "id": "paired-17",
+      "en": "numerical-checks",
+      "zh-Hant": "數值核對筆記"
+    }
+  ],
+  "assimilating-what-you-can-observe": [
+    {
+      "id": "paired-1",
+      "en": "what-the-comparison-found",
+      "zh-Hant": "比較結果顯示了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻如何改變研究問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "what-the-model-stores",
+      "zh-Hant": "模型儲存甚麼"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-the-filter-sees",
+      "zh-Hant": "filter-實際看見甚麼"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-compact-enkf-update",
+      "zh-Hant": "一個精簡的-enkf-update"
+    },
+    {
+      "id": "paired-6",
+      "en": "a-matched-four-arm-comparison",
+      "zh-Hant": "四組配對比較"
+    },
+    {
+      "id": "paired-7",
+      "en": "point-recovery-better-but-not-direct",
+      "zh-Hant": "point-recovery顯著改善但仍不及-direct-arm"
+    },
+    {
+      "id": "paired-8",
+      "en": "the-coverage-failure",
+      "zh-Hant": "coverage-為何失敗"
+    },
+    {
+      "id": "paired-9",
+      "en": "held-out-peak-forecasts",
+      "zh-Hant": "held-out-peak-forecasts"
+    },
+    {
+      "id": "paired-10",
+      "en": "how-the-comparison-was-judged",
+      "zh-Hant": "比較結果如何判定"
+    },
+    {
+      "id": "paired-11",
+      "en": "why-the-metrics-disagree",
+      "zh-Hant": "為何幾項-metrics-會得出不同印象"
+    },
+    {
+      "id": "paired-12",
+      "en": "why-the-correct-arm-can-still-undercover",
+      "zh-Hant": "正確-operator-為何仍會-undercover"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-the-wrong-arm-demonstrates-and-what-it-cannot",
+      "zh-Hant": "wrong-arm-能說明甚麼又不能說明甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "what-this-benchmark-does-not-establish",
+      "zh-Hant": "本-benchmark-沒有建立的結論"
+    },
+    {
+      "id": "paired-15",
+      "en": "why-aggregation-leaves-invisible-directions",
+      "zh-Hant": "從線性代數看看不見的方向"
+    },
+    {
+      "id": "paired-16",
+      "en": "how-one-wrong-update-reaches-the-held-out-peak",
+      "zh-Hant": "逐步追蹤一次錯誤更新"
+    },
+    {
+      "id": "paired-17",
+      "en": "what-the-numerical-verification-establishes",
+      "zh-Hant": "數值核對能建立甚麼"
+    },
+    {
+      "id": "paired-18",
+      "en": "what-improved-and-what-did-not",
+      "zh-Hant": "改善了甚麼又有甚麼仍未解決"
+    },
+    {
+      "id": "paired-19",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-20",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    }
+  ],
+  "can-a-mesh-preserve-the-event": [
+    {
+      "id": "paired-1",
+      "en": "what-the-experiment-found",
+      "zh-Hant": "這個實驗發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-question-is-about-an-event-not-a-field",
+      "zh-Hant": "為何問題是事件而不只是場的誤差"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-growing-domain-model",
+      "zh-Hant": "growing-domain-模型"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-earlier-work-narrowed-the-contribution",
+      "zh-Hant": "既有研究如何收窄問題"
+    },
+    {
+      "id": "paired-5",
+      "en": "two-numerical-views-of-the-transition",
+      "zh-Hant": "同一-transition-的兩個數值視角"
+    },
+    {
+      "id": "paired-6",
+      "en": "three-meshes-with-one-budget",
+      "zh-Hant": "同一-budget-下的三個-meshes"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-matched-work-result",
+      "zh-Hant": "matched-work-比較結果"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-the-adjoint-checks",
+      "zh-Hant": "adjoint-驗證了甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "why-uniform-won-this-round",
+      "zh-Hant": "為何今輪是-uniform-勝出"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-this-result-does-and-does-not-show",
+      "zh-Hant": "這個結果能說明甚麼仍有甚麼未解"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-12",
+      "en": "how-to-read-the-four-figures-together",
+      "zh-Hant": "如何把四張圖連起來閱讀"
+    },
+    {
+      "id": "paired-13",
+      "en": "fairness-is-more-than-matching-the-last-mesh",
+      "zh-Hant": "公平比較不只看最後-mesh-大小"
+    },
+    {
+      "id": "paired-14",
+      "en": "why-a-negative-adaptive-result-is-informative",
+      "zh-Hant": "負面的-adaptive-result-為何有用"
+    },
+    {
+      "id": "paired-15",
+      "en": "checks-that-protect-the-interpretation",
+      "zh-Hant": "保護結論的核對"
+    },
+    {
+      "id": "paired-17",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-18",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "can-adhesion-alone-sort-cells-into-tissues": [
+    {
+      "id": "paired-1",
+      "en": "a-mechanical-hypothesis-in-lattice-form",
+      "zh-Hant": "把機械假說寫成模型"
+    },
+    {
+      "id": "paired-2",
+      "en": "measure-sorting-do-not-merely-recognise-it",
+      "zh-Hant": "不只看起來像分選"
+    },
+    {
+      "id": "paired-3",
+      "en": "adhesion-competes-with-activity",
+      "zh-Hant": "黏附與活動性的競爭"
+    },
+    {
+      "id": "paired-4",
+      "en": "coarsening-carries-dynamical-information",
+      "zh-Hant": "粗化速度包含動力學訊息"
+    },
+    {
+      "id": "paired-5",
+      "en": "initial-conditions-test-whether-the-endpoint-is-inevitable",
+      "zh-Hant": "初始條件檢驗終態是否必然"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-computation-supports",
+      "zh-Hant": "我們驗證了甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "a-useful-next-experiment",
+      "zh-Hant": "下一個有研究價值的問題"
+    },
+    {
+      "id": "paired-8",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "can-aggregate-observations-bound-an-epidemic": [
+    {
+      "id": "paired-1",
+      "en": "what-the-comparison-found",
+      "zh-Hant": "這個比較發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-total-is-a-measurement-not-a-regional-map",
+      "zh-Hant": "總數是一項量測不是一張地區分布圖"
+    },
+    {
+      "id": "paired-3",
+      "en": "people-move-so-the-denominators-move-too",
+      "zh-Hant": "人會流動感染項的分母也會改變"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-report-has-two-dates",
+      "zh-Hant": "一份報告有兩個日期"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-the-ensemble-learns-from-its-members",
+      "zh-Hant": "enkf-從成員之間學到甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-a-set-bound-refuses-to-discard",
+      "zh-Hant": "集合界限拒絕丟掉甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "measuring-usefulness-without-counting-the-same-experiment-twice",
+      "zh-Hant": "怎樣量度有用而不是把同一個實驗重複計數"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-the-hidden-state-intervals-actually-look-like",
+      "zh-Hant": "隱藏狀態的區間實際長甚麼樣"
+    },
+    {
+      "id": "paired-9",
+      "en": "a-future-peak-is-a-different-question",
+      "zh-Hant": "未來峰值是另一個問題"
+    },
+    {
+      "id": "paired-10",
+      "en": "when-a-bound-is-wrong-empty-or-merely-unhelpful",
+      "zh-Hant": "界限可能錯可能空也可能只是沒有用"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-the-literature-changes-about-the-conclusion",
+      "zh-Hant": "文獻如何改變我們應該下的結論"
+    },
+    {
+      "id": "paired-12",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-13",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "designing-for-the-missing-sensor": [
+    {
+      "id": "paired-1",
+      "en": "research-question-and-claim-boundary",
+      "zh-Hant": "研究問題與主張邊界"
+    },
+    {
+      "id": "paired-2",
+      "en": "turning-a-pipe-network-into-diagnostic-signatures",
+      "zh-Hant": "把管網轉換成診斷特徵"
+    },
+    {
+      "id": "paired-3",
+      "en": "what-the-proxy-preserves",
+      "zh-Hant": "代理保留了甚麼"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-the-proxy-omits",
+      "zh-Hant": "代理省略了甚麼"
+    },
+    {
+      "id": "paired-5",
+      "en": "placing-sensors-for-the-incomplete-observation",
+      "zh-Hant": "為不完整觀測配置感測器"
+    },
+    {
+      "id": "paired-6",
+      "en": "a-deliberately-stressed-benchmark",
+      "zh-Hant": "刻意施壓的基準"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-the-result-supports",
+      "zh-Hant": "結果支持甚麼"
+    },
+    {
+      "id": "paired-8",
+      "en": "reading-the-robustness-curves",
+      "zh-Hant": "如何閱讀穩健度曲線"
+    },
+    {
+      "id": "paired-9",
+      "en": "why-the-proposed-layout-may-help",
+      "zh-Hant": "建議配置為何可能有幫助"
+    },
+    {
+      "id": "paired-10",
+      "en": "validity-threats",
+      "zh-Hant": "效度威脅"
+    },
+    {
+      "id": "paired-11",
+      "en": "construct-validity",
+      "zh-Hant": "構念效度"
+    },
+    {
+      "id": "paired-12",
+      "en": "internal-validity",
+      "zh-Hant": "內部效度"
+    },
+    {
+      "id": "paired-13",
+      "en": "external-validity",
+      "zh-Hant": "外部效度"
+    },
+    {
+      "id": "paired-14",
+      "en": "statistical-conclusion-validity",
+      "zh-Hant": "統計結論效度"
+    },
+    {
+      "id": "paired-15",
+      "en": "reproducing-the-study",
+      "zh-Hant": "重現研究"
+    },
+    {
+      "id": "paired-16",
+      "en": "why-keep-the-article-separate-from-the-calculations",
+      "zh-Hant": "為何文章與計算保持分開"
+    },
+    {
+      "id": "paired-17",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-18",
+      "en": "technical-sources",
+      "zh-Hant": "技術來源"
+    }
+  ],
+  "did-the-hotspot-move-or-did-it-grow": [
+    {
+      "id": "paired-1",
+      "en": "watch-the-animation",
+      "zh-Hant": "觀看研究動畫"
+    },
+    {
+      "id": "paired-2",
+      "en": "what-the-comparison-found",
+      "zh-Hant": "這個比較發現了甚麼"
+    },
+    {
+      "id": "paired-3",
+      "en": "four-ways-to-change-a-map",
+      "zh-Hant": "一張分布圖可以怎樣改變"
+    },
+    {
+      "id": "paired-4",
+      "en": "the-history-lives-between-the-maps",
+      "zh-Hant": "真正的歷史在兩張圖之間"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-unbalanced-transport-optimizes",
+      "zh-Hant": "非平衡傳輸究竟在最小化甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "two-histories-exactly-the-same-evidence",
+      "zh-Hant": "兩段歷史可以有完全相同的證據"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-price-of-growth-changes-the-explanation",
+      "zh-Hant": "生長的價格會改變解釋"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-good-fit-can-answer-the-wrong-question",
+      "zh-Hant": "擬合很好也可能回答了另一個問題"
+    },
+    {
+      "id": "paired-9",
+      "en": "why-an-unchanged-map-still-has-a-transport-cost",
+      "zh-Hant": "為甚麼沒有改變仍有運輸成本"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-the-balanced-baseline-deliberately-forgets",
+      "zh-Hant": "平衡對照刻意忘掉了甚麼"
+    },
+    {
+      "id": "paired-11",
+      "en": "how-much-of-the-result-is-numerical",
+      "zh-Hant": "有多少差異其實來自數值運算"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-would-make-a-physical-explanation-more-credible",
+      "zh-Hant": "要怎樣物理解釋才更可信"
+    },
+    {
+      "id": "paired-13",
+      "en": "where-this-sits-in-the-literature",
+      "zh-Hant": "這項工作放在文獻的甚麼位置"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-15",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "dimensional-equation-discovery": [
+    {
+      "id": "paired-1",
+      "en": "transparent-monomial-search",
+      "zh-Hant": "透明-monomial-搜尋"
+    },
+    {
+      "id": "paired-2",
+      "en": "search-space-collapse",
+      "zh-Hant": "搜尋空間崩縮"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-adversarial-unit-change-test",
+      "zh-Hant": "對抗性單位轉換"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-the-negative-control-matters",
+      "zh-Hant": "negative-control-為何重要"
+    },
+    {
+      "id": "paired-5",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-6",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "do-more-test-time-steps-make-better-forecasts": [
+    {
+      "id": "paired-1",
+      "en": "what-is-the-model-allowed-to-look-at",
+      "zh-Hant": "模型究竟可以看見甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-start-with-a-linear-regression",
+      "zh-Hant": "為甚麼先從線性回歸開始"
+    },
+    {
+      "id": "paired-3",
+      "en": "what-does-another-gradient-step-actually-change",
+      "zh-Hant": "多走一步梯度下降改變的是哪個時鐘"
+    },
+    {
+      "id": "paired-4",
+      "en": "where-does-linear-attention-enter-the-calculation",
+      "zh-Hant": "linear-attention-在哪一步出現"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-did-the-620-parameter-model-learn",
+      "zh-Hant": "620-個參數學到的是甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-use-systems-that-eventually-settle-down",
+      "zh-Hant": "為甚麼選最終會安定下來的系統"
+    },
+    {
+      "id": "paired-7",
+      "en": "which-baseline-is-allowed-to-win",
+      "zh-Hant": "哪個簡單基線也可以勝出"
+    },
+    {
+      "id": "paired-8",
+      "en": "does-a-smaller-context-residual-mean-better-dynamics",
+      "zh-Hant": "context-殘差更小是否代表動力學更正確"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-changes-when-the-state-is-a-field",
+      "zh-Hant": "當狀態是一個場問題改變了甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "why-can-a-tiny-fourier-model-be-useful",
+      "zh-Hant": "為甚麼這麼小的-fourier-模型仍值得研究"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-does-pretraining-contribute-to-adaptation",
+      "zh-Hant": "預訓練為適應提供了甚麼"
+    },
+    {
+      "id": "paired-12",
+      "en": "how-does-noise-change-the-stopping-problem",
+      "zh-Hant": "噪聲如何改變停止問題"
+    },
+    {
+      "id": "paired-13",
+      "en": "can-a-perfect-forecast-still-identify-the-wrong-speed",
+      "zh-Hant": "完美預測仍可能辨識錯速度嗎"
+    },
+    {
+      "id": "paired-14",
+      "en": "how-much-computation-is-an-extra-step-worth",
+      "zh-Hant": "多一步計算值得多少"
+    },
+    {
+      "id": "paired-15",
+      "en": "what-this-comparison-canand-cannotsettle",
+      "zh-Hant": "這個比較能決定甚麼不能決定甚麼"
+    },
+    {
+      "id": "paired-16",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-17",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "from-pixels-to-patrols": [
+    {
+      "id": "paired-1",
+      "en": "one-chain-several-separate-questions",
+      "zh-Hant": "同一條鏈上的不同問題"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-data-roles-are-separated",
+      "zh-Hant": "為甚麼資料角色必須分開"
+    },
+    {
+      "id": "paired-3",
+      "en": "two-calibration-jobs",
+      "zh-Hant": "兩種不同的校準工作"
+    },
+    {
+      "id": "paired-4",
+      "en": "from-image-probabilities-to-uncertain-cell-counts",
+      "zh-Hant": "由影像機率走到不確定網格數量"
+    },
+    {
+      "id": "paired-5",
+      "en": "the-allocation-model",
+      "zh-Hant": "配置模型"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-manuscript-reports",
+      "zh-Hant": "手稿報告了甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "why-an-upper-bound-is-not-automatically-safer",
+      "zh-Hant": "upper-bound-不會自動變得更安全"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-this-study-does-not-establish",
+      "zh-Hant": "研究沒有證明甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "reproducibility-and-publication-status",
+      "zh-Hant": "可重現性與出版狀態"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-can-be-updated-next",
+      "zh-Hant": "下一次可以更新甚麼"
+    },
+    {
+      "id": "paired-11",
+      "en": "sources-and-status-record",
+      "zh-Hant": "來源與狀態紀錄"
+    }
+  ],
+  "from-simulation-to-certificate": [
+    {
+      "id": "paired-1",
+      "en": "what-the-certificate-establishes",
+      "zh-Hant": "這張證書真正建立了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-prior-work-changed-the-question",
+      "zh-Hant": "先行研究怎樣改變了問題"
+    },
+    {
+      "id": "paired-4",
+      "en": "two-parameters-with-different-jobs",
+      "zh-Hant": "stress-與-theta-是兩個不同座標"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-a-spectral-simulation-does-and-does-not-show",
+      "zh-Hant": "finite-spectral-checks-能說甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "from-a-quadratic-energy-to-a-decay-certificate",
+      "zh-Hant": "由-lyapunov-function-到-decay-certificate"
+    },
+    {
+      "id": "paired-8",
+      "en": "diagonal-versus-full-quadratic-forms",
+      "zh-Hant": "diagonal-與-full-quadratic-constructions-比較的是-restriction"
+    },
+    {
+      "id": "paired-9",
+      "en": "fixing-the-comparison-before-evaluation",
+      "zh-Hant": "比較方式在-evaluation-前固定"
+    },
+    {
+      "id": "paired-11",
+      "en": "results-across-the-five-stress-levels",
+      "zh-Hant": "五級-stress-的完整結果"
+    },
+    {
+      "id": "paired-13",
+      "en": "the-full-stress-theta-profile",
+      "zh-Hant": "full-stress-theta-slice-顯示-evidence-hierarchy"
+    },
+    {
+      "id": "paired-17",
+      "en": "why-the-numerical-verification-is-credible",
+      "zh-Hant": "為何這些數值核對可信"
+    },
+    {
+      "id": "paired-20",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一個實驗應該測甚麼"
+    },
+    {
+      "id": "paired-21",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-22",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "growing-domain-turing-topology": [
+    {
+      "id": "paired-1",
+      "en": "the-fixed-domain-story-is-only-the-baseline",
+      "zh-Hant": "固定區域只是一個基準"
+    },
+    {
+      "id": "paired-2",
+      "en": "mapping-a-growing-interval-to-a-fixed-computational-coordinate",
+      "zh-Hant": "把生長區間映射到固定計算坐標"
+    },
+    {
+      "id": "paired-3",
+      "en": "pattern-identity-needs-an-operational-definition",
+      "zh-Hant": "圖樣身分需要操作定義"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-the-representative-run-did",
+      "zh-Hant": "代表性運行發生了甚麼"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-phase-atlas-rather-than-one-attractive-trajectory",
+      "zh-Hant": "不只展示一條漂亮軌跡"
+    },
+    {
+      "id": "paired-6",
+      "en": "verification-before-interpretation",
+      "zh-Hant": "解讀之前先做數值驗證"
+    },
+    {
+      "id": "paired-7",
+      "en": "spatial-and-temporal-refinement",
+      "zh-Hant": "空間與時間加密"
+    },
+    {
+      "id": "paired-8",
+      "en": "balance-residual",
+      "zh-Hant": "平衡殘差"
+    },
+    {
+      "id": "paired-9",
+      "en": "positivity",
+      "zh-Hant": "正值"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-changes-if-the-peak-detector-changes",
+      "zh-Hant": "峰值檢測器改變會怎樣"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-the-experiment-does-not-establish",
+      "zh-Hant": "研究沒有證明甚麼"
+    },
+    {
+      "id": "paired-12",
+      "en": "why-this-is-a-useful-modeling-example",
+      "zh-Hant": "作為建模例子有何價值"
+    },
+    {
+      "id": "paired-13",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "heterogeneous-morphoelastic-folding": [
+    {
+      "id": "paired-1",
+      "en": "begin-with-an-energy-not-a-desired-picture",
+      "zh-Hant": "由能量開始而不是由理想圖形開始"
+    },
+    {
+      "id": "paired-2",
+      "en": "the-homogeneous-linear-threshold-is-the-audit-baseline",
+      "zh-Hant": "均勻線性門檻是審核基準"
+    },
+    {
+      "id": "paired-3",
+      "en": "how-heterogeneity-enters",
+      "zh-Hant": "異質性如何進入模型"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-it-means-to-target-a-fold",
+      "zh-Hant": "如何量度引導摺疊"
+    },
+    {
+      "id": "paired-5",
+      "en": "numerical-optimization-can-lie-quietly",
+      "zh-Hant": "數值最佳化可以安靜地說謊"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-curvature-is-a-useful-but-limited-cost",
+      "zh-Hant": "曲率是有用但有限的成本"
+    },
+    {
+      "id": "paired-7",
+      "en": "alternative-explanations-inside-the-model",
+      "zh-Hant": "模型內的競爭解釋"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-the-study-establishes",
+      "zh-Hant": "研究建立了甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "a-modeling-lesson-heterogeneity-is-not-just-noise",
+      "zh-Hant": "建模啟示異質性不只是噪聲"
+    },
+    {
+      "id": "paired-10",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "how-many-equilibria-did-the-optimizer-miss": [
+    {
+      "id": "stationary-shape",
+      "en": "a-stationary-shape-is-not-necessarily-a-resting-place",
+      "zh-Hant": "停在原地不一定是停在谷底"
+    },
+    {
+      "id": "energy-model",
+      "en": "start-with-an-energy-whose-terms-can-be-checked",
+      "zh-Hant": "先寫清楚能量再談形狀"
+    },
+    {
+      "id": "initialization",
+      "en": "starting-guesses-are-part-of-the-scientific-comparison",
+      "zh-Hant": "初值也是研究設定的一部分"
+    },
+    {
+      "id": "numerical-error",
+      "en": "integration-error-can-imitate-a-model-change",
+      "zh-Hant": "積分誤差也能看起來像模型變化"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-3",
+      "en": "two-modes-let-us-count-rather-than-merely-search",
+      "zh-Hant": "兩個模態讓我們真正枚舉所有根"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-larger-load-creates-a-more-useful-test",
+      "zh-Hant": "更大的載荷帶來更有用的測試"
+    },
+    {
+      "id": "paired-5",
+      "en": "shift-the-pattern-but-keep-track-of-the-remaining-symmetry",
+      "zh-Hant": "平移圖案以後哪些對稱性仍然存在"
+    },
+    {
+      "id": "paired-6",
+      "en": "more-stable-states-do-not-necessarily-change-the-best-energy",
+      "zh-Hant": "穩定態變多不等於最低能量換了人"
+    },
+    {
+      "id": "paired-7",
+      "en": "different-workflows-acquire-different-information",
+      "zh-Hant": "不同流程取得資訊的方式並不一樣"
+    },
+    {
+      "id": "paired-9",
+      "en": "a-correct-root-can-still-be-the-wrong-branch",
+      "zh-Hant": "根正確也可能追錯分支"
+    },
+    {
+      "id": "paired-11",
+      "en": "adding-modes-changes-what-stability-means",
+      "zh-Hant": "增加模態連穩定的意思都會改變"
+    },
+    {
+      "id": "paired-12",
+      "en": "fewer-solves-do-not-automatically-mean-cheaper-science",
+      "zh-Hant": "少解幾次方程不等於研究一定較便宜"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-a-saddle-can-tell-us-about-a-transition",
+      "zh-Hant": "鞍點對轉換有甚麼提示又缺少甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion-ask-which-map-the-computation-has-earned",
+      "zh-Hant": "結論先問這次計算得到哪一幅圖"
+    }
+  ],
+  "how-much-tail-risk-a-gaussian-model-hides": [
+    {
+      "id": "paired-1",
+      "en": "the-stress-environment",
+      "zh-Hant": "壓力環境"
+    },
+    {
+      "id": "paired-2",
+      "en": "var-draws-a-line-expected-shortfall-looks-beyond-it",
+      "zh-Hant": "var-畫界線es-觀察界線之外"
+    },
+    {
+      "id": "paired-3",
+      "en": "coverage-is-necessary-not-sufficient",
+      "zh-Hant": "覆蓋率必要但並不足夠"
+    },
+    {
+      "id": "paired-4",
+      "en": "how-much-risk-can-the-gaussian-assumption-conceal",
+      "zh-Hant": "高斯假設可以遮蔽多少風險"
+    },
+    {
+      "id": "paired-5",
+      "en": "estimated-risk-has-sampling-uncertainty",
+      "zh-Hant": "風險估計亦有抽樣不確定性"
+    },
+    {
+      "id": "paired-6",
+      "en": "dynamics-and-tails-must-be-checked-together",
+      "zh-Hant": "必須同時檢查動態與尾部"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-has-been-verified",
+      "zh-Hant": "驗證範圍"
+    },
+    {
+      "id": "paired-8",
+      "en": "the-research-question-that-follows",
+      "zh-Hant": "下一個研究問題"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "how-noise-flips-a-genetic-switch": [
+    {
+      "id": "paired-1",
+      "en": "deterministic-memory",
+      "zh-Hant": "確定性記憶"
+    },
+    {
+      "id": "paired-2",
+      "en": "from-concentrations-to-reaction-events",
+      "zh-Hant": "由濃度變成反應事件"
+    },
+    {
+      "id": "paired-3",
+      "en": "memory-is-a-first-passage-problem",
+      "zh-Hant": "記憶是一個首達時間問題"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-stochastic-equilibrium-is-a-distribution",
+      "zh-Hant": "隨機穩態是一個分佈"
+    },
+    {
+      "id": "paired-5",
+      "en": "switching-with-a-finite-pulse",
+      "zh-Hant": "用有限脈衝控制切換"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-was-verified",
+      "zh-Hant": "已核證內容"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-the-abstraction-omits",
+      "zh-Hant": "抽象模型省略了甚麼"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-research-path-beyond-brute-force-monte-carlo",
+      "zh-Hant": "超越-brute-force-monte-carlo"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "how-rare-is-a-flip": [
+    {
+      "id": "paired-1",
+      "en": "what-phase-1-established",
+      "zh-Hant": "第一階段建立了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻為何改變了研究問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-synthetic-exclusive-toggle",
+      "zh-Hant": "合成-exclusive-toggle-的狀態與反應"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-exactly-counts-as-a-flip",
+      "zh-Hant": "甚麼才算完成一次-flip"
+    },
+    {
+      "id": "paired-5",
+      "en": "direct-gillespie-simulation-as-a-baseline",
+      "zh-Hant": "直接-gillespie-simulation-提供甚麼-baseline"
+    },
+    {
+      "id": "paired-6",
+      "en": "building-a-reference-without-declaring-monte-carlo-to-be-truth",
+      "zh-Hant": "不把-monte-carlo-自稱為真值"
+    },
+    {
+      "id": "paired-7",
+      "en": "why-cap-18-was-rejected",
+      "zh-Hant": "為何-cap-18-被否決"
+    },
+    {
+      "id": "paired-8",
+      "en": "comparing-the-bounded-reference-with-seeded-ssa",
+      "zh-Hant": "將帶界參考與固定種子-ssa-放在一起"
+    },
+    {
+      "id": "paired-9",
+      "en": "thirty-intersections-out-of-thirty-two",
+      "zh-Hant": "三十二個區間中的三十個相交"
+    },
+    {
+      "id": "paired-10",
+      "en": "why-the-numerical-verification-is-credible",
+      "zh-Hant": "為何數值核對可信"
+    },
+    {
+      "id": "paired-11",
+      "en": "established-knowledge-versus-the-local-smoke-result",
+      "zh-Hant": "文獻已知與本地-smoke-必須分開"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-the-next-benchmark-must-test",
+      "zh-Hant": "下一個-benchmark-必須測試甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "what-phase-1-contributes",
+      "zh-Hant": "第一階段貢獻了甚麼"
+    },
+    {
+      "id": "paired-15",
+      "en": "how-to-read-the-figures",
+      "zh-Hant": "如何閱讀四幅圖"
+    },
+    {
+      "id": "paired-16",
+      "en": "a-compact-answer-to-the-title",
+      "zh-Hant": "對標題的最短回答"
+    },
+    {
+      "id": "paired-17",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "intervention-calibrated-neural-odes": [
+    {
+      "id": "paired-1",
+      "en": "synthetic-toggle-switch-world",
+      "zh-Hant": "合成-toggle-switch-世界"
+    },
+    {
+      "id": "paired-2",
+      "en": "structure-changes-the-hypothesis-class",
+      "zh-Hant": "結構改變-hypothesis-class"
+    },
+    {
+      "id": "paired-3",
+      "en": "calibration-delivers-the-negative-finding",
+      "zh-Hant": "校準帶來負面發現"
+    },
+    {
+      "id": "paired-4",
+      "en": "solver-error-is-checked-separately",
+      "zh-Hant": "分開檢查求解器誤差"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-intervention-calibrated-should-require",
+      "zh-Hant": "介入校準應要求甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-7",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "one-integrator-across-the-fast-slow-boundary": [
+    {
+      "id": "paired-1",
+      "en": "what-the-integrator-did-across-regimes",
+      "zh-Hant": "積分器跨尺度時有甚麼表現"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-prior-work-changed-the-question",
+      "zh-Hant": "先行研究怎樣改變了問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-full-model-and-the-initial-layer",
+      "zh-Hant": "full-model-與-ill-prepared-initial-layer"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-closed-form-linearly-implicit-step",
+      "zh-Hant": "closed-form-linearly-implicit-step"
+    },
+    {
+      "id": "paired-5",
+      "en": "conservation-is-an-identity",
+      "zh-Hant": "conservation-是代數-identity"
+    },
+    {
+      "id": "paired-6",
+      "en": "positivity-follows-from-the-same-denominator",
+      "zh-Hant": "positivity-來自同一-denominator"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-fixed-step-asymptotic-limit-is-explicit",
+      "zh-Hant": "fixed-step-asymptotic-limit-可直接讀出"
+    },
+    {
+      "id": "paired-8",
+      "en": "how-the-reference-and-comparisons-were-chosen",
+      "zh-Hant": "reference-與-comparators-怎樣選定"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-the-cross-regime-trajectories-show",
+      "zh-Hant": "跨越-nonstiff-與-stiff-regime"
+    },
+    {
+      "id": "paired-10",
+      "en": "the-comparison-that-returned-a-null-result",
+      "zh-Hant": "必須保留的-comparative-null"
+    },
+    {
+      "id": "paired-11",
+      "en": "convergence-is-empirical-not-a-uniform-theorem",
+      "zh-Hant": "convergence-plot-不是-uniform-theorem"
+    },
+    {
+      "id": "paired-12",
+      "en": "event-timing-feasibility-and-the-reduced-model-boundary",
+      "zh-Hant": "event-timingfeasibility-與-reduced-boundary"
+    },
+    {
+      "id": "paired-13",
+      "en": "how-the-derivation-and-numerical-results-agree",
+      "zh-Hant": "公式與數值結果如何互相核對"
+    },
+    {
+      "id": "paired-14",
+      "en": "what-this-result-does-and-does-not-show",
+      "zh-Hant": "這個結果能說明甚麼仍有甚麼未解"
+    },
+    {
+      "id": "paired-15",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一個實驗應該測甚麼"
+    },
+    {
+      "id": "paired-16",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "positive-conservative-time-stepping": [
+    {
+      "id": "paired-1",
+      "en": "a-conservative-transfer-network",
+      "zh-Hant": "守恆轉移網絡"
+    },
+    {
+      "id": "paired-2",
+      "en": "the-benchmark-grid",
+      "zh-Hant": "基準網格"
+    },
+    {
+      "id": "paired-3",
+      "en": "positivity-is-not-accuracy",
+      "zh-Hant": "正值不等於準確"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-clipping-is-not-the-same-solution",
+      "zh-Hant": "為何-clipping-不是同一個解法"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-stiffness-is-doing",
+      "zh-Hant": "剛性在做甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "verification-strategy",
+      "zh-Hant": "驗證策略"
+    },
+    {
+      "id": "paired-7",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-practical-decision-checklist",
+      "zh-Hant": "實用選擇清單"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "random-stress-tests-are-not-certificates": [
+    {
+      "id": "certified-sampled",
+      "en": "what-was-certifiedand-what-was-only-sampled",
+      "zh-Hant": "甚麼得到證明甚麼只經抽樣"
+    },
+    {
+      "id": "literature",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻如何改變研究問題"
+    },
+    {
+      "id": "objective",
+      "en": "the-synthetic-objective-and-its-boundary",
+      "zh-Hant": "synthetic-objective-與物理邊界"
+    },
+    {
+      "id": "certificate-validation",
+      "en": "what-validates-the-certificate",
+      "zh-Hant": "如何核對-certificate"
+    },
+    {
+      "id": "probability-claims",
+      "en": "what-a-probability-claim-would-require",
+      "zh-Hant": "機率聲稱需要另一種實驗"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-the-interval-algorithm-must-prove",
+      "zh-Hant": "certificate-必須同時有兩邊"
+    },
+    {
+      "id": "paired-5",
+      "en": "how-the-certified-gap-closes",
+      "zh-Hant": "gap-如何由-1615-收窄至-413107413times10-7413107"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-fixed-stress-tests-found",
+      "zh-Hant": "固定-stress-tests-得到甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "local-search-gets-closer-and-still-lacks-a-certificate",
+      "zh-Hant": "local-search-很接近仍然只是-incumbent"
+    },
+    {
+      "id": "paired-8",
+      "en": "the-worst-case-slice-and-the-exact-corner-logic",
+      "zh-Hant": "一維-worst-corner-slice-應放在-proof-之後"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-every-branch-preserves",
+      "zh-Hant": "每一次分枝到底保存了甚麼"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    }
+  ],
+  "robust-cstr-safety-envelope": [
+    {
+      "id": "paired-1",
+      "en": "coupled-material-and-energy-balances",
+      "zh-Hant": "物料與能量平衡"
+    },
+    {
+      "id": "paired-2",
+      "en": "nominal-optimum-versus-robust-choice",
+      "zh-Hant": "名義最優與穩健選擇"
+    },
+    {
+      "id": "paired-3",
+      "en": "what-probability-means-here",
+      "zh-Hant": "這裡的概率代表甚麼"
+    },
+    {
+      "id": "paired-4",
+      "en": "equilibrium-multiplicity-is-not-the-whole-safety-problem",
+      "zh-Hant": "多重平衡不是完整安全問題"
+    },
+    {
+      "id": "paired-5",
+      "en": "numerical-verification",
+      "zh-Hant": "數值驗證"
+    },
+    {
+      "id": "paired-6",
+      "en": "the-role-of-a-held-out-ensemble",
+      "zh-Hant": "留出情境的重要性"
+    },
+    {
+      "id": "paired-7",
+      "en": "why-the-nominal-optimum-is-a-useful-failure-case",
+      "zh-Hant": "名義最優為何是好失敗案例"
+    },
+    {
+      "id": "paired-8",
+      "en": "sensitivity-of-the-conclusion",
+      "zh-Hant": "結論對哪些選擇敏感"
+    },
+    {
+      "id": "paired-9",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-10",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "rough-volatility-robust-hedging": [
+    {
+      "id": "paired-1",
+      "en": "simulator-and-deliberately-misspecified-baseline",
+      "zh-Hant": "模擬器與刻意錯設的基準"
+    },
+    {
+      "id": "paired-2",
+      "en": "select-once-then-freeze",
+      "zh-Hant": "只選一次然後凍結"
+    },
+    {
+      "id": "paired-3",
+      "en": "held-out-result",
+      "zh-Hant": "留出結果"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-cvar-and-turnover-are-both-needed",
+      "zh-Hant": "為何同時需要-cvar-與換手"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-uncertainty-robustness-means",
+      "zh-Hant": "穩健在此代表甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-7",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "scientific-incentives-reliability": [
+    {
+      "id": "paired-1",
+      "en": "laboratories-as-evolving-strategies",
+      "zh-Hant": "實驗室作為演化策略"
+    },
+    {
+      "id": "paired-2",
+      "en": "what-reliability-and-discovery-mean",
+      "zh-Hant": "可靠性與發現如何定義"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-novelty-only-failure-case",
+      "zh-Hant": "只獎勵新穎性的失敗案例"
+    },
+    {
+      "id": "paired-4",
+      "en": "the-highest-reliability-is-not-automatically-the-best-policy",
+      "zh-Hant": "最高可靠性不一定是最佳政策"
+    },
+    {
+      "id": "paired-5",
+      "en": "evolution-matters",
+      "zh-Hant": "演化路徑很重要"
+    },
+    {
+      "id": "paired-6",
+      "en": "checks-against-one-run-storytelling",
+      "zh-Hant": "防止單次運行講故事"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-the-model-omits",
+      "zh-Hant": "模型遺漏甚麼"
+    },
+    {
+      "id": "paired-8",
+      "en": "research-extensions",
+      "zh-Hant": "研究延伸"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "sequential-nonlinear-model-discrimination": [
+    {
+      "id": "paired-1",
+      "en": "competing-mechanisms",
+      "zh-Hant": "競爭機制"
+    },
+    {
+      "id": "paired-2",
+      "en": "sequential-bayesian-update",
+      "zh-Hant": "sequential-bayesian-更新"
+    },
+    {
+      "id": "paired-3",
+      "en": "why-the-benchmark-was-made-harder",
+      "zh-Hant": "為何要令基準更困難"
+    },
+    {
+      "id": "paired-4",
+      "en": "final-performance",
+      "zh-Hant": "最終表現"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-the-design-score-is-really-doing",
+      "zh-Hant": "設計分數實際做甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "solver-verification",
+      "zh-Hant": "求解器驗證"
+    },
+    {
+      "id": "paired-7",
+      "en": "closed-world-posterior-probabilities",
+      "zh-Hant": "封閉世界-posterior"
+    },
+    {
+      "id": "paired-8",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "sparse-wave-blocking-excitable-media": [
+    {
+      "id": "paired-1",
+      "en": "the-model-and-control-geometry",
+      "zh-Hant": "模型與控制幾何"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-false-success-found-during-development",
+      "zh-Hant": "開發期間找到的假成功"
+    },
+    {
+      "id": "paired-3",
+      "en": "training-the-local-policy",
+      "zh-Hant": "訓練局部政策"
+    },
+    {
+      "id": "paired-4",
+      "en": "frozen-held-out-comparison",
+      "zh-Hant": "凍結後的留出比較"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-blocked-means",
+      "zh-Hant": "阻擋如何定義"
+    },
+    {
+      "id": "paired-6",
+      "en": "numerical-refinement",
+      "zh-Hant": "數值加密"
+    },
+    {
+      "id": "paired-7",
+      "en": "mechanistic-interpretation",
+      "zh-Hant": "機制解讀"
+    },
+    {
+      "id": "paired-8",
+      "en": "claim-boundary",
+      "zh-Hant": "聲稱界線"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "the-alarm-before-the-heat": [
+    {
+      "id": "paired-1",
+      "en": "the-research-claimand-the-claim-we-refuse-to-make",
+      "zh-Hant": "研究主張以及我們拒絕作出的主張"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-thermal-pack-as-a-graph",
+      "zh-Hant": "把熱電池組表示成圖"
+    },
+    {
+      "id": "paired-3",
+      "en": "from-temperature-readings-to-sequential-evidence",
+      "zh-Hant": "從溫度讀數走到序列證據"
+    },
+    {
+      "id": "paired-4",
+      "en": "calibration-before-comparison",
+      "zh-Hant": "先校準後比較"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-the-benchmark-found",
+      "zh-Hant": "基準發現"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-ablation-reveals",
+      "zh-Hant": "消融實驗揭示甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "four-threats-to-validity",
+      "zh-Hant": "四項效度威脅"
+    },
+    {
+      "id": "paired-8",
+      "en": "construct-validity",
+      "zh-Hant": "構念效度"
+    },
+    {
+      "id": "paired-9",
+      "en": "internal-validity",
+      "zh-Hant": "內部效度"
+    },
+    {
+      "id": "paired-10",
+      "en": "external-validity",
+      "zh-Hant": "外部效度"
+    },
+    {
+      "id": "paired-11",
+      "en": "statistical-validity",
+      "zh-Hant": "統計效度"
+    },
+    {
+      "id": "paired-12",
+      "en": "reproduction-and-editorial-control",
+      "zh-Hant": "重現與編輯控制"
+    },
+    {
+      "id": "paired-13",
+      "en": "sources-and-intellectual-lineage",
+      "zh-Hant": "來源與研究脈絡"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    }
+  ],
+  "topology-at-the-edge-of-resolution": [
+    {
+      "id": "paired-1",
+      "en": "watch-the-research-animation",
+      "zh-Hant": "觀看研究動畫"
+    },
+    {
+      "id": "paired-2",
+      "en": "explore-the-measurement-problem-first",
+      "zh-Hant": "先親手改變一次觀測"
+    },
+    {
+      "id": "paired-3",
+      "en": "why-connectivity-matters-and-why-area-is-not-enough",
+      "zh-Hant": "為何連通性重要而面積並不足夠"
+    },
+    {
+      "id": "paired-4",
+      "en": "topology-in-a-pixel-image",
+      "zh-Hant": "像素圖像中的拓撲"
+    },
+    {
+      "id": "paired-5",
+      "en": "persistent-homology-adds-scale-not-immunity",
+      "zh-Hant": "persistent-homology-加入尺度但不是免疫證明"
+    },
+    {
+      "id": "paired-6",
+      "en": "the-measurement-gap-left-by-the-literature",
+      "zh-Hant": "文獻留下的觀測缺口"
+    },
+    {
+      "id": "paired-7",
+      "en": "three-morphology-families-instead-of-one-convenient-world",
+      "zh-Hant": "不讓一個方便的生成器決定答案"
+    },
+    {
+      "id": "paired-8",
+      "en": "the-observation-operator-is-part-of-the-model",
+      "zh-Hant": "觀測算子本身就是模型"
+    },
+    {
+      "id": "paired-9",
+      "en": "six-competing-ways-to-call-a-transition",
+      "zh-Hant": "六種判定轉變的方法"
+    },
+    {
+      "id": "paired-10",
+      "en": "a-frozen-experiment-rather-than-a-figure-hunt",
+      "zh-Hant": "凍結實驗而不是看圖找答案"
+    },
+    {
+      "id": "paired-11",
+      "en": "verification-before-comparison",
+      "zh-Hant": "比較方法之前先核證實作"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-survived-the-camera",
+      "zh-Hant": "哪些訊號經得起觀測"
+    },
+    {
+      "id": "paired-13",
+      "en": "where-a-method-breaks-is-part-of-the-result",
+      "zh-Hant": "方法如何失效也是結果的一部分"
+    },
+    {
+      "id": "paired-14",
+      "en": "a-bounded-mosaic-case-study",
+      "zh-Hant": "有明確界線的-mosaic-案例"
+    },
+    {
+      "id": "paired-15",
+      "en": "what-this-benchmark-can-and-cannot-teach-us",
+      "zh-Hant": "這項基準能教我們甚麼"
+    },
+    {
+      "id": "paired-16",
+      "en": "limitations",
+      "zh-Hant": "限制"
+    },
+    {
+      "id": "paired-17",
+      "en": "a-practical-audit-for-future-image-studies",
+      "zh-Hant": "給未來影像研究的實用審核表"
+    },
+    {
+      "id": "paired-18",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-19",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "tracking-mains-noise-without-losing-the-muscle-signal": [
+    {
+      "id": "paired-1",
+      "en": "architecture-before-algorithm",
+      "zh-Hant": "先設計架構再談演算法"
+    },
+    {
+      "id": "paired-2",
+      "en": "from-common-mode-voltage-to-differential-interference",
+      "zh-Hant": "由共模電壓到差模干擾"
+    },
+    {
+      "id": "paired-3",
+      "en": "why-a-static-notch-is-an-incomplete-answer",
+      "zh-Hant": "固定-notch-為何不完整"
+    },
+    {
+      "id": "paired-4",
+      "en": "harmonic-normalized-lms",
+      "zh-Hant": "諧波-normalized-lms"
+    },
+    {
+      "id": "paired-5",
+      "en": "the-frequency-tracker-is-allowed-to-say-not-sure",
+      "zh-Hant": "追蹤器可以回答不確定"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-synthetic-ablation-shows",
+      "zh-Hant": "合成-ablation-告訴我們甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "envelope-estimation-is-a-latency-choice",
+      "zh-Hant": "包絡估計本身就是延遲選擇"
+    },
+    {
+      "id": "paired-8",
+      "en": "timing-what-was-measured",
+      "zh-Hant": "計時究竟量度了甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "the-ninapro-boundary",
+      "zh-Hant": "ninapro-的證據邊界"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-ten-tests-doand-do-notestablish",
+      "zh-Hant": "十個測試能證明與不能證明的事"
+    },
+    {
+      "id": "paired-11",
+      "en": "a-concrete-route-to-stronger-evidence",
+      "zh-Hant": "走向更強證據的具體路線"
+    },
+    {
+      "id": "paired-12",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "two-networks-one-spectrum-different-alarms": [
+    {
+      "id": "sensor-question",
+      "en": "what-the-sensor-asks-is-not-what-stability-asks",
+      "zh-Hant": "感測器問的問題不是穩定性問的問題"
+    },
+    {
+      "id": "route-spectrum",
+      "en": "a-spectrum-can-stay-fixed-while-routes-change",
+      "zh-Hant": "路線變了整組特徵值仍可以不變"
+    },
+    {
+      "id": "prediction-bound",
+      "en": "a-bound-answers-a-different-question-from-a-prediction",
+      "zh-Hant": "界限回答的問題與預測不同"
+    },
+    {
+      "id": "model-limits",
+      "en": "what-the-model-leaves-outside",
+      "zh-Hant": "模型刻意沒有回答甚麼"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-3",
+      "en": "following-material-gives-an-independent-exact-answer",
+      "zh-Hant": "跟住物質走可以得到另一個精確答案"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-a-longer-route-can-avoid-an-early-alarm",
+      "zh-Hant": "為甚麼較長路徑可能避過早期警報"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-reliable-comparison-needs-more-than-a-smooth-curve",
+      "zh-Hant": "可靠比較不止要一條平滑曲線"
+    },
+    {
+      "id": "paired-7",
+      "en": "a-true-inequality-can-still-be-practically-empty",
+      "zh-Hant": "不等式是真的也可能沒有實際用途"
+    },
+    {
+      "id": "paired-8",
+      "en": "keeping-routing-information-can-improve-the-question",
+      "zh-Hant": "保留路由資訊可以怎樣改善界限"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-should-survive-a-held-out-network-test",
+      "zh-Hant": "預留網絡測試應該考驗甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "which-failures-are-worth-keeping",
+      "zh-Hant": "哪些失敗值得保留下來"
+    },
+    {
+      "id": "paired-12",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    }
+  ],
+  "what-must-a-traffic-model-remember": [
+    {
+      "id": "ring-model",
+      "en": "a-ring-road-with-an-explicitly-chosen-observation",
+      "zh-Hant": "一條可以仔細檢查的環形道路"
+    },
+    {
+      "id": "driver-order",
+      "en": "driver-order-changes-the-projection-but-not-this-full-spectrum",
+      "zh-Hant": "同一批駕駛員換位置真實邊界竟然不變"
+    },
+    {
+      "id": "noise-history",
+      "en": "noise-can-make-useful-history-look-like-physical-memory",
+      "zh-Hant": "雜訊也會令歷史變得有用"
+    },
+    {
+      "id": "nonlinear-errors",
+      "en": "nonlinear-stress-tests-expose-a-numerical-limit-too",
+      "zh-Hant": "非線性壓力測試也要先分清數值誤差"
+    },
+    {
+      "id": "history-cost",
+      "en": "history-is-measured-in-seconds-and-it-has-a-cost",
+      "zh-Hant": "記住更多未必代表模型更小"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-3",
+      "en": "eliminating-hidden-coordinates-does-not-eliminate-their-effects",
+      "zh-Hant": "藏起速度之後當前車距便不再足夠"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-forecast-comparison-actually-measures",
+      "zh-Hant": "預測更準與邊界更準並非同一排名"
+    },
+    {
+      "id": "paired-11",
+      "en": "conclusion",
+      "zh-Hant": "這項研究留下甚麼還缺甚麼"
+    }
+  ],
+  "when-a-reduced-ventilation-model-leaves-its-training-regime": [
+    {
+      "id": "paired-1",
+      "en": "what-was-tested-and-what-stopped",
+      "zh-Hant": "測試了甚麼又在哪裏停止"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻如何改變研究問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-synthetic-transport-equation",
+      "zh-Hant": "synthetic-transport-equation"
+    },
+    {
+      "id": "paired-4",
+      "en": "training-cases-and-the-order-of-comparison",
+      "zh-Hant": "training-cases-與比較順序"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-pod-compresses",
+      "zh-Hant": "pod-壓縮的是-training-snapshots"
+    },
+    {
+      "id": "paired-6",
+      "en": "the-baseline-that-does-no-dynamics",
+      "zh-Hant": "不做-dynamics-的-baseline"
+    },
+    {
+      "id": "paired-7",
+      "en": "trust-thresholds-fixed-before-evaluation",
+      "zh-Hant": "在評估前固定的信任門檻"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-compact-basis-still-fails-the-nominal-test",
+      "zh-Hant": "compact-basis-仍未通過名義測試"
+    },
+    {
+      "id": "paired-9",
+      "en": "the-nominal-time-series-show-the-failure-mechanism",
+      "zh-Hant": "nominal-time-series-顯示-failure-mechanism"
+    },
+    {
+      "id": "paired-10",
+      "en": "shifted-results-are-diagnostics-not-attributed-effects",
+      "zh-Hant": "shifted-results-只能作-diagnostics"
+    },
+    {
+      "id": "paired-11",
+      "en": "the-cheap-warning-points-in-the-wrong-direction",
+      "zh-Hant": "cheap-warning-指向錯誤方向"
+    },
+    {
+      "id": "paired-12",
+      "en": "spatial-fields-at-the-nominal-pulse-midpoint",
+      "zh-Hant": "nominal-pulse-midpoint-的-spatial-fields"
+    },
+    {
+      "id": "paired-13",
+      "en": "the-reference-check-supports-the-comparison",
+      "zh-Hant": "reference-check-足以支持這次比較"
+    },
+    {
+      "id": "paired-14",
+      "en": "why-the-speed-target-also-falls-short",
+      "zh-Hant": "速度目標亦未達到"
+    },
+    {
+      "id": "paired-15",
+      "en": "what-this-result-does-and-does-not-show",
+      "zh-Hant": "這個結果能說明甚麼仍有甚麼未解"
+    },
+    {
+      "id": "paired-16",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-17",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-18",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-a-traffic-solver-invents-a-jam": [
+    {
+      "id": "paired-1",
+      "en": "what-the-traffic-experiment-found",
+      "zh-Hant": "交通實驗發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-prior-work-changed-the-question",
+      "zh-Hant": "先行研究怎樣改變了問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-exact-lwr-problem",
+      "zh-Hant": "精確的-lwr-問題"
+    },
+    {
+      "id": "paired-4",
+      "en": "exact-cell-averages-are-not-point-samples",
+      "zh-Hant": "為何-reference-必須是-exact-cell-averages"
+    },
+    {
+      "id": "paired-5",
+      "en": "three-schemes-under-one-frozen-protocol",
+      "zh-Hant": "三種-schemes共用一個-protocol"
+    },
+    {
+      "id": "paired-6",
+      "en": "operational-diagnostics-must-be-declared-not-improvised",
+      "zh-Hant": "操作指標必須預先申明"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-the-twelve-cases-actually-show",
+      "zh-Hant": "十二個-cases-的數字"
+    },
+    {
+      "id": "paired-8",
+      "en": "why-the-final-norm-failed-its-test",
+      "zh-Hant": "為何-final-norm-沒有通過測試"
+    },
+    {
+      "id": "paired-9",
+      "en": "reference-and-invariant-checks-still-matter",
+      "zh-Hant": "主要判準失敗基本數值條件仍成立"
+    },
+    {
+      "id": "paired-10",
+      "en": "why-invents-a-jam-is-a-diagnostic-title",
+      "zh-Hant": "製造一場塞車的精確意思"
+    },
+    {
+      "id": "paired-11",
+      "en": "global-norms-and-event-errors-answer-different-questions",
+      "zh-Hant": "global-norm-與-event-error-回答不同問題"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-this-experiment-does-not-establish",
+      "zh-Hant": "本研究不能支持的說法"
+    },
+    {
+      "id": "paired-13",
+      "en": "why-the-null-is-credible",
+      "zh-Hant": "為何這個-null-可信"
+    },
+    {
+      "id": "paired-14",
+      "en": "a-better-validation-question",
+      "zh-Hant": "更好的-validation-question"
+    },
+    {
+      "id": "paired-15",
+      "en": "what-a-responsible-next-stage-would-test",
+      "zh-Hant": "負責任的下一階段"
+    },
+    {
+      "id": "paired-16",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    }
+  ],
+  "when-an-american-put-should-be-exercised": [
+    {
+      "id": "paired-1",
+      "en": "from-optimal-stopping-to-a-free-boundary",
+      "zh-Hant": "由最佳停止到自由邊界"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-price-alone-is-incomplete",
+      "zh-Hant": "為甚麼只驗價格並不足夠"
+    },
+    {
+      "id": "paired-3",
+      "en": "solving-and-auditing-the-obstacle",
+      "zh-Hant": "求解並審核障礙"
+    },
+    {
+      "id": "paired-4",
+      "en": "three-numerical-routes",
+      "zh-Hant": "三條獨立數值路線"
+    },
+    {
+      "id": "paired-5",
+      "en": "parameters-change-both-price-and-policy",
+      "zh-Hant": "參數同時改變價格與政策"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-has-been-verified",
+      "zh-Hant": "驗證範圍"
+    },
+    {
+      "id": "paired-7",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-early-warnings-cannot-tell-the-difference": [
+    {
+      "id": "paired-1",
+      "en": "what-the-experiment-found",
+      "zh-Hant": "這個實驗發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-slower-recovery-looks-like-a-warning",
+      "zh-Hant": "為甚麼恢復變慢會被當作預警"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-environment-also-has-a-memory",
+      "zh-Hant": "環境本身也有記憶"
+    },
+    {
+      "id": "paired-4",
+      "en": "two-mechanisms-the-same-observed-process",
+      "zh-Hant": "兩個機制一樣的觀測"
+    },
+    {
+      "id": "paired-5",
+      "en": "checking-the-result-without-a-spectrum",
+      "zh-Hant": "不看頻譜也能檢查相同結論"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-finite-record-experiment-shows",
+      "zh-Hant": "有限長度紀錄實際呈現甚麼"
+    },
+    {
+      "id": "paired-7",
+      "en": "why-the-sample-variance-sits-below-theory",
+      "zh-Hant": "為甚麼樣本變異數會低於理論值"
+    },
+    {
+      "id": "paired-8",
+      "en": "why-a-stronger-ai-cannot-manufacture-the-missing-label",
+      "zh-Hant": "更強的-ai-為甚麼不能補出缺少的標籤"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-a-longer-record-would-still-accomplish",
+      "zh-Hant": "更長的紀錄仍然可以完成甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "which-additional-observations-change-the-answer",
+      "zh-Hant": "要增加哪一種量度才真的分得清"
+    },
+    {
+      "id": "paired-11",
+      "en": "from-a-statistical-change-to-a-scientific-explanation",
+      "zh-Hant": "從統計變化走到科學解釋"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-to-ask-of-the-next-monitoring-campaign",
+      "zh-Hant": "下一次監測應該問甚麼"
+    },
+    {
+      "id": "paired-13",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-14",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-effective-diffusivity-stops-being-effective": [
+    {
+      "id": "paired-1",
+      "en": "what-the-benchmark-found",
+      "zh-Hant": "基準測試結果"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻為何改變了研究問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-diffusion-problem",
+      "zh-Hant": "一維擴散問題"
+    },
+    {
+      "id": "paired-4",
+      "en": "one-symmetric-cell-and-one-boundary-phase",
+      "zh-Hant": "一種對稱-cell-與一個邊界相位"
+    },
+    {
+      "id": "paired-5",
+      "en": "why-the-harmonic-coefficient-is-the-benchmark",
+      "zh-Hant": "為何以調和係數作基準"
+    },
+    {
+      "id": "paired-6",
+      "en": "one-nondimensional-clock",
+      "zh-Hant": "共用同一個無因次時鐘"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-resolved-microscale-reference",
+      "zh-Hant": "解析微結構-reference-如何計算"
+    },
+    {
+      "id": "paired-8",
+      "en": "verification-before-classification",
+      "zh-Hant": "先驗證再容許分類"
+    },
+    {
+      "id": "paired-10",
+      "en": "the-18-case-harmonic-reliability-map",
+      "zh-Hant": "18-個異質案例的完整可靠性圖"
+    },
+    {
+      "id": "paired-11",
+      "en": "reading-two-representative-release-curves",
+      "zh-Hant": "兩條代表曲線應如何閱讀"
+    },
+    {
+      "id": "paired-12",
+      "en": "the-early-window-fit-and-its-held-out-test",
+      "zh-Hant": "早期擬合與真正的-held-out-檢查"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-this-result-shows-and-what-remains-open",
+      "zh-Hant": "結果真正說了甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "why-mass-conservation-could-not-be-skipped",
+      "zh-Hant": "為何守恆不能省略"
+    },
+    {
+      "id": "paired-15",
+      "en": "why-the-event-times-add-information",
+      "zh-Hant": "事件時間為何提供額外資訊"
+    },
+    {
+      "id": "paired-16",
+      "en": "limitations-that-cannot-be-averaged-away",
+      "zh-Hant": "無法被一個平均數消除的限制"
+    },
+    {
+      "id": "paired-17",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-18",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-19",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-entanglement-expires": [
+    {
+      "id": "paired-1",
+      "en": "the-repeater-idea-without-the-hardware-mythology",
+      "zh-Hant": "量子中繼器究竟在做甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-small-experiment-you-can-operate",
+      "zh-Hant": "親手操作一個小型中繼鏈"
+    },
+    {
+      "id": "paired-3",
+      "en": "state-quality-and-the-mathematics-of-aging",
+      "zh-Hant": "狀態品質與老化的數學"
+    },
+    {
+      "id": "paired-4",
+      "en": "feasible-actions-and-memory-constraints",
+      "zh-Hant": "可行行動與記憶體限制"
+    },
+    {
+      "id": "paired-5",
+      "en": "five-policies-one-honest-comparison",
+      "zh-Hant": "五類策略公平地放在同一條鏈上"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-the-average-is-not-enough",
+      "zh-Hant": "為甚麼平均值並不足夠"
+    },
+    {
+      "id": "paired-7",
+      "en": "where-this-model-sits-in-the-literature",
+      "zh-Hant": "這項研究在文獻中的位置"
+    },
+    {
+      "id": "paired-8",
+      "en": "training-without-peeking-at-the-test",
+      "zh-Hant": "訓練時不偷看測試答案"
+    },
+    {
+      "id": "paired-9",
+      "en": "validation-before-comparison",
+      "zh-Hant": "先驗證模擬器後比較策略"
+    },
+    {
+      "id": "paired-10",
+      "en": "reading-the-held-out-abstention",
+      "zh-Hant": "如何閱讀-held-out-棄權"
+    },
+    {
+      "id": "paired-11",
+      "en": "failure-accounting-and-ablation",
+      "zh-Hant": "失敗記帳與-ablation"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-the-model-teaches-even-before-the-final-ranking",
+      "zh-Hant": "即使未看排行榜模型仍告訴我們甚麼"
+    },
+    {
+      "id": "paired-13",
+      "en": "boundaries-what-this-study-does-not-establish",
+      "zh-Hant": "本研究不能證明甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "a-next-research-programme",
+      "zh-Hant": "下一步可以怎樣把問題做深"
+    },
+    {
+      "id": "paired-15",
+      "en": "the-practical-lesson",
+      "zh-Hant": "實際可帶走的建模觀念"
+    },
+    {
+      "id": "paired-16",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-local-precision-hides-the-wrong-source": [
+    {
+      "id": "paired-1",
+      "en": "watch-the-research-animation",
+      "zh-Hant": "觀看研究動畫"
+    },
+    {
+      "id": "paired-2",
+      "en": "what-does-the-thermometer-actually-observe",
+      "zh-Hant": "溫度計究竟觀察了甚麼"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-information-that-reflection-removes",
+      "zh-Hant": "反射對稱移除了哪些資訊"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-a-full-rank-jacobian-does-not-settle-the-question",
+      "zh-Hant": "為甚麼滿秩jacobian仍未解答全局問題"
+    },
+    {
+      "id": "paired-5",
+      "en": "an-oracle-that-knows-exactly-two-explanations",
+      "zh-Hant": "一個只知道兩個完整解釋的oracle"
+    },
+    {
+      "id": "paired-6",
+      "en": "unknown-strength-is-more-than-a-wider-error-bar",
+      "zh-Hant": "未知強度不只是把誤差棒畫闊一點"
+    },
+    {
+      "id": "paired-7",
+      "en": "eight-readings-six-ways-of-spending-them",
+      "zh-Hant": "同樣八次讀數可以怎樣花"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-does-globally-separated-mean-here",
+      "zh-Hant": "這裡的全局分離究竟指甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-happened-away-from-the-design-grid",
+      "zh-Hant": "離開設計網格後實際發生了甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "a-certificate-must-cover-the-space-between-grid-points",
+      "zh-Hant": "認證必須覆蓋網格點之間的空間"
+    },
+    {
+      "id": "paired-11",
+      "en": "waiting-can-remove-the-clue-not-merely-add-noise",
+      "zh-Hant": "等待可能移除線索而不只是增加噪聲"
+    },
+    {
+      "id": "paired-12",
+      "en": "what-the-unsuccessful-fits-tell-us",
+      "zh-Hant": "不成功的擬合告訴我們甚麼"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-should-a-better-experiment-try-to-exclude",
+      "zh-Hant": "更好的實驗應該嘗試排除甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-15",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-michaelis-menten-stops-being-valid": [
+    {
+      "id": "paired-1",
+      "en": "full-mechanism-and-reduced-law",
+      "zh-Hant": "完整機制與降階定律"
+    },
+    {
+      "id": "paired-2",
+      "en": "three-dimensionless-controls",
+      "zh-Hant": "三個無因次控制量"
+    },
+    {
+      "id": "paired-3",
+      "en": "a-validity-atlas-not-a-validity-slogan",
+      "zh-Hant": "有效性圖譜而不是一句口號"
+    },
+    {
+      "id": "paired-4",
+      "en": "is-small-varepsilon-sufficient",
+      "zh-Hant": "小-varepsilon-是否足夠"
+    },
+    {
+      "id": "paired-5",
+      "en": "the-initial-layer-is-where-the-stories-diverge",
+      "zh-Hant": "初始層是兩個故事分開之處"
+    },
+    {
+      "id": "paired-6",
+      "en": "timing-can-fail-before-shape-looks-alarming",
+      "zh-Hant": "軌跡看似接近時間仍可出錯"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-geometric-reason-qssa-works",
+      "zh-Hant": "qssa-有效的幾何原因"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-was-verified",
+      "zh-Hant": "已核證內容"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-the-atlas-does-not-establish",
+      "zh-Hant": "圖譜沒有證明甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "turning-the-atlas-into-a-decision-tool",
+      "zh-Hant": "把圖譜變成決策工具"
+    },
+    {
+      "id": "paired-11",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-more-dna-makes-the-wrong-tree-more-certain": [
+    {
+      "id": "paired-1",
+      "en": "the-data-generating-process",
+      "zh-Hant": "資料生成過程"
+    },
+    {
+      "id": "paired-2",
+      "en": "four-ways-to-turn-sites-into-distances",
+      "zh-Hant": "四種把位點轉成距離的方法"
+    },
+    {
+      "id": "paired-3",
+      "en": "when-longer-alignments-converge-to-different-answers",
+      "zh-Hant": "較長比對收斂到不同答案"
+    },
+    {
+      "id": "paired-4",
+      "en": "complete-bootstrap-support-can-still-be-wrong",
+      "zh-Hant": "百分之百-bootstrap-支持亦可能是錯的"
+    },
+    {
+      "id": "paired-5",
+      "en": "sampling-error-and-model-error-point-in-different-directions",
+      "zh-Hant": "抽樣誤差與模型誤差會指向不同方向"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-compositional-convergence-distorts-distance",
+      "zh-Hant": "為何組成趨同會扭曲距離"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-bootstrap-support-conditions-on",
+      "zh-Hant": "bootstrap-支持度究竟以甚麼為條件"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-more-useful-adequacy-workflow",
+      "zh-Hant": "更有用的適足性工作流程"
+    },
+    {
+      "id": "paired-9",
+      "en": "scale-and-reproducibility",
+      "zh-Hant": "實驗規模與可重現性"
+    },
+    {
+      "id": "paired-10",
+      "en": "from-demonstration-to-empirical-study",
+      "zh-Hant": "由示範走向實證"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-is-verifiedand-what-remains-open",
+      "zh-Hant": "已驗證的部分與仍未解決的問題"
+    },
+    {
+      "id": "paired-12",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-13",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-one-reactor-has-three-temperatures": [
+    {
+      "id": "paired-1",
+      "en": "a-two-state-heatreaction-model",
+      "zh-Hant": "反應與熱回饋的二狀態模型"
+    },
+    {
+      "id": "paired-2",
+      "en": "three-equilibria-do-not-mean-three-operating-choices",
+      "zh-Hant": "三個平衡並不等於三個可選操作點"
+    },
+    {
+      "id": "paired-3",
+      "en": "why-warming-and-cooling-disagree",
+      "zh-Hant": "為甚麼升溫與降溫不同路"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-dynamic-coolant-cycle",
+      "zh-Hant": "動態冷卻循環"
+    },
+    {
+      "id": "paired-5",
+      "en": "returning-the-input-is-not-the-same-as-restoring-the-state",
+      "zh-Hant": "把輸入復原不等於把狀態復原"
+    },
+    {
+      "id": "paired-6",
+      "en": "recovery-time-as-a-proximity-signal",
+      "zh-Hant": "恢復時間是一種距離訊號"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-was-actually-verified",
+      "zh-Hant": "已核證的是甚麼"
+    },
+    {
+      "id": "paired-8",
+      "en": "a-useful-next-study",
+      "zh-Hant": "下一個有用研究"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-polynomial-chaos-crosses-a-fold": [
+    {
+      "id": "paired-1",
+      "en": "what-happened-near-the-fold",
+      "zh-Hant": "折疊點附近發生了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "why-the-literature-changed-the-question",
+      "zh-Hant": "文獻為何改變了研究問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-canonical-cstr-model",
+      "zh-Hant": "模型一個可解析處理的-canonical-cstr"
+    },
+    {
+      "id": "paired-4",
+      "en": "deriving-the-two-folds",
+      "zh-Hant": "解析推導兩個-folds"
+    },
+    {
+      "id": "paired-5",
+      "en": "history-is-part-of-the-response-definition",
+      "zh-Hant": "沒有-history就沒有唯一-response"
+    },
+    {
+      "id": "paired-6",
+      "en": "the-fold-centered-uncertainty-law",
+      "zh-Hant": "以-fold-為中心的不確定性"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-global-construction",
+      "zh-Hant": "全域-degree-15-legendre-surrogate"
+    },
+    {
+      "id": "paired-8",
+      "en": "the-oracle-fold-aligned-construction",
+      "zh-Hant": "oracle-fold-aligned-degree-77-surrogate"
+    },
+    {
+      "id": "paired-9",
+      "en": "building-an-independent-reference",
+      "zh-Hant": "reference-如何與-surrogate-分離"
+    },
+    {
+      "id": "paired-10",
+      "en": "what-the-matched-fit-comparison-found",
+      "zh-Hant": "matched-fit-result四組互補指標"
+    },
+    {
+      "id": "paired-13",
+      "en": "event-and-support-behavior",
+      "zh-Hant": "event-probability-與-valid-support"
+    },
+    {
+      "id": "paired-14",
+      "en": "how-the-comparison-was-judged",
+      "zh-Hant": "如何判定這次比較"
+    },
+    {
+      "id": "paired-15",
+      "en": "why-the-numerical-result-is-credible",
+      "zh-Hant": "為何數值結果可信"
+    },
+    {
+      "id": "paired-18",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應測試甚麼"
+    },
+    {
+      "id": "paired-19",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-20",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-publication-count-selects-the-method": [
+    {
+      "id": "paired-1",
+      "en": "one-inherited-trait-methodological-effort",
+      "zh-Hant": "一個可繼承特徵方法投入"
+    },
+    {
+      "id": "paired-2",
+      "en": "publication-and-audit-rules",
+      "zh-Hant": "發表與抽查規則"
+    },
+    {
+      "id": "paired-3",
+      "en": "institutions-change-the-direction-of-selection",
+      "zh-Hant": "制度可改變選擇方向"
+    },
+    {
+      "id": "paired-4",
+      "en": "paper-volume-and-reliable-information-are-different-objectives",
+      "zh-Hant": "論文數量與可靠資訊是兩個目標"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-two-lever-policy-surface",
+      "zh-Hant": "兩個政策槓桿"
+    },
+    {
+      "id": "paired-6",
+      "en": "publication-bias-changes-the-competitive-environment",
+      "zh-Hant": "發表偏差改變競爭環境"
+    },
+    {
+      "id": "paired-7",
+      "en": "how-this-differs-from-the-earlier-reliability-model",
+      "zh-Hant": "與較早可靠性模型的分別"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-was-verified",
+      "zh-Hant": "已核證內容"
+    },
+    {
+      "id": "paired-9",
+      "en": "what-the-model-leaves-out",
+      "zh-Hant": "模型省略了甚麼"
+    },
+    {
+      "id": "paired-10",
+      "en": "from-mechanism-experiment-to-research-programme",
+      "zh-Hant": "從機制實驗走向研究計劃"
+    },
+    {
+      "id": "paired-11",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-randomness-defeats-natural-selection": [
+    {
+      "id": "paired-1",
+      "en": "the-model-starts-with-copies-not-percentages",
+      "zh-Hant": "模型從拷貝數開始而不只是百分比"
+    },
+    {
+      "id": "paired-2",
+      "en": "selection-changes-odds-not-destiny",
+      "zh-Hant": "選擇改變勝算而不是保證命運"
+    },
+    {
+      "id": "paired-3",
+      "en": "migration-can-oppose-local-adaptation",
+      "zh-Hant": "遷移可以抵消局部適應"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-bottleneck-is-remembered-after-abundance-recovers",
+      "zh-Hant": "族群數量恢復後瓶頸仍會被記住"
+    },
+    {
+      "id": "paired-5",
+      "en": "one-simulation-four-different-clocks",
+      "zh-Hant": "同一個模擬裡的四個時鐘"
+    },
+    {
+      "id": "paired-6",
+      "en": "a-theoretical-curve-is-a-diagnostic",
+      "zh-Hant": "理論曲線是一項診斷"
+    },
+    {
+      "id": "paired-7",
+      "en": "migration-can-maintain-what-selection-removes",
+      "zh-Hant": "遷移可以維持選擇想移除的變異"
+    },
+    {
+      "id": "paired-8",
+      "en": "why-bottlenecks-leave-a-mathematical-scar",
+      "zh-Hant": "瓶頸為何留下數學傷痕"
+    },
+    {
+      "id": "paired-9",
+      "en": "designing-a-simulation-that-answers-the-question",
+      "zh-Hant": "模擬設計要配合問題"
+    },
+    {
+      "id": "paired-10",
+      "en": "research-extensions-with-inferential-value",
+      "zh-Hant": "具有研究價值的下一步"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-the-computation-validates",
+      "zh-Hant": "計算驗證了甚麼"
+    },
+    {
+      "id": "paired-12",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-13",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-simple-drug-release-laws-stop-being-enough": [
+    {
+      "id": "paired-1",
+      "en": "a-hierarchy-not-a-horse-race",
+      "zh-Hant": "模型層級不只是擬合競賽"
+    },
+    {
+      "id": "paired-2",
+      "en": "the-concentration-field-explains-the-curve",
+      "zh-Hant": "濃度場解釋累積曲線"
+    },
+    {
+      "id": "paired-3",
+      "en": "a-fitted-exponent-can-drift",
+      "zh-Hant": "擬合指數可以隨時間漂移"
+    },
+    {
+      "id": "paired-4",
+      "en": "fit-quality-is-evidence-not-a-verdict",
+      "zh-Hant": "擬合質素是證據不是裁決"
+    },
+    {
+      "id": "paired-5",
+      "en": "particle-size-variation-changes-the-apparent-kinetics",
+      "zh-Hant": "粒徑變異會改變表觀動力學"
+    },
+    {
+      "id": "paired-6",
+      "en": "numerical-conservation-is-part-of-the-scientific-claim",
+      "zh-Hant": "數值守恆也是科學結論的一部分"
+    },
+    {
+      "id": "paired-7",
+      "en": "what-has-been-verified",
+      "zh-Hant": "驗證範圍與限制"
+    },
+    {
+      "id": "paired-8",
+      "en": "designing-a-more-informative-experiment",
+      "zh-Hant": "如何設計更有資訊的實驗"
+    },
+    {
+      "id": "paired-9",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-solar-power-changes-fast": [
+    {
+      "id": "findings",
+      "en": "what-the-solar-experiment-found",
+      "zh-Hant": "這個太陽能實驗發現了甚麼"
+    },
+    {
+      "id": "coverage",
+      "en": "what-does-the-90-actually-describe",
+      "zh-Hant": "90-究竟描述了甚麼"
+    },
+    {
+      "id": "calibration",
+      "en": "how-the-calibration-changes-the-interval",
+      "zh-Hant": "校準如何改變預測區間"
+    },
+    {
+      "id": "expansion-methods",
+      "en": "four-ways-to-decide-how-much-expansion-is-needed",
+      "zh-Hant": "四種決定擴張幅度的方法"
+    },
+    {
+      "id": "removed-inputs",
+      "en": "what-was-actually-removed-from-the-inputs",
+      "zh-Hant": "感測壓力測試究竟移除了甚麼"
+    },
+    {
+      "id": "reliability",
+      "en": "improvement-is-a-comparison-reliability-is-a-requirement",
+      "zh-Hant": "改善是一個比較可靠性是一個要求"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-1",
+      "en": "poster-presentation-animation",
+      "zh-Hant": "海報報告動畫"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-inspect-stations-and-events-separately",
+      "zh-Hant": "為甚麼要按站點與事件分開看"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-ramp-is-an-evaluation-definition-not-advance-knowledge",
+      "zh-Hant": "ramp-是事後評估定義不是預先知道的答案"
+    },
+    {
+      "id": "paired-10",
+      "en": "wider-intervals-are-not-a-free-improvement",
+      "zh-Hant": "更寬的區間不是免費的改善"
+    },
+    {
+      "id": "paired-11",
+      "en": "why-future-labels-are-not-a-performance-ceiling",
+      "zh-Hant": "為甚麼未來標籤不是性能上限"
+    },
+    {
+      "id": "paired-12",
+      "en": "does-the-conclusion-depend-on-the-event-threshold",
+      "zh-Hant": "結論會不會依賴事件門檻"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-can-the-naturally-missing-data-tell-us",
+      "zh-Hant": "自然缺失資料到底能告訴我們甚麼"
+    },
+    {
+      "id": "paired-14",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一步應該測試甚麼"
+    },
+    {
+      "id": "paired-15",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-16",
+      "en": "research-and-author-record",
+      "zh-Hant": "研究與作者紀錄"
+    }
+  ],
+  "when-sparsification-invents-a-turing-instability": [
+    {
+      "id": "paired-1",
+      "en": "watch-the-research-animation",
+      "zh-Hant": "觀看研究動畫"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-reaction-model-turns-eigenvalues-into-a-decision",
+      "zh-Hant": "反應模型如何把特徵值變成判斷"
+    },
+    {
+      "id": "paired-3",
+      "en": "sampling-edges-does-not-preserve-every-realization",
+      "zh-Hant": "邊抽樣不會保證每一次實現都保真"
+    },
+    {
+      "id": "paired-4",
+      "en": "what-a-certificate-actually-certifies",
+      "zh-Hant": "證書實際證明甚麼"
+    },
+    {
+      "id": "paired-5",
+      "en": "the-frozen-experiment-and-its-denominators",
+      "zh-Hant": "凍結實驗與每個分母"
+    },
+    {
+      "id": "paired-6",
+      "en": "a-false-alarm-and-a-missed-instability-differ",
+      "zh-Hant": "錯誤警報與漏報失穩並不相同"
+    },
+    {
+      "id": "paired-7",
+      "en": "why-a-smaller-distortion-can-still-leave-no-answer",
+      "zh-Hant": "為何失真減少仍然沒有答案"
+    },
+    {
+      "id": "paired-8",
+      "en": "prior-work-and-the-next-honest-question",
+      "zh-Hant": "既有研究與下一條誠實問題"
+    },
+    {
+      "id": "paired-9",
+      "en": "public-record-and-related-reading",
+      "zh-Hant": "公開紀錄與延伸閱讀"
+    }
+  ],
+  "when-starting-over-finds-the-target-faster": [
+    {
+      "id": "paired-1",
+      "en": "what-the-search-experiment-found",
+      "zh-Hant": "這個搜尋實驗發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-search-that-can-wander-away",
+      "zh-Hant": "一個可能愈走愈遠的搜尋"
+    },
+    {
+      "id": "paired-3",
+      "en": "almost-certain-success-is-not-a-finite-average",
+      "zh-Hant": "幾乎必然成功不等於平均等待有限"
+    },
+    {
+      "id": "paired-4",
+      "en": "how-a-new-attempt-changes-the-calculation",
+      "zh-Hant": "新的一次嘗試如何改寫等待時間"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-the-simulations-actually-compare",
+      "zh-Hant": "模擬實際比較了甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-both-rare-and-frequent-restarts-can-be-slow",
+      "zh-Hant": "為甚麼太少與太多重啟都可能很慢"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-average-search-and-the-unfortunate-search",
+      "zh-Hant": "平均的搜尋與特別不幸的搜尋"
+    },
+    {
+      "id": "paired-8",
+      "en": "starting-over-is-not-free",
+      "zh-Hant": "回到起點並不是免費的"
+    },
+    {
+      "id": "paired-9",
+      "en": "where-the-waiting-time-goes",
+      "zh-Hant": "搜尋時間究竟花在甚麼地方"
+    },
+    {
+      "id": "paired-10",
+      "en": "when-continuing-is-the-better-decision",
+      "zh-Hant": "甚麼時候繼續前進才是較好的決定"
+    },
+    {
+      "id": "paired-11",
+      "en": "what-to-measure-before-recommending-a-restart",
+      "zh-Hant": "建議重新開始之前應該先量度甚麼"
+    },
+    {
+      "id": "paired-12",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-13",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-sustainable-harvesting-becomes-a-trap": [
+    {
+      "id": "paired-1",
+      "en": "a-population-with-two-density-thresholds",
+      "zh-Hant": "一個具有兩種密度門檻的族群"
+    },
+    {
+      "id": "paired-2",
+      "en": "three-policies-encode-three-responses",
+      "zh-Hant": "三套政策代表三種回應"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-risk-cliff",
+      "zh-Hant": "風險懸崖"
+    },
+    {
+      "id": "paired-4",
+      "en": "reading-the-experiment-as-a-decision-study",
+      "zh-Hant": "把模擬讀成一項決策研究"
+    },
+    {
+      "id": "paired-5",
+      "en": "zero-events-still-have-uncertainty",
+      "zh-Hant": "零次事件仍有不確定性"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-feedback-changes-the-frontier",
+      "zh-Hant": "為何回饋會改寫前沿"
+    },
+    {
+      "id": "paired-7",
+      "en": "from-a-perfect-state-variable-to-a-usable-policy",
+      "zh-Hant": "從完美狀態變數到可用政策"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-would-count-as-stronger-evidence",
+      "zh-Hant": "甚麼才算更強證據"
+    },
+    {
+      "id": "paired-9",
+      "en": "why-the-refuge-is-not-a-free-guarantee",
+      "zh-Hant": "保護線不是免費保證"
+    },
+    {
+      "id": "paired-10",
+      "en": "verification-and-the-next-research-question",
+      "zh-Hant": "驗證與下一個研究問題"
+    },
+    {
+      "id": "paired-11",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-12",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-taking-turns-makes-a-system-unstable": [
+    {
+      "id": "paired-1",
+      "en": "what-the-timing-experiment-found",
+      "zh-Hant": "這個時間安排實驗發現了甚麼"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-model-small-enough-to-inspect",
+      "zh-Hant": "一個可以逐項檢查的模型"
+    },
+    {
+      "id": "paired-3",
+      "en": "equal-frequency-is-not-equal-spacing",
+      "zh-Hant": "相同頻率不等於相同間隔"
+    },
+    {
+      "id": "paired-4",
+      "en": "why-order-enters-the-stability-calculation",
+      "zh-Hant": "為甚麼順序會進入穩定性計算"
+    },
+    {
+      "id": "paired-5",
+      "en": "from-a-convincing-plot-to-an-exact-statement",
+      "zh-Hant": "從有說服力的圖走到精確結論"
+    },
+    {
+      "id": "paired-6",
+      "en": "certifying-a-whole-interval",
+      "zh-Hant": "把單一參數點延伸成整段區間"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-smallest-relaxation-is-not-the-fastest-schedule",
+      "zh-Hant": "最小的放寬不是最快的收縮"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-happens-away-from-a-tiny-perturbation",
+      "zh-Hant": "不再只是微小擾動會發生甚麼"
+    },
+    {
+      "id": "paired-9",
+      "en": "when-groups-contain-individual-agents",
+      "zh-Hant": "當群組由一個個個體組成"
+    },
+    {
+      "id": "paired-10",
+      "en": "the-benefit-of-randomness-has-a-price",
+      "zh-Hant": "隨機性的好處也有其代價"
+    },
+    {
+      "id": "paired-11",
+      "en": "where-the-result-stops",
+      "zh-Hant": "這個結果在哪裏不再適用"
+    },
+    {
+      "id": "paired-12",
+      "en": "how-this-connects-to-earlier-research",
+      "zh-Hant": "與既有研究的關係"
+    },
+    {
+      "id": "paired-13",
+      "en": "what-should-be-tested-next",
+      "zh-Hant": "下一個值得檢驗的問題"
+    },
+    {
+      "id": "paired-14",
+      "en": "conclusion",
+      "zh-Hant": "結論"
+    },
+    {
+      "id": "paired-15",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ],
+  "when-the-fit-is-not-the-model": [
+    {
+      "id": "fit-ridge",
+      "en": "a-ridge-hidden-behind-one-optimum",
+      "zh-Hant": "一個最優點背後隱藏的山脊"
+    },
+    {
+      "id": "identifiability",
+      "en": "structural-and-practical-identifiability-are-different-questions",
+      "zh-Hant": "結構與實務可識別性是不同問題"
+    },
+    {
+      "id": "hessian",
+      "en": "why-a-hessian-can-look-more-certain-than-the-problem",
+      "zh-Hant": "為何-hessian-會令問題看起來比實際更確定"
+    },
+    {
+      "id": "experiment-design",
+      "en": "turn-non-identifiability-into-an-experimental-design-problem",
+      "zh-Hant": "把不可識別性轉化成實驗設計問題"
+    },
+    {
+      "id": "demonstration-limits",
+      "en": "what-this-demonstration-does-not-establish",
+      "zh-Hant": "這個示範沒有證明甚麼"
+    },
+    {
+      "id": "references",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-research-programme-rather-than-a-diagnostic-checkbox",
+      "zh-Hant": "一個研究計劃而非診斷核取方格"
+    },
+    {
+      "id": "paired-7",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    }
+  ],
+  "when-the-timetable-lies": [
+    {
+      "id": "paired-1",
+      "en": "the-control-problem-hidden-inside-a-timetable",
+      "zh-Hant": "時間表內隱藏的控制問題"
+    },
+    {
+      "id": "paired-2",
+      "en": "a-small-mass-balance-with-visible-assumptions",
+      "zh-Hant": "一個假設清楚可見的小型質量平衡"
+    },
+    {
+      "id": "paired-3",
+      "en": "four-ways-to-allocate-air",
+      "zh-Hant": "四種送風分配方式"
+    },
+    {
+      "id": "paired-4",
+      "en": "a-matched-experiment-not-four-different-lucky-days",
+      "zh-Hant": "配對實驗而不是四組運氣不同的日子"
+    },
+    {
+      "id": "paired-5",
+      "en": "what-changed-under-stress",
+      "zh-Hant": "壓力下改變了甚麼"
+    },
+    {
+      "id": "paired-6",
+      "en": "why-the-worst-peak-moves-in-the-wrong-direction",
+      "zh-Hant": "為何最差峰值向錯誤方向移動"
+    },
+    {
+      "id": "paired-7",
+      "en": "the-price-of-adding-more-margin",
+      "zh-Hant": "增加餘量的代價"
+    },
+    {
+      "id": "paired-8",
+      "en": "what-this-experiment-leaves-unresolved",
+      "zh-Hant": "實驗仍未解決的問題"
+    },
+    {
+      "id": "paired-9",
+      "en": "the-air-is-perfectly-mixed",
+      "zh-Hant": "空氣完全混合"
+    },
+    {
+      "id": "paired-10",
+      "en": "co-is-not-the-whole-of-indoor-air-quality",
+      "zh-Hant": "co-不是室內空氣質素的全部"
+    },
+    {
+      "id": "paired-11",
+      "en": "energy-is-only-a-proxy",
+      "zh-Hant": "能源只是一個代理"
+    },
+    {
+      "id": "paired-12",
+      "en": "the-controller-has-not-seen-a-school",
+      "zh-Hant": "控制器從未見過真實學校"
+    },
+    {
+      "id": "paired-13",
+      "en": "reproduction-and-editorial-control",
+      "zh-Hant": "重現與編輯控制"
+    },
+    {
+      "id": "paired-14",
+      "en": "sources-and-intellectual-lineage",
+      "zh-Hant": "來源與研究脈絡"
+    },
+    {
+      "id": "paired-15",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    }
+  ],
+  "when-treatment-spills-over": [
+    {
+      "id": "paired-1",
+      "en": "potential-outcomes-depend-on-an-assignment-vector",
+      "zh-Hant": "潛在結果取決於整個分派向量"
+    },
+    {
+      "id": "paired-2",
+      "en": "one-phrase-several-causal-questions",
+      "zh-Hant": "一句處理效應可以代表多個因果問題"
+    },
+    {
+      "id": "paired-3",
+      "en": "the-graph-is-part-of-the-measurement-system",
+      "zh-Hant": "圖結構是測量系統的一部分"
+    },
+    {
+      "id": "paired-4",
+      "en": "design-determines-which-exposures-are-observable",
+      "zh-Hant": "設計決定哪些暴露可被觀察"
+    },
+    {
+      "id": "paired-5",
+      "en": "a-concrete-research-pathway",
+      "zh-Hant": "一條具體研究路徑"
+    },
+    {
+      "id": "paired-6",
+      "en": "what-the-interaction-leaves-unresolved",
+      "zh-Hant": "互動模型尚未解決的問題"
+    },
+    {
+      "id": "paired-7",
+      "en": "conclusion",
+      "zh-Hant": "結語"
+    },
+    {
+      "id": "paired-8",
+      "en": "references",
+      "zh-Hant": "參考文獻"
+    }
+  ]
+}

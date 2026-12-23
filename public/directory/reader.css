@@ -1,0 +1,16 @@
+/* Local refinements for article discovery. Leave the reading and print styles intact. */
+[data-topic-choices] {display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; max-width:100%; align-items:baseline}
+[data-topic-choices] a {display:inline-flex; align-items:center; min-height:2.7rem; min-width:0; overflow-wrap:anywhere}
+[data-topic-choices] .kc-archive-choice {font-size:.88rem; font-weight:400; text-underline-offset:.18em}
+.writing-archive-options:not([hidden]) {display:flex; flex-wrap:wrap; align-items:center; margin:.6rem 0 1.2rem}
+.writing-archive-options a {display:inline-block; padding:.65rem .9rem; border:1px solid currentColor; border-radius:.35rem; text-underline-offset:.2em; font-weight:600}
+[data-writing-index] :is([data-archive-notice], .reader-result-count) {scroll-margin-top:7rem}
+.reader-paired-link {font-size:1rem; line-height:1.65; margin:1rem 0}
+.reader-paired-link a {text-decoration:underline; text-underline-offset:.25em; font-weight:600}
+.kc-page .kc-route-intro {padding:.4rem 0 1.15rem; line-height:1.65; font-size:1rem; max-width:52ch}
+.kc-page .kc-route-set {display:flex; flex-wrap:wrap; gap:.2rem 1.15rem}
+.kc-page .kc-route-set a {display:inline-flex;min-height:44px;align-items:center;color:var(--kc-green);font-weight:600;text-underline-offset:.25em;text-decoration:underline}
+@media (max-width: 42rem) {
+  [data-writing-index] .reader-filters label:has(select:is([name="topic"],[name="type"])) {grid-column:1/-1}
+}
+@media print {.reader-paired-link,.writing-archive-options {display:none!important}}

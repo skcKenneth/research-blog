@@ -1,5 +1,7 @@
 # Editorial maintenance · 文章維護
 
+[主題統計、雙語章節與列印網址 · Topic counts, bilingual sections and print links](reader-maintenance.md)
+
 This is a bilingual static site. Only files in the public output are deployed. Keep draft notes and private data out of the repository. 網站直接發佈靜態內容。請勿在公開儲存庫放入私人資料、未公開資料或草稿。
 
 ## 新文章與後續修訂 · New articles and revisions
