@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>點解會有負半杯水？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#61DDCA}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/positive-conservative-time-stepping/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 13</span>
+<h1>點解會有負半杯水？</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>水點解會變負？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT64.230S">01:04</time><span>由兩杯到三槽</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT117.410S">01:57</time><span>零以上都可以錯</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT179.405S">02:59</time><span>把負數抹走？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT218.795S">03:38</time><span>快慢兩個尺度</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT264.585S">04:24</time><span>點樣核對？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT310.135S">05:10</time><span>結論去到邊？</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT339.815S">05:39</time><span>三條問題</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>水點解會變負？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT6.830S">00:06.830</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">想像一下，左邊有一杯水，右邊係一隻空杯。打開水掣，水就向右流。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左杯有一單位水，右杯是空的。打開閥門，水由左流向右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT6.830S">00:06.830</time></a> <span class="until">至 <time datetime="PT11.565S">00:11.565</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">估吓睇。左邊嗰隻杯，最少可以剩低幾多水？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">暫停一下。左杯最少會剩下多少水？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT11.565S">00:11.565</time></a> <span class="until">至 <time datetime="PT18.140S">00:18.140</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">零，啱唔啱？但我用電腦計一次，左邊竟然剩低負半杯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">答案應該是零。可是一次數值更新給出負半杯。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT18.140S">00:18.140</time></a> <span class="until">至 <time datetime="PT24.395S">00:24.395</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">更奇怪嘅係，將兩邊加埋，總數仲係一杯，一滴都冇少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊相加仍是一杯，總量完全守恆。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT24.395S">00:24.395</time></a> <span class="until">至 <time datetime="PT30.650S">00:30.650</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">問題出喺邊？先講清楚，呢兩隻杯係用嚟解釋原理嘅簡化例子。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先用兩個容器的簡化例子找出原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT30.650S">00:30.650</time></a> <span class="until">至 <time datetime="PT35.465S">00:35.465</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">假設每一刻嘅流出速度，就等於左邊剩低嘅水量。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選定單位，使每一刻的流出速率等於左杯的存量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT35.465S">00:35.465</time></a> <span class="until">至 <time datetime="PT40.680S">00:40.680</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">水愈少，流得愈慢。條曲線一路向下，但係唔會穿過零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水愈少，流得愈慢。精確解向零靠近，始終非負。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT40.680S">00:40.680</time></a> <span class="until">至 <time datetime="PT46.295S">00:46.295</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個叫做向前歐拉法。起步嗰陣有幾快，成步都用同一個速度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向前歐拉法用起點的速率走完整步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT46.295S">00:46.295</time></a> <span class="until">至 <time datetime="PT52.790S">00:52.790</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個時間單位，流走一杯水。一步行個半單位，總共就要扣一杯半。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">初始流出率為一。步長 1.5 會扣去 1.5 杯。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT52.790S">00:52.790</time></a> <span class="until">至 <time datetime="PT58.485S">00:58.485</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原本得一杯，梗係唔夠扣。圖上面條直線，已經穿過咗零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起初只有一杯，所以切線穿過零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT58.485S">00:58.485</time></a> <span class="until">至 <time datetime="PT64.230S">01:04.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">要留意，水量變成負數，係我哋用呢個方法計出嚟嘅結果。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">負值來自這一步數值近似。連續方程仍然合理。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>由兩杯到三槽</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT64.230S">01:04.230</time></a> <span class="until">至 <time datetime="PT70.840S">01:10.840</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返到研究入面，今次有三個水槽。第一個流去第二個，然後去第三個。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究用三個相連的容器，物質從第一個流向第二、第三個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT70.840S">01:10.840</time></a> <span class="until">至 <time datetime="PT76.375S">01:16.375</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第三個水槽嘅水，又會流返第一個水槽。成個過程都冇加過水。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三個容器流回第一個，形成封閉循環。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT76.375S">01:16.375</time></a> <span class="until">至 <time datetime="PT81.190S">01:21.190</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每條箭嘴都有兩筆數。一邊扣幾多，另一邊就加幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每項轉移都有相等的流出量和流入量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT81.190S">01:21.190</time></a> <span class="until">至 <time datetime="PT86.565S">01:26.565</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將呢幾筆數排成矩陣，每一條直行加埋都係零，所以總量唔變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉移矩陣每個直行的和為零，因此總量不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT86.565S">01:26.565</time></a> <span class="until">至 <time datetime="PT92.340S">01:32.340</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">研究改變第一段嘅速率，有十一個選擇。再配十三個目標步長。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一段速率有 11 個取值，每個配 13 個目標步長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT92.340S">01:32.340</time></a> <span class="until">至 <time datetime="PT98.675S">01:38.675</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以每種方法各自試一百四十三組。三種方法合共四百二十九次運行。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個方法測試 143 組條件。三個方法合共 429 次運行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT98.675S">01:38.675</time></a> <span class="until">至 <time datetime="PT104.850S">01:44.850</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每一格，淨係問一條問題。由頭行到尾，有冇任何一個數低過負值門檻？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每格檢查全程有否分量低於 −10⁻¹²。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT104.850S">01:44.850</time></a> <span class="until">至 <time datetime="PT111.745S">01:51.745</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">歐拉法有五十五格。換成經典四階方法，少咗，但都仲有三十六格。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">歐拉法有 55 格出現負值，經典四階法有 36 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT111.745S">01:51.745</time></a> <span class="until">至 <time datetime="PT117.410S">01:57.410</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用隱式方法，今次就一格都冇。咁係咪可以收工喇？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">隱式方法沒有一格出現負值。這樣就足夠嗎？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>零以上都可以錯</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT117.410S">01:57.410</time></a> <span class="until">至 <time datetime="PT125.220S">02:05.220</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返去兩隻杯。今次換個算法，用終點剩低嘅水量，決定呢一步扣幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在兩杯例子中，隱式更新用終點存量決定轉移量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT125.220S">02:05.220</time></a> <span class="until">至 <time datetime="PT130.355S">02:10.355</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但終點係未知數。將兩邊嘅未知數搬埋一齊，就可以解到。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把未知數移到同一邊，求出下一步的水量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT130.355S">02:10.355</time></a> <span class="until">至 <time datetime="PT136.450S">02:16.450</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同樣行個半單位，隱式方法話左邊剩低四成。呢次冇負數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">步長同為 1.5，隱式法預測還剩 0.4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT136.450S">02:16.450</time></a> <span class="until">至 <time datetime="PT142.945S">02:22.945</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但條精確曲線話，其實淨係剩低兩成多少少。個差距唔算細。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">精確解只剩約 0.223。兩者相差約 0.177。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT142.945S">02:22.945</time></a> <span class="until">至 <time datetime="PT148.480S">02:28.480</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓將一步拆開兩半。行完第一半，用新嘅水量，再行多半步。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把一步拆成兩個半步，中途更新一次存量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT148.480S">02:28.480</time></a> <span class="until">至 <time datetime="PT153.535S">02:33.535</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">依家，將兩個半步嘅答案，同一個大步嘅答案比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較兩個半步和一個全步的結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT153.535S">02:33.535</time></a> <span class="until">至 <time datetime="PT158.510S">02:38.510</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩個答案差得遠，就提醒我哋，呢一步可能行得太大。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個結果相差大，提示應該縮小步長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT158.510S">02:38.510</time></a> <span class="until">至 <time datetime="PT165.885S">02:45.885</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">研究用呢個差距調整步長。接受嗰陣，留低兩個半步計出嚟嘅結果。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究用差距調節步長，接受時保留兩個半步的解。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT165.885S">02:45.885</time></a> <span class="until">至 <time datetime="PT172.380S">02:52.380</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">收緊要求，接受步數由十五步增加到七十五步。終點相對誤差就跌咗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">收緊容差後，接受步數由 15 升至 75，終點相對誤差下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT172.380S">02:52.380</time></a> <span class="until">至 <time datetime="PT179.405S">02:59.405</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每試一次，就要解三次方程。就算最後唔接受，都係要計成本。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次嘗試解三次線性方程，成本也包括被拒絕的嘗試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把負數抹走？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT179.405S">02:59.405</time></a> <span class="until">至 <time datetime="PT183.935S">03:03.935</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">你可能會話，見到負數，直接改做零，咪得囉。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果遇到負數，直接改成零可以嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT183.935S">03:03.935</time></a> <span class="until">至 <time datetime="PT188.590S">03:08.590</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">攞番頭先嗰杯水。左邊負半杯，右邊一杯半。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到剛才的歐拉更新，左杯 −0.5，右杯 1.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT188.590S">03:08.590</time></a> <span class="until">至 <time datetime="PT194.205S">03:14.205</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將左邊改做零，右邊照舊。望吓上面，總量變成幾多？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊截成零，右邊保持不變。新總量是多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT194.205S">03:14.205</time></a> <span class="until">至 <time datetime="PT200.220S">03:20.220</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一杯半。憑空多咗半杯水。負數消失咗，代價係總量唔再啱。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總量變成 1.5，多出了半杯水。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT200.220S">03:20.220</time></a> <span class="until">至 <time datetime="PT205.755S">03:25.755</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再將兩邊除返個總數呢？總量係啱番，但而家左邊一滴都冇。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再除以新總量，得到零和一。左杯變成全空。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT205.755S">03:25.755</time></a> <span class="until">至 <time datetime="PT212.650S">03:32.650</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同精確解比較，左邊本來仲有水。兩道修補加埋，已經係另一個算法。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">精確解的左杯仍有水。截斷再正規化構成另一種算法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT212.650S">03:32.650</time></a> <span class="until">至 <time datetime="PT218.795S">03:38.795</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果要用呢種修補方法，就要清楚交代，再另外測試誤差。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若要採用投影修補，應明確定義，再獨立測試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>快慢兩個尺度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT218.795S">03:38.795</time></a> <span class="until">至 <time datetime="PT224.125S">03:44.125</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">點解有啲網絡，步長要特別細？望吓呢三條水管。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為甚麼有些網絡需要很小的步長？看看這三段轉移。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT224.125S">03:44.125</time></a> <span class="until">至 <time datetime="PT231.180S">03:51.180</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第一段轉得好快。後面兩段仲未郁得幾多，第一個槽已經差唔多空晒。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一段轉移很快，其餘兩段變化尚小，第一槽已近乎排空。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT231.180S">03:51.180</time></a> <span class="until">至 <time datetime="PT238.155S">03:58.155</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同一個系統，有啲變化快，有啲變化慢。呢度嘅剛性，就同呢個差距有關。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個系統的剛性與時間尺度相差很大有關。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT238.155S">03:58.155</time></a> <span class="until">至 <time datetime="PT245.050S">04:05.050</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用向前歐拉法，步長乘以最快嘅流出率，唔可以大過一，先保證非負。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要對所有非負初值保證非負，歐拉法需要步長乘最大流出率不超過一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT245.050S">04:05.050</time></a> <span class="until">至 <time datetime="PT251.225S">04:11.225</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">即使隔好耐先至要交一次報告，中間嘅計算，都可能要拆做好多步。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使輸出間隔很長，內部計算仍可能需要許多小步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT251.225S">04:11.225</time></a> <span class="until">至 <time datetime="PT257.560S">04:17.560</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">經典四階方法，每步睇四次斜率。不過行得太遠，一樣可以跌穿零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">經典四階法每步計算四次斜率，仍可能產生負值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT257.560S">04:17.560</time></a> <span class="until">至 <time datetime="PT264.585S">04:24.585</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果想知道起初嗰段急速變化，單靠最後嘅總量係唔夠嘅。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若要研究快速暫態，僅核對終點總量並不足夠。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>點樣核對？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT264.585S">04:24.585</time></a> <span class="until">至 <time datetime="PT271.115S">04:31.115</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個研究揀線性網絡，有個好處。用矩陣指數，就有一個獨立參考。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線性系統可用矩陣指數提供獨立參考。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT271.115S">04:31.115</time></a> <span class="until">至 <time datetime="PT277.930S">04:37.930</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">三種方法由同一個狀態開始，喺同一批時間點比較。最後都去到時間二。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三種固定步長方法從相同初值出發，使用共同網格，終點為時間 2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT277.930S">04:37.930</time></a> <span class="until">至 <time datetime="PT284.265S">04:44.265</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">譬如目標步長係零點四五。要行到終點，就分做五步，每步零點四。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">例如目標步長 0.45，程式採用五個 0.4 的等長步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT284.265S">04:44.265</time></a> <span class="until">至 <time datetime="PT291.320S">04:51.320</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">最細嘅數，同總量最大嘅偏差，要沿途逐步查，唔可以淨係睇終點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全程檢查最小分量與最大質量偏差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT291.320S">04:51.320</time></a> <span class="until">至 <time datetime="PT296.695S">04:56.695</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">至於表入面嘅相對誤差，就係終點向量，同參考答案相差幾遠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">表中相對誤差比較終點向量與參考解。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT296.695S">04:56.695</time></a> <span class="until">至 <time datetime="PT302.630S">05:02.630</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">公式本身守恆，點解電腦計出嚟嘅總量，可以相差咁遠呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">既然公式守恆，為甚麼計算出的總量仍可能偏離？</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT302.630S">05:02.630</time></a> <span class="until">至 <time datetime="PT310.135S">05:10.135</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">當正負兩個數都大得嚇人，電腦保留嘅位數有限，相減嗰陣就可能出事。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">巨大正負數互相抵消時，有限精度可能丟失總量。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>結論去到邊？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT310.135S">05:10.135</time></a> <span class="until">至 <time datetime="PT314.745S">05:14.745</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返去嗰三幅圖。每一格，代表一組速率同步長。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三張圖。每格代表一個速率和步長組合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT314.745S">05:14.745</time></a> <span class="until">至 <time datetime="PT320.120S">05:20.120</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">今次隱式更新，全部都冇出現負值，總量偏差亦都好細。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這批線性網絡中，隱式更新全程非負，質量偏差很小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT320.120S">05:20.120</time></a> <span class="until">至 <time datetime="PT327.095S">05:27.095</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但係佢只係一階方法。要追得準，仲要睇步長，亦要付出計算成本。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是一階方法。準確度仍取決於步長和可用計算量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT327.095S">05:27.095</time></a> <span class="until">至 <time datetime="PT332.790S">05:32.790</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果轉移速度會因為幾個槽嘅狀態一齊改變，就要重新分析。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若轉移定律變成非線性，需要重新分析。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT332.790S">05:32.790</time></a> <span class="until">至 <time datetime="PT339.815S">05:39.815</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而且，見到負值，亦有可能係方程本身出問題。兩邊都要查。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">負值也可能源於方程本身，必須同時檢查模型和算法。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>三條問題</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT339.815S">05:39.815</time></a> <span class="until">至 <time datetime="PT345.625S">05:45.625</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓自己調一調步長。先揀向前歐拉法，將步長慢慢推過一。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選擇歐拉法，把步長慢慢推過一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT345.625S">05:45.625</time></a> <span class="until">至 <time datetime="PT352.120S">05:52.120</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">留意左邊嘅數字，幾時開始變負？再望一望，總量有冇變？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左杯何時變負？總量有變化嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT352.120S">05:52.120</time></a> <span class="until">至 <time datetime="PT357.335S">05:57.335</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將負數改做零之後，總量有咩改變？最大誤差又有冇變呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再試截斷負數，觀察總量與參考誤差如何變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT357.335S">05:57.335</time></a> <span class="until">至 <time datetime="PT364.070S">06:04.070</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">換成隱式方法。就算水量全部合理，條曲線都未必貼住精確解。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">切換到隱式方法。即使水量合理，仍會偏離精確解。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT364.070S">06:04.070</time></a> <span class="until">至 <time datetime="PT368.805S">06:08.805</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以，第一條問題，有冇負數？第二條，總量守唔守得住？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一，所有分量都非負嗎？第二，總量守恆嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT368.805S">06:08.805</time></a> <span class="until">至 <time datetime="PT375.830S">06:15.830</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第三條，喺你真係關心嗰段時間，個答案究竟夠唔夠準？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三，在你關心的時間範圍內，結果夠準確嗎？</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/positive-conservative-time-stepping/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

@@ -24,7 +24,13 @@ This benchmark asks:
 
 The experiment uses linear conservative transfer networks. This narrow setting is intentional: exact matrix-exponential solutions are available, positivity and conservation are mathematically transparent, and failure can be attributed to the numerical method rather than an ambiguous application model.
 
+<div data-research-film="13" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/13/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## A conservative transfer network
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · How can water go negative?</button>
 
 Let $y_i(t)\ge0$ be material in compartment $i$. Transfers are encoded by a generator matrix $Q$:
 
@@ -65,6 +71,8 @@ For a conservative Metzler generator, the inverse has the required non-negative 
 
 ## The benchmark grid
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · From two cups to three tanks</button>
+
 The study varies rate scale, stiffness ratio, and step size across 429 cases. Every method starts from the same non-negative initial state and is evaluated against the matrix exponential. For each run it records:
 
 - whether any state becomes negative;
@@ -88,6 +96,8 @@ This distinction is important. “The method is conservative” as an algebraic 
 
 ## Positivity is not accuracy
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Positive but inaccurate</button>
+
 The positive method avoids impossible states, but it is only first order. Large steps can smear fast transients. A solution that stays positive and conserves mass can still have substantial trajectory error.
 
 The study therefore adds step doubling. One full step is compared with two half steps; their difference estimates local error and adapts $\Delta t$. Across tolerances from $2\times10^{-2}$ to $5\times10^{-4}$, accepted steps increase from 15 to 75 while relative error falls from approximately $0.0312$ to $0.00626$. All adaptive runs remain non-negative and keep mass error near machine precision.
@@ -106,6 +116,8 @@ The trade-off is now explicit:
 
 ## Why clipping is not the same solution
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · What if we clip?</button>
+
 A common repair is to replace negative states by zero after each step. Clipping restores a visible inequality but generally changes total mass and hides the size of the numerical failure. Renormalising after clipping restores the sum but redistributes the error globally, creating a new undocumented method.
 
 Structure-preserving integration differs because the update itself respects the invariant. That makes error interpretable: remaining discrepancy is mainly time-discretization error rather than a mixture of integration, clipping, and renormalisation.
@@ -114,6 +126,8 @@ Clipping can be defensible in an observation or projection model when explicitly
 
 ## What stiffness is doing
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two time scales</button>
+
 Stiffness means the network contains widely separated time scales. Fast transfers can equilibrate long before slow circulation changes appreciably. Accuracy at the slow scale does not permit an explicit method to ignore the fast stability restriction.
 
 In this benchmark, increasing the rate ratio shrinks the safe Euler step. RK4 has a larger stability region but not an unlimited one. The implicit update damps fast modes without requiring the step to resolve their stability scale, although resolving them may still be necessary if their transient shape is scientifically important.
@@ -121,6 +135,8 @@ In this benchmark, increasing the rate ratio shrinks the safe Euler step. RK4 ha
 This is why method choice must follow the question. If only long-time compartment totals matter, damping a fast transient may be acceptable. If the transient peak triggers a decision, first-order implicit smoothing may be unacceptable even though every state is positive.
 
 ## Verification strategy
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Checking the calculation</button>
 
 The matrix exponential provides an independent solution for the linear benchmark. Tests also verify:
 
@@ -134,6 +150,8 @@ The benchmark deliberately does not prove a theorem for nonlinear chemical kinet
 
 ## Claim boundary
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What the evidence covers</button>
+
 The supported statement is:
 
 > On the declared family of stiff linear conservative transfer networks, coarse explicit Euler and RK4 frequently produce negative or unstable trajectories, while the linearly implicit update preserves non-negativity and mass in all 429 tested cases; adaptive step doubling reduces its reference error at increasing solve cost.
@@ -141,6 +159,8 @@ The supported statement is:
 This does not show that the implicit update dominates every high-order positivity-preserving, exponential, splitting, or nonlinear solver. It also does not imply that every negative model state is numerical—some governing equations themselves fail to preserve positivity.
 
 ## A practical decision checklist
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Three questions</button>
 
 Before choosing an integrator for positive quantities:
 

@@ -1,0 +1,188 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.830
+One unit of water on the left, none on the right. Open the valve.
+
+00:00:06.830 --> 00:00:11.565
+Pause. What is the least water the left cup can hold?
+
+00:00:11.565 --> 00:00:18.140
+Zero, surely. Yet one numerical step leaves minus half a cup.
+
+00:00:18.140 --> 00:00:24.395
+The two amounts still add to one. Total mass is conserved.
+
+00:00:24.395 --> 00:00:30.650
+Use this simplified two-container example to find out why.
+
+00:00:30.650 --> 00:00:35.465
+Choose units so the outflow rate equals the amount remaining on the left.
+
+00:00:35.465 --> 00:00:40.680
+As the cup empties, the flow slows. The exact solution stays above zero.
+
+00:00:40.680 --> 00:00:46.295
+Forward Euler holds the initial rate fixed over the entire step.
+
+00:00:46.295 --> 00:00:52.790
+At one cup per time unit, a step of 1.5 subtracts one and a half cups.
+
+00:00:52.790 --> 00:00:58.485
+We started with just one cup. The tangent has crossed zero.
+
+00:00:58.485 --> 00:01:04.230
+The negative amount comes from this numerical step. The continuous model remains valid.
+
+00:01:04.230 --> 00:01:10.840
+The study uses three connected tanks. Material moves from the first to the second to the third.
+
+00:01:10.840 --> 00:01:16.375
+The third feeds the first, closing the loop. Nothing enters from outside.
+
+00:01:16.375 --> 00:01:21.190
+Each arrow debits one tank and credits the next by the same amount.
+
+00:01:21.190 --> 00:01:26.565
+Every column of the transfer matrix sums to zero, preserving the total.
+
+00:01:26.565 --> 00:01:32.340
+There are 11 rates for the first transfer and 13 target step sizes.
+
+00:01:32.340 --> 00:01:38.675
+Each method faces 143 settings. Three methods give 429 runs in total.
+
+00:01:38.675 --> 00:01:44.850
+Each cell asks whether any component ever falls below −10⁻¹².
+
+00:01:44.850 --> 00:01:51.745
+Euler triggers 55 cells. Classical RK4 triggers 36.
+
+00:01:51.745 --> 00:01:57.410
+The implicit method triggers none. Is that enough?
+
+00:01:57.410 --> 00:02:05.220
+In the two-cup example the implicit update uses the amount left at the end.
+
+00:02:05.220 --> 00:02:10.355
+The endpoint is unknown. Collect its terms on one side and solve.
+
+00:02:10.355 --> 00:02:16.450
+With the same step of 1.5 the implicit answer is 0.4, safely positive.
+
+00:02:16.450 --> 00:02:22.945
+The exact solution leaves about 0.223. The discrepancy is about 0.177.
+
+00:02:22.945 --> 00:02:28.480
+Split the step in half. Use the updated amount for the second half.
+
+00:02:28.480 --> 00:02:33.535
+Compare two half steps with one full step.
+
+00:02:33.535 --> 00:02:38.510
+A large difference warns that the step may be too long.
+
+00:02:38.510 --> 00:02:45.885
+The study adapts the step size and keeps the two-half-step result when accepted.
+
+00:02:45.885 --> 00:02:52.380
+Tighter tolerances raise accepted steps from 15 to 75 and reduce final relative error.
+
+00:02:52.380 --> 00:02:59.405
+Each attempt takes three linear solves. Rejected attempts also cost work.
+
+00:02:59.405 --> 00:03:03.935
+Could we simply replace negative amounts with zero?
+
+00:03:03.935 --> 00:03:08.590
+Recall the Euler result. The left has −0.5 and the right has 1.5.
+
+00:03:08.590 --> 00:03:14.205
+Clip the left to zero and leave the right alone. What is the new total?
+
+00:03:14.205 --> 00:03:20.220
+The total is now 1.5. Half a cup has appeared from nowhere.
+
+00:03:20.220 --> 00:03:25.755
+Renormalizing gives zero and one. The left cup is now empty.
+
+00:03:25.755 --> 00:03:32.650
+The exact left cup still contains water. Clipping and rescaling define a different algorithm.
+
+00:03:32.650 --> 00:03:38.795
+If a projection is intended, define it explicitly and test its error separately.
+
+00:03:38.795 --> 00:03:44.125
+Why do some networks require short steps? Compare the three transfers.
+
+00:03:44.125 --> 00:03:51.180
+The first tank nearly empties while the slower transfers have barely progressed.
+
+00:03:51.180 --> 00:03:58.155
+Here stiffness reflects the wide gap between fast and slow time scales.
+
+00:03:58.155 --> 00:04:05.050
+For every nonnegative input, Euler needs the step times the largest outflow rate to be at most one.
+
+00:04:05.050 --> 00:04:11.225
+Even a long reporting interval may require many internal steps.
+
+00:04:11.225 --> 00:04:17.560
+Classical RK4 uses four slope evaluations per step. It can still go negative.
+
+00:04:17.560 --> 00:04:24.585
+To resolve a fast transient, checking the final total alone is insufficient.
+
+00:04:24.585 --> 00:04:31.115
+A linear network has an independent reference from the matrix exponential.
+
+00:04:31.115 --> 00:04:37.930
+All fixed-step methods share the initial state and time grid, ending at time 2.
+
+00:04:37.930 --> 00:04:44.265
+For a target step of 0.45, the code uses five equal steps of 0.4.
+
+00:04:44.265 --> 00:04:51.320
+Check the minimum component and maximum mass drift over the entire run.
+
+00:04:51.320 --> 00:04:56.695
+The table's relative error compares the final vector with the reference.
+
+00:04:56.695 --> 00:05:02.630
+If the formula conserves mass, why can the computed total drift?
+
+00:05:02.630 --> 00:05:10.135
+Huge terms of opposite signs can lose the small total in finite precision.
+
+00:05:10.135 --> 00:05:14.745
+Return to the three maps. Each cell represents one rate and step setting.
+
+00:05:14.745 --> 00:05:20.120
+Here every implicit run stays nonnegative with little mass drift.
+
+00:05:20.120 --> 00:05:27.095
+The method is first order. Accuracy still depends on step size and computational work.
+
+00:05:27.095 --> 00:05:32.790
+Nonlinear transfer laws require a separate analysis.
+
+00:05:32.790 --> 00:05:39.815
+Negative values can also originate in the model. Check both equations and algorithm.
+
+00:05:39.815 --> 00:05:45.625
+Choose Euler in the lab and slide the step past one.
+
+00:05:45.625 --> 00:05:52.120
+When does the left amount go negative? Does the total change?
+
+00:05:52.120 --> 00:05:57.335
+Try clipping and compare the new total and error against the exact result.
+
+00:05:57.335 --> 00:06:04.070
+Switch to the implicit method. Feasible amounts can still miss the exact curve.
+
+00:06:04.070 --> 00:06:08.805
+First, are all amounts nonnegative? Second, is mass conserved?
+
+00:06:08.805 --> 00:06:15.830
+Third, is the result accurate enough over the times that matter to you?
+

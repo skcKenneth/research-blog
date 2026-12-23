@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三張網格，邊張最準？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#BCA4FF}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/can-a-mesh-preserve-the-event/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 12</span>
+<h1>三張網格，邊張最準？</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>把十二刀用在哪裏？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT38.315S">00:38</time><span>波紋幾時交棒？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT98.470S">01:38</time><span>一段會伸長的尺</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT163.105S">02:43</time><span>同樣三十六格</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT221.485S">03:41</time><span>遲了多少？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT278.585S">04:38</time><span>把過零點推前</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT330.710S">05:30</time><span>回看試跑</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>把十二刀用在哪裏？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT6.590S">00:06.590</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">眼前有二十四格，畀你揀十二格，每格切一刀。你會點揀呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設你可以把 12 格各切成兩半。你會選哪幾格？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT6.590S">00:06.590</time></a> <span class="until">至 <time datetime="PT11.565S">00:11.565</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">你可能會留意條曲線，揀轉彎轉得最急嘅地方落刀。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有人會選花紋彎得最急的地方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT11.565S">00:11.565</time></a> <span class="until">至 <time datetime="PT18.620S">00:18.620</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋今次要估一個時間。究竟去到幾時，第二款波紋會開始佔優呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">我們要估計兩種波紋何時交換強弱。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT18.620S">00:18.620</time></a> <span class="until">至 <time datetime="PT23.995S">00:23.995</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果將呢個目標話埋畀電腦知，佢又會點樣用呢十二刀呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">告訴電腦我們關心的目標，它會怎樣分配這 12 刀？</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT23.995S">00:23.995</time></a> <span class="until">至 <time datetime="PT31.530S">00:31.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再搵個對手，完全唔揀位置，由頭到尾平均分成三十六格。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再把整段平均分成 36 格，作為第三個方案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT31.530S">00:31.530</time></a> <span class="until">至 <time datetime="PT38.315S">00:38.315</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">你估邊一組最準呢？時間相差超過一個半單位，就唔合格。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">猜哪個最準。時間誤差一旦超過 1.5 個單位就不合格。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>波紋幾時交棒？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.315S">00:38.315</time></a> <span class="until">至 <time datetime="PT43.965S">00:43.965</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓由左掃到右，數一數，呢條曲線上面有幾多個山峰。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從左到右，數一數這條曲線的峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT43.965S">00:43.965</time></a> <span class="until">至 <time datetime="PT49.980S">00:49.980</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">加一個好淺嘅凸起，答案可能即刻變。咁細嘅變化，算唔算數？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個很淺的凸起，也可能改變答案。它算一個峰嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT49.980S">00:49.980</time></a> <span class="until">至 <time datetime="PT56.075S">00:56.075</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">今次換一把尺，睇吓條曲線同兩款指定嘅波紋，有幾相似。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究改用兩個餘弦模式，量度曲線與各模式的吻合程度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT56.075S">00:56.075</time></a> <span class="until">至 <time datetime="PT60.970S">01:00.970</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">紫色呢款有六個半波，粉紅色嗰款就有七個半波。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">紫色模式有 6 個半波，粉紅模式有 7 個半波。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT60.970S">01:00.970</time></a> <span class="until">至 <time datetime="PT67.225S">01:07.225</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先減走平均高度，再將每個位置嘅起伏，同標準波紋逐點相乘。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先扣除平均值，再把每點的起伏與餘弦波相乘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT67.225S">01:07.225</time></a> <span class="until">至 <time datetime="PT73.240S">01:13.240</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">方向相同就加分，相反就減分。最後將積分乘二，就得到個係數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同向為正，反向為負。積分後乘 2，得到模式係數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT73.240S">01:13.240</time></a> <span class="until">至 <time datetime="PT78.615S">01:18.615</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將成條波上下反轉，係數會變號。平方之後，強度就一樣。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上下翻轉會改變係數的符號。平方後的強度相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT78.615S">01:18.615</time></a> <span class="until">至 <time datetime="PT85.110S">01:25.110</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用第七個模式嘅平方，減第六個嘅平方。細過零，代表第六個領先。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 7 模式係數平方減第 6 模式係數平方。負值代表第 6 模式領先。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT85.110S">01:25.110</time></a> <span class="until">至 <time datetime="PT92.005S">01:32.005</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">由時間十開始，搵第一次由負變正嘅位置，過零嗰陣斜率要大過零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 t = 10 起，找第一次由負轉正、斜率為正的過零點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT92.005S">01:32.005</time></a> <span class="until">至 <time datetime="PT98.470S">01:38.470</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋計緊嘅係兩個模式交棒嘅時間，單靠佢，未證明有山峰分裂。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">事件只量度模式強弱更替，沒有驗證峰的分裂。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>一段會伸長的尺</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT98.470S">01:38.470</time></a> <span class="until">至 <time datetime="PT104.840S">01:44.840</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢啲波紋來自一個合成數學模型。兩個量互相影響，亦會向左右擴散。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個合成模型中，兩個量互相作用，也各自擴散。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT104.840S">01:44.840</time></a> <span class="until">至 <time datetime="PT111.735S">01:51.735</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩端都唔容許流入流出。今次特別嘅地方，係成個區間會逐漸伸長。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩端通量為零，整段空間隨時間伸長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT111.735S">01:51.735</time></a> <span class="until">至 <time datetime="PT117.830S">01:57.830</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">睇住金色嗰點。佢永遠喺全長四成嘅位置，但離開左端愈來愈遠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點始終位於全長的 40%，與左端的距離卻持續增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT117.830S">01:57.830</time></a> <span class="until">至 <time datetime="PT124.725S">02:04.725</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將把尺縮返做一個單位，長度就會走入方程，改變擴散項。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">映回單位區間後，擴散係數要除以長度的平方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT124.725S">02:04.725</time></a> <span class="until">至 <time datetime="PT131.940S">02:11.940</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">當長度增加一倍，擴散項嘅係數就淨返四分之一。擴張亦會帶嚟稀釋作用。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">長度加倍，該係數只剩四分之一。擴張同時造成稀釋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT131.940S">02:11.940</time></a> <span class="until">至 <time datetime="PT138.355S">02:18.355</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">去到時間四十五附近，模型安排咗一段額外增長。留意兩個模式嘅強弱。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型在 t = 45 附近加入額外增長。留意兩個模式的強度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT138.355S">02:18.355</time></a> <span class="until">至 <time datetime="PT144.690S">02:24.690</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋用另一套計法做參考。佢將整段波紋拆成餘弦波去處理擴散。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">獨立參考解採用餘弦譜方法處理擴散。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT144.690S">02:24.690</time></a> <span class="until">至 <time datetime="PT151.025S">02:31.025</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">參考答案係四十六個時間單位多啲。將空間格數加倍，時間步長減半。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">參考時間約為 46.79。把空間格數加倍，時間步長減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT151.025S">02:31.025</time></a> <span class="until">至 <time datetime="PT156.560S">02:36.560</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將兩個過零點放大睇，差距都唔夠千分之一個時間單位。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大兩個過零點，時間差仍小於 0.001。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT156.560S">02:36.560</time></a> <span class="until">至 <time datetime="PT163.105S">02:43.105</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而且過零嘅斜率，遠高過預先定落嘅下限。兩項核對都過關。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">過零斜率遠高於預定下限。參考解通過兩項檢查。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>同樣三十六格</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT163.105S">02:43.105</time></a> <span class="until">至 <time datetime="PT169.235S">02:49.235</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返到三個參賽者。大家都係喺節點上面儲數值，中間用直線連接。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個有限元素方案都在節點儲值，節點之間用直線連接。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT169.235S">02:49.235</time></a> <span class="until">至 <time datetime="PT175.810S">02:55.810</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">三十六段就有三十七個節點。每個點要記低兩個數，總共更新三千步。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">36 段共有 37 個節點，每點兩個量，共推進 3,000 步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT175.810S">02:55.810</time></a> <span class="until">至 <time datetime="PT182.785S">03:02.785</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">三個方案最後一次求解，呢筆工作量完全一樣。準備工夫就另計。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個正式求解的自由度步數相同，另有準備成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT182.785S">03:02.785</time></a> <span class="until">至 <time datetime="PT189.040S">03:09.040</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">均勻分配可以直接做。其餘兩組，都要先用二十四格做一次試算。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">均勻網格直接等分。其餘兩個方案都先用 24 格試算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT189.040S">03:09.040</time></a> <span class="until">至 <time datetime="PT194.655S">03:14.655</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第一個方法，睇每個接駁位。左邊同右邊嘅斜率，相差幾遠？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">殘差方法檢查每個接點兩側的斜率差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT194.655S">03:14.655</time></a> <span class="until">至 <time datetime="PT201.870S">03:21.870</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將兩個量嘅差異一路累積，揀分數最高嘅十二格，每格切一刀。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">累積兩個量的跳變指標，把得分最高的 12 格平分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT201.870S">03:21.870</time></a> <span class="until">至 <time datetime="PT206.925S">03:26.925</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第二個方法，先問交棒嘅一刻，邊啲偏差會令時間改變？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目標導向方法先問事件發生時，哪些偏差能改變事件時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT206.925S">03:26.925</time></a> <span class="until">至 <time datetime="PT213.100S">03:33.100</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">跟住用伴隨方程，由嗰一刻倒轉追，幫之前嘅殘差重新分配權重。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">伴隨方程從事件時刻往回推，為早前的殘差加權。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT213.100S">03:33.100</time></a> <span class="until">至 <time datetime="PT221.485S">03:41.485</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">大家都加十二個新節點，位置有啲唔同。揀好一次，之後就固定落嚟。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩者各加 12 個節點，位置不同。這次只選一次，之後固定。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>遲了多少？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT221.485S">03:41.485</time></a> <span class="until">至 <time datetime="PT228.175S">03:48.175</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將三張網格同參考曲線疊埋，逐格推前個鐘。金線代表參考時刻。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">疊合三種網格的結果與參考解。金線標示參考時刻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT228.175S">03:48.175</time></a> <span class="until">至 <time datetime="PT234.670S">03:54.670</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">去到金線，參考解已經交棒。其餘三個，第六個模式仲領先。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到達金線時，參考解已交棒。其餘三個仍由第 6 模式領先。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT234.670S">03:54.670</time></a> <span class="until">至 <time datetime="PT240.765S">04:00.765</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再等一個半單位，容許嘅時間窗已經用完，仲未有一個過零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再過 1.5 個單位，容許時間窗已結束，三者仍未過零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT240.765S">04:00.765</time></a> <span class="until">至 <time datetime="PT247.980S">04:07.980</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原來平均分配嗰一組，最早過零。不過佢都遲咗超過兩個半時間單位。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">均勻網格最先到，仍遲了約 2.6 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT247.980S">04:07.980</time></a> <span class="until">至 <time datetime="PT253.915S">04:13.915</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">第二個到，係用交棒時間做目標嗰組。佢遲咗三個單位有多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目標導向的 DWR 其次，遲了約 3.28 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT253.915S">04:13.915</time></a> <span class="until">至 <time datetime="PT259.610S">04:19.610</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">最後先到嘅係按殘差加密嗰組。佢遲咗超過四個單位。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">殘差加密最後到，遲了約 4.40 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT259.610S">04:19.610</time></a> <span class="until">至 <time datetime="PT265.705S">04:25.705</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">三組都搵到事件，亦都全部超過誤差上限。排第一都未夠資格過關。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三者都找到事件，三者的時間精度都不合格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT265.705S">04:25.705</time></a> <span class="until">至 <time datetime="PT272.440S">04:32.440</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果改為比較最後一刻成幅圖嘅誤差，第二同第三名，仲會調轉。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若比較終態的整體相對誤差，第二名和第三名互換。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT272.440S">04:32.440</time></a> <span class="until">至 <time datetime="PT278.585S">04:38.585</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以睇最後幅圖有幾似，唔足以判斷中途交棒嘅時間有幾準。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">終態的吻合程度，無法代替事件時間的精度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>把過零點推前</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT278.585S">04:38.585</time></a> <span class="until">至 <time datetime="PT285.435S">04:45.435</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">點解知道目標，都冇贏到？先查一查，用嚟計時間變化嗰條公式。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為何知道目標仍未勝出？先核對事件時間的敏感度公式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT285.435S">04:45.435</time></a> <span class="until">至 <time datetime="PT291.370S">04:51.370</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">喺過零點附近放大，條曲線睇落好似直線。試吓將佢推高少少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大過零點附近，把局部近似直線向上移少許。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT291.370S">04:51.370</time></a> <span class="until">至 <time datetime="PT297.625S">04:57.625</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">新嘅交點走咗去左邊。高度增加，時間反而提早，所以有個負號。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交點左移。高度增加令時間提早，這就是負號的來源。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT297.625S">04:57.625</time></a> <span class="until">至 <time datetime="PT303.320S">05:03.320</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果高度變化一樣，斜率愈細，交點移動得愈遠。所以要除以斜率。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣的高度變化，斜率越小，交點移得越遠。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT303.320S">05:03.320</time></a> <span class="until">至 <time datetime="PT311.015S">05:11.015</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">研究將指定嘅擾動，正反兩邊各試一次，再同公式計出嚟嘅結果比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對指定的模式擾動做中央差分，再與解析導數比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT311.015S">05:11.015</time></a> <span class="until">至 <time datetime="PT316.390S">05:16.390</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩個答案非常接近。呢一關，核對到參考點附近嘅局部變化。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個結果極為接近，支持參考事件附近的局部敏感度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT316.390S">05:16.390</time></a> <span class="until">至 <time datetime="PT323.925S">05:23.925</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但係由局部公式行到成段模擬，估出嚟嘅誤差，仲可以差好遠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把局部公式用於整段模擬時，誤差估計仍可能偏離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT323.925S">05:23.925</time></a> <span class="until">至 <time datetime="PT330.710S">05:30.710</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將估計幅度除以實際幅度，理想係一。今次三個答案全部大過一。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估計誤差幅度除以實際幅度，理想值是 1。三者都高估。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>回看試跑</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT330.710S">05:30.710</time></a> <span class="until">至 <time datetime="PT338.680S">05:38.680</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">我哋返去睇最初嗰二十四格。兩個方法都係靠呢次試算，決定喺邊度加密。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 24 格的試算。兩種加密方法都靠它選擇位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT338.680S">05:38.680</time></a> <span class="until">至 <time datetime="PT343.415S">05:43.415</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試跑個鐘，本身已經遲咗七個時間單位有多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試算本身已遲了超過 7 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT343.415S">05:43.415</time></a> <span class="until">至 <time datetime="PT351.350S">05:51.350</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">更加出奇，係一階公式建議嘅修正。佢叫我哋向前移超過八十個單位。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一階 DWR 修正竟建議提前超過 80 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT351.350S">05:51.350</time></a> <span class="until">至 <time datetime="PT359.205S">05:59.205</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試跑離參考解咁遠，局部近似可能已經唔可靠。呢個係線索，仲要查證。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試算離參考解太遠，局部近似可能失效。這是待驗證的線索。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT359.205S">05:59.205</time></a> <span class="until">至 <time datetime="PT367.140S">06:07.140</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲有，殘差入面混合咗空間同時間嘅影響。切細網格，只係改到其中一部分。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">殘差混合空間、時間及分步誤差。空間加密只能處理其中一部分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT367.140S">06:07.140</time></a> <span class="until">至 <time datetime="PT374.675S">06:14.675</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">下一步要分開改變網格同時間步長，連試跑同倒推嘅成本都計埋。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">建議分開細化網格與時間步長，並計入試算及伴隨成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT374.675S">06:14.675</time></a> <span class="until">至 <time datetime="PT382.530S">06:22.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以今次要重新設計。試過一次，仲未夠證據話均勻分配永遠都係最好。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次決定重新設計。一次粗網格測試不足以判斷普遍優劣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT382.530S">06:22.530</time></a> <span class="until">至 <time datetime="PT390.195S">06:30.195</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">下次見到一張好靚嘅網格，先問一句，佢要保留嘅事件，係咪準時出現？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看到一張精細的網格，先問它需要保留的事件有沒有準時出現。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/can-a-mesh-preserve-the-event/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

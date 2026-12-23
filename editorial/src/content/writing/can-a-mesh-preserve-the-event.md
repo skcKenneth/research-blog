@@ -20,7 +20,13 @@ The independent spectral reference placed the transition at $t^*_{ref}=46.7916$.
 
 That distinction matters. DWR is not disproved by one coarse, one-shot trial. Instead, the experiment exposes a concrete failure mechanism: the adaptive meshes were selected from a 24-element pilot whose own event was already about 7.19 time units late. Its first-order DWR correction was also extremely large. A mesh indicator built around that poor linearisation can emphasize mathematically relevant locations and still fail to repair the event time.
 
+<div data-research-film="12" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/12/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## What the experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Where would you cut?</button>
 
 | Question | Finding | Why it matters |
 |---|---:|---|
@@ -40,6 +46,8 @@ The experiment is deliberately small. It establishes that the reference, event d
 </figure>
 
 ## Why the question is about an event, not a field
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · When do the modes switch?</button>
 
 Reaction–diffusion simulations produce concentrations over space and time. The scientific statement of interest may instead concern when the field changes character. A tissue pattern may gain a stripe, a chemical mode may overtake another mode, or an activation front may first reach a threshold. These are event questions.
 
@@ -62,6 +70,8 @@ Before the crossing, mode 6 carries more squared amplitude; afterwards, mode 7 d
 Peak count was excluded. Counting maxima looks intuitive, but it is discontinuous under small perturbations, depends on prominence and smoothing rules, and can change when a shallow shoulder appears. A modal equality provides a clean scalar root for verification and adjoint analysis.
 
 ## The growing-domain model
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · A stretching interval</button>
 
 The benchmark is a one-dimensional Schnakenberg reaction–diffusion system on a prescribed growing interval. After mapping the physical coordinate to a fixed reference coordinate $\xi\in[0,1]$, the concentrations satisfy
 
@@ -99,6 +109,8 @@ The reference crossing occurs at $46.7916133$. Refining space and time moves it 
 
 ## Three meshes with one budget
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The same 36 elements</button>
+
 Every production mesh has 36 elements and 37 degrees of freedom per scalar state. With two variables and 3,000 steps, each solve uses 222,000 primal degree-of-freedom steps. This is a matched primal-work proxy, not matched wall-clock cost. The pilot, indicator, enriched adjoint, and mesh selection add overhead to adaptive strategies.
 
 The uniform mesh divides the interval equally. The residual mesh starts from a 24-element pilot, accumulates flux-jump indicators for both fields, and splits the largest-scoring elements. The DWR mesh solves an enriched backward adjoint whose terminal condition comes from event-time sensitivity. It weights the residual by that adjoint up to the pilot event, then refines the largest contributors.
@@ -112,6 +124,8 @@ These are one-shot designs, not repeated solve-estimate-mark-refine cycles. This
 
 ## The matched-work result
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · How late?</button>
+
 The uniform mesh is best on both reported errors. Its event time of $49.3918$ is $2.6001$ late, and its relative final-field error is $0.1131$. DWR gives $50.0668$, $3.2752$ late, with field error $0.1596$. Residual adaptation gives $51.1947$, $4.4030$ late, with field error $0.1405$.
 
 <figure class="article-figure">
@@ -124,6 +138,8 @@ Adaptivity is not automatically advantageous at a fixed coarse budget. Uniform c
 No run misses the event. The failure is quantitative: every event appears, but every FEM time is more than 1.5 units from the reference. That ceiling was fixed before reading the ranking. Phase 1 therefore calls for diagnosis, not promotion of the least inaccurate method.
 
 ## What the adjoint checks
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Moving a crossing</button>
 
 For a transversal root $G(u(t^*))=0$, a perturbation $\delta u$ changes the event time to first order by
 
@@ -143,6 +159,8 @@ Effectivity compares an estimated signed error $\eta$ with $t^*_{ref}-t^*_h$. A 
 Derivative verification is necessary but insufficient. It shows that endpoint linearisation behaves under a controlled perturbation near the reference. It does not guarantee that a coarse trajectory lies in the linear regime, that a discrete adjoint represents every split operator, or that an accumulated residual isolates spatial error.
 
 ## Why uniform won this round
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Back to the pilot</button>
 
 The immediate clue is the pilot. On 24 elements, the FEM event occurs at $53.9806$, about 7.19 units after the reference. The first-order DWR correction is $-80.336$, far larger than the true discrepancy. The local representation is being asked to operate too far from the reference trajectory.
 

@@ -21,7 +21,13 @@ redirectFrom: []
 
 一次 coarse、one-shot comparison 不足以推翻 DWR。它揭示的反而是一個具體失敗機制：兩個 adaptive meshes 都由 24-element pilot 選出，但 pilot 本身的事件時間已經遲了約 7.19。它的 first-order DWR correction 更達到 $-80.336$，遠大於真正誤差。在這種線性化品質下，indicator 即使找到數學上相關的位置，也未必能把事件時間拉回正確位置。
 
+<div data-research-film="12" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/12/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
 ## 這個實驗發現了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 把十二刀用在哪裏？</button>
 
 | 問題 | 結果 | 為何重要 |
 |---|---:|---|
@@ -41,6 +47,8 @@ redirectFrom: []
 </figure>
 
 ## 為何問題是事件，而不只是場的誤差
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 波紋幾時交棒？</button>
 
 Reaction–diffusion simulation 直接輸出的是一個 field：兩種濃度如何隨空間及時間變化。但真正想回答的科學問題，往往是這個 field 何時改變性質，例如花紋何時多出一條 stripe、某個 spatial mode 何時取代另一個，或者 activation front 何時首次越過 threshold。這些都是 event questions。
 
@@ -63,6 +71,8 @@ Crossing 之前，mode 6 的 squared amplitude 較大；之後則由 mode 7 佔�
 Peak count 看來直觀，但它對小 perturbation 不連續，也依賴 prominence、smoothing 與 shoulder 判定。一個很淺的局部峰已可令 count 改變。Modal equality 雖然仍是模型化選擇，卻提供一個清楚 scalar root，適合做 refinement 與 adjoint verification。
 
 ## Growing-domain 模型
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 一段會伸長的尺</button>
 
 Benchmark 是一維 Schnakenberg reaction–diffusion system，定義在預先指定的 growing interval。把 physical coordinate 拉回固定 reference coordinate $\xi\in[0,1]$ 後，兩個濃度滿足
 
@@ -100,6 +110,8 @@ Reference crossing 是 $46.7916133$，refined value 是 $46.7909721$。兩者相
 
 ## 同一 budget 下的三個 meshes
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 同樣三十六格</button>
+
 每個 production mesh 都有 36 elements，亦即每個 scalar state 有 37 DOFs。系統包含兩個 variables，並走 3,000 個 steps，所以每次 production solve 都有 222,000 primal DOF-steps。這是 matched primal-work proxy，不是 matched wall-clock cost；adaptive strategies 另外需要 pilot、indicator、enriched adjoint 與 mesh selection overhead。
 
 Uniform mesh 平均切分整個 interval，不使用 pilot-derived preference。Residual mesh 由 24-element pilot 開始，累積兩個 fields 的 flux-jump indicators，再把最高分 elements 切分至 36 個。DWR mesh 則解一個 enriched backward adjoint，其 terminal condition 來自 event-time sensitivity；它把 event 前的 space-time residual 乘以 adjoint，再按最大的 element contributions 加密。
@@ -113,6 +125,8 @@ Uniform mesh 平均切分整個 interval，不使用 pilot-derived preference。
 
 ## Matched-work 比較結果
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 遲了多少？</button>
+
 Uniform mesh 在兩個 reported errors 都最好。它的 event time 是 $49.3918$，遲 $2.6001$；relative final-field error 為 $0.1131$。DWR 的 event time 是 $50.0668$，遲 $3.2752$，field error 為 $0.1596$。Residual adaptation 得到 $51.1947$，遲 $4.4030$，field error 為 $0.1405$。
 
 <figure class="article-figure">
@@ -125,6 +139,8 @@ Uniform mesh 在兩個 reported errors 都最好。它的 event time 是 $49.391
 三個 production runs 都找到事件，沒有 missed event。失敗是 quantitative 而非 categorical：事件存在，但所有 FEM times 與 reference 相差都超過 1.5。這個 ceiling 在看到排名前已固定，所以正確處理是 **REFRAME**，而不是把「最不差」包裝成成功。
 
 ## Adjoint 驗證了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 把過零點推前</button>
 
 對 transversal root $G(u(t^*))=0$，perturbation $\delta u$ 對 event time 的 first-order 影響是
 
@@ -144,6 +160,8 @@ Effectivity 把 estimated signed error $\eta$ 與 $t^*_{ref}-t^*_h$ 比較，理
 Derivative verification 是必要而不充分的。它說明 reference event 附近的 endpoint linearisation 對受控 perturbation 表現正確，但不保證 coarse trajectory 已進入 linear regime，也不保證 discrete adjoint 一致表示所有 split operators，或 accumulated residual 已乾淨分離 spatial error。
 
 ## 為何今輪是 uniform 勝出
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 回看試跑</button>
 
 最直接的線索來自 pilot。24 elements 下，FEM event 是 $53.9806$，比 reference 遲約 7.19；first-order DWR correction 是 $-80.336$，遠大於真實差距。這顯示 local error representation 被要求在離 reference trajectory 太遠的位置工作。
 
