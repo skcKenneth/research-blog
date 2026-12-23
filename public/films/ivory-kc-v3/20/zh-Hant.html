@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有幾高，先算最高？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/random-stress-tests-are-not-certificates/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 20</span>
+<h1>有幾高，先算最高？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>最高嗰點有幾高？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT52.005S">00:52</time><span>盒入面邊度最高？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT110.892S">01:50</time><span>點樣罩住成段線？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT170.423S">02:50</time><span>十三次分割</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT228.898S">03:48</time><span>兩種抽樣，八個格</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT291.768S">04:51</time><span>十九次去到同一座山</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT341.267S">05:41</time><span>夾喺兩條線中間</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>最高嗰點有幾高？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.627S">00:11.627</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">I&#x27;m hiding a curve behind these seven dots. Where would you put your finger to mark its highest point?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">曲線上只看得到七個點。最高處在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.627S">00:11.627</time></a> <span class="until">至 <time datetime="PT16.627S">00:16.627</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Maybe you&#x27;d pick the gold dot. It&#x27;s certainly the highest point we&#x27;ve seen so far.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點是已觀察到的最高點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.627S">00:16.627</time></a> <span class="until">至 <time datetime="PT23.289S">00:23.289</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now watch what happens as we uncover the curve. A much taller peak was hiding between two samples.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">揭開曲線，兩點之間還有更高的峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.289S">00:23.289</time></a> <span class="until">至 <time datetime="PT28.929S">00:28.929</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s add some more points. That gold line just jumped up. Could it jump again?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">增加樣本，紀錄上升。還可以再高嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.929S">00:28.929</time></a> <span class="until">至 <time datetime="PT33.907S">00:33.907</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every time we break the record, we&#x27;ve raised the lower bound on the true maximum.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個新紀錄都把最大值的下界往上推。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.907S">00:33.907</time></a> <span class="until">至 <time datetime="PT38.958S">00:38.958</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To see how much higher we could go, we need a second line above the entire curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還需要一條蓋過整條曲線的上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.958S">00:38.958</time></a> <span class="until">至 <time datetime="PT45.468S">00:45.468</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It has to cover even the parts we haven&#x27;t measured. Bring those lines together and the range gets tighter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上界也要覆蓋未取樣處。兩界愈近，範圍愈窄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.468S">00:45.468</time></a> <span class="until">至 <time datetime="PT52.005S">00:52.005</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That curve was just a sketch. Let&#x27;s find both lines for the synthetic example in this study.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從示意曲線轉到研究中的合成算例。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>盒入面邊度最高？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT52.005S">00:52.005</time></a> <span class="until">至 <time datetime="PT58.228S">00:58.228</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every point inside this box has three coordinates, and each one can move only so far.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">盒中每個點都有三個受限坐標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT58.228S">00:58.228</time></a> <span class="until">至 <time datetime="PT64.661S">01:04.661</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first coordinate, called tee, goes from zero point four to two. Think of it as a temperature.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一軸 T 由 0.4 到 2，借用溫度的直覺。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT64.661S">01:04.661</time></a> <span class="until">至 <time datetime="PT70.901S">01:10.901</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are no physical units here. This score can&#x27;t tell us whether any piece of equipment is safe.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所有量均無單位。分數不判定設備安全。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT70.901S">01:10.901</time></a> <span class="until">至 <time datetime="PT76.939S">01:16.939</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Hold the temperature steady. As we increase zee, one part of the score climbs along this S curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定 T，得分中的一項隨 z 呈 S 形上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT76.939S">01:16.939</time></a> <span class="until">至 <time datetime="PT83.672S">01:23.672</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That slope stays positive. To maximize the score, we have to push zee all the way to negative twenty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對 z 的偏導數為正，最大值只可能在 z = −20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT83.672S">01:23.672</time></a> <span class="until">至 <time datetime="PT90.476S">01:30.476</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The third coordinate, called aitch, works in reverse. Each increase takes a little more off the score.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">增加 H 會扣去更多分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.476S">01:30.476</time></a> <span class="until">至 <time datetime="PT98.487S">01:38.487</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even our lowest temperature, zero point four, exceeds zero point two. That&#x27;s why this slope stays negative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全盒 T ≥ 0.4 &gt; 0.2，所以對 H 的偏導數為負。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT98.487S">01:38.487</time></a> <span class="until">至 <time datetime="PT105.461S">01:45.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring aitch down to one half. We&#x27;re left with one edge. Which temperature scores highest along it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 H 減至 0.5。只需沿一條邊尋找最佳 T。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.461S">01:45.461</time></a> <span class="until">至 <time datetime="PT110.892S">01:50.892</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Just knowing the signs of those two slopes lets us rule out everything off that edge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這兩個符號排除了盒內其餘位置。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>點樣罩住成段線？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.892S">01:50.892</time></a> <span class="until">至 <time datetime="PT116.346S">01:56.346</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the score along our edge. Let&#x27;s measure it at both ends and right in the middle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿邊畫出得分。先量兩端和中點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT116.346S">01:56.346</time></a> <span class="until">至 <time datetime="PT121.767S">02:01.767</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the highest of those three scores. There&#x27;s our gold line again, the lower bound.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三點中的最高分給出下界 L。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT121.767S">02:01.767</time></a> <span class="until">至 <time datetime="PT127.299S">02:07.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick a spot anywhere along the interval. How far could it be from the nearest sample?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">任選一處。離最近的樣本最遠有多遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT127.299S">02:07.299</time></a> <span class="until">至 <time datetime="PT134.029S">02:14.029</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The hardest spots to reach lie halfway between neighbors. That distance is a quarter of the whole width.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最遠距離是區間寬度的四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.029S">02:14.029</time></a> <span class="until">至 <time datetime="PT141.878S">02:21.878</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply that distance by a limit on the absolute slope across the interval. That caps the possible rise.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用整段的斜率絕對值上限乘以距離，限制升幅。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT141.878S">02:21.878</time></a> <span class="until">至 <time datetime="PT148.875S">02:28.875</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s another way. Split the score into two pieces, one that rises and one that falls.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一種上界把函數拆成遞增項和遞減項。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT148.875S">02:28.875</time></a> <span class="until">至 <time datetime="PT156.920S">02:36.920</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add the rising term&#x27;s rightmost value to the falling term&#x27;s leftmost value. Those highs needn&#x27;t occur together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右端的遞增項加左端的遞減項，仍是上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT156.920S">02:36.920</time></a> <span class="until">至 <time datetime="PT162.904S">02:42.904</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Either bound covers the curve, so take the smaller one. The code leaves a little room for rounding.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取兩個有效上界的較小者，計算向外留捨入餘量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT162.904S">02:42.904</time></a> <span class="until">至 <time datetime="PT170.423S">02:50.423</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the whole curve rises across an interval, use the right endpoint. If it falls, use the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整段單調時，可直接使用相應端點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>十三次分割</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT170.423S">02:50.423</time></a> <span class="until">至 <time datetime="PT176.434S">02:56.434</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our first upper bound leaves plenty of room. The gap is about one point six two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起初上下界相距約 1.62。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT176.434S">02:56.434</time></a> <span class="until">至 <time datetime="PT182.876S">03:02.876</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut the interval in half. Give each half its own ceiling, then take the higher of the two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平分區間。分別求出上界，再取較大者。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT182.876S">03:02.876</time></a> <span class="until">至 <time datetime="PT189.923S">03:09.923</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The new samples can raise our lower bound. Working on smaller intervals can bring the upper bound down.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新樣本可提高下界，較窄的區間可降低上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT189.923S">03:09.923</time></a> <span class="until">至 <time datetime="PT195.777S">03:15.777</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose an interval&#x27;s ceiling can&#x27;t beat the record we&#x27;ve already set. We can stop searching there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">某段上界不高於現有紀錄，就可排除。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT195.777S">03:15.777</time></a> <span class="until">至 <time datetime="PT202.351S">03:22.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each time, split the interval with the highest ceiling. Watch the smaller pieces gather around the peak.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次處理上界最高的一段。小格逐漸聚到峰頂。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT202.351S">03:22.351</time></a> <span class="until">至 <time datetime="PT208.692S">03:28.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re zooming in on both axes. Each step down on the right makes the gap ten times smaller.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大峰頂。右圖每下降一格，界差縮小十倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT208.692S">03:28.692</time></a> <span class="until">至 <time datetime="PT215.496S">03:35.496</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After eight nodes the bounds would look identical at our original scale. The gap is still too wide.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">處理八個節點後，兩界看似重疊，仍未達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT215.496S">03:35.496</time></a> <span class="until">至 <time datetime="PT222.388S">03:42.388</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At thirteen nodes, the gap finally drops below one millionth. Five intervals are still on the list.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 13 個節點後，界差低於百萬分之一，仍有五段在列。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT222.388S">03:42.388</time></a> <span class="until">至 <time datetime="PT228.898S">03:48.898</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve pinned down the height within that tolerance. We still don&#x27;t know the exact location of the peak.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">已限制最大值，仍未求得精確的最大點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>兩種抽樣，八個格</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT228.898S">03:48.898</time></a> <span class="until">至 <time datetime="PT234.751S">03:54.751</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let&#x27;s go back to the full box and imagine all we have is a collection of samples.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三維盒子。假設只有一批樣本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT234.751S">03:54.751</time></a> <span class="until">至 <time datetime="PT243.630S">04:03.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">First, draw each coordinate independently and uniformly across its range. You&#x27;re seeing two of the three coordinates here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">獨立均勻抽樣。圖中顯示其中兩個坐標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT243.630S">04:03.630</time></a> <span class="until">至 <time datetime="PT252.637S">04:12.637</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Latin hypercube sampling divides each axis into equal strips. Draw once per strip, then randomly pair the coordinates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拉丁超立方抽樣把各軸分層，每層取一點再配對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT252.637S">04:12.637</time></a> <span class="until">至 <time datetime="PT260.626S">04:20.626</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our budgets run from thirty two to two thousand forty eight points. Each design uses thirty two fixed seeds per budget.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組由 32 到 2,048 點，各用 32 個固定種子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT260.626S">04:20.626</time></a> <span class="until">至 <time datetime="PT266.942S">04:26.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep only the top score from each run. Subtract that score from the certified lower bound.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次保留最高分，計算它與證書下界的差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT266.942S">04:26.942</time></a> <span class="until">至 <time datetime="PT272.695S">04:32.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A shortfall of one ten thousandth or less counts as a hit. How many dots make it down there?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">差距不超過 0.0001 就算命中。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT272.695S">04:32.695</time></a> <span class="until">至 <time datetime="PT279.626S">04:39.626</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All eight groups came up empty. Think about how little room that edge takes up inside the box.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八格各為零次命中。最佳點位於盒的邊上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT279.626S">04:39.626</time></a> <span class="until">至 <time datetime="PT285.563S">04:45.563</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two coordinates have to get close to their limits. The third still has to land near the summit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個坐標要接近邊界，第三個要接近峰頂。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT285.563S">04:45.563</time></a> <span class="until">至 <time datetime="PT291.768S">04:51.768</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These counts describe the runs we made. They don&#x27;t tell us the odds of a hit next time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些是固定試驗的次數，沒有估計未來命中率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>十九次去到同一座山</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT291.768S">04:51.768</time></a> <span class="until">至 <time datetime="PT296.747S">04:56.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if we use the local slope to choose a direction uphill at every step?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用局部搜尋，沿斜率上升會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT296.747S">04:56.747</time></a> <span class="until">至 <time datetime="PT303.417S">05:03.417</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If a proposed step takes us outside the box, pull each stray coordinate back to its nearest limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每步完成後，將越界坐標投影回盒內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT303.417S">05:03.417</time></a> <span class="until">至 <time datetime="PT309.534S">05:09.534</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We started from thirty two locations. Each dot on this plot shows the final score from one search.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 32 處起步。每點顯示一次搜尋的最終得分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT309.534S">05:09.534</time></a> <span class="until">至 <time datetime="PT316.774S">05:16.774</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Nineteen came remarkably close. Their distance from the lower bound was smaller than the gap between our bounds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">19 次與下界的距離小於證書寬度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT316.774S">05:16.774</time></a> <span class="until">至 <time datetime="PT322.783S">05:22.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other thirteen stopped much farther down. Take a look at the temperatures where they finished.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其餘 13 次停在低得多的位置。看它們最後的 T。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT322.783S">05:22.783</time></a> <span class="until">至 <time datetime="PT328.267S">05:28.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even if we hide those thirteen dots and keep only the best nineteen, what&#x27;s still missing?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使只看最好的 19 次，還欠甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT328.267S">05:28.267</time></a> <span class="until">至 <time datetime="PT334.207S">05:34.207</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">None of those searches tells us how high the score could get in the places they never visited.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條搜尋路徑都沒有為未到之處提供上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT334.207S">05:34.207</time></a> <span class="until">至 <time datetime="PT341.267S">05:41.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those nineteen results can give us an excellent lower bound. The upper bound still needs its own argument.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它們可以改善下界。上界需要另外建立。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>夾喺兩條線中間</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT341.267S">05:41.267</time></a> <span class="until">至 <time datetime="PT348.820S">05:48.820</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For an independent check, place two hundred thousand and one evenly spaced points along the edge we identified.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿已確定的邊，放置 200,001 個等距點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT348.820S">05:48.820</time></a> <span class="until">至 <time datetime="PT355.149S">05:55.149</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in on the summit. The highlighted dot is the highest score anywhere on that dense grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大峰頂，亮點是密網格中的最高分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT355.149S">05:55.149</time></a> <span class="until">至 <time datetime="PT361.129S">06:01.129</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look closely. It&#x27;s a little higher than the original gold line. Does that overturn our result?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它略高於原來的下界。這推翻結果了嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT361.129S">06:01.129</time></a> <span class="until">至 <time datetime="PT367.400S">06:07.400</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The lower bound says the peak is at least that high. A better point fits the story perfectly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下界只保證至少這麼高。較高的新紀錄完全相容。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT367.400S">06:07.400</time></a> <span class="until">至 <time datetime="PT373.481S">06:13.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But a single point inside the box above our upper bound would mean we&#x27;d have to check the calculation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">任何可行值高於上界，都需要重新檢查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT373.481S">06:13.481</time></a> <span class="until">至 <time datetime="PT379.223S">06:19.223</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try changing the number of grid points. Can adding more points actually bring the best score down?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試改等距點數。點數增加時，最高分會下降嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT379.223S">06:19.223</time></a> <span class="until">至 <time datetime="PT385.200S">06:25.200</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fresh grid can leave out the old winner. Even a small shift can miss that sweet spot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新網格未必保留舊點，甚至會錯過舊網格的最佳點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT385.200S">06:25.200</time></a> <span class="until">至 <time datetime="PT392.181S">06:32.181</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time somebody reports a worst case, ask which point inside the box actually earns that score.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看到最壞情況的聲稱，先問哪個可行點達到該分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT392.181S">06:32.181</time></a> <span class="until">至 <time datetime="PT400.100S">06:40.100</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Then ask what puts a ceiling over every place they didn&#x27;t check. How far apart are those two bounds?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">哪條上界覆蓋所有未查的位置？兩界相距多遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT400.100S">06:40.100</time></a> <span class="until">至 <time datetime="PT405.010S">06:45.010</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to the peak. This point earns the score on the lower line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到峰頂。這個點確實取得下方的分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT405.010S">06:45.010</time></a> <span class="until">至 <time datetime="PT412.051S">06:52.051</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The top line has a tougher job. It has to cover every remaining interval, even where we never took a sample.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上界要覆蓋每個剩餘區間，連沒取樣的位置也包括在內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT412.051S">06:52.051</time></a> <span class="until">至 <time datetime="PT417.461S">06:57.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After thirteen splits, those lines are just over four tenths of a millionth apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分割 13 次，上下界相差約 4.13 × 10⁻⁷。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT417.461S">06:57.461</time></a> <span class="until">至 <time datetime="PT423.731S">07:03.731</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So we know the height to within our tolerance. Exactly where that peak sits is a different question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大值已在容差之內，峰頂的精確位置仍未確定。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/random-stress-tests-are-not-certificates/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

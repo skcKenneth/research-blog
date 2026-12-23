@@ -1,0 +1,197 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.627
+Only seven points are visible. Where is the peak?
+
+00:00:11.627 --> 00:00:16.627
+The gold point is the highest one we have seen.
+
+00:00:16.627 --> 00:00:23.289
+Reveal the curve. A higher peak hides between two samples.
+
+00:00:23.289 --> 00:00:28.929
+More samples lift the record. Could it rise again?
+
+00:00:28.929 --> 00:00:33.907
+A new record raises the lower bound on the maximum.
+
+00:00:33.907 --> 00:00:38.958
+We also need an upper bound that covers the whole curve.
+
+00:00:38.958 --> 00:00:45.468
+Cover even the unseen parts. The closer the bounds, the narrower the range.
+
+00:00:45.468 --> 00:00:52.005
+Let’s find both bounds for the study’s synthetic example.
+
+00:00:52.005 --> 00:00:58.228
+Each point in this box has three bounded coordinates.
+
+00:00:58.228 --> 00:01:04.661
+The first axis, T, runs from 0.4 to 2. Think of a temperature.
+
+00:01:04.661 --> 00:01:10.901
+All quantities are dimensionless. The score cannot establish equipment safety.
+
+00:01:10.901 --> 00:01:16.939
+Fix T. One term of the score rises along an S-curve as z increases.
+
+00:01:16.939 --> 00:01:23.672
+The z derivative is positive. A maximum requires z = −20.
+
+00:01:23.672 --> 00:01:30.476
+A larger H subtracts more from the score.
+
+00:01:30.476 --> 00:01:38.487
+Throughout the box, T ≥ 0.4 > 0.2. The H derivative stays negative.
+
+00:01:38.487 --> 00:01:45.461
+Reduce H to 0.5. Which T gives the highest score along this edge?
+
+00:01:45.461 --> 00:01:50.892
+The two signs rule out every point off this edge.
+
+00:01:50.892 --> 00:01:56.346
+Plot the score along the edge. Evaluate the two ends and the middle.
+
+00:01:56.346 --> 00:02:01.767
+The best of these three scores gives a lower bound L.
+
+00:02:01.767 --> 00:02:07.299
+Pick a location. How far away could its closest sample be?
+
+00:02:07.299 --> 00:02:14.029
+The largest distance is one quarter of the interval width.
+
+00:02:14.029 --> 00:02:21.878
+Bound the rise by the steepest allowed slope times that distance.
+
+00:02:21.878 --> 00:02:28.875
+A second bound splits the score into a rising and a falling term.
+
+00:02:28.875 --> 00:02:36.920
+Add the rising term at the right to the falling term at the left.
+
+00:02:36.920 --> 00:02:42.904
+Take the smaller valid bound. The code adds an outward rounding guard.
+
+00:02:42.904 --> 00:02:50.423
+If the slope keeps one sign, use the higher endpoint.
+
+00:02:50.423 --> 00:02:56.434
+The initial bounds are about 1.62 apart.
+
+00:02:56.434 --> 00:03:02.876
+Bisect the interval. Bound each half and take the larger ceiling.
+
+00:03:02.876 --> 00:03:09.923
+New samples can lift the floor. Narrower intervals can lower the roof.
+
+00:03:09.923 --> 00:03:15.777
+Discard a region if its ceiling cannot beat the record.
+
+00:03:15.777 --> 00:03:22.351
+Split the interval with the highest bound. Small cells gather near the peak.
+
+00:03:22.351 --> 00:03:28.692
+Zoom in. Each grid step down on the right shrinks the gap tenfold.
+
+00:03:28.692 --> 00:03:35.496
+After eight nodes the bounds look identical, yet the gap is still too wide.
+
+00:03:35.496 --> 00:03:42.388
+After 13 nodes the gap is below one millionth. Five intervals remain listed.
+
+00:03:42.388 --> 00:03:48.898
+We have bounded the maximum value, without locating its exact position.
+
+00:03:48.898 --> 00:03:54.751
+Back to the full box. Suppose all we have are samples.
+
+00:03:54.751 --> 00:04:03.630
+Sample independently and uniformly. Here are two coordinates.
+
+00:04:03.630 --> 00:04:12.637
+Latin hypercube sampling takes one point per stratum on each axis, then pairs them.
+
+00:04:12.637 --> 00:04:20.626
+Each budget from 32 to 2,048 points uses 32 fixed seeds per design.
+
+00:04:20.626 --> 00:04:26.942
+Keep the best score from each run. Subtract it from the certified lower bound.
+
+00:04:26.942 --> 00:04:32.695
+A shortfall of at most 0.0001 counts as a hit.
+
+00:04:32.695 --> 00:04:39.626
+All eight cells record zero hits. The best point lies along an edge.
+
+00:04:39.626 --> 00:04:45.563
+Two coordinates must approach their boundaries and the third must approach the peak.
+
+00:04:45.563 --> 00:04:51.768
+The counts describe fixed runs. They do not estimate a future hit probability.
+
+00:04:51.768 --> 00:04:56.747
+What if we use local slopes to climb instead?
+
+00:04:56.747 --> 00:05:03.417
+After each step, project coordinates back into the box.
+
+00:05:03.417 --> 00:05:09.534
+Start at 32 locations. Each mark shows one final score.
+
+00:05:09.534 --> 00:05:16.774
+Nineteen finishes lie within one certificate width of the lower bound.
+
+00:05:16.774 --> 00:05:22.783
+The other 13 finish far below. Look at their final T values.
+
+00:05:22.783 --> 00:05:28.267
+Even if we kept only the best 19 runs, what would be missing?
+
+00:05:28.267 --> 00:05:34.207
+None of the paths bounds the places they never visited.
+
+00:05:34.207 --> 00:05:41.267
+They can improve a lower bound. The upper bound needs its own argument.
+
+00:05:41.267 --> 00:05:48.820
+Place 200,001 evenly spaced points along the identified edge.
+
+00:05:48.820 --> 00:05:55.149
+Zoom in. The bright dot is the best point on this dense grid.
+
+00:05:55.149 --> 00:06:01.129
+It sits just above the original lower bound. Does that overturn the result?
+
+00:06:01.129 --> 00:06:07.400
+The lower bound says at least this high. A better point is consistent.
+
+00:06:07.400 --> 00:06:13.481
+Any feasible score above the upper bound would trigger a review.
+
+00:06:13.481 --> 00:06:19.223
+Vary the grid size. Can more points yield a lower best score?
+
+00:06:19.223 --> 00:06:25.200
+A new grid can leave out the old winner.
+
+00:06:25.200 --> 00:06:32.181
+When someone reports a worst case, ask which feasible point attains that score.
+
+00:06:32.181 --> 00:06:40.100
+What covers every unseen point, and how far apart are the bounds?
+
+00:06:40.100 --> 00:06:45.010
+Come back to the peak. This point earns the score on the lower line.
+
+00:06:45.010 --> 00:06:52.051
+The upper bound covers every remaining interval, including unsampled points.
+
+00:06:52.051 --> 00:06:57.461
+After 13 splits the gap is about 4.13 × 10⁻⁷.
+
+00:06:57.461 --> 00:07:03.731
+The height is within tolerance. The exact location is still open.
+

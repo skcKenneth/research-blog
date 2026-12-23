@@ -41,7 +41,13 @@ $$
 
 比較結果刻意保留了不舒服的一面。IID-uniform 與 Latin-hypercube sampling 都使用 budgets 32、128、512、2,048，每個 method-budget cell 有三十二個固定 seeds。按 $10^{-4}$ shortfall rule 計算，八個 cells 全部是 0/32 hits。這只描述指定 designs；它不等於 population miss probability，也沒有 confidence level。Projected-gradient multistart 比 sampling 更接近：19/32 starts 到達 certificate width 內，另外十三次留在很低的 basin。即使十九個好結果與 dense reference 幾乎一致，它們仍然沒有 global upper bound。
 
+<div data-research-film="20" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/20/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 甚麼得到證明，甚麼只經抽樣
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 最高嗰點有幾高？</button>
 
 下表把數學上界與只來自已評估 points 的結果分開。
 
@@ -76,6 +82,8 @@ CSTR 研究亦比本文 proxy 豐富很多。Uppal、Ray 與 Poore 已分析 non
 </figure>
 
 ## Synthetic objective 與物理邊界
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 盒入面邊度最高？</button>
 
 函數定義為
 
@@ -147,6 +155,8 @@ $$
 
 ## Certificate 必須同時有兩邊
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 點樣罩住成段線？</button>
+
 對 maximization，任何已評估 feasible temperature $T_k$ 都給出
 
 $$
@@ -175,6 +185,8 @@ $$
 「Best value 十輪沒有改變」、「三十二個 starts 一致」、「圖上看不到更高峰」都不在 stopping rule 內。那些現象可以幫助診斷，卻不能代替 UB。
 
 ## Gap 如何由 1.615 收窄至 $4.13\times10^{-7}$
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 十三次分割</button>
 
 初始 temperature interval 很寬，第一個 trace 的 gap 約 $1.61514$；分割一次後是 $1.2$。到四個 processed nodes，gap 降至約 $0.07395$；八個 nodes 時為 $2.78556\times10^{-4}$；十三個 nodes 後有五個 active intervals，gap 收窄至 $4.12643\times10^{-7}$。
 
@@ -213,6 +225,8 @@ $$
 
 ## 固定 stress tests 得到甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 兩種抽樣，八個格</button>
+
 Sampling comparison 有兩個 designs。IID uniform 在三維 box 獨立抽點；Latin hypercube 在每個 coordinate 分層，再隨機配對。兩者都用 budgets 32、128、512、2,048，每個 method-budget cell 有 32 個 recorded seeds。
 
 每個 replicate 的 best sample 是 feasible incumbent。Hit definition 在 protocol freeze 前固定為
@@ -241,6 +255,8 @@ $$
 Latin hypercube 在許多 integration 與 design tasks 可以改善 marginal coverage。P07 不是對 LHS 的普遍判決。Coordinate stratification 不保證填中指定 joint corner。換 objective、dimension、scrambling、adaptive strategy 或 boundary-aware design，結果都可能不同。
 
 ## Local search 很接近，仍然只是 incumbent
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 十九次去到同一座山</button>
 
 Projected-gradient multistart 使用 32 個 fixed seeded starts，所有 iterates 都投影回 box。某些 runs 找到 $z=-20,H=0.5$ corner，並接近 interior temperature maximum；另一些 runs 停在很差的 boundary 或 basin。
 
@@ -275,6 +291,8 @@ Evidence ordering 很重要。先在 full domain 證 coordinate signs，再縮�
 Independent dense grid 也應在 certificate definition 之後使用。它是 adversarial check：若 dense value 超過 UB，implementation 立即失敗。現在它落在 interval 內，表示這項明顯矛盾不存在；但 grid 本身仍不能排除 inter-grid spike。
 
 ## 如何核對 certificate
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 夾喺兩條線中間</button>
 
 數值判定有四項：monotonicity signs 在 declared box 成立；certificate gap 不大於 $10^{-6}$；independent dense reference 位於 interval；certificate 只有在前三項全部通過時才接受。四項均 pass。
 

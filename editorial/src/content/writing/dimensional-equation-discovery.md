@@ -24,7 +24,13 @@ This benchmark asks:
 
 The study does not discover new physical laws. It uses known laws as controlled targets so exact recovery and failure are observable.
 
+<div data-research-film="21" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/21/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Transparent monomial search
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · One pendulum, two answers</button>
 
 Candidate equations have the form
 
@@ -51,6 +57,8 @@ Benchmarks include drag scaling, pendulum period, diffusion length, and a fully 
 
 ## Search-space collapse
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Which powers survive?</button>
+
 For drag, raw search evaluates 4,096 exponent combinations, while the dimensional filter leaves two. For pendulum and diffusion, 512 candidates collapse to one. The dimensionless control remains at 512 for both methods.
 
 <figure class="article-figure">
@@ -64,6 +72,8 @@ The raw method can achieve slightly lower in-unit RMSE while selecting a wrong e
 
 ## The adversarial unit-change test
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Change the ruler, then the clock</button>
+
 After fitting, inputs are converted to alternative units without refitting. A correct dimensional formula should transform consistently. For representative wrong raw winners, unit-shift relative error is about $4.606$ for both drag and pendulum. Constrained exact winners give approximately $0.138$ and $0.153$, values dominated by observational noise and coefficient estimation.
 
 The test is adversarial because it changes representation rather than the physical cases. It asks whether the learned relation respects a symmetry that should be exact.
@@ -75,11 +85,15 @@ The test is adversarial because it changes representation rather than the physic
 
 ## Why the negative control matters
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · When both equations pass</button>
+
 In the dimensionless correlation, both methods search 512 candidates and recover the same relation with the same error. This prevents a vague “physics always helps” conclusion. A constraint helps only when it removes hypotheses that data alone cannot reliably distinguish.
 
 Dimensions also cannot distinguish all physically different laws. Several monomials can share the same dimension, as the two surviving drag candidates demonstrate. Dimensionless groups may still require asymptotic knowledge, conservation, symmetry, or experiments designed to vary the right combinations.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What did we recover?</button>
 
 The supported statement is:
 

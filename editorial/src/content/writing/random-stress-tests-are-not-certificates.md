@@ -40,7 +40,13 @@ below the declared tolerance of $10^{-6}$. An independent dense evaluation of 20
 
 The comparison is deliberately uncomfortable. For each fixed IID-uniform and Latin-hypercube budget of 32, 128, 512, and 2,048 points, all 32 seeded replicates miss the declared $10^{-4}$ shortfall rule. That is a record of those exact designs. It is not an estimated miss probability, a confidence statement, or evidence that random sampling usually fails. The local search is stronger in this example: 19 of 32 starts reach within the certificate width. The remaining 13 finish far below. Even the 19 good incumbents have no global upper bound.
 
+<div data-research-film="20" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/20/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What was certified—and what was only sampled
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · How high is the peak?</button>
 
 The table separates a mathematical bound from results that come only from evaluated points.
 
@@ -75,6 +81,8 @@ The overlap is high. This study therefore claims no new global-optimization algo
 </figure>
 
 ## The synthetic objective and its boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Where in the box?</button>
 
 The function is
 
@@ -149,6 +157,8 @@ That reduction makes the certificate small enough to inspect, but it also narrow
 
 ## What the interval algorithm must prove
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · A roof over every interval</button>
+
 A global maximization routine needs two quantities.
 
 First, any evaluated feasible temperature $T_k$ supplies a lower bound
@@ -180,6 +190,8 @@ $$
 Notice what is absent. The algorithm does not stop because the best value failed to change for several iterations. It does not stop because 32 starts agreed. It does not stop because a plot looks flat. Those can be practical heuristic criteria, but none supplies the missing upper bound.
 
 ## How the certified gap closes
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Thirteen splits</button>
 
 The initial interval is wide. Its first recorded upper-minus-lower gap is about $1.61514$. After one split, the gap is $1.2$. The reduction then accelerates: by four processed nodes the gap is about $0.07395$, and by eight nodes it is $2.78556\times10^{-4}$. Thirteen processed nodes leave five active intervals and close the gap to $4.12643\times10^{-7}$.
 
@@ -218,6 +230,8 @@ A certificate interval is often more informative than a long decimal printed as 
 
 ## What the fixed stress tests found
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two designs, eight cells</button>
+
 The sampling comparison contains two methods:
 
 - IID uniform points drawn independently over the three-dimensional box.
@@ -249,6 +263,8 @@ Every qualifier matters. Remove “frozen” and the seed record disappears. Rem
 Latin hypercube does improve marginal coverage relative to IID in many integration and design tasks. This experiment is not a verdict against it. Stratifying each coordinate does not guarantee occupation of the particular joint corner that maximizes this function. Another objective, dimension, scrambling, boundary-aware design, or adaptive sampler could behave differently.
 
 ## Local search gets closer and still lacks a certificate
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Nineteen near the summit</button>
 
 Projected-gradient multistart uses 32 fixed seeded initial points. Each run stays inside the bounded box and returns a feasible point. Some runs find the reduced worst corner and approach the interior temperature maximum. Others become trapped at poor boundary or stationary configurations.
 
@@ -283,6 +299,8 @@ The order of evidence matters. First prove the coordinate signs on the full doma
 The same discipline applies to the independent dense grid. It comes after the valid certificate is defined. Its role is adversarial checking: if the dense value exceeded the upper bound, the enclosure or implementation would be wrong. Because it lies inside, one important inconsistency is absent. But the grid cannot rule out an unseen inter-grid spike by itself.
 
 ## What validates the certificate
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Between the bounds</button>
 
 The numerical decision has four clauses:
 

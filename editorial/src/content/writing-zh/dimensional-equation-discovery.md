@@ -25,7 +25,13 @@ redirectFrom: []
 
 本文不發現新物理定律，而是用已知定律作受控目標，令精確恢復與失敗都可觀察。
 
+<div data-research-film="21" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/21/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 透明 monomial 搜尋
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 一個單擺，兩個答案</button>
 
 候選方程為
 
@@ -52,6 +58,8 @@ $$
 
 ## 搜尋空間崩縮
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 八種指數，幾個留下？</button>
+
 阻力 raw search 評估 4,096 個指數組合，量綱篩選後只餘兩個；單擺及擴散由 512 個縮至一個；無量綱 control 兩種方法都維持 512。
 
 <figure class="article-figure">
@@ -65,6 +73,8 @@ Raw 方法有時以錯誤指數取得稍低的同單位 RMSE。這警告我們�
 
 ## 對抗性單位轉換
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 換尺，再換鐘</button>
+
 擬合後，輸入改用另一組單位而不重新 fit。正確量綱公式應協變。代表性錯誤 raw winner 在阻力與單擺的相對單位轉移誤差均約 $4.606$；約束 exact winner 約為 $0.138$ 與 $0.153$，主要來自觀察噪聲與係數估計。
 
 測試之所以是對抗性，是因為只改變表示而沒有改變物理案例。它直接問學習關係是否尊重本應精確的對稱。
@@ -76,11 +86,15 @@ Raw 方法有時以錯誤指數取得稍低的同單位 RMSE。這警告我們�
 
 ## Negative control 為何重要
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 兩式都過關</button>
+
 在無量綱相關式，兩種方法都搜尋 512 個候選，以相同誤差恢復同一關係。這防止「加入 physics 永遠有幫助」的空泛結論。約束只有在能移除資料本身難以區分的 hypotheses 時才有作用。
 
 量綱也不能區分所有物理上不同的定律；多個 monomial 可共享相同量綱，阻力案例留下兩個候選就是例子。無量綱群仍可能需要漸近知識、守恆、對稱或能改變正確組合的實驗。
 
 ## 聲稱界線
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 找回了甚麼？</button>
 
 可支持結論是：
 
