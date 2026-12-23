@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.335
+Two slabs have the same length. Each is half fast and half slow.
+
+00:00:11.335 --> 00:00:17.686
+The upper slab has a fast middle half and a slow quarter at each end.
+
+00:00:17.686 --> 00:00:23.509
+The lower slab repeats the same pattern 32 times.
+
+00:00:23.509 --> 00:00:29.742
+Keep just the same average diffusivity and the slabs look identical.
+
+00:00:29.742 --> 00:00:36.075
+If material can leave at both ends, will 90% leave at the same time?
+
+00:00:36.075 --> 00:00:43.500
+Watch the gold line. The lower slab reaches 90% while the upper one lags.
+
+00:00:43.500 --> 00:00:47.402
+What accounts for the gap between these clocks?
+
+00:00:47.402 --> 00:00:54.302
+This mathematical model uses dimensionless units. Length and initial concentration are one.
+
+00:00:54.302 --> 00:00:59.314
+Once diffusion starts, both ends are held at zero concentration.
+
+00:00:59.314 --> 00:01:05.550
+A cell gains mass at the incoming flux minus the outgoing flux.
+
+00:01:05.550 --> 00:01:11.844
+Adjacent cells share a face. What leaves one enters its neighbour.
+
+00:01:11.844 --> 00:01:18.346
+Sum over all cells. The interior fluxes cancel in pairs, leaving only the two ends.
+
+00:01:18.346 --> 00:01:24.572
+The area under the concentration profile is the mass still inside.
+
+00:01:24.572 --> 00:01:29.976
+Subtract that area from one and trace the fraction F that has left.
+
+00:01:29.976 --> 00:01:36.443
+Record the first times F reaches 50% and 90%, called t₅₀ and t₉₀.
+
+00:01:36.443 --> 00:01:42.710
+One curve supplies both times. They test its middle and its tail.
+
+00:01:42.710 --> 00:01:50.230
+To choose an average, consider a separate steady problem with a fixed concentration drop.
+
+00:01:50.230 --> 00:01:56.883
+At steady state every layer carries the same flux. Otherwise mass would accumulate.
+
+00:01:56.883 --> 00:02:03.337
+For the same flux, slow layers need a steeper gradient. Watch the slopes.
+
+00:02:03.337 --> 00:02:09.821
+With a tenfold contrast, the two slow layers take about 91% of the drop.
+
+00:02:09.821 --> 00:02:16.583
+Divide each thickness by its diffusivity, then add those resistances in series.
+
+00:02:16.583 --> 00:02:23.158
+For unit length, the reciprocal of total resistance gives the harmonic mean.
+
+00:02:23.158 --> 00:02:31.358
+Set fast diffusivity to one. Contrast κ sets slow diffusivity to 1/κ.
+
+00:02:31.358 --> 00:02:37.779
+Equal fractions give Dₕ = 2/(κ + 1).
+
+00:02:37.779 --> 00:02:44.141
+The arithmetic mean can greatly overstate diffusivity in this series geometry.
+
+00:02:44.141 --> 00:02:51.822
+Finer repeats leave total resistance unchanged. What about the transient?
+
+00:02:51.822 --> 00:02:59.076
+Return to absorbing ends. With unit length we use τ = Dₕt for every comparison.
+
+00:02:59.076 --> 00:03:05.833
+Within a case every curve uses this clock. None gets its own rescaling.
+
+00:03:05.833 --> 00:03:10.981
+On this clock the harmonic model always traces the same curve.
+
+00:03:10.981 --> 00:03:19.435
+The resolved model uses 256 finite volumes. Every interface lies on a cell face.
+
+00:03:19.435 --> 00:03:27.142
+Save every 0.001 time units with 128 implicit steps between outputs.
+
+00:03:27.142 --> 00:03:34.664
+Could a coarse grid cause the gap? First check a uniform slab against an analytic solution.
+
+00:03:34.664 --> 00:03:40.228
+Then double the cells and halve the time step in each of the 24 cases.
+
+00:03:40.228 --> 00:03:45.238
+The largest change in F under refinement is about 0.000107.
+
+00:03:45.238 --> 00:03:51.962
+Boundary flux and remaining mass are checked too. All nine numerical checks pass.
+
+00:03:51.962 --> 00:03:58.910
+First scan the common clock for the largest vertical gap between the curves.
+
+00:03:58.910 --> 00:04:06.402
+Divide the horizontal time gap at each threshold by its own resolved crossing time.
+
+00:04:06.402 --> 00:04:12.504
+All three errors must be at most 0.02 for an adequate result.
+
+00:04:12.504 --> 00:04:19.556
+Any error of 0.05 or more means breakdown. The gap between the rules is grey.
+
+00:04:19.556 --> 00:04:27.255
+Four contrasts meet six period counts. Set aside the six uniform controls.
+
+00:04:27.255 --> 00:04:34.292
+Of the 18 remaining cases, all with one, two or four periods break down.
+
+00:04:34.292 --> 00:04:41.346
+At eight periods, κ = 10 passes. Both higher contrasts are grey.
+
+00:04:41.346 --> 00:04:46.825
+At 16 and 32 periods, all three tested heterogeneous contrasts pass.
+
+00:04:46.825 --> 00:04:54.172
+The 18 heterogeneous cases give seven adequate, two grey and nine breakdowns.
+
+00:04:54.172 --> 00:05:02.672
+Return to the opening example. Contrast is 1,000 and the first slab has one period.
+
+00:05:02.672 --> 00:05:09.880
+The gold harmonic prediction has reached 90%. The resolved curve has not.
+
+00:05:09.880 --> 00:05:16.087
+Relative to the resolved time, the harmonic prediction is about 41.5% early.
+
+00:05:16.087 --> 00:05:22.522
+Change only the period count to 32. The two curves almost coincide.
+
+00:05:22.522 --> 00:05:29.327
+Move the cursor back to the start. Magnifying the largest gap reveals a small mismatch.
+
+00:05:29.327 --> 00:05:37.936
+With the same effective coefficient, accuracy still depends on relative scale.
+
+00:05:37.936 --> 00:05:43.579
+Could a fitted constant diffusivity improve the prediction?
+
+00:05:43.579 --> 00:05:49.686
+Fit only where the resolved fraction lies between 0.1 and 0.5.
+
+00:05:49.686 --> 00:05:56.837
+Choose the coefficient that minimizes mean squared error in that early window.
+
+00:05:56.837 --> 00:06:03.755
+All three one-period heterogeneous cases have early absolute errors below 0.01.
+
+00:06:03.755 --> 00:06:08.996
+Reveal the held-out tail. Keep the fitted coefficient fixed and check the 90% time.
+
+00:06:08.996 --> 00:06:15.303
+All three fitted 90% times are over 10% late. Why such a gap?
+
+00:06:15.303 --> 00:06:21.976
+The tail is flatter. A small vertical mismatch can span a large time gap.
+
+00:06:21.976 --> 00:06:27.474
+These three examples show why we test the event on data left out of fitting.
+
+00:06:27.474 --> 00:06:34.612
+Sixteen periods passed on this grid, with one layer arrangement and these tolerances.
+
+00:06:34.612 --> 00:06:42.817
+Before replacing layers by a number, name the curve or event time you need to preserve.
+
+00:06:42.817 --> 00:06:49.648
+Fit only the early section in each single-period case.
+
+00:06:49.648 --> 00:06:54.803
+Every early gap is under one percentage point. Now uncover the tail.
+
+00:06:54.803 --> 00:07:02.998
+At 90% release, a small vertical gap can become a long delay.
+
+00:07:02.998 --> 00:07:09.475
+All three estimates were over 10% late. Test the crossing itself.
+

@@ -25,7 +25,13 @@ redirectFrom: []
 
 整個項目只提供單一合成族群的數值證據。它不是均質化失效的普遍定理，不是藥物配方模型，也沒有包含膨潤、侵蝕、降解、結合、溶解、反應、移動界面、非 Fick 傳輸、臨床反應、劑量、療效或安全。文獻審查把研究結論定為 **REFRAME**，因為週期均質化、微結構解析釋放、連通性、表觀擴散率與有限瞬態偏差都有充分先行工作。這個決定把研究價值放在受控的有限尺度基準，而非提出新的有效係數公式。
 
+<div data-research-film="15" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/15/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 基準測試結果
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 把同一塊板切細</button>
 
 | 問題 | 結果 | 為何重要 |
 |---|---:|---|
@@ -51,6 +57,8 @@ redirectFrom: []
 這 15 篇 primary works 共同阻止一個過度寬廣的標題：週期擴散均質化已建立；有效擴散率描述釋放已建立；連通性、percolation、影像導出的微結構、瞬態偏差、多組分傳輸及實驗驗證也都已有研究。P02 的受限搜尋沒有找到「同一對稱一維 cell、有限週期數、同一 contrast grid，再以 $F$、$t_{50}$、$t_{90}$ 聯合分類」的完全相同協議，但搜尋不到不是不存在的證明。可辯護的位置只是：把這個窄問題做成透明、可再生、可被後續擴展的基準。
 
 ## 一維擴散問題
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 流走了多少？</button>
 
 薄板的無因次空間域為
 
@@ -129,6 +137,8 @@ $$
 
 ## 為何以調和係數作基準
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 快慢層串起來</button>
+
 對一維串聯層的穩態擴散，通量 $J$ 穿過每一層時保持不變，因此局部梯度滿足
 
 $$
@@ -174,6 +184,8 @@ $$
 在 $\kappa=10,100,1000$ 時，比率分別是 $3.025$、$25.5025$ 與 $250.50025$。對串聯層幾何，算術混合會愈來愈忽略慢層造成的瓶頸；它在這裡是刻意簡單的負向 baseline，不是這個方向上的嚴肅均質化公式。它在異質網格上表現很差，亦不能推導成「算術平均在所有方向和所有形貌都錯」。
 
 ## 共用同一個無因次時鐘
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 同一個無因次時鐘</button>
 
 所有曲線都使用
 
@@ -256,6 +268,8 @@ joint space–time refinement 則問：把 cell 數與 protocol 保持不變，�
 
 ## 如何定義 adequate、grey 與 breakdown
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 三關要一起看</button>
+
 對每一個異質案例，只有在最大曲線誤差
 
 $$
@@ -307,6 +321,8 @@ $N=8$ 清楚顯示 contrast 為何會在邊界附近重要。對 $\kappa=10$，�
 
 ## 兩條代表曲線應如何閱讀
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 重播兩個時鐘</button>
+
 最粗且最高對比的 $(\kappa,N)=(1000,1)$ 是明確 breakdown。其最大調和 release error 為 $0.1734715347$，相對 $t_{50}$ 與 $t_{90}$ 誤差分別為 $0.4602346733$ 與 $0.4154322382$。解析微結構 reference 在 normalized time 的事件是 $\tau_{50}=0.09112022838$、$\tau_{90}=0.36269782418$；調和曲線則在 $0.04918353984$ 與 $0.21202145529$ 到達，明顯過早釋放。
 
 同一 $\kappa=1000$ 但 $N=32$ 時，resolved curve 幾乎與 harmonic curve 疊合，並通過 adequate gate。係數仍然是 $D_h=2/1001$；改變的是 scale separation。同樣的慢、快相各佔一半，但 32 個重複 cell 把兩相分佈得更細，有限瞬態因而更接近週期極限。
@@ -319,6 +335,8 @@ $N=8$ 清楚顯示 contrast 為何會在邊界附近重要。對 $\kappa=10$，�
 </figure>
 
 ## 早期擬合與真正的 held-out 檢查
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 只看前半段會怎樣？</button>
 
 校準 comparator 在
 

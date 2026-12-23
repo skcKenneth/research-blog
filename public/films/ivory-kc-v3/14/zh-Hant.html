@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>守恆，點解仲會輸？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/one-integrator-across-the-fast-slow-boundary/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 14</span>
+<h1>守恆，點解仲會輸？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>守住總數就夠嗎？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT68.588S">01:08</time><span>起點差了半格</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT141.550S">02:21</time><span>拆開一個時間步</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT214.132S">03:34</time><span>用甚麼量誤差？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT281.606S">04:41</time><span>十次比較，十次落後</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT361.150S">06:01</time><span>過線時間與途中誤差</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>守住總數就夠嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.741S">00:11.741</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at this triangle. Every point inside represents three nonnegative numbers that add up to one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三角形內每一點都代表三個和為一的非負數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.741S">00:11.741</time></a> <span class="until">至 <time datetime="PT18.227S">00:18.227</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move from one corner to another. The three shares change, but the total stays the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由一角移向另一角，分配改變，總和保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.227S">00:18.227</time></a> <span class="until">至 <time datetime="PT23.888S">00:23.888</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now watch two dots leave the same corner. One moves a little faster than the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩點從同一角出發，沿途速度不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.888S">00:23.888</time></a> <span class="until">至 <time datetime="PT29.538S">00:29.538</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stop the clock. Both dots are still inside the triangle, but there&#x27;s a gap between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一時刻，兩點都在三角形內，位置卻有差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.538S">00:29.538</time></a> <span class="until">至 <time datetime="PT35.472S">00:35.472</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the diamond marks our reference, the round dot can follow every rule and still be off target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若菱形是參考值，圓點始終合規，仍可能偏離參考值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.472S">00:35.472</time></a> <span class="until">至 <time datetime="PT41.041S">00:41.041</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That same distinction comes up when we solve a differential equation one step at a time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐步求解微分方程，也要分辨這兩個問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.041S">00:41.041</time></a> <span class="until">至 <time datetime="PT47.740S">00:47.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An integrator tells us how to take the next step. Here some quantities change much faster than others.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">積分器根據已知狀態推進一步，這次要同時追蹤快慢變量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.740S">00:47.740</time></a> <span class="until">至 <time datetime="PT54.788S">00:54.788</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study picked ten values of a scale parameter in advance and tested four step sizes for each.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究預先固定 10 個尺度參數值，各試 4 個步長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.788S">00:54.788</time></a> <span class="until">至 <time datetime="PT61.108S">01:01.108</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One method keeps the total constant and stays inside the allowed region. Does that make it more accurate?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一種方法能守恆又保持可行。它的誤差較小嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT61.108S">01:01.108</time></a> <span class="until">至 <time datetime="PT68.588S">01:08.588</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the smallest step size, it loses all ten accuracy comparisons. How can both results be true?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最小步長下，十次誤差比較全數落後。兩件事如何同時成立？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>起點差了半格</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT68.588S">01:08.588</time></a> <span class="until">至 <time datetime="PT75.358S">01:15.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s start with the dimensionless equations in the study. All three quantities are states in a mathematical model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看這個無因次模型。三個變量都是數學狀態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT75.358S">01:15.358</time></a> <span class="until">至 <time datetime="PT81.243S">01:21.243</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first starts at one. The other two start at zero. That puts us right at this corner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">初值是 (1, 0, 0)，對應三角形的一個頂點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT81.243S">01:21.243</time></a> <span class="until">至 <time datetime="PT89.180S">01:29.180</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the middle equation. A parameter called epsilon multiplies the derivative, and epsilon can get very small.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中間方程的導數前乘着小參數 ε。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT89.180S">01:29.180</time></a> <span class="until">至 <time datetime="PT95.725S">01:35.725</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the same imbalance by a smaller number, and the gold marker approaches this curve much faster.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相同的不平衡除以更小的 ε，變化更快，狀態迅速靠近曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT95.725S">01:35.725</time></a> <span class="until">至 <time datetime="PT101.771S">01:41.771</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where does the curve come from? Set the fast equation&#x27;s right side to zero and solve for the middle variable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">令快方程右端為零，得到 c = s / (s + 1)。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT101.771S">01:41.771</time></a> <span class="until">至 <time datetime="PT109.526S">01:49.526</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the starting value of one, the curve predicts a half. But the full system starts that middle variable at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當 s = 1，曲線給出 c = 0.5，完整初值卻是 c = 0。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT109.526S">01:49.526</time></a> <span class="until">至 <time datetime="PT115.901S">01:55.901</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Make epsilon a thousand times smaller. The original gap at the start is still one half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使 ε 縮小一千倍，起點的原始差距仍為 0.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT115.901S">01:55.901</time></a> <span class="until">至 <time datetime="PT122.416S">02:02.416</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What gets shorter is the time it takes to catch up. We call that rapid adjustment the initial layer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">縮短的是快速調整的時間。這段急速變化稱為初始層。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT122.416S">02:02.416</time></a> <span class="until">至 <time datetime="PT128.148S">02:08.148</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we save our results too far apart, the plot can miss what happens inside that layer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若儲存時點相隔太遠，圖中便看不到初始層內部。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT128.148S">02:08.148</time></a> <span class="until">至 <time datetime="PT134.854S">02:14.854</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One more detail. When we add up the three components, we first multiply the middle one by epsilon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">守恆量中，第二個分量要乘以 ε，總和為 s + εc + p。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT134.854S">02:14.854</time></a> <span class="until">至 <time datetime="PT141.550S">02:21.550</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That turns a raw gap of one half into half of epsilon. Those are two very different measures.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原始差距是 0.5，在加權量度下只有 0.5ε。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>拆開一個時間步</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT141.550S">02:21.550</time></a> <span class="until">至 <time datetime="PT147.989S">02:27.989</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s zoom in on one update. The old numbers are on top, and the new ones are underneath.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大一次更新，上排是舊狀態，下排是新狀態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT147.989S">02:27.989</time></a> <span class="until">至 <time datetime="PT153.457S">02:33.457</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The linearly implicit method keeps one factor in this product at its old value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線性隱式方法把乘積中的一個因子留在舊時間層。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT153.457S">02:33.457</time></a> <span class="until">至 <time datetime="PT159.013S">02:39.013</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That lets us solve directly for the new middle component. Take a look at the denominator.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">因此可直接算出新的 c。先看分母 D。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT159.013S">02:39.013</time></a> <span class="until">至 <time datetime="PT165.613S">02:45.613</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the parameters and step size are positive and the starting point is allowed, this denominator is positive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">參數與步長為正，輸入可行，則 D 大於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT165.613S">02:45.613</time></a> <span class="until">至 <time datetime="PT172.819S">02:52.819</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The numerator lies between zero and the denominator. That keeps the new value between zero and one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分子介乎 0 和 D 之間，故新 c 仍在 [0, 1]。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT172.819S">02:52.819</time></a> <span class="until">至 <time datetime="PT178.015S">02:58.015</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rearrange the other two updates and we can see why those values stay nonnegative too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重排另外兩個更新式，也可得到新 s 和 p 非負。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT178.015S">02:58.015</time></a> <span class="until">至 <time datetime="PT183.471S">03:03.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the weighted total, every amount we subtract has an equal amount added somewhere else.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在加權總和中，扣除與增加的項逐一抵消。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT183.471S">03:03.471</time></a> <span class="until">至 <time datetime="PT191.012S">03:11.012</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That cancellation guarantees conservation in the formula. The largest measured drift is about the size of roundoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">守恆來自代數消去，計算的最高漂移約為 4.22 × 10^(−15)。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT191.012S">03:11.012</time></a> <span class="until">至 <time datetime="PT199.439S">03:19.439</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now hold the step size fixed and let epsilon approach zero. Watch the terms containing epsilon disappear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定步長 h，只令 ε 趨近零，含 ε 的項隨之消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT199.439S">03:19.439</time></a> <span class="until">至 <time datetime="PT207.071S">03:27.071</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What&#x27;s left is exactly the reduced update we specified. That&#x27;s what preserving the asymptotic limit means here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">餘下的正是指定的簡化離散步，這是本研究的漸近保持性質。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT207.071S">03:27.071</time></a> <span class="until">至 <time datetime="PT214.132S">03:34.132</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But the step size is still in the equation. Even at that limit, taking discrete steps can introduce error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">步長 h 仍在公式中，極限離散步仍有時間離散誤差。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>用甚麼量誤差？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT214.132S">03:34.132</time></a> <span class="until">至 <time datetime="PT222.580S">03:42.580</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To measure accuracy, we need a reference path. We use a fifth order Radau method that adjusts its step size.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用自動調整步長的 Radau IIA 五階法建立參考軌跡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT222.580S">03:42.580</time></a> <span class="until">至 <time datetime="PT228.662S">03:48.662</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It can take shorter steps during the initial layer and still save results at the requested times.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在初始層可縮短內部步長，並按指定時點輸出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT228.662S">03:48.662</time></a> <span class="until">至 <time datetime="PT236.382S">03:56.382</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We tightened the tolerances and ran it again. The largest weighted difference was less than three trillionths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">收緊容差重算後，最大加權差異約為 2.59 × 10^(−12)。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT236.382S">03:56.382</time></a> <span class="until">至 <time datetime="PT242.576S">04:02.576</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That tells us the reference calculation is consistent. It&#x27;s still a numerical approximation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這項核對測試參考值的一致性，參考值本身仍是數值近似。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT242.576S">04:02.576</time></a> <span class="until">至 <time datetime="PT250.070S">04:10.070</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the linearly implicit method. At every output time, compare each of its three components with the reference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 AP 方法每個輸出時點，與參考值逐項比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT250.070S">04:10.070</time></a> <span class="until">至 <time datetime="PT256.311S">04:16.311</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the absolute value of each difference and remember to multiply the middle one by epsilon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取三項絕對差，再將第二項乘以 ε。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT256.311S">04:16.311</time></a> <span class="until">至 <time datetime="PT263.041S">04:23.041</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Find the largest of those differences across all components and all comparison times. That&#x27;s our weighted error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在所有分量與比較時點上取最大值，得到加權誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT263.041S">04:23.041</time></a> <span class="until">至 <time datetime="PT269.038S">04:29.038</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other method, backward Euler, solves a nonlinear equation every time it takes a step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個方法是後向歐拉法，每步需要解非線性方程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT269.038S">04:29.038</time></a> <span class="until">至 <time datetime="PT275.062S">04:35.062</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both methods start at the same point, use the same step size, and run to time four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩法共用步長與初值，終點固定為 t = 4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT275.062S">04:35.062</time></a> <span class="until">至 <time datetime="PT281.606S">04:41.606</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The same number of steps can take different amounts of work. This study didn&#x27;t compare runtimes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相同步數不等於相同成本。這次沒有比較運行速度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>十次比較，十次落後</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT281.606S">04:41.606</time></a> <span class="until">至 <time datetime="PT288.624S">04:48.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each of these four rows represents one step size. Going down one row cuts the step in half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四行代表四個步長。每向下一行，步長便減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT288.624S">04:48.624</time></a> <span class="until">至 <time datetime="PT296.061S">04:56.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Moving across a row changes epsilon while keeping the step size fixed. Keep those two directions straight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">橫向移動時固定步長，改變 ε。要分清兩種方向。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT296.061S">04:56.061</time></a> <span class="until">至 <time datetime="PT303.357S">05:03.357</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick the bottom row, with a step size of zero point zero two five. That&#x27;s the comparison chosen in advance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最下行 h = 0.025 是預先指定的誤差比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT303.357S">05:03.357</time></a> <span class="until">至 <time datetime="PT310.076S">05:10.076</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the error of the linearly implicit method by the backward Euler error. Which one comes out smaller?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">計算 AP 誤差除以後向歐拉法誤差的比值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT310.076S">05:10.076</time></a> <span class="until">至 <time datetime="PT314.983S">05:14.983</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the first method has less error, that ratio should fall below one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若 AP 誤差較小，比值就低於 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT314.983S">05:14.983</time></a> <span class="until">至 <time datetime="PT322.151S">05:22.151</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the ten dots. Even the closest one sits above one. The highest is just over two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">十個比值全高於 1，最小約 1.0143，最大約 2.0444。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT322.151S">05:22.151</time></a> <span class="until">至 <time datetime="PT330.812S">05:30.812</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We asked whether the linearly implicit method would win all ten comparisons. It lost all ten, and that result matters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">「十個參數值都較準」的假設被否定，全部十個誤差均較高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT330.812S">05:30.812</time></a> <span class="until">至 <time datetime="PT338.285S">05:38.285</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now change direction. Keep epsilon fixed and watch the error as we repeatedly cut the step in half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為固定 ε，逐次將步長減半，觀察誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT338.285S">05:38.285</time></a> <span class="until">至 <time datetime="PT345.670S">05:45.670</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use the last two step sizes to estimate the convergence order. The lowest of ten estimates is about point seven nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以最後兩個步長估算收斂階，最低約為 0.7885。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT345.670S">05:45.670</time></a> <span class="until">至 <time datetime="PT352.555S">05:52.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The largest error on the finest row is also below the cutoff we set. Both checks pass.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最細步長最大誤差約 0.0053654，低於門檻 0.025。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT352.555S">05:52.555</time></a> <span class="until">至 <time datetime="PT361.150S">06:01.150</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But ten values are still just ten. Proving accuracy across the entire range of epsilon would take more work.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是有限網格的觀察。對所有 ε 的一致準確性仍需證明。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>過線時間與途中誤差</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT361.150S">06:01.150</time></a> <span class="until">至 <time datetime="PT366.842S">06:06.842</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s ask a different question. When does the third component first reach one half?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三個分量 p 第一次達到 0.5 是甚麼時候？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT366.842S">06:06.842</time></a> <span class="until">至 <time datetime="PT374.111S">06:14.111</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Find the two samples on either side of the threshold. Draw a line between them to estimate when it crosses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">連接包圍門檻的兩個時點，以線性插值估算交點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT374.111S">06:14.111</time></a> <span class="until">至 <time datetime="PT380.232S">06:20.232</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this test we use a step size of point zero five, twice the step in the main comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這項測試用 h = 0.05，與主要誤差比較的步長不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT380.232S">06:20.232</time></a> <span class="until">至 <time datetime="PT388.013S">06:28.013</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across all ten cases, the largest timing error is about point zero three. That&#x27;s below our cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">AP 過線時間誤差最大約 0.03041，低於 0.08。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT388.013S">06:28.013</time></a> <span class="until">至 <time datetime="PT394.218S">06:34.218</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When epsilon is small, even the reduced model comes close to the crossing time of the full system.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當 ε 很小，簡化模型也能接近完整模型的過線時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT394.218S">06:34.218</time></a> <span class="until">至 <time datetime="PT400.370S">06:40.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember that half unit gap at the start? Similar crossing times don&#x27;t make it go away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">初始的 c 仍相差 0.5。過線接近不能消除起點差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT400.370S">06:40.370</time></a> <span class="until">至 <time datetime="PT406.354S">06:46.354</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One final comparison uses the classical fourth order Runge Kutta method with fixed steps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後的對照是固定步長的經典四階顯式法 RK4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT406.354S">06:46.354</time></a> <span class="until">至 <time datetime="PT413.279S">06:53.279</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In twenty eight of the forty cells, the calculation fails or the state leaves the allowed region.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">40 格中有 28 格計算失敗或狀態不可行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT413.279S">06:53.279</time></a> <span class="until">至 <time datetime="PT420.589S">07:00.589</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those are counts on a fixed grid. We didn&#x27;t estimate failure probabilities or test an adaptive version.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是固定網格的格數。沒有估計失敗機率或測試自適應版本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT420.589S">07:00.589</time></a> <span class="until">至 <time datetime="PT430.233S">07:10.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to the triangle. Staying inside, reaching the right limit, and following the gold marker each need their own check.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保持可行、符合極限與接近參考值，要分開驗證。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT430.233S">07:10.233</time></a> <span class="until">至 <time datetime="PT435.297S">07:15.297</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back inside the triangle, how far is our dot from the gold diamond?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三角形。圓點在界內，那它離金色菱形有多遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT435.297S">07:15.297</time></a> <span class="until">至 <time datetime="PT441.731S">07:21.731</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the largest weighted error along the path. Divide by the error for backward Euler.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以最大加權誤差除以後向歐拉法的相應誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT441.731S">07:21.731</time></a> <span class="until">至 <time datetime="PT448.447S">07:28.447</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At our smallest step, look at all ten ratios. Even the closest sits just above one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看最小步長的十個比值。最接近的一個仍略高於一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT448.447S">07:28.447</time></a> <span class="until">至 <time datetime="PT456.322S">07:36.322</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Backward Euler was closer in every one of those tests. Staying inside the triangle didn&#x27;t guarantee a smaller error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">十次都是後向歐拉法較準。留在界內不保證誤差較小。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/one-integrator-across-the-fast-slow-boundary/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

@@ -24,7 +24,13 @@ The early-window comparator supplies a second warning. A scalar diffusivity fitt
 
 These findings are numerical evidence for one fixed family. They are not a theorem about homogenization, not a general connectivity map, not a calibrated pharmaceutical model, and not a claim about swelling, erosion, degradation, binding, dissolution, reaction, moving interfaces, non-Fickian transport, clinical response, dose, efficacy, or safety. The literature review led to a **REFRAME** decision because periodic homogenization, microstructure-resolved release, connectivity effects, apparent diffusivity, and finite-transient deviations are all established. That decision makes the useful contribution a controlled finite-scale benchmark, not a new effective-diffusivity formula.
 
+<div data-research-film="15" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/15/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the benchmark found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Same fractions, finer layers</button>
 
 | Question | Finding | Why it matters |
 |---|---:|---|
@@ -52,6 +58,8 @@ Together, these 15 primary works block a broad headline. Periodic diffusion homo
 The bounded literature search did not find the exact combination of the stated symmetric 1-D cell, finite period count, contrast grid, and joint $F$, $t_{50}$, $t_{90}$ classification protocol. That negative search is not proof of absence. It merely leaves room for a transparent benchmark that can later be checked and extended.
 
 ## The diffusion problem
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Where did the mass go?</button>
 
 The slab occupies
 
@@ -130,6 +138,8 @@ In a one-dimensional slab, each slow layer spans the transverse cross-section. T
 
 ## Why the harmonic coefficient is the benchmark
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Layers in series</button>
+
 For steady one-dimensional diffusion through layers in series, flux $J$ is constant across a cell. A local gradient therefore satisfies
 
 $$
@@ -172,6 +182,8 @@ $$
 That ratio is $3.025$ at $\kappa=10$, $25.5025$ at $\kappa=100$, and $250.50025$ at $\kappa=1000$. In a series-layer geometry, the arithmetic mixture increasingly ignores the bottleneck imposed by the slow layers. It is included as a deliberately naive baseline, not as a serious homogenization formula for this orientation.
 
 ## One nondimensional clock
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One dimensionless clock</button>
 
 All curves are reported against
 
@@ -247,6 +259,8 @@ The nine top-level scientific checks are all true:
 
 ## How the three outcomes are defined
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Three tests together</button>
+
 For every heterogeneous case, the harmonic model is **adequate** only if
 
 $$
@@ -292,6 +306,8 @@ This grid empirically supports the first hypothesis: at each frozen contrast, ha
 
 ## Reading two representative release curves
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Replay the two clocks</button>
+
 At $\kappa=1000$ and $N=1$, the resolved reference reaches normalized $\tau_{50}=0.0911202$ and $\tau_{90}=0.3626978$. The harmonic homogeneous curve reaches the same thresholds at $0.0491835$ and $0.2120215$, producing relative errors of $46.02\%$ and $41.54\%$. Its maximum release-fraction error is $17.35\%$. This is a clear breakdown case.
 
 At the same contrast but $N=32$, the fine-period resolved curve nearly overlays the harmonic curve and the case is adequate. The coefficient has not changed: $D_h=2/1001$. What changes is scale separation. Thirty-two repeated cells distribute the same slow and fast fractions much more finely across the slab, so the finite transient resembles the homogenized limit.
@@ -304,6 +320,8 @@ The arithmetic curve behaves very differently because $D_a/D_h=250.50025$ at thi
 </figure>
 
 ## The early-window fit and its held-out test
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Fit early, test late</button>
 
 The calibrated comparator chooses a scalar $D_{\mathrm{fit}}$ within
 

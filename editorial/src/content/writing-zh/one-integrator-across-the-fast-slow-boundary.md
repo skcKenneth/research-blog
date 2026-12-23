@@ -25,7 +25,13 @@ P08 把研究刻意縮至可以逐式檢查的範圍：一個合成、無因次�
 
 因此本文不是「新 solver 全面勝出」的故事，而是一項 property study：analytical properties 與 finite-grid accuracy 可以分開成功或失敗，漂亮的結構證明不能自動授權 accuracy 或 efficiency claim。
 
+<div data-research-film="14" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/14/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 積分器跨尺度時有甚麼表現
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 守住總數就夠嗎？</button>
 
 下表把各個數值問題分開。每一行只回答自己量度的事情，不借用旁邊結果替它增加含義。
 
@@ -60,6 +66,8 @@ Positivity 和 conservation 也不是空白領域。Sandu 研究 chemical kineti
 </figure>
 
 ## Full model 與 ill-prepared initial layer
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 起點差了半格</button>
 
 Dimensionless irreversible Michaelis-Menten system 是
 
@@ -116,6 +124,8 @@ Error definition 因而不能含糊。若 $s,p,c$ 在初始時刻用相同 unwei
 這個 model 也說明「physical」在 numerical paper 內很容易被誤讀。本文的 physical state 只代表 nonnegative dimensionless state 並滿足 invariant bounds。它不代表某一種真實 enzyme concentration range，更不表示實驗上可達或生理上安全。
 
 ## Closed-form linearly implicit step
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 拆開一個時間步</button>
 
 令 $K=\alpha+\beta$。由 state $(s_n,c_n,p_n)$ 和 positive step $h$ 出發，linearly implicit update 是
 
@@ -179,6 +189,8 @@ $$
 
 ## Reference 與 comparators 怎樣選定
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 用甚麼量誤差？</button>
+
 Internal reference 使用 adaptive three-stage fifth-order Radau IIA。每個 implicit stage system 以 damped Newton solves 完成，step doubling 控制 local error。Reference outputs 包含 fixed-grid comparison 所需時間點和額外 off-grid points，避免只在 final time 看見偶然一致。
 
 由自己寫的 reference 不能因 method 名字成熟便直接當 truth。P08 以十倍 tighter tolerances 重算，並用同一 weighted metric 比較 trajectories。Maximum refinement difference 是
@@ -215,6 +227,8 @@ Linearly implicit update 亦有這種分層表現。它的 denominator 令 posit
 最後使用哪一個輸出，會改變最需要驗證的誤差。若目標是 material accounting，weighted conserved total 最重要；若目標是 peak complex，initial layer 不可被 reduced model 省略；若目標是 product crossing，slow accumulation 和 interpolation 會主導 event time。一個 integrator 在三種輸出上可以有三種相對表現，並不矛盾。Validation 應從最後要報告的 quantity 反推，而不是由最容易證明的 property 代替全部問題。
 
 ## 必須保留的 comparative null
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 十次比較，十次落後</button>
 
 <figure>
   <img src="/science/one-integrator-across-the-fast-slow-boundary/p08_03_null_error_advantage.svg" alt="十個 epsilon 上 linearly implicit AP update 與 backward Euler 的 finest-step weighted errors，以及全部高於一的 AP-to-BE error ratio。" />
@@ -263,6 +277,8 @@ Slow-limit panel 問另一件事：fixed $h$ 下，full linearly implicit update
 三種 limit 不可混為一談：$h\to0$ at fixed epsilon 測試 time convergence；$\varepsilon\to0$ at fixed $h$ 測試 discrete AP limit；兩者按某個 relation 同時趨零則是 joint-limit question，P08 沒有處理。真正 uniformly accurate theorem 還需要 epsilon-independent constants、清楚 norm、initial-preparation assumptions 和 continuous parameter interval。本文沒有提供，故不作正面 claim。
 
 ## Event timing、feasibility 與 reduced boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 過線時間與途中誤差</button>
 
 <figure>
   <img src="/science/one-integrator-across-the-fast-slow-boundary/p08_05_event_and_feasibility.svg" alt="Product-event timing error 隨 epsilon 的變化，旁邊是 method-by-step feasibility matrix，其中 fixed RK4 有 28/40 cases fail 或 nonphysical。" />

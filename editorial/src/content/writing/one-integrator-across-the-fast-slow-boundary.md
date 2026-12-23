@@ -24,7 +24,13 @@ The structural part succeeds. The update conserves the exact weighted invariant 
 
 The useful conclusion is narrower than a new-solver story. On this model, analytic properties and finite-grid accuracy can succeed or fail separately, and a clean property result does not authorize an accuracy or efficiency claim.
 
+<div data-research-film="14" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/14/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the integrator did across regimes
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Is conservation enough?</button>
 
 The main findings fit in one table. Each row answers one numerical question without borrowing support from the rows beside it.
 
@@ -59,6 +65,8 @@ That change gives the computation a clearer job. It checks which properties foll
 </figure>
 
 ## The full model and the initial layer
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · A gap of one half</button>
 
 The dimensionless irreversible Michaelis-Menten system is
 
@@ -113,6 +121,8 @@ The initial complex discrepancy is therefore exactly $0.5$ for every epsilon. It
 That point matters for error definitions. If an error metric gives $s$, $p$, and $c$ equal unweighted importance at the initial instant, the reduced model begins with an $O(1)$ discrepancy. If the complex component is weighted by epsilon in line with the invariant and singular scaling, its contribution shrinks. Neither metric is universally correct. P08 declares its weighted metric before evaluation and reports the raw complex discrepancy separately so that the weighting cannot hide the initial layer.
 
 ## A closed-form linearly implicit step
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Inside one time step</button>
 
 Let $K=\alpha+\beta$. From state $(s_n,c_n,p_n)$ and positive step $h$, the linearly implicit update is
 
@@ -174,6 +184,8 @@ Calling this property asymptotic-preserving is precise only at the level proved 
 
 ## How the reference and comparisons were chosen
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Measuring error</button>
+
 The reference is an internal adaptive implementation of three-stage fifth-order Radau IIA. Each implicit stage system is solved with damped Newton iterations. Step doubling controls local error. Reference outputs are generated at all points needed by the fixed-grid comparisons and at extra off-grid times.
 
 The reference calculation needs an independent consistency check. P08 repeats it with tolerances tightened by a factor of ten and compares the trajectories with the same weighted metric used by the study. The maximum refinement difference is $2.5892155086637556\times10^{-12}$, far below the declared $5\times10^{-8}$ tolerance. Reference invariant drift is $2.4424906541753444\times10^{-15}$, and the reference minimum state is zero. Checks away from the final output time reduce the risk that agreement is an artifact of observing only at $t=4$.
@@ -212,6 +224,8 @@ The numerical update has a similar split personality. Its denominator controls p
 This distinction matters when a model output feeds another calculation. A conserved total may be the right quantity for material accounting. A peak complex concentration may depend on resolving the fast layer. A product threshold may be dominated by the slow accumulation. One integrator can perform differently on all three outputs without contradiction. The correct validation target comes from the quantity eventually reported, not from whichever property is easiest to prove.
 
 ## The comparison that returned a null result
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Ten comparisons</button>
 
 <figure>
   <img src="/science/one-integrator-across-the-fast-slow-boundary/p08_03_null_error_advantage.svg" alt="Weighted finest-step errors of the linearly implicit AP update and backward Euler across ten epsilon values, plus their error ratio above a baseline of one." />
@@ -260,6 +274,8 @@ These distinctions keep three limits from being mixed:
 A uniformly accurate theorem would need bounds with constants controlled independently of epsilon, a precise norm, assumptions on initial preparation, and proof over a continuous parameter interval. P08 supplies none of those ingredients and does not use the phrase as a positive result.
 
 ## Event timing, feasibility, and the reduced-model boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Crossing time and path error</button>
 
 <figure>
   <img src="/science/one-integrator-across-the-fast-slow-boundary/p08_05_event_and_feasibility.svg" alt="Product-event timing errors across epsilon beside a method-by-step feasibility matrix, with 28 of 40 fixed RK4 cases marked failed or nonphysical." />

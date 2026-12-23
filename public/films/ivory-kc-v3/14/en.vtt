@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.741
+Each point in this triangle represents three nonnegative numbers adding up to one.
+
+00:00:11.741 --> 00:00:18.227
+Move from one corner to another. The shares change but their sum stays fixed.
+
+00:00:18.227 --> 00:00:23.888
+Two dots start in the same corner and travel at different speeds.
+
+00:00:23.888 --> 00:00:29.538
+At the same instant both are still inside, yet there is a gap between them.
+
+00:00:29.538 --> 00:00:35.472
+If the diamond is the reference, the dot can stay feasible and still miss it.
+
+00:00:35.472 --> 00:00:41.041
+The same distinction matters when solving differential equations step by step.
+
+00:00:41.041 --> 00:00:47.740
+An integrator advances the state by one step. Here some components move faster than others.
+
+00:00:47.740 --> 00:00:54.788
+The study fixed ten scale parameters and tested four step sizes for each.
+
+00:00:54.788 --> 00:01:01.108
+One method conserves the sum and stays feasible. Does it have smaller error?
+
+00:01:01.108 --> 00:01:08.588
+At the finest step it loses all ten error comparisons. How can both things be true?
+
+00:01:08.588 --> 00:01:15.358
+Start with the dimensionless system. All three components are mathematical states.
+
+00:01:15.358 --> 00:01:21.243
+The initial state is (1, 0, 0), one vertex of the triangle.
+
+00:01:21.243 --> 00:01:29.180
+In the middle equation a small parameter ε multiplies the derivative.
+
+00:01:29.180 --> 00:01:35.725
+Divide the same imbalance by a smaller ε. The state moves faster towards the curve.
+
+00:01:35.725 --> 00:01:41.771
+Set the fast right-hand side to zero. This gives c = s / (s + 1).
+
+00:01:41.771 --> 00:01:49.526
+At s = 1 the curve predicts one half, while the full system starts at zero.
+
+00:01:49.526 --> 00:01:55.901
+Shrink ε a thousandfold. The raw initial gap stays at one half.
+
+00:01:55.901 --> 00:02:02.416
+The fast adjustment takes less time. This early transient is the initial layer.
+
+00:02:02.416 --> 00:02:08.148
+If saved times are too far apart, a plot cannot show what happens inside the layer.
+
+00:02:08.148 --> 00:02:14.854
+For the conserved sum, weight the middle component by ε to get s + εc + p.
+
+00:02:14.854 --> 00:02:21.550
+The raw gap is 0.5. Its contribution under the weighted metric is only 0.5ε.
+
+00:02:21.550 --> 00:02:27.989
+Zoom in on one step. The top row is the old state, the bottom row the new one.
+
+00:02:27.989 --> 00:02:33.457
+The linearly implicit method holds one factor of a product at its old value.
+
+00:02:33.457 --> 00:02:39.013
+This gives the new c directly. Look at the denominator D.
+
+00:02:39.013 --> 00:02:45.613
+With positive parameters, a positive step and feasible input, D is positive.
+
+00:02:45.613 --> 00:02:52.819
+The numerator is between zero and D, so the updated c remains in [0, 1].
+
+00:02:52.819 --> 00:02:58.015
+Rearranging the other updates also yields nonnegative s and p.
+
+00:02:58.015 --> 00:03:03.471
+In the weighted sum each subtracted term cancels a matching addition.
+
+00:03:03.471 --> 00:03:11.012
+Cancellation proves conservation. The largest measured drift is about 4.22 × 10^(−15).
+
+00:03:11.012 --> 00:03:19.439
+Hold h fixed and let ε tend to zero. Terms carrying ε disappear.
+
+00:03:19.439 --> 00:03:27.071
+What remains is the prescribed reduced step. This is the asymptotic-preserving property here.
+
+00:03:27.071 --> 00:03:34.132
+The step size is still there. Even the limiting update can have time discretisation error.
+
+00:03:34.132 --> 00:03:42.580
+An adaptive fifth-order Radau IIA method supplies the reference trajectory.
+
+00:03:42.580 --> 00:03:48.662
+It can take shorter internal steps in the initial layer and save the requested outputs.
+
+00:03:48.662 --> 00:03:56.382
+Tighter tolerances change the weighted result by at most about 2.59 × 10^(−12).
+
+00:03:56.382 --> 00:04:02.576
+This checks internal consistency. The reference remains a numerical approximation.
+
+00:04:02.576 --> 00:04:10.070
+At each output time of the AP method, compare all three components to the reference.
+
+00:04:10.070 --> 00:04:16.311
+Take the three absolute differences and multiply the middle one by ε.
+
+00:04:16.311 --> 00:04:23.041
+Take the maximum over components and comparison times to obtain the weighted error.
+
+00:04:23.041 --> 00:04:29.038
+Backward Euler, the other method, solves a nonlinear equation at each step.
+
+00:04:29.038 --> 00:04:35.062
+Both use the same step size and initial state, ending at t = 4.
+
+00:04:35.062 --> 00:04:41.606
+Equal step counts do not imply equal work. Runtime was not compared.
+
+00:04:41.606 --> 00:04:48.624
+Four rows represent the step sizes. Each row down halves the step.
+
+00:04:48.624 --> 00:04:56.061
+Move across a row to change ε while keeping the step fixed.
+
+00:04:56.061 --> 00:05:03.357
+The bottom row, h = 0.025, is the comparison specified in advance.
+
+00:05:03.357 --> 00:05:10.076
+Divide the AP error by the backward Euler error. Which is smaller?
+
+00:05:10.076 --> 00:05:14.983
+A smaller AP error would put the ratio below one.
+
+00:05:14.983 --> 00:05:22.151
+All ten ratios exceed one. They range from about 1.0143 to 2.0444.
+
+00:05:22.151 --> 00:05:30.812
+The proposed advantage across all ten values fails. Every tested error is higher.
+
+00:05:30.812 --> 00:05:38.285
+Now fix ε and halve the step repeatedly to see how the error falls.
+
+00:05:38.285 --> 00:05:45.670
+The lowest observed order from the last two steps is about 0.7885.
+
+00:05:45.670 --> 00:05:52.555
+The finest-step maximum error is about 0.0053654, below the 0.025 gate.
+
+00:05:52.555 --> 00:06:01.150
+A finite grid cannot establish uniform accuracy over every ε.
+
+00:06:01.150 --> 00:06:06.842
+When does the third component p first reach one half?
+
+00:06:06.842 --> 00:06:14.111
+Join the two samples bracketing the threshold and interpolate the crossing time.
+
+00:06:14.111 --> 00:06:20.232
+This test uses h = 0.05, a different step from the error comparison.
+
+00:06:20.232 --> 00:06:28.013
+The largest AP crossing-time error is about 0.03041, below 0.08.
+
+00:06:28.013 --> 00:06:34.218
+For small ε the reduced model also predicts a similar crossing time.
+
+00:06:34.218 --> 00:06:40.370
+The initial c gap is still 0.5. Similar crossing times cannot remove it.
+
+00:06:40.370 --> 00:06:46.354
+The final control is classical explicit RK4 at fixed steps.
+
+00:06:46.354 --> 00:06:53.279
+In 28 of the 40 cells, computation fails or the state becomes infeasible.
+
+00:06:53.279 --> 00:07:00.589
+These are counts on a fixed grid. No failure probability or adaptive variant was tested.
+
+00:07:00.589 --> 00:07:10.233
+Staying feasible, reaching the right limit and matching the reference need separate checks.
+
+00:07:10.233 --> 00:07:15.297
+Back inside the triangle, how far is our dot from the gold diamond?
+
+00:07:15.297 --> 00:07:21.731
+Divide the maximum weighted error by that of backward Euler.
+
+00:07:21.731 --> 00:07:28.447
+At our smallest step, look at all ten ratios. Even the closest sits just above one.
+
+00:07:28.447 --> 00:07:36.322
+Backward Euler was closer all ten times. Staying inside was no guarantee.
+
