@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.954
+Two tank systems always hold equal totals. Will their alarms agree?
+
+00:00:06.954 --> 00:00:12.439
+Imagine six tanks. We inject on the left and measure on the right.
+
+00:00:12.439 --> 00:00:18.824
+Each source receives a single unit of dye at time zero.
+
+00:00:18.824 --> 00:00:25.906
+The upper route is direct. The lower route goes tank by tank.
+
+00:00:25.906 --> 00:00:31.697
+Every tank removes dye at the same fractional rate.
+
+00:00:31.697 --> 00:00:38.963
+Dye leaves the source by transfer or by removal.
+
+00:00:38.963 --> 00:00:45.137
+Stack the amounts. Transfers only move the internal boundaries.
+
+00:00:45.137 --> 00:00:50.913
+Both totals decay according to the removal rate and elapsed time.
+
+00:00:50.913 --> 00:00:58.966
+The sensor sees only the last tank. How different can its contents be?
+
+00:00:58.966 --> 00:01:06.015
+Number the tanks 0 to 5. Transfers only go forward.
+
+00:01:06.015 --> 00:01:12.954
+The first column records changes caused by tank 0.
+
+00:01:12.954 --> 00:01:21.537
+Transfer at 1 plus removal at 0.1 gives a diagonal entry of −1.1.
+
+00:01:21.537 --> 00:01:28.717
+The +1 entry follows the destination, tank 5 or tank 1.
+
+00:01:28.717 --> 00:01:35.350
+The first five tanks transfer and lose dye. The last only loses dye.
+
+00:01:35.350 --> 00:01:41.382
+Destinations come later, leaving zeros above the diagonal.
+
+00:01:41.382 --> 00:01:47.708
+Read the eigenvalues down the diagonal of this triangular matrix.
+
+00:01:47.708 --> 00:01:54.442
+Both have five copies of −1.1 and one of −0.1.
+
+00:01:54.442 --> 00:02:02.592
+Negative eigenvalues imply eventual decay. How much arrives in time?
+
+00:02:02.592 --> 00:02:09.820
+Follow one particle. Set removal aside and watch the waiting times.
+
+00:02:09.820 --> 00:02:17.467
+Each jump has an independent exponential waiting time.
+
+00:02:17.467 --> 00:02:24.144
+At rate 1, about 37% have yet to move after one unit of time.
+
+00:02:24.144 --> 00:02:30.905
+For a direct route, subtract the fraction still at the source.
+
+00:02:30.905 --> 00:02:36.376
+On the five-step route, even four jumps leave you short.
+
+00:02:36.376 --> 00:02:43.189
+Subtract the probabilities of zero through four jumps to get arrivals.
+
+00:02:43.189 --> 00:02:48.442
+This is the cumulative distribution of the five waiting times together.
+
+00:02:48.442 --> 00:02:54.784
+Restore removal. Even dye that arrived early keeps disappearing.
+
+00:02:54.784 --> 00:03:01.931
+Multiply arrivals by survival over the full elapsed time for the reading.
+
+00:03:01.931 --> 00:03:09.266
+Cumulative arrivals keep rising, but the amount present can rise and fall.
+
+00:03:09.266 --> 00:03:15.532
+Take the highest reading from time 0 through time 3.
+
+00:03:15.532 --> 00:03:22.391
+The peak must exceed 0.55. Equality does not trigger an alarm.
+
+00:03:22.391 --> 00:03:28.722
+Before time 1 the direct route crosses. The chain is barely registering.
+
+00:03:28.722 --> 00:03:34.830
+The direct route peaks where inflow balances removal.
+
+00:03:34.830 --> 00:03:41.199
+At about time 2.4 the direct route reaches 0.715, then dips.
+
+00:03:41.199 --> 00:03:48.200
+The chain is still rising at the deadline. Its peak so far is about 0.137.
+
+00:03:48.200 --> 00:03:56.146
+Same spectrum and same total, yet only the direct route triggers.
+
+00:03:56.146 --> 00:04:02.547
+Move only the gold line. What if the threshold falls to 0.10?
+
+00:04:02.547 --> 00:04:10.374
+Both trigger at 0.10. Neither triggers at 0.80. The curves never moved.
+
+00:04:10.374 --> 00:04:16.934
+Restore the threshold. Ending the watch early can miss a crossing.
+
+00:04:16.934 --> 00:04:23.163
+Could a computer sampling at set times miss the true peak?
+
+00:04:23.163 --> 00:04:30.287
+In another model, a quarter takes one jump. The rest take seven.
+
+00:04:30.287 --> 00:04:36.402
+Set removal to 0.25. Add the two terminal amounts at each time.
+
+00:04:36.402 --> 00:04:42.420
+The shortcut creates the first peak. The slower group produces a second.
+
+00:04:42.420 --> 00:04:49.273
+The threshold is 0.125. The first peak exceeds it. The second falls short.
+
+00:04:49.273 --> 00:04:55.448
+Samples three time units apart all fall below the line, missing the alarm.
+
+00:04:55.448 --> 00:05:02.499
+The largest reliable sample gives only a lower bound on the peak.
+
+00:05:02.499 --> 00:05:10.610
+Bound each interval by S(start) × F(end). Subdivide wherever doubt remains.
+
+00:05:10.610 --> 00:05:18.372
+If the peak bracket straddles the threshold, leave the decision unresolved.
+
+00:05:18.372 --> 00:05:25.498
+Return to six tanks. Send 95% directly and 5% along the chain.
+
+00:05:25.498 --> 00:05:30.472
+Reduce the direct share from 95% to 90%. Will the alarm change?
+
+00:05:30.472 --> 00:05:37.877
+Each curve is a weighted average of the one- and five-step responses.
+
+00:05:37.877 --> 00:05:46.484
+Both pure readings lie in [0, 1]. Shifting 5% changes a reading by at most 0.05.
+
+00:05:46.484 --> 00:05:54.007
+A uniform bound also limits the gap between peaks at different times.
+
+00:05:54.007 --> 00:06:02.081
+The original peak is about 0.683. Subtract 0.05 and it still exceeds 0.55.
+
+00:06:02.081 --> 00:06:08.060
+The alarm is guaranteed to persist before we compute the new peak.
+
+00:06:08.060 --> 00:06:14.471
+Raise the threshold to 0.64 and that same bound becomes inconclusive.
+
+00:06:14.471 --> 00:06:20.399
+The new peak is about 0.652. Both trigger despite the inconclusive bound.
+
+00:06:20.399 --> 00:06:26.869
+A more detailed bound can use changes in the probabilities of each path length.
+
+00:06:26.869 --> 00:06:34.192
+The study reserved a separate set of synthetic networks to test these bounds.
+
+00:06:34.192 --> 00:06:42.538
+Dense, sparse and skip-layered networks each come in three sizes.
+
+00:06:42.538 --> 00:06:49.650
+Eight networks per cell give 72. Rates, deadlines and routing then vary.
+
+00:06:49.650 --> 00:06:58.222
+Each of 2,304 route pairs faces three thresholds, giving 6,912 comparisons.
+
+00:06:58.222 --> 00:07:05.192
+Repeated queries on the same routes are not independent field trials.
+
+00:07:05.192 --> 00:07:13.030
+The study reports 172 changed decisions and 6,740 unchanged.
+
+00:07:13.030 --> 00:07:19.405
+The basic norm bound certifies 3,147 unchanged decisions.
+
+00:07:19.405 --> 00:07:28.412
+Using path-length distributions, the path envelope certifies 6,473.
+
+00:07:28.412 --> 00:07:36.096
+Of 439 inconclusive cases, 172 changed and 267 did not.
+
+00:07:36.096 --> 00:07:44.403
+It needs both path laws. More certificates do not imply faster computation.
+
+00:07:44.403 --> 00:07:50.859
+Return to the two tank systems. Look only at the total.
+
+00:07:50.859 --> 00:07:58.147
+The totals coincide. Greater precision alone cannot reveal the route.
+
+00:07:58.147 --> 00:08:05.881
+The terminal readings reveal early buildup on one route and dye in transit on the other.
+
+00:08:05.881 --> 00:08:12.977
+With different removal rates across tanks, routing may change the total too.
+
+00:08:12.977 --> 00:08:19.076
+The reading is an amount. Concentration also needs a volume.
+
+00:08:19.076 --> 00:08:25.320
+These model settings do not establish real-world safety limits.
+
+00:08:25.320 --> 00:08:33.827
+When the spectrum looks stable, ask where the release and sensor are.
+
+00:08:33.827 --> 00:08:42.156
+How long do we watch, and what counts as too much? All four choices matter.
+

@@ -27,7 +27,7 @@ The held-out comparison found 172 changed alarms among 6,912 paired threshold qu
 
 <div data-research-film="02" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/ivory-texas-v1/02/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-motion-v2/02/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## What the sensor asks is not what stability asks
 
