@@ -28,7 +28,13 @@ See the [project overview](/projects/what-must-a-traffic-model-remember/) for a 
   <figcaption>Figure 1. Two homogeneous trajectories at mean headway 15 m and rate ratio 0.90 share their initial headway mode but have opposite velocity modes. The panels show the real parts of the canonical, 1/N-normalized first Fourier coefficients, in metres and metres per second. Different futures demonstrate the missing velocity information; these are wave amplitudes, not individual vehicle measurements.</figcaption>
 </figure>
 
+<div data-research-film="24" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/24/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A ring road with an explicitly chosen observation
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · One photo, two futures</button>
 
 There are 24 cars, with fixed labels around a ring. The variable $h_i$ is the actual gap ahead of car $i$, and $v_i$ is its velocity. The next label is interpreted cyclically. The optimal-velocity model, following the setting introduced by Bando and colleagues [13], is
 
@@ -70,6 +76,8 @@ The standard observation retains four real coordinates: the cosine and sine comp
 
 ## A closed pair and an incomplete photograph
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Keeping one wave</button>
+
 Homogeneous drivers provide a negative control for claims about memory. If every relaxation rate equals $\alpha$, Fourier modes decouple. For the first mode, let $H$ and $W$ denote the complex headway and velocity amplitudes in physical units, and put $a=e^{iq}-1$, where $q=2\pi/24$. Then
 
 $$
@@ -109,6 +117,8 @@ The experiment uses independent initial directions rather than putting every tra
 
 ## Eliminating hidden coordinates does not eliminate their effects
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Hidden speed</button>
+
 Heterogeneity changes the projection problem. Each driver has rate $\alpha_i=\bar\alpha(1+\delta s_i)$, with twelve signs $s_i=+1$ and twelve signs $s_i=-1$. The values of $\delta$ are 0, 0.15, and 0.30. The mean rate is exactly $\bar\alpha$, and its coefficient of variation is $\delta$. Five fixed arrangements are examined for each nonzero level.
 
 Different relaxation rates generally couple Fourier modes. The first headway–velocity wave is then driven by modes outside the four-coordinate observation. Partition the exact 47-dimensional linear system into retained coordinates $r$ and hidden coordinates $z$. Variation of constants gives
@@ -135,6 +145,8 @@ Exact memory is not necessarily cheap: evaluating the hidden propagator still in
 </figure>
 
 ## Driver order changes the projection, but not this full spectrum
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The return path</button>
 
 The driver arrangements have a useful property that can be derived directly from this particular linearization. They need not share projected kernels, yet any permutation of the same relaxation-rate multiset has the same full-system eigenvalues.
 
@@ -166,6 +178,8 @@ Thus an observation can become a better or worse witness to the same instability
 
 ## When does a traffic wave grow?
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Growth or decay?</button>
+
 For the continuous linear system, stability is assessed by the largest real part of an eigenvalue. For a fitted discrete predictor, the corresponding diagnostic comes from the spectral radius of its augmented companion matrix. In the homogeneous ring, the first spatial mode supplies an analytical boundary:
 
 $$
@@ -190,6 +204,8 @@ Learned boundary locations require another distinction. They are estimated by li
 </figure>
 
 ## What the forecast comparison actually measures
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Which sign changed?</button>
 
 Every parameter cell has 12 training, six validation, and 12 test initial conditions. Each is an independent Gaussian direction in the 47-dimensional Fourier space, rescaled to a small physical nondimensional root-mean-square amplitude of $10^{-4}$. Splitting occurs by complete trajectory before constructing lagged training rows. Adjacent times from one trajectory are not independent test examples.
 
@@ -226,6 +242,8 @@ The homogeneous four-coordinate one-lag control reaches a median error near $8.4
 
 ## Noise can make useful history look like physical memory
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · History and noise</button>
+
 Observation noise is added at 1% and 5% of each clean training channel's root-mean-square scale. Each nonzero level has five independent realizations. The noise streams are separate from the initial-condition draws, and all competing models share the same noisy observations within a realization. Both fitting data and the causal forecast warmup are noisy; the future reference remains the saved clean trajectory.
 
 This tests measurement error, not random forcing in the car-following equations. Smoothing with observations after the forecast origin is forbidden: that would let the predictor use the future.
@@ -246,6 +264,8 @@ Lagged snapshots overlap, trajectories are transient, and signal strengths can d
 </figure>
 
 ## Nonlinear stress tests expose a numerical limit too
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Tiny input changes</button>
 
 Linearization describes small perturbations near uniform flow. The nonlinear supplement reuses selected noise-free linear models without refitting. It fixes mean headway at 15 metres, uses homogeneous drivers or one 0.30-heterogeneity arrangement, and tests rate ratios 0.90, 0.99, 1.01, and 1.10. Twelve test directions are scaled to amplitudes $10^{-4}$, 0.01, and 0.05.
 
@@ -269,6 +289,8 @@ This distinction affects how the figures should be read. A poor nonlinear score 
 </figure>
 
 ## History is measured in seconds, and it has a cost
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Measuring the past</button>
 
 A lag count is not a physical memory duration. With half-second sampling, sixteen observations span 7.5 seconds because the current observation is included. Calling this an eight-second memory would conflate the available warmup interval with the model's actual oldest lag.
 

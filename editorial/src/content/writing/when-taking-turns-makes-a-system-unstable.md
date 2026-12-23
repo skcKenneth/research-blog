@@ -21,7 +21,13 @@ Not necessarily. Timing is part of the feedback mechanism. A correction based on
 
 This is a hypothetical motivation, not a trial of an actual service, school or transport system. The research below studies a deliberately small mathematical model. Its value is that the surprising conclusion can be checked through an exact argument, a complete finite search and synthetic experiments, rather than inferred from an attractive trajectory alone. The [project overview](/projects/when-taking-turns-makes-a-system-unstable/) gives the short version.
 
+<div data-research-film="26" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/26/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the timing experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Which rhythm settles down?</button>
 
 For four equal, fixed groups and a one-slot information delay, the model has a symmetric equilibrium: half of every group chooses each option. Throughout the rigorously certified response-strength interval
 
@@ -42,6 +48,8 @@ There is also a lower-bound argument. Any schedule with four groups, one update 
 That is a narrowly specified theorem, not a slogan that less fairness is better. It concerns update opportunities, not equal outcomes or service waiting times. It concerns local stability near one equilibrium, not attraction from every possible state. Nor does it say the displayed schedule is the fastest: a twelve-slot schedule with the same maximum gap contracts more quickly in our finite search.
 
 ## A model small enough to inspect
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · The number on the screen</button>
 
 Let $z_g(k)$ be the fraction of group $g$ choosing option A immediately before update slot $k$. There are four equal groups, so the aggregate fraction is
 
@@ -78,6 +86,8 @@ The model also deliberately excludes several real-world features. Options have e
 
 ## Equal frequency is not equal spacing
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · What equal spacing forces</button>
+
 There are several different statements hidden inside the word “fair.” A schedule can give all groups the same long-run frequency while permitting very long intervals for one group. It can prevent long intervals but allocate different total numbers of updates. Even equal opportunities would not establish equal benefits if groups faced different costs.
 
 Here, a balanced periodic schedule means that each group occurs equally often within a repeating period. The hard maximum gap $W$ is the largest difference between consecutive update indices for any group, including the jump from the end of one period to the beginning of the next.
@@ -100,6 +110,8 @@ With $W<4$, even fitting all four groups into every required window is impossibl
 This is a useful separation in an optimization problem. First ask which schedules satisfy the opportunity constraint. Then ask what those schedules do to the system. Treating the constraint itself as a performance guarantee skips the second question entirely.
 
 ## Why order enters the stability calculation
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · After one full cycle</button>
 
 The symmetric state is $z_1=\cdots=z_4=x(k-1)=1/2$. To study small disturbances, write deviations from one half as $u_1,\ldots,u_4,h$. The response derivative is
 
@@ -193,6 +205,8 @@ The proof is stronger than the trajectory picture in one sense and narrower in a
 
 ## Certifying a whole interval
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Between the samples</button>
+
 The main extension replaces the single central parameter with the closed rational interval $[3.75,4.25]$. The endpoints were chosen as a tractable sufficient interval around four, not discovered as the exact limits of stability.
 
 For each schedule, we derive the characteristic polynomial symbolically in $\beta$, form its Cayley polynomial and calculate the Hurwitz determinants. Their coefficients are rational. To prove the required signs throughout an interval, each polynomial is factored and checked using Sturm sequences at the rational endpoints.
@@ -211,6 +225,8 @@ The numerical scan suggests crossings near **3.56033** and **4.43875** for these
 Combining the interval certificate with the earlier scheduling argument gives $W_{\min}=5$ throughout the certified interval. The construction supplies the upper bound. The forced round-robin structure under $W\leq4$ supplies the lower bound. Neither part can be replaced by a finite search that simply failed to find a better schedule.
 
 ## The smallest relaxation is not the fastest schedule
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Faster with the same cap</button>
 
 The exact minimum-gap result leaves room for a second question: among schedules with an acceptable gap, how fast can small disturbances decay?
 
@@ -238,6 +254,8 @@ This is a useful counterexample to stopping at the first successful construction
 Cyclic rotations and relabeling groups can create equivalent records in these searches. They are retained here to make the candidate counts transparent. Reversing a schedule is not automatically an equivalence: it changes the chronology of the delayed updates and cannot be used as a shortcut without a separate proof.
 
 ## What happens away from a tiny perturbation?
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · When averages hide a swing</button>
 
 Local analysis invites a practical challenge: perhaps the stable schedule only helps within an exceptionally small neighbourhood. To investigate without pretending to prove global attraction, we ran deterministic trajectories from seven constant initial fractions: **0.5001, 0.51, 0.49, 0.7, 0.2, 0.95 and 0.05**.
 
@@ -298,6 +316,8 @@ Its time average equals one half plus twice the squared tail RMS for each run. T
 
 ## The benefit of randomness has a price
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · The price of random turns</button>
+
 IID treats groups symmetrically in probability, but it does not guarantee a finite maximum gap. A group can be missed for arbitrarily many consecutive slots with positive probability. Equal expected frequency is not a hard opportunity guarantee.
 
 Epoch reshuffling occupies an intermediate position. Every group appears once in each four-slot epoch, yet one group can be first in one epoch and last in the next. Its consecutive update indices can then be separated by seven slots. Its hard maximum gap is seven, not four.
@@ -309,6 +329,8 @@ The same schedule streams were used at each population size, so repeating that g
 The resulting decision is not “always randomize.” It is to state the acceptable constraint before choosing a performance metric. If no group may wait more than five update indices between opportunities, IID and epoch reshuffling are not comparable feasible substitutes for the certified periodic construction, even if their average imbalance looks attractive.
 
 ## Where the result stops
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · One more slot of delay</button>
 
 We tested two further departures one at a time. First, at $N=120$, the four groups' response strengths were multiplied by **0.85, 0.95, 1.05 and 1.15**. The same four policies and 20 seeds added **80** synthetic runs. Mean RMS was **0.12767** for round robin, **0.06740** for gap-5, **0.04989** for IID and **0.07252** for reshuffling.
 

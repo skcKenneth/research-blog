@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>輪流更新，為甚麼會振盪？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-taking-turns-makes-a-system-unstable/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 26</span>
+<h1>輪流更新，為甚麼會振盪？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>哪一種節奏能穩定？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT51.630S">00:51</time><span>螢幕上的舊數字</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT105.042S">01:45</time><span>劃一間隔的代價</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT153.875S">02:33</time><span>一個週期後</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT211.919S">03:31</time><span>怎樣排除漏網點？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT272.278S">04:32</time><span>更快的五格排程</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT321.713S">05:21</time><span>平均會掩蓋振盪</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT361.173S">06:01</time><span>隨機選組的代價</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT410.932S">06:50</time><span>多等一格，結論會變嗎？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>哪一種節奏能穩定？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.184S">00:11.184</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the first group around this dial. Four groups share two identical services.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跟着轉盤上的第一組。四個群組共用兩項相同的服務。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.184S">00:11.184</time></a> <span class="until">至 <time datetime="PT16.362S">00:16.362</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only one group gets to change its choice at a time. Who should go next?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個時段只准一組更新選擇。下一次該輪到哪組？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.362S">00:16.362</time></a> <span class="until">至 <time datetime="PT21.982S">00:21.982</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Going around in order seems fair. Each group gets a turn every four slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">依次輪流看來很公平。每組相隔四個時段便輪到一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.982S">00:21.982</time></a> <span class="until">至 <time datetime="PT27.307S">00:27.307</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if group one came back a little early, then waited a little longer next time?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若第一組提早回來，下一次再多等一會呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.307S">00:27.307</time></a> <span class="until">至 <time datetime="PT32.337S">00:32.337</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the turns. Either way, each group gets two chances in eight slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數一數，兩種排程都是每組在八個時段更新兩次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.337S">00:32.337</time></a> <span class="until">至 <time datetime="PT38.535S">00:38.535</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give both systems the same tiny nudge away from an even split. Which one settles down?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊從同一個微小偏差出發。哪一邊會回到均分？</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.535S">00:38.535</time></a> <span class="until">至 <time datetime="PT45.497S">00:45.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The regular rotation starts to swing. The uneven rhythm brings the two sides back into balance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規律輪流的一邊開始振盪，間距不一的一邊回復平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.497S">00:45.497</time></a> <span class="until">至 <time datetime="PT51.630S">00:51.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The clue is on the display. Every group sees a number that&#x27;s already one turn old.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線索在顯示屏上。每組看到的數字都慢了一個時段。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>螢幕上的舊數字</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.630S">00:51.630</time></a> <span class="until">至 <time datetime="PT58.583S">00:58.583</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slow down the dial and make the nudge bigger. Start each group at fifty one percent on side A.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉盤放慢，偏差放大。每組起初都有 51% 選 A。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT58.583S">00:58.583</time></a> <span class="until">至 <time datetime="PT65.074S">01:05.074</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The groups keep their members. Since they&#x27;re equal in size, we just average the four shares.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四組等大，成員固定。四個比例的平均就是整體比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.074S">01:05.074</time></a> <span class="until">至 <time datetime="PT70.402S">01:10.402</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This curve turns the displayed share into the next choice for the group whose turn it is.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">曲線將螢幕顯示的比例轉為當值組的新比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT70.402S">01:10.402</time></a> <span class="until">至 <time datetime="PT75.468S">01:15.468</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the display reads one half, the curve gives one half right back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">螢幕顯示一半，曲線的輸出也是一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT75.468S">01:15.468</time></a> <span class="until">至 <time datetime="PT82.493S">01:22.493</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With sensitivity set to four, a reading of fifty one percent sends group one to about forty eight percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反應強度為 4 時，讀數 51% 令第一組改為約 48%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT82.493S">01:22.493</time></a> <span class="until">至 <time datetime="PT87.747S">01:27.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other three groups stay put. The average drops to just over fifty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其餘三組維持原狀，整體比例降至略高於 50%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT87.747S">01:27.747</time></a> <span class="until">至 <time datetime="PT93.953S">01:33.953</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Group two still sees fifty one percent. Its correction takes the average below halfway.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二組仍看到 51%，再修正一次，平均便跌穿一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT93.953S">01:33.953</time></a> <span class="until">至 <time datetime="PT99.692S">01:39.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now group three sees the average from before group two moved. It&#x27;s still a little high.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三組看到第二組更新前的平均，讀數仍略高於一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT99.692S">01:39.692</time></a> <span class="until">至 <time datetime="PT105.042S">01:45.042</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So even after we&#x27;ve crossed halfway, the next correction pushes us farther away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使整體已跌穿一半，下一次修正仍把它推得更遠。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>劃一間隔的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT105.042S">01:45.042</time></a> <span class="until">至 <time datetime="PT110.397S">01:50.397</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unroll the dial. Now we can measure the distance from one turn to the next.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把轉盤展開，量度相鄰兩次更新的時段差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT110.397S">01:50.397</time></a> <span class="until">至 <time datetime="PT115.201S">01:55.201</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Under the regular rotation, group one&#x27;s turns are always four slots apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">依次輪流時，第一組每次都剛好相隔四格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT115.201S">01:55.201</time></a> <span class="until">至 <time datetime="PT121.304S">02:01.304</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change the order and group one returns after three slots. How long until its next turn?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改變次序後，第一組相隔三格再出現。下一次要等多久？</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT121.304S">02:01.304</time></a> <span class="until">至 <time datetime="PT126.689S">02:06.689</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep counting across the end of the pattern. This time, the gap is five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越過週期接縫繼續數，這次相隔五格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT126.689S">02:06.689</time></a> <span class="until">至 <time datetime="PT133.377S">02:13.377</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every group gets one short gap and one long gap. The longest gap anywhere is five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組都有一短一長兩個間隔，整體最大間隔為 5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT133.377S">02:13.377</time></a> <span class="until">至 <time datetime="PT140.381S">02:20.381</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose we insist on a maximum of four. Every window of four slots must contain all four groups.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若要求最大間隔不超過 4，任何連續四格都要包含全部四組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT140.381S">02:20.381</time></a> <span class="until">至 <time datetime="PT146.338S">02:26.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the window one place. The group that just left has to come right back in.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">視窗移動一格，剛離開的那組必須從另一端補回。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT146.338S">02:26.338</time></a> <span class="until">至 <time datetime="PT153.875S">02:33.875</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That forces a repeating rotation. Renaming these identical groups won&#x27;t change how the system behaves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排程被迫重複同一排列。同質群組改名不會改變動力學。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>一個週期後</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT153.875S">02:33.875</time></a> <span class="until">至 <time datetime="PT159.178S">02:39.178</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fold that strip back into a cycle and zoom in on the response near halfway.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把時間尺捲回一圈，放大均分附近的反應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT159.178S">02:39.178</time></a> <span class="until">至 <time datetime="PT167.025S">02:47.025</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At sensitivity four, the slope is negative two. A small displayed error flips sign and roughly doubles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反應強度為 4 時，斜率是 −2。小讀數偏差反向並約增至兩倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT167.025S">02:47.025</time></a> <span class="until">至 <time datetime="PT173.355S">02:53.355</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep five numbers in view. Four group deviations and the one saved for the display.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">記下五個數，分別是四組偏差和顯示屏儲存的偏差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT173.355S">02:53.355</time></a> <span class="until">至 <time datetime="PT179.662S">02:59.662</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each matrix updates a group and saves the old mean. The next one acts on that result.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個矩陣更新一組並儲存舊平均，下個矩陣再作用於結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT179.662S">02:59.662</time></a> <span class="until">至 <time datetime="PT185.320S">03:05.320</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read the product from right to left. Switching the order can change the result.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乘積從右向左作用，調換次序可以改變結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT185.320S">03:05.320</time></a> <span class="until">至 <time datetime="PT190.892S">03:10.892</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now use the dial as a unit circle. Plot the eigenvalues for a complete cycle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把轉盤當作單位圓，畫出完整週期的特徵值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT190.892S">03:10.892</time></a> <span class="until">至 <time datetime="PT197.155S">03:17.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The regular rotation puts a pair outside. With the longer gap, all five lie inside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規律輪流有一對在圓外。放寬間隔後，五個都在圓內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT197.155S">03:17.155</time></a> <span class="until">至 <time datetime="PT204.385S">03:24.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To compare different cycle lengths, take the largest distance from zero and undo the compounding over that cycle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較不同週期，須把最大模按週期長度開方，換成每步速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT204.385S">03:24.385</time></a> <span class="until">至 <time datetime="PT211.919S">03:31.919</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives about one point zero three versus zero point nine seven. These are long run local rates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個每步速率約為 1.03 和 0.97，只描述平衡附近的漸近行為。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>怎樣排除漏網點？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT211.919S">03:31.919</time></a> <span class="until">至 <time datetime="PT218.806S">03:38.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A plot can miss a crossing between two dots. We want a statement about every point in this strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩點之間可能漏掉交點。要證明的是帶內每一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT218.806S">03:38.806</time></a> <span class="until">至 <time datetime="PT224.839S">03:44.839</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let the sensitivity run from three and three quarters to four and a quarter, including both ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反應強度由 3.75 到 4.25，兩端包括在內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT224.839S">03:44.839</time></a> <span class="until">至 <time datetime="PT230.537S">03:50.537</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An algebraic change of coordinates sends the inside of our circle to the left half of a plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">代數變換把單位圓內部映到另一個平面的左半部。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT230.537S">03:50.537</time></a> <span class="until">至 <time datetime="PT237.420S">03:57.420</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One point on the circle needs a separate check. Neither schedule has an eigenvalue at minus one here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圓上的 −1 須另行檢查。兩種排程在這段區間都沒有該特徵值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT237.420S">03:57.420</time></a> <span class="until">至 <time datetime="PT243.674S">04:03.674</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can now test stability with five determinants, built from the coefficients of a polynomial.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在可以用多項式係數組成的五個行列式判別穩定性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT243.674S">04:03.674</time></a> <span class="until">至 <time datetime="PT250.852S">04:10.852</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An exact root count rules out sign changes between the endpoints. The longer gap keeps all five positive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">精確計根排除區間內的變號。間隔五的五個行列式始終為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT250.852S">04:10.852</time></a> <span class="until">至 <time datetime="PT257.844S">04:17.844</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For regular turns the second determinant stays negative. Even roots on the boundary couldn&#x27;t explain that sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規律輪流的第二個行列式始終為負，僅有邊界根不足以解釋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT257.844S">04:17.844</time></a> <span class="until">至 <time datetime="PT264.729S">04:24.729</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So four slots force instability, and five can give local exponential stability throughout this interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整段區間內，間隔上限 4 必然失穩，放寬至 5 可達局部指數穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT264.729S">04:24.729</time></a> <span class="until">至 <time datetime="PT272.278S">04:32.278</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five is the smallest workable cap. We haven&#x27;t claimed these are the widest possible parameter limits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">5 是可行的最小上限。參數區間未必已擴至最大。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>更快的五格排程</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT272.278S">04:32.278</time></a> <span class="until">至 <time datetime="PT278.823S">04:38.823</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Does the first schedule that works also bring the system back fastest? Let&#x27;s fix the sensitivity at four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個成功的排程是否回復得最快？把反應強度固定為 4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT278.823S">04:38.823</time></a> <span class="until">至 <time datetime="PT285.859S">04:45.859</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Write down every eight slot pattern that gives each group two turns. There are twenty five hundred and twenty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">列出每組出現兩次的八格序列，共 2,520 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT285.859S">04:45.859</time></a> <span class="until">至 <time datetime="PT291.028S">04:51.028</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort them by their longest gap. Even in one column, the rates can differ.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按最大間隔分欄，同一欄的速率也可以不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT291.028S">04:51.028</time></a> <span class="until">至 <time datetime="PT297.595S">04:57.595</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the cases right on the numerical boundary separate. We can&#x27;t call them stable from these calculations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數值邊界上的個案另列，不能單憑計算判為穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT297.595S">04:57.595</time></a> <span class="until">至 <time datetime="PT303.475S">05:03.475</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now allow twelve slots with three turns apiece, but keep the same five slot cap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為十二格，每組三次，最大間隔仍限制在 5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT303.475S">05:03.475</time></a> <span class="until">至 <time datetime="PT308.939S">05:08.939</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Of the patterns we checked at that length, fourteen hundred eighty eight meet the cap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個長度下，有 1,488 個序列符合間隔限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT308.939S">05:08.939</time></a> <span class="until">至 <time datetime="PT314.364S">05:14.364</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This one brings the rate down from about point nine seven to point nine zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個排程把每步速率由約 0.97 降至 0.90。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT314.364S">05:14.364</time></a> <span class="until">至 <time datetime="PT321.713S">05:21.713</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a faster example with the same cap. Longer patterns could still hold other surprises.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是相同限制下更快的例子。更長週期仍有待研究。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>平均會掩蓋振盪</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT321.713S">05:21.713</time></a> <span class="until">至 <time datetime="PT327.879S">05:27.879</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A system can average fifty percent and still spend most of its time far from halfway.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">長期平均可接近一半，但大部分時間仍遠離一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT327.879S">05:27.879</time></a> <span class="until">至 <time datetime="PT334.170S">05:34.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square each departure from halfway, average those squares, then take the square root.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把每個偏差平方，取平均，再開平方根。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT334.170S">05:34.170</time></a> <span class="until">至 <time datetime="PT340.178S">05:40.178</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try ten different starting states. For each one, start at every position in both schedules.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試十個起始狀態，每個都從兩種排程的各個位置開始。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT340.178S">05:40.178</time></a> <span class="until">至 <time datetime="PT346.787S">05:46.787</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives forty regular runs and eighty with a gap of five. Each runs for six thousand slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規律輪流共 40 次，間隔五共 80 次，每次運行 6,000 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT346.787S">05:46.787</time></a> <span class="until">至 <time datetime="PT353.230S">05:53.230</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Over the final two thousand slots, the regular runs still swing by about thirteen percentage points in that measure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後 2,000 格內，規律輪流的均方根失衡仍約為 13 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT353.230S">05:53.230</time></a> <span class="until">至 <time datetime="PT361.173S">06:01.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All eighty other runs read zero at machine precision. That doesn&#x27;t prove convergence from every possible start.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另 80 次在浮點精度下讀作零，不能據此證明所有起點都收斂。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>隨機選組的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT361.173S">06:01.173</time></a> <span class="until">至 <time datetime="PT368.893S">06:08.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now give each group thirty simulated individuals. Each draws a fresh choice when the group gets a turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為每組 30 個合成個體，輪到該組時各自重新抽選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT368.893S">06:08.893</time></a> <span class="until">至 <time datetime="PT375.320S">06:15.320</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even a perfectly balanced split can move again. We&#x27;re looking at a different model with sampling noise.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使剛好均分也會再次波動，這個模型包含抽樣雜訊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT375.320S">06:15.320</time></a> <span class="until">至 <time datetime="PT383.271S">06:23.271</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average twenty runs per policy. The five slot schedule roughly halves the imbalance compared with regular turns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每項策略取 20 次實驗平均，間隔五的失衡約為規律輪流的一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT383.271S">06:23.271</time></a> <span class="until">至 <time datetime="PT390.207S">06:30.207</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picking a group independently at random does even better on average. But how long might one group wait?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次獨立隨機選組，平均失衡更低。但一組最長要等多久？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT390.207S">06:30.207</time></a> <span class="until">至 <time datetime="PT396.228S">06:36.228</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In these samples, the longest completed gaps ranged from twenty two to forty two slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這批樣本中，各次最長的完整間隔由 22 到 42 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT396.228S">06:36.228</time></a> <span class="until">至 <time datetime="PT402.685S">06:42.685</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s always a chance of missing the same group again. No fixed cap covers every random draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一組仍有機會再次落空，因此沒有固定上限能涵蓋全部抽選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT402.685S">06:42.685</time></a> <span class="until">至 <time datetime="PT410.932S">06:50.932</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Reshuffle once every four turns instead. First this time and last next time makes a gap of seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若每四格重新洗牌，這輪首位、下輪末位便會相隔 7 格。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>多等一格，結論會變嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT410.932S">06:50.932</time></a> <span class="until">至 <time datetime="PT417.387S">06:57.387</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s change just the age of the display, keeping our two original schedules and the same starting point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留最初兩種排程及相同起點，只改顯示讀數的延遲。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT417.387S">06:57.387</time></a> <span class="until">至 <time datetime="PT424.084S">07:04.084</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With fresh information both simulations settle. With one slot of delay, the schedules pull apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即時資訊令兩邊在模擬中均回穩。延遲一格，兩者表現分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT424.084S">07:04.084</time></a> <span class="until">至 <time datetime="PT429.902S">07:09.902</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Make the information two turns old and the swing comes back, even with the longer gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為延遲兩格，即使間隔五的排程也再度振盪。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT429.902S">07:09.902</time></a> <span class="until">至 <time datetime="PT436.724S">07:16.724</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its imbalance is smaller than the regular rotation&#x27;s. A smaller swing can still be a persistent swing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它的失衡小於規律輪流，但較小的振盪仍可以持續。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT436.724S">07:16.724</time></a> <span class="until">至 <time datetime="PT443.405S">07:23.405</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The exact result belongs to four identical groups using information one turn old, near the even split.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">精確結論限於四個同質等大群組、延遲一格及均分附近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT443.405S">07:23.405</time></a> <span class="until">至 <time datetime="PT452.383S">07:32.383</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the turns, then check their spacing. The same number of corrections can tell two very different stories.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除了次數，還要看間隔。相同更新次數可以有完全不同的結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT452.383S">07:32.383</time></a> <span class="until">至 <time datetime="PT457.576S">07:37.576</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Find group one again. On either dial, it still gets two turns in eight slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一組在兩個轉盤上，八格內都輪到兩次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT457.576S">07:37.576</time></a> <span class="until">至 <time datetime="PT462.836S">07:42.836</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On the first dial, both gaps are four. A tiny swing grows.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩次都相隔四格。細小的振盪逐漸放大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT462.836S">07:42.836</time></a> <span class="until">至 <time datetime="PT470.193S">07:50.193</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On the second dial, count three slots, then five. This time the swing dies away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先隔三格，再隔五格。這次振盪逐漸減弱。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT470.193S">07:50.193</time></a> <span class="until">至 <time datetime="PT476.532S">07:56.532</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Near an even split, with one slot of delay, five is the smallest gap limit that works throughout this interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">均分附近延遲一格，這段區間內可行的最小間隔上限是五。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-taking-turns-makes-a-system-unstable/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

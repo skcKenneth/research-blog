@@ -1,0 +1,242 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.011
+Freeze the 24 cars on this ring. Which gap will shrink first?
+
+00:00:12.011 --> 00:00:17.638
+Zoom in on the two cars at the top. Their separation is known.
+
+00:00:17.638 --> 00:00:23.211
+Let the following car move faster. The gap starts to close.
+
+00:00:23.211 --> 00:00:29.837
+Rewind to the same photograph. Reverse the speed difference and the gap opens.
+
+00:00:29.837 --> 00:00:35.976
+The gap changes at the speed of the leader minus the speed of the follower.
+
+00:00:35.976 --> 00:00:43.053
+The gains and losses cancel around the ring. The total length stays fixed.
+
+00:00:43.053 --> 00:00:49.835
+Each driver adjusts toward a target speed set by the gap ahead.
+
+00:00:49.835 --> 00:00:57.056
+24 gaps and 24 speeds, with one fixed total, leave 47 coordinates.
+
+00:00:57.056 --> 00:01:03.639
+Open the ring at the first car and straighten it without reordering the cars.
+
+00:01:03.639 --> 00:01:10.142
+Lift each point by its gap deviation. The first wave spans the whole ring.
+
+00:01:10.142 --> 00:01:16.838
+Shift the crest. The amplitude stays fixed, but the widest gap changes cars.
+
+00:01:16.838 --> 00:01:24.731
+The arrow sets amplitude by its length and phase by its angle.
+
+00:01:24.731 --> 00:01:31.925
+Two numbers locate each arrowhead. A gap wave and a speed wave need four.
+
+00:01:31.925 --> 00:01:39.387
+With equal response rates, linearize about uniform flow.
+
+00:01:39.387 --> 00:01:45.608
+Speed drives the gap wave. Both waves determine the speed change.
+
+00:01:45.608 --> 00:01:52.895
+No other mode drives this linear pair. Its present state closes the equations.
+
+00:01:52.895 --> 00:01:59.976
+Hide speed. Give two runs identical initial gap waves and opposite speed waves.
+
+00:01:59.976 --> 00:02:07.153
+One component of the gap wave separates from the same starting value.
+
+00:02:07.153 --> 00:02:14.806
+Solve for hidden speed. Its initial contribution decays exponentially.
+
+00:02:14.806 --> 00:02:21.137
+Earlier gaps also contribute. Recent values carry more weight.
+
+00:02:21.137 --> 00:02:27.478
+The exponential tail becomes small without an exact finite cutoff.
+
+00:02:27.478 --> 00:02:32.933
+At half-second intervals, how many observations must we keep?
+
+00:02:32.933 --> 00:02:39.287
+A two-by-two complex matrix advances both arrows by one frame.
+
+00:02:39.287 --> 00:02:46.268
+The matrix square combines the original matrix and the identity.
+
+00:02:46.268 --> 00:02:52.744
+Read the gap row. Two consecutive gap arrows give the next one exactly.
+
+00:02:52.744 --> 00:02:59.382
+Keep both real and imaginary parts. One scalar trace may need more history.
+
+00:02:59.382 --> 00:03:06.855
+Restore the speed arrow. Twelve drivers react faster and twelve more slowly.
+
+00:03:06.855 --> 00:03:14.179
+Different response rates couple spatial waves. Motion can leave the retained pair.
+
+00:03:14.179 --> 00:03:20.465
+Some influence returns. The kernel depends on elapsed time.
+
+00:03:20.465 --> 00:03:26.415
+The initial hidden state contributes its own forcing.
+
+00:03:26.415 --> 00:03:33.454
+Follow the computed kernel norm. Rapid decay is not assured here.
+
+00:03:33.454 --> 00:03:40.183
+Reorder the same drivers. The projection can change.
+
+00:03:40.183 --> 00:03:48.480
+In one eigenmode, each step to the next car multiplies velocity by one factor.
+
+00:03:48.480 --> 00:03:55.624
+One lap requires a product of one. Reordering the factors leaves it unchanged.
+
+00:03:55.624 --> 00:04:03.581
+This ring's full spectrum is permutation invariant. Its projection need not be.
+
+00:04:03.581 --> 00:04:09.522
+Turn the rim of the road into a unit circle.
+
+00:04:09.522 --> 00:04:16.281
+A multiplier inside shrinks its mode. One outside amplifies it.
+
+00:04:16.281 --> 00:04:24.202
+For the fitted model, use the log spectral radius divided by the sample interval.
+
+00:04:24.202 --> 00:04:31.252
+The full linear system uses the largest real part of its eigenvalues.
+
+00:04:31.252 --> 00:04:39.065
+The equal-rate threshold depends on the slope of the target speed curve.
+
+00:04:39.065 --> 00:04:45.721
+Mixed-rate crossings were found numerically. The finite scan can miss roots.
+
+00:04:45.721 --> 00:04:53.560
+Within ±10⁻⁶ per second, the label is marginal.
+
+00:04:53.560 --> 00:05:00.118
+Keep the narrow strip in view. A fitted result will land inside it.
+
+00:05:00.118 --> 00:05:07.559
+297 settings, each with 30 simulated paths and local fits.
+
+00:05:07.559 --> 00:05:17.039
+12 training, 6 validation and 12 independent test paths per setting.
+
+00:05:17.039 --> 00:05:24.450
+Combine recent four-channel states to predict the next frame.
+
+00:05:24.450 --> 00:05:31.873
+Two clean cases have different orders and the same positive full growth rate.
+
+00:05:31.873 --> 00:05:39.068
+Eight observations predict growth in both. Remove the four oldest.
+
+00:05:39.068 --> 00:05:45.224
+One predicts decay. The other lands in the marginal strip.
+
+00:05:45.224 --> 00:05:53.416
+At two observations, both signs are positive again.
+
+00:05:53.416 --> 00:05:59.725
+For sign checks, exclude 30 marginal cases from 270 clean mixed-rate cases.
+
+00:05:59.725 --> 00:06:07.546
+Of 240 decisions, one lag gives 12 mismatches and two lags give none.
+
+00:06:07.546 --> 00:06:15.553
+Forecasts use all 270 cases. Normalize the next 120 seconds by clean training scales.
+
+00:06:15.553 --> 00:06:23.345
+Two to four lags lower median error from 0.02837 to 0.02119 but add two mismatches.
+
+00:06:23.345 --> 00:06:31.817
+Eight lags give the best clean median here. Sixteen do slightly worse.
+
+00:06:31.817 --> 00:06:37.893
+Perturb the measurements while leaving the simulated motion unchanged.
+
+00:06:37.893 --> 00:06:45.057
+Noise SD is 5% of each training scale. Use five draws per case.
+
+00:06:45.057 --> 00:06:52.189
+One lag gives 406 mismatches in 1,200 non-marginal noisy settings.
+
+00:06:52.189 --> 00:07:00.294
+Sixteen lags give 6 mismatches. Median error falls from 0.15725 to 0.03115.
+
+00:07:00.294 --> 00:07:07.447
+Try equal rates again. The observed pair is already closed.
+
+00:07:07.447 --> 00:07:15.769
+History helps with noise. Better forecasts alone do not prove physical memory.
+
+00:07:15.769 --> 00:07:23.978
+All 88 nonfinite outcomes belonged to the total least squares comparison.
+
+00:07:23.978 --> 00:07:31.495
+Change the reference to nonlinear motion. Keep the fitted predictor fixed.
+
+00:07:31.495 --> 00:07:38.554
+Two of 288 starting states had negative speeds and were marked invalid.
+
+00:07:38.554 --> 00:07:46.420
+One tiny disturbance gives the sixteen-lag model an error above one.
+
+00:07:46.420 --> 00:07:54.710
+With tighter tolerances the error changes from 1.8371 to 0.01591 and 0.01811.
+
+00:07:54.710 --> 00:08:02.300
+The forecast can amplify tiny numerical changes in the warmup.
+
+00:08:02.300 --> 00:08:09.833
+At amplitude 0.05, all three errors exceed 72.
+
+00:08:09.833 --> 00:08:17.559
+This failure persists under refinement. Other failures can have other causes.
+
+00:08:17.559 --> 00:08:24.321
+Align the most recent observation with the forecast origin at 8 seconds.
+
+00:08:24.321 --> 00:08:31.806
+Sixteen observations span 15 intervals of 0.5 seconds.
+
+00:08:31.806 --> 00:08:38.456
+History spans 7.5 seconds. The next target lies 8 seconds after the oldest sample.
+
+00:08:38.456 --> 00:08:45.514
+Four numbers at each of 16 times give a 64-dimensional augmented state.
+
+00:08:45.514 --> 00:08:51.789
+The full linear system had 47 coordinates. Fewer channels can mean more storage.
+
+00:08:51.789 --> 00:08:59.750
+These are local fits on synthetic data. Real-road performance remains untested.
+
+00:08:59.750 --> 00:09:08.083
+Before asking for more history, ask what the photograph left out.
+
+00:09:08.083 --> 00:09:15.361
+The photo missed their speeds. A faster car behind closes the 15 m gap.
+
+00:09:15.361 --> 00:09:22.494
+Swap their speeds. The gap rate goes from −1 m/s to +1 m/s.
+
+00:09:22.494 --> 00:09:30.541
+Equal rates on a linear ring. Sample the first gap mode twice, 0.5 s apart.
+
+00:09:30.541 --> 00:09:38.162
+Both complex readings fix the next one exactly. Real traffic may differ.
+

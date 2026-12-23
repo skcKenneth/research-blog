@@ -22,7 +22,13 @@ That is why this project retains a scientific null. Its predeclared Phase-1 crit
 
 The benchmark is deliberately synthetic and dimensionless. It contains no road geometry, detector feed, vehicle trajectory, calibrated fundamental diagram, travel-time validation, safety threshold, or policy intervention. Words such as “queue,” “arrival,” and “congestion area-time” name mathematical functionals of the simulated density. They must not be mistaken for observed vehicle delay. Within that boundary, the exact solution makes the measurement problem transparent enough to analyze line by line.
 
+<div data-research-film="25" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/25/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the traffic experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · When does the signal change?</button>
 
 The central results can be read directly from the model, error definitions, and four figures.
 
@@ -56,6 +62,8 @@ The literature verdict is **REFRAME**. The evidence cannot support “we discove
 This question is a controlled extension of established theory. Its value comes from comparing an exact solution, a sensor definition, several error functionals, and an unchanged decision rule while retaining the failed final-norm result. It does not depend on pretending that mature theory is novel.
 
 ## The exact LWR problem
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Traffic and a backward wave</button>
 
 The scalar Lighthill–Whitham–Richards conservation law is
 
@@ -122,6 +130,8 @@ Those two exact locations—$x=0.8$ at the event and $x=0.7$ at final time—are
 
 ## Exact cell averages are not point samples
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Inside a single cell</button>
+
 Discontinuous solutions require care when defining error. A numerical finite-volume value represents the average density over a cell, not the value at its center. The correct final reference is therefore the exact average of the step function over every numerical cell.
 
 For a cell $C_i=[x_{i-1/2},x_{i+1/2}]$ of width $\Delta x$, the exact reference is
@@ -155,6 +165,8 @@ Neither is intrinsically superior. The mistake would be to use the first as a co
 
 ## Three schemes under one frozen protocol
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One flux between neighbors</button>
+
 The experiment compares Godunov, Rusanov, and MUSCL–Godunov finite-volume schemes. Each uses the same domain, boundary states, horizon, CFL number $0.8$, and grid ladder $N\in\{50,100,200,400\}$. This matched design is important: changing the time-step policy, boundary treatment, reconstruction limiter, or event interpolation between schemes would confound the diagnostic.
 
 For a conservative cell update,
@@ -175,6 +187,8 @@ One might expect the nominally higher-resolution reconstruction always to beat a
 Rusanov is more diffusive in the same design. At $N=50$, its arrival delay is $0.651582$, compared with $0.517647$ for Godunov; its transition width is $0.074893$, compared with $0.061176$. At $N=400$, those figures decrease to $0.081450$ and $0.010031$, but they remain above the Godunov values. This is a conditional comparison for one flux and one shock. It is not a universal league table for traffic solvers.
 
 ## Operational diagnostics must be declared, not improvised
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Reading the sensor</button>
 
 The arrival event is defined before running the grid study. At the fixed sensor $x_s=0.8$, the numerical density is interpolated in time, and arrival is the first upcrossing of
 
@@ -204,6 +218,8 @@ These metrics are operational only in a mathematical sense. The “queue” is n
 
 ## What the twelve cases actually show
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Queue length and time</button>
+
 For Godunov, grid doubling reduces the arrival delay from $0.517647$ to $0.258824$, $0.129412$, and $0.064706$. The absolute final queue-length error falls from $0.025882$ to $0.006650$, $0.003304$, and $0.001652$. The absolute congestion area-time error falls from $0.120317$ to $0.060119$, $0.030058$, and $0.015029$. Transition width shrinks from $0.061176$ to $0.015719$, $0.007809$, and $0.003905$.
 
 Rusanov follows the same broad refinement pattern but with larger errors: arrival delays $0.651582$, $0.325801$, $0.162900$, $0.081450$; queue errors $0.031758$, $0.013933$, $0.006989$, $0.003495$; area-time errors $0.180281$, $0.090374$, $0.045157$, $0.022571$; and transition widths $0.074893$, $0.040088$, $0.020061$, $0.010031$.
@@ -222,6 +238,8 @@ First, every scheme shows regular improvement in the fixed arrival metric under 
 None of those statements changes the predeclared global criterion. It requires final $L^1$ error to decrease strictly at every refinement for both Godunov and Rusanov. Neither sequence does.
 
 ## Why the final norm failed its test
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Which error goes up?</button>
 
 The Godunov final $L^1$ sequence is
 
@@ -326,6 +344,8 @@ The null is therefore not explained by lost mass, negative density, a missed eve
 The two observables interrogate different geometries. The final $L^1$ norm aggregates cell averages over the whole road, while the arrival time depends on one local threshold crossing. Exact alignment can cancel the first error without cancelling the second, which is why conservation and a small terminal norm cannot substitute for direct event validation.
 
 ## A better validation question
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Change just the threshold</button>
 
 The most productive change is not to ask, “Which scheme has the smallest number?” It is to ask, “Which numerical property must be accurate for the decision or scientific statement we intend to make?”
 

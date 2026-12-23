@@ -23,7 +23,13 @@ redirectFrom: []
 
 整個 benchmark 是刻意簡化、完全合成、沒有單位的數值實驗。它沒有道路幾何、loop detector data、probe vehicle trajectories、camera counts、實際 travel time、校準後的 fundamental diagram、事故紀錄、訊號燈、lane-changing model、安全標準或政策措施。本文所說的「queue」、「arrival」及「congestion area-time」只是由合成密度場計算的數學 functionals，不能改寫成真實車輛延誤。在這條清楚界線內，模型足夠精確，讓 shock、sensor event、網格 alignment 與 error metrics 的關係可以逐行核對。
 
+<div data-research-film="25" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/25/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 交通實驗發現了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 訊號幾時亮起？</button>
 
 下表直接列出數值問題、結果及其含義，讓讀者先掌握最重要的比較。
 
@@ -57,6 +63,8 @@ Daganzo 的 cell-transmission model 把 practical discrete representation 與 hy
 這是對既有理論的一項受控延伸。價值來自把 exact solution、sensor definition、不同 functionals 與固定 decision rule 放在同一比較中，並保留失敗的 final-norm 結果，而不是把成熟知識包裝成 novelty。
 
 ## 精確的 LWR 問題
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 車流與逆行的波</button>
 
 本文使用 scalar Lighthill–Whitham–Richards conservation law：
 
@@ -123,6 +131,8 @@ $x=0.8$ 的 event geometry 與 $x=0.7$ 的 final geometry 是整個測試的骨�
 
 ## 為何 reference 必須是 exact cell averages
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 把一格放大</button>
+
 不連續解的 error definition 不能隨便用 cell-center point samples。Finite-volume state 代表每個 cell 內的平均密度，所以適當的 final reference 應是精確 step function 在相同 cell 上的積分平均。
 
 對寬度為 $\Delta x$ 的 cell $C_i=[x_{i-1/2},x_{i+1/2}]$，精確 reference 是
@@ -156,6 +166,8 @@ $$
 
 ## 三種 schemes，共用一個 protocol
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 相鄰兩格共用一股流量</button>
+
 實驗比較 Godunov、Rusanov 與 MUSCL–Godunov finite-volume schemes。三者共用 domain、initial and boundary states、final horizon、CFL $0.8$、event interpolation 及 $N\in\{50,100,200,400\}$ 的 grid ladder。這個 matched design 很重要；若每個 solver 使用不同 time-step rule、boundary treatment、limiter、threshold 或 sensor interpolation，圖上的差異便同時混入 protocol 差異。
 
 一般 conservative update 可寫成
@@ -174,6 +186,8 @@ Numerical flux $F$ 決定介面兩邊如何交換資訊。Godunov 對 scalar con
 同一設計內，Rusanov 較為 diffusive。$N=50$ 時 arrival delay 是 $0.651582$，Godunov 是 $0.517647$；transition width 是 $0.074893$，Godunov 是 $0.061176$。到 $N=400$ 時，它們分別下降至 $0.081450$ 與 $0.010031$，但仍高於 Godunov。這是 design-conditional comparison，不是 universal solver ranking。
 
 ## 操作指標必須預先申明
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 感應器如何計時</button>
 
 感應器 event 在 grid study 前固定。對 $x_s=0.8$ 的 numerical density trajectory 作 time interpolation，第一次 upcrossing
 
@@ -203,6 +217,8 @@ Transition width 是 final profile 中 $\rho=0.2$ 與 $\rho=0.85$ 兩個 crossin
 
 ## 十二個 cases 的數字
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 一條隊，兩種帳</button>
+
 Godunov 的 arrival delay 隨 grid doubling 由 $0.517647$ 降至 $0.258824$、$0.129412$ 及 $0.064706$。Absolute final queue-length error 由 $0.025882$ 降至 $0.006650$、$0.003304$、$0.001652$。Absolute congestion area-time error 由 $0.120317$ 降至 $0.060119$、$0.030058$、$0.015029$。Transition width 則由 $0.061176$ 降至 $0.015719$、$0.007809$、$0.003905$。
 
 Rusanov 亦有相似 refinement pattern，但 errors 較大。Arrival delays 是 $0.651582$、$0.325801$、$0.162900$、$0.081450$；queue errors 是 $0.031758$、$0.013933$、$0.006989$、$0.003495$；area-time errors 是 $0.180281$、$0.090374$、$0.045157$、$0.022571$；transition widths 是 $0.074893$、$0.040088$、$0.020061$、$0.010031$。
@@ -219,6 +235,8 @@ MUSCL–Godunov 緊貼 Godunov：arrival delays 為 $0.517647$、$0.258824$、$0
 但這五點都不會改變預先申明的 global criterion。它要求 Godunov 及 Rusanov 的 final $L^1$ 在每一層 refinement 都嚴格下降；兩條 sequence 都沒有做到。
 
 ## 為何 final norm 沒有通過測試
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 加密後，哪個誤差上升？</button>
 
 Godunov final $L^1$ sequence 是
 
@@ -303,6 +321,8 @@ $L^1$ norm 在 conservation laws 中非常重要，因為它對 pointwise shock 
 因此，null 不能由漏 mass、negative density、missed crossing 或 point-sample reference 解釋。它來自一個可以手算的位置關係：final shock 剛好落在 coarse mesh boundary，但較早的 sensor crossing 沒有享受同一 grid phase。重複計算確認數字，exact solution 則解釋數字為何會同時出現。
 
 ## 更好的 validation question
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 只改門檻會怎樣？</button>
 
 最有用的轉變不是問「哪個 scheme 的一個數字最小」，而是問「我們準備作出的 decision 或 scientific statement 需要哪種 numerical property 準確」。若輸出是 total vehicle count，conservation 應優先；若輸出是 density reconstruction，state norms 與 spatial structure 重要；若輸出是 front 到達 detector 的時間，就必須直接驗證 event definition 與 interpolation；若輸出是超過 threshold 的 queue duration，threshold sensitivity 與 numerical transition width 便屬 validation problem 本身。
 

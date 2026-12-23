@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much history does traffic need? · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/what-must-a-traffic-model-remember/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 24</span>
+<h1>How much history does traffic need?</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>One photo, two futures</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT63.639S">01:03</time><span>Keeping one wave</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT127.153S">02:07</time><span>Hidden speed</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT179.382S">02:59</time><span>The return path</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT243.581S">04:03</time><span>Growth or decay?</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT300.118S">05:00</time><span>Which sign changed?</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT391.817S">06:31</time><span>History and noise</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT443.978S">07:23</time><span>Tiny input changes</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT497.559S">08:17</time><span>Measuring the past</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>One photo, two futures</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.011S">00:12.011</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Freeze these twenty four cars on a circular road. Which gap do you think will close first?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Freeze the 24 cars on this ring. Which gap will shrink first?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.011S">00:12.011</time></a> <span class="until">to <time datetime="PT17.638S">00:17.638</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take a closer look at the two cars up here. We know exactly how far apart they are.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Zoom in on the two cars at the top. Their separation is known.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.638S">00:17.638</time></a> <span class="until">to <time datetime="PT23.211S">00:23.211</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give the car behind a little more speed than the one ahead. Now the gap starts closing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Let the following car move faster. The gap starts to close.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.211S">00:23.211</time></a> <span class="until">to <time datetime="PT29.837S">00:29.837</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Rewind to the same photograph. Reverse that speed difference, and the gap opens up instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Rewind to the same photograph. Reverse the speed difference and the gap opens.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.837S">00:29.837</time></a> <span class="until">to <time datetime="PT35.976S">00:35.976</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract the following speed from the leading speed. That gives the rate of change of this gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gap changes at the speed of the leader minus the speed of the follower.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.976S">00:35.976</time></a> <span class="until">to <time datetime="PT43.053S">00:43.053</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch all the gaps together. Every gain somewhere on the ring costs us the same distance somewhere else.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gains and losses cancel around the ring. The total length stays fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.053S">00:43.053</time></a> <span class="until">to <time datetime="PT49.835S">00:49.835</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each driver adjusts toward a target speed set by the gap ahead. The response takes time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each driver adjusts toward a target speed set by the gap ahead.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT49.835S">00:49.835</time></a> <span class="until">to <time datetime="PT57.056S">00:57.056</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We have twenty four gaps and twenty four speeds. One fixed total leaves forty seven independent coordinates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">24 gaps and 24 speeds, with one fixed total, leave 47 coordinates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.056S">00:57.056</time></a> <span class="until">to <time datetime="PT63.639S">01:03.639</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Cut the road at the first car and straighten it out. Keep the cars in their original order.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Open the ring at the first car and straighten it without reordering the cars.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Keeping one wave</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.639S">01:03.639</time></a> <span class="until">to <time datetime="PT70.142S">01:10.142</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Lift each marker by the change in its gap. One long wave fits across the entire road.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Lift each point by its gap deviation. The first wave spans the whole ring.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.142S">01:10.142</time></a> <span class="until">to <time datetime="PT76.838S">01:16.838</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide the crest sideways. The height stays the same, but a different car now sees the widest gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Shift the crest. The amplitude stays fixed, but the widest gap changes cars.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.838S">01:16.838</time></a> <span class="until">to <time datetime="PT84.731S">01:24.731</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn that slide into a rotation. The arrow&#x27;s length sets the size of the wave. Its angle places the crest.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The arrow sets amplitude by its length and phase by its angle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.731S">01:24.731</time></a> <span class="until">to <time datetime="PT91.925S">01:31.925</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two numbers locate the arrowhead. Add a second arrow for speed, and we have four real numbers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two numbers locate each arrowhead. A gap wave and a speed wave need four.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT91.925S">01:31.925</time></a> <span class="until">to <time datetime="PT99.387S">01:39.387</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give every driver the same response rate and stay close to uniform flow. Now we can use linear equations.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With equal response rates, linearize about uniform flow.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT99.387S">01:39.387</time></a> <span class="until">to <time datetime="PT105.608S">01:45.608</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The speed wave turns the gap arrow. Both arrows together determine how the speed wave changes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Speed drives the gap wave. Both waves determine the speed change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT105.608S">01:45.608</time></a> <span class="until">to <time datetime="PT112.895S">01:52.895</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Nothing else on this road enters those two equations. For this pair, the present already determines the future.</dd></div>
+<div><dt>English captions</dt><dd lang="en">No other mode drives this linear pair. Its present state closes the equations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT112.895S">01:52.895</time></a> <span class="until">to <time datetime="PT119.976S">01:59.976</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now hide the speed arrow. Start with the very same gap wave and give the two runs opposite speed waves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Hide speed. Give two runs identical initial gap waves and opposite speed waves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT119.976S">01:59.976</time></a> <span class="until">to <time datetime="PT127.153S">02:07.153</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These lines follow one component of the gap wave. They separate even though their starting points agree.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One component of the gap wave separates from the same starting value.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Hidden speed</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT127.153S">02:07.153</time></a> <span class="until">to <time datetime="PT134.806S">02:14.806</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Solve for the missing speed. A piece of its initial value survives, shrinking exponentially as time passes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Solve for hidden speed. Its initial contribution decays exponentially.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT134.806S">02:14.806</time></a> <span class="until">to <time datetime="PT141.137S">02:21.137</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s also a contribution from every earlier gap. Recent values get more weight than distant ones.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Earlier gaps also contribute. Recent values carry more weight.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT141.137S">02:21.137</time></a> <span class="until">to <time datetime="PT147.478S">02:27.478</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the tail. It gets very small, yet no finite time cuts it off exactly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The exponential tail becomes small without an exact finite cutoff.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT147.478S">02:27.478</time></a> <span class="until">to <time datetime="PT152.933S">02:32.933</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So how many old measurements would we need if our camera took a picture every half second?</dd></div>
+<div><dt>English captions</dt><dd lang="en">At half-second intervals, how many observations must we keep?</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT152.933S">02:32.933</time></a> <span class="until">to <time datetime="PT159.287S">02:39.287</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Call the move from one picture to the next a matrix. It acts on our two complex arrows.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A two-by-two complex matrix advances both arrows by one frame.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT159.287S">02:39.287</time></a> <span class="until">to <time datetime="PT166.268S">02:46.268</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Apply that matrix twice. Its square is a combination of the matrix itself and the identity.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The matrix square combines the original matrix and the identity.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT166.268S">02:46.268</time></a> <span class="until">to <time datetime="PT172.744S">02:52.744</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look only at the gap row. Two consecutive gap arrows now give us the next one exactly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Read the gap row. Two consecutive gap arrows give the next one exactly.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT172.744S">02:52.744</time></a> <span class="until">to <time datetime="PT179.382S">02:59.382</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the real and imaginary parts together. A single scalar trace could need more history.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep both real and imaginary parts. One scalar trace may need more history.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>The return path</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT179.382S">02:59.382</time></a> <span class="until">to <time datetime="PT186.855S">03:06.855</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring back the speed arrow. This time, twelve drivers react faster and twelve react more slowly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Restore the speed arrow. Twelve drivers react faster and twelve more slowly.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT186.855S">03:06.855</time></a> <span class="until">to <time datetime="PT194.179S">03:14.179</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The new response pattern mixes waves of different lengths. Watch the first wave send motion into the others.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Different response rates couple spatial waves. Motion can leave the retained pair.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.179S">03:14.179</time></a> <span class="until">to <time datetime="PT200.465S">03:20.465</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Some of that motion returns later. The amount coming back depends on the time spent out of view.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Some influence returns. The kernel depends on elapsed time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.465S">03:20.465</time></a> <span class="until">to <time datetime="PT206.415S">03:26.415</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Other motion was already there when we started. It has its own route back to the visible wave.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The initial hidden state contributes its own forcing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT206.415S">03:26.415</time></a> <span class="until">to <time datetime="PT213.454S">03:33.454</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Trace the measured size of that return kernel. In this example we can&#x27;t assume it dies away quickly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow the computed kernel norm. Rapid decay is not assured here.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.454S">03:33.454</time></a> <span class="until">to <time datetime="PT220.183S">03:40.183</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now shuffle those same drivers. Their order changes which parts of the motion our four numbers can see.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reorder the same drivers. The projection can change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT220.183S">03:40.183</time></a> <span class="until">to <time datetime="PT228.480S">03:48.480</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a single growth mode, each driver passes a velocity amplitude to the next by multiplying it by one factor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In one eigenmode, each step to the next car multiplies velocity by one factor.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT228.480S">03:48.480</time></a> <span class="until">to <time datetime="PT235.624S">03:55.624</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">After a full lap, those factors must multiply to one. Rearranging the factors doesn&#x27;t change their product.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One lap requires a product of one. Reordering the factors leaves it unchanged.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT235.624S">03:55.624</time></a> <span class="until">to <time datetime="PT243.581S">04:03.581</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s why this particular ring keeps the same full spectrum across permutations, even when the visible wave changes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This ring&#x27;s full spectrum is permutation invariant. Its projection need not be.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Growth or decay?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT243.581S">04:03.581</time></a> <span class="until">to <time datetime="PT249.522S">04:09.522</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s turn the rim of the road into a measuring circle. Its radius is exactly one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Turn the rim of the road into a unit circle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.522S">04:09.522</time></a> <span class="until">to <time datetime="PT256.281S">04:16.281</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A multiplier inside that circle shrinks the wave on every step. An outside multiplier makes it grow.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A multiplier inside shrinks its mode. One outside amplifies it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.281S">04:16.281</time></a> <span class="until">to <time datetime="PT264.202S">04:24.202</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a fitted predictor, take the largest multiplier magnitude. Its logarithm per second gives the growth diagnostic.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For the fitted model, use the log spectral radius divided by the sample interval.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT264.202S">04:24.202</time></a> <span class="until">to <time datetime="PT271.252S">04:31.252</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The full road gives us a separate answer. Take the largest real part among its continuous growth rates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The full linear system uses the largest real part of its eigenvalues.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT271.252S">04:31.252</time></a> <span class="until">to <time datetime="PT279.065S">04:39.065</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For equal drivers we know exactly where the first wave changes sides. The threshold depends on the target speed slope.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The equal-rate threshold depends on the slope of the target speed curve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT279.065S">04:39.065</time></a> <span class="until">to <time datetime="PT285.721S">04:45.721</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With mixed response rates the study searched for crossings numerically. A finite search can miss one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Mixed-rate crossings were found numerically. The finite scan can miss roots.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT285.721S">04:45.721</time></a> <span class="until">to <time datetime="PT293.560S">04:53.560</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Zoom in around zero. Rates within a millionth per second count as marginal, so rounding alone won&#x27;t decide the sign.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Within ±10⁻⁶ per second, the label is marginal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT293.560S">04:53.560</time></a> <span class="until">to <time datetime="PT300.118S">05:00.118</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep that narrow strip in view. In a moment, one forecast will land right inside it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep the narrow strip in view. A fitted result will land inside it.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Which sign changed?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT300.118S">05:00.118</time></a> <span class="until">to <time datetime="PT307.559S">05:07.559</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study fitted models separately at two hundred ninety seven settings, with thirty simulated paths at each one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">297 settings, each with 30 simulated paths and local fits.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT307.559S">05:07.559</time></a> <span class="until">to <time datetime="PT317.039S">05:17.039</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Twelve paths trained the model. Six helped choose the fit. The last twelve tested it on unseen starting points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">12 training, 6 validation and 12 independent test paths per setting.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT317.039S">05:17.039</time></a> <span class="until">to <time datetime="PT324.450S">05:24.450</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Line up the last few observations. A four-channel regression takes their weighted sum to predict the next frame.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Combine recent four-channel states to predict the next frame.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT324.450S">05:24.450</time></a> <span class="until">to <time datetime="PT331.873S">05:31.873</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are two clean cases with different driver orders. Both full systems have the same small positive growth rate.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two clean cases have different orders and the same positive full growth rate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT331.873S">05:31.873</time></a> <span class="until">to <time datetime="PT339.068S">05:39.068</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Use eight observations and both fitted models predict growth. Now pull four observations out of the past.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Eight observations predict growth in both. Remove the four oldest.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT339.068S">05:39.068</time></a> <span class="until">to <time datetime="PT345.224S">05:45.224</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One prediction slips below zero. The other lands in that narrow marginal strip we just marked.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One predicts decay. The other lands in the marginal strip.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT345.224S">05:45.224</time></a> <span class="until">to <time datetime="PT353.416S">05:53.416</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep just two observations. Both signs come back positive. More history didn&#x27;t give a consistent improvement.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At two observations, both signs are positive again.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT353.416S">05:53.416</time></a> <span class="until">to <time datetime="PT359.725S">05:59.725</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s count all the clean mixed-rate cases. Leave out the thirty whose full systems sit on the boundary.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For sign checks, exclude 30 marginal cases from 270 clean mixed-rate cases.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT359.725S">05:59.725</time></a> <span class="until">to <time datetime="PT367.546S">06:07.546</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Out of two hundred forty decisions, one observation gives twelve disagreements. Two observations give none.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Of 240 decisions, one lag gives 12 mismatches and two lags give none.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT367.546S">06:07.546</time></a> <span class="until">to <time datetime="PT375.553S">06:15.553</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For forecasting we keep all two hundred seventy cases. We score the next hundred twenty seconds using clean training scales.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Forecasts use all 270 cases. Normalize the next 120 seconds by clean training scales.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT375.553S">06:15.553</time></a> <span class="until">to <time datetime="PT383.345S">06:23.345</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Four observations lower the median error compared with two, yet give us those two classification mistakes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two to four lags lower median error from 0.02837 to 0.02119 but add two mismatches.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT383.345S">06:23.345</time></a> <span class="until">to <time datetime="PT391.817S">06:31.817</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eight observations have the lowest clean median among these five choices. Sixteen give a slightly larger error.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Eight lags give the best clean median here. Sixteen do slightly worse.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>History and noise</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT391.817S">06:31.817</time></a> <span class="until">to <time datetime="PT397.893S">06:37.893</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now shake the measurements a little. Leave the simulated road itself exactly as it was.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Perturb the measurements while leaving the simulated motion unchanged.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT397.893S">06:37.893</time></a> <span class="until">to <time datetime="PT405.057S">06:45.057</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Set the noise level to five percent of each channel&#x27;s training scale. Each case has five different noise draws.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Noise SD is 5% of each training scale. Use five draws per case.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT405.057S">06:45.057</time></a> <span class="until">to <time datetime="PT412.189S">06:52.189</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gives twelve hundred sign checks in the mixed group. A single observation misses four hundred and six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One lag gives 406 mismatches in 1,200 non-marginal noisy settings.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT412.189S">06:52.189</time></a> <span class="until">to <time datetime="PT420.294S">07:00.294</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Open up the window to sixteen observations. Now only six disagree, and median forecast error falls too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Sixteen lags give 6 mismatches. Median error falls from 0.15725 to 0.03115.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT420.294S">07:00.294</time></a> <span class="until">to <time datetime="PT427.447S">07:07.447</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s the surprise. Return to equal drivers, where the two observed arrows already close the linear equations.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Try equal rates again. The observed pair is already closed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT427.447S">07:07.447</time></a> <span class="until">to <time datetime="PT435.769S">07:15.769</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even there, a longer history helps with noisy observations. Better prediction alone can&#x27;t establish a physical memory effect.</dd></div>
+<div><dt>English captions</dt><dd lang="en">History helps with noise. Better forecasts alone do not prove physical memory.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT435.769S">07:15.769</time></a> <span class="until">to <time datetime="PT443.978S">07:23.978</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A separate total least squares comparison produced eighty eight nonfinite outcomes. Those failures stay in the record.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All 88 nonfinite outcomes belonged to the total least squares comparison.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>Tiny input changes</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-8">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT443.978S">07:23.978</time></a> <span class="until">to <time datetime="PT451.495S">07:31.495</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What if the road itself follows the nonlinear equations? Keep the fitted predictor fixed and change the reference motion.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Change the reference to nonlinear motion. Keep the fitted predictor fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT451.495S">07:31.495</time></a> <span class="until">to <time datetime="PT458.554S">07:38.554</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two of the two hundred eighty eight starting states had negative speeds. The study recorded both as invalid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two of 288 starting states had negative speeds and were marked invalid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT458.554S">07:38.554</time></a> <span class="until">to <time datetime="PT466.420S">07:46.420</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow one tiny disturbance through the sixteen observation model. Its normalized error comes out above one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One tiny disturbance gives the sixteen-lag model an error above one.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT466.420S">07:46.420</time></a> <span class="until">to <time datetime="PT474.710S">07:54.710</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Tighten the numerical solver. The same model&#x27;s error drops below two hundredths, then shifts slightly on the next refinement.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With tighter tolerances the error changes from 1.8371 to 0.01591 and 0.01811.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT474.710S">07:54.710</time></a> <span class="until">to <time datetime="PT482.300S">08:02.300</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Tiny numerical changes in the starting observations can get amplified. The original result mixes more than one effect.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The forecast can amplify tiny numerical changes in the warmup.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT482.300S">08:02.300</time></a> <span class="until">to <time datetime="PT489.833S">08:09.833</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try a larger disturbance in that same case. This time all three solver settings give an error above seventy two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At amplitude 0.05, all three errors exceed 72.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT489.833S">08:09.833</time></a> <span class="until">to <time datetime="PT497.559S">08:17.559</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That particular failure survives refinement. We still can&#x27;t give every failed forecast the same explanation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This failure persists under refinement. Other failures can have other causes.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>Measuring the past</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-9">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT497.559S">08:17.559</time></a> <span class="until">to <time datetime="PT504.321S">08:24.321</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Pick up the sixteen observations again. Put the most recent one right under the clock at eight seconds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Align the most recent observation with the forecast origin at 8 seconds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT504.321S">08:24.321</time></a> <span class="until">to <time datetime="PT511.806S">08:31.806</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Count the spaces between the marks. Sixteen observations give fifteen gaps of half a second each.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Sixteen observations span 15 intervals of 0.5 seconds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT511.806S">08:31.806</time></a> <span class="until">to <time datetime="PT518.456S">08:38.456</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s seven and a half seconds of history. Eight seconds measures back from the next prediction instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">History spans 7.5 seconds. The next target lies 8 seconds after the oldest sample.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT518.456S">08:38.456</time></a> <span class="until">to <time datetime="PT525.514S">08:45.514</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Unpack each observation into four numbers. Keeping sixteen of them takes sixty four slots.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four numbers at each of 16 times give a 64-dimensional augmented state.</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT525.514S">08:45.514</time></a> <span class="until">to <time datetime="PT531.789S">08:51.789</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Our original linear system had forty seven coordinates. Measuring less can leave us storing more.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The full linear system had 47 coordinates. Fewer channels can mean more storage.</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT531.789S">08:51.789</time></a> <span class="until">to <time datetime="PT539.750S">08:59.750</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are synthetic tests with local fits. They tell us very little about drivers on a particular real road.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These are local fits on synthetic data. Real-road performance remains untested.</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT539.750S">08:59.750</time></a> <span class="until">to <time datetime="PT548.083S">09:08.083</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to that first photograph. Before asking for a longer movie, ask what the picture left out.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before asking for more history, ask what the photograph left out.</dd></div>
+</dl></li>
+<li class="cue" id="cue-77">
+<p class="range"><a href="#cue-77"><time datetime="PT548.083S">09:08.083</time></a> <span class="until">to <time datetime="PT555.361S">09:15.361</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The photo left out their speeds. The cars are fifteen meters apart, and the faster car behind is closing in.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The photo missed their speeds. A faster car behind closes the 15 m gap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-78">
+<p class="range"><a href="#cue-78"><time datetime="PT555.361S">09:15.361</time></a> <span class="until">to <time datetime="PT562.494S">09:22.494</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Swap their speeds. A gap that was shrinking by one meter per second now grows just as fast.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Swap their speeds. The gap rate goes from −1 m/s to +1 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-79">
+<p class="range"><a href="#cue-79"><time datetime="PT562.494S">09:22.494</time></a> <span class="until">to <time datetime="PT570.541S">09:30.541</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back on our linear ring with equal response rates, measure the first gap mode twice, half a second apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Equal rates on a linear ring. Sample the first gap mode twice, 0.5 s apart.</dd></div>
+</dl></li>
+<li class="cue" id="cue-80">
+<p class="range"><a href="#cue-80"><time datetime="PT570.541S">09:30.541</time></a> <span class="until">to <time datetime="PT578.162S">09:38.162</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep both parts of each complex reading and the next one follows exactly. Real traffic offers no such guarantee.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both complex readings fix the next one exactly. Real traffic may differ.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/what-must-a-traffic-model-remember/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

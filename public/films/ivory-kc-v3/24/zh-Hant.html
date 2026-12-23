@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車流要記得幾耐？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/what-must-a-traffic-model-remember/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 24</span>
+<h1>車流要記得幾耐？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一張相，兩個未來</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT63.639S">01:03</time><span>一個波要幾多資料？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT127.153S">02:07</time><span>被藏起的速度</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT179.382S">02:59</time><span>隱藏模態回來了</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT243.581S">04:03</time><span>增長還是衰減？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT300.118S">05:00</time><span>少兩筆，反而判對？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT391.817S">06:31</time><span>歷史還能濾噪</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT443.978S">07:23</time><span>輸入差一點點</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT497.559S">08:17</time><span>十六筆有多長？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一張相，兩個未來</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT12.011S">00:12.011</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Freeze these twenty four cars on a circular road. Which gap do you think will close first?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環形道路上的 24 輛車停在這一幀。你認為哪個車距會先縮小？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.011S">00:12.011</time></a> <span class="until">至 <time datetime="PT17.638S">00:17.638</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a closer look at the two cars up here. We know exactly how far apart they are.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大上方兩輛車。我們清楚知道它們相距多遠。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.638S">00:17.638</time></a> <span class="until">至 <time datetime="PT23.211S">00:23.211</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give the car behind a little more speed than the one ahead. Now the gap starts closing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓後車比前車稍快，車距便開始縮小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.211S">00:23.211</time></a> <span class="until">至 <time datetime="PT29.837S">00:29.837</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rewind to the same photograph. Reverse that speed difference, and the gap opens up instead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到同一幀。把速度差反過來，車距就會增大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.837S">00:29.837</time></a> <span class="until">至 <time datetime="PT35.976S">00:35.976</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the following speed from the leading speed. That gives the rate of change of this gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">車距的變化率等於前車速度減去後車速度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.976S">00:35.976</time></a> <span class="until">至 <time datetime="PT43.053S">00:43.053</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch all the gaps together. Every gain somewhere on the ring costs us the same distance somewhere else.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環路一處增加的車距，必由其餘地方合共減去同樣長度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.053S">00:43.053</time></a> <span class="until">至 <time datetime="PT49.835S">00:49.835</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each driver adjusts toward a target speed set by the gap ahead. The response takes time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">駕駛員根據前方車距調整至目標速度，反應需時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT49.835S">00:49.835</time></a> <span class="until">至 <time datetime="PT57.056S">00:57.056</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We have twenty four gaps and twenty four speeds. One fixed total leaves forty seven independent coordinates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">24 個車距加 24 個速度，扣除一項總長約束，剩 47 個自由度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.056S">00:57.056</time></a> <span class="until">至 <time datetime="PT63.639S">01:03.639</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut the road at the first car and straighten it out. Keep the cars in their original order.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由第一輛車剪開環路，保持車序並把道路攤直。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>一個波要幾多資料？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.639S">01:03.639</time></a> <span class="until">至 <time datetime="PT70.142S">01:10.142</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lift each marker by the change in its gap. One long wave fits across the entire road.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各點按車距偏差升降。最長的非恆定波剛好繞環路一周。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.142S">01:10.142</time></a> <span class="until">至 <time datetime="PT76.838S">01:16.838</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the crest sideways. The height stays the same, but a different car now sees the widest gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左右移動波峰。振幅不變，車距最闊的車卻變了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.838S">01:16.838</time></a> <span class="until">至 <time datetime="PT84.731S">01:24.731</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn that slide into a rotation. The arrow&#x27;s length sets the size of the wave. Its angle places the crest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把平移化成旋轉。箭頭長度決定波幅，角度決定波峰位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.731S">01:24.731</time></a> <span class="until">至 <time datetime="PT91.925S">01:31.925</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two numbers locate the arrowhead. Add a second arrow for speed, and we have four real numbers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個實數定位箭頭。再加速度波的箭頭，合共四個實數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT91.925S">01:31.925</time></a> <span class="until">至 <time datetime="PT99.387S">01:39.387</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give every driver the same response rate and stay close to uniform flow. Now we can use linear equations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓駕駛員的反應率相同，並在線性化的均勻車流附近研究小擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT99.387S">01:39.387</time></a> <span class="until">至 <time datetime="PT105.608S">01:45.608</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The speed wave turns the gap arrow. Both arrows together determine how the speed wave changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">速度波推動車距波，兩個波一起決定速度波如何改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT105.608S">01:45.608</time></a> <span class="until">至 <time datetime="PT112.895S">01:52.895</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Nothing else on this road enters those two equations. For this pair, the present already determines the future.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條方程沒有其他模態。這一對波只靠當前值就能決定未來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT112.895S">01:52.895</time></a> <span class="until">至 <time datetime="PT119.976S">01:59.976</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now hide the speed arrow. Start with the very same gap wave and give the two runs opposite speed waves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">遮去速度箭頭。兩次試算用相同的初始車距波和相反的速度波。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT119.976S">01:59.976</time></a> <span class="until">至 <time datetime="PT127.153S">02:07.153</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These lines follow one component of the gap wave. They separate even though their starting points agree.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條線追蹤車距波的同一個分量。起點一樣，其後卻分開。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>被藏起的速度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT127.153S">02:07.153</time></a> <span class="until">至 <time datetime="PT134.806S">02:14.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Solve for the missing speed. A piece of its initial value survives, shrinking exponentially as time passes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">解出隱藏的速度。初速留下的部分隨時間呈指數衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT134.806S">02:14.806</time></a> <span class="until">至 <time datetime="PT141.137S">02:21.137</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s also a contribution from every earlier gap. Recent values get more weight than distant ones.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">過去每一刻的車距都會貢獻，越近的時刻權重越高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT141.137S">02:21.137</time></a> <span class="until">至 <time datetime="PT147.478S">02:27.478</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the tail. It gets very small, yet no finite time cuts it off exactly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">指數尾部越來越小，卻沒有精確的有限截點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT147.478S">02:27.478</time></a> <span class="until">至 <time datetime="PT152.933S">02:32.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So how many old measurements would we need if our camera took a picture every half second?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果相機每半秒拍一次，要保留多少次觀測？</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT152.933S">02:32.933</time></a> <span class="until">至 <time datetime="PT159.287S">02:39.287</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Call the move from one picture to the next a matrix. It acts on our two complex arrows.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一步演化矩陣把兩個複數箭頭推進至下一幀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT159.287S">02:39.287</time></a> <span class="until">至 <time datetime="PT166.268S">02:46.268</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Apply that matrix twice. Its square is a combination of the matrix itself and the identity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">套用兩次。矩陣平方可以寫成原矩陣與單位矩陣的線性組合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT166.268S">02:46.268</time></a> <span class="until">至 <time datetime="PT172.744S">02:52.744</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look only at the gap row. Two consecutive gap arrows now give us the next one exactly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只取車距那一行。連續兩個車距箭頭剛好足以算出下一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT172.744S">02:52.744</time></a> <span class="until">至 <time datetime="PT179.382S">02:59.382</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the real and imaginary parts together. A single scalar trace could need more history.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次觀測保留實部與虛部。單一實數序列未必足夠用兩階遞推。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>隱藏模態回來了</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT179.382S">02:59.382</time></a> <span class="until">至 <time datetime="PT186.855S">03:06.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back the speed arrow. This time, twelve drivers react faster and twelve react more slowly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復速度箭頭。這次十二名駕駛員反應較快，十二名較慢。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT186.855S">03:06.855</time></a> <span class="until">至 <time datetime="PT194.179S">03:14.179</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The new response pattern mixes waves of different lengths. Watch the first wave send motion into the others.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反應率的空間差異令不同波長耦合。第一模態可影響其他模態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.179S">03:14.179</time></a> <span class="until">至 <time datetime="PT200.465S">03:20.465</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Some of that motion returns later. The amount coming back depends on the time spent out of view.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">部分影響稍後返回，強度取決於在隱藏空間中經過的時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.465S">03:20.465</time></a> <span class="until">至 <time datetime="PT206.415S">03:26.415</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Other motion was already there when we started. It has its own route back to the visible wave.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起點已存在的隱藏狀態，亦會獨立地影響可見波。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT206.415S">03:26.415</time></a> <span class="until">至 <time datetime="PT213.454S">03:33.454</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace the measured size of that return kernel. In this example we can&#x27;t assume it dies away quickly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿着計算所得的記憶核範數看。這個例子不能假定它迅速衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.454S">03:33.454</time></a> <span class="until">至 <time datetime="PT220.183S">03:40.183</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now shuffle those same drivers. Their order changes which parts of the motion our four numbers can see.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重排同一批駕駛員。四個數字能看見的部分會隨排列而變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT220.183S">03:40.183</time></a> <span class="until">至 <time datetime="PT228.480S">03:48.480</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a single growth mode, each driver passes a velocity amplitude to the next by multiplying it by one factor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對單一特徵模態，每經一輛車，速度振幅就乘上一個因子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT228.480S">03:48.480</time></a> <span class="until">至 <time datetime="PT235.624S">03:55.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a full lap, those factors must multiply to one. Rearranging the factors doesn&#x27;t change their product.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">繞一圈回到起點，因子乘積必須等於一。重新排序不改變乘積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT235.624S">03:55.624</time></a> <span class="until">至 <time datetime="PT243.581S">04:03.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s why this particular ring keeps the same full spectrum across permutations, even when the visible wave changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以這個特定模型的全系統特徵值不因排列而變，可見波仍可不同。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>增長還是衰減？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT243.581S">04:03.581</time></a> <span class="until">至 <time datetime="PT249.522S">04:09.522</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s turn the rim of the road into a measuring circle. Its radius is exactly one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把環路邊緣變成量尺，半徑定為一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.522S">04:09.522</time></a> <span class="until">至 <time datetime="PT256.281S">04:16.281</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A multiplier inside that circle shrinks the wave on every step. An outside multiplier makes it grow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每步放大因子的模小於一，波便衰減。大於一，波便增長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.281S">04:16.281</time></a> <span class="until">至 <time datetime="PT264.202S">04:24.202</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a fitted predictor, take the largest multiplier magnitude. Its logarithm per second gives the growth diagnostic.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取擬合預測器最大的特徵值模，對數除以取樣間隔便得增長指標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT264.202S">04:24.202</time></a> <span class="until">至 <time datetime="PT271.252S">04:31.252</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The full road gives us a separate answer. Take the largest real part among its continuous growth rates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">完整道路另有基準，取連續系統特徵值實部的最大值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT271.252S">04:31.252</time></a> <span class="until">至 <time datetime="PT279.065S">04:39.065</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For equal drivers we know exactly where the first wave changes sides. The threshold depends on the target speed slope.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同質情況有精確臨界值，取決於目標速度曲線的斜率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT279.065S">04:39.065</time></a> <span class="until">至 <time datetime="PT285.721S">04:45.721</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With mixed response rates the study searched for crossings numerically. A finite search can miss one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">異質系統數值搜尋過零點。有限掃描仍可能漏掉其他根。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT285.721S">04:45.721</time></a> <span class="until">至 <time datetime="PT293.560S">04:53.560</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in around zero. Rates within a millionth per second count as marginal, so rounding alone won&#x27;t decide the sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大零附近。每秒正負百萬分之一之內，列作臨界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT293.560S">04:53.560</time></a> <span class="until">至 <time datetime="PT300.118S">05:00.118</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep that narrow strip in view. In a moment, one forecast will land right inside it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">記住這條窄帶。稍後會有一項擬合結果落在其中。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>少兩筆，反而判對？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT300.118S">05:00.118</time></a> <span class="until">至 <time datetime="PT307.559S">05:07.559</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study fitted models separately at two hundred ninety seven settings, with thirty simulated paths at each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究在 297 個設定各自擬合模型，每個設定有 30 條模擬軌跡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT307.559S">05:07.559</time></a> <span class="until">至 <time datetime="PT317.039S">05:17.039</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Twelve paths trained the model. Six helped choose the fit. The last twelve tested it on unseen starting points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">12 條訓練、6 條驗證、12 條測試，起點互相獨立。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT317.039S">05:17.039</time></a> <span class="until">至 <time datetime="PT324.450S">05:24.450</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up the last few observations. A four-channel regression takes their weighted sum to predict the next frame.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排好最近幾次觀測。四通道迴歸用它們的加權和預測下一幀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT324.450S">05:24.450</time></a> <span class="until">至 <time datetime="PT331.873S">05:31.873</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are two clean cases with different driver orders. Both full systems have the same small positive growth rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看兩個無雜訊案例。駕駛員排列不同，全系統的正增長率一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT331.873S">05:31.873</time></a> <span class="until">至 <time datetime="PT339.068S">05:39.068</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use eight observations and both fitted models predict growth. Now pull four observations out of the past.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留八筆時兩者都判增長。現在移除最早四筆。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT339.068S">05:39.068</time></a> <span class="until">至 <time datetime="PT345.224S">05:45.224</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One prediction slips below zero. The other lands in that narrow marginal strip we just marked.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一項跌至負值，另一項落在剛才標出的臨界帶。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT345.224S">05:45.224</time></a> <span class="until">至 <time datetime="PT353.416S">05:53.416</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep just two observations. Both signs come back positive. More history didn&#x27;t give a consistent improvement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只留兩筆，兩項都回復正值。增加歷史未必單調改善。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT353.416S">05:53.416</time></a> <span class="until">至 <time datetime="PT359.725S">05:59.725</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s count all the clean mixed-rate cases. Leave out the thirty whose full systems sit on the boundary.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計無雜訊異質案例，扣除真實系統在臨界的 30 例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT359.725S">05:59.725</time></a> <span class="until">至 <time datetime="PT367.546S">06:07.546</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Out of two hundred forty decisions, one observation gives twelve disagreements. Two observations give none.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">240 個非臨界判定中，一筆有 12 次不一致，兩筆為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT367.546S">06:07.546</time></a> <span class="until">至 <time datetime="PT375.553S">06:15.553</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For forecasting we keep all two hundred seventy cases. We score the next hundred twenty seconds using clean training scales.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測評分保留 270 例，以乾淨訓練訊號尺度計算其後 120 秒的誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT375.553S">06:15.553</time></a> <span class="until">至 <time datetime="PT383.345S">06:23.345</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four observations lower the median error compared with two, yet give us those two classification mistakes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四筆比兩筆的誤差中位數低，分類卻多了剛才兩次不一致。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT383.345S">06:23.345</time></a> <span class="until">至 <time datetime="PT391.817S">06:31.817</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight observations have the lowest clean median among these five choices. Sixteen give a slightly larger error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五個選項中，八筆的無雜訊誤差中位數最低，十六筆略高。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>歷史還能濾噪</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT391.817S">06:31.817</time></a> <span class="until">至 <time datetime="PT397.893S">06:37.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now shake the measurements a little. Leave the simulated road itself exactly as it was.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在觀測加入雜訊，模擬道路本身保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT397.893S">06:37.893</time></a> <span class="until">至 <time datetime="PT405.057S">06:45.057</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Set the noise level to five percent of each channel&#x27;s training scale. Each case has five different noise draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雜訊標準差為各通道訓練尺度的 5%，每例有五次雜訊實現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT405.057S">06:45.057</time></a> <span class="until">至 <time datetime="PT412.189S">06:52.189</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives twelve hundred sign checks in the mixed group. A single observation misses four hundred and six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">異質組共 1,200 個非臨界判定。只取當前一筆有 406 次不一致。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT412.189S">06:52.189</time></a> <span class="until">至 <time datetime="PT420.294S">07:00.294</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open up the window to sixteen observations. Now only six disagree, and median forecast error falls too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">擴至十六筆，只餘 6 次不一致。誤差中位數亦下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT420.294S">07:00.294</time></a> <span class="until">至 <time datetime="PT427.447S">07:07.447</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the surprise. Return to equal drivers, where the two observed arrows already close the linear equations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到同質駕駛員。兩個可見箭頭本已組成閉合線性系統。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT427.447S">07:07.447</time></a> <span class="until">至 <time datetime="PT435.769S">07:15.769</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even there, a longer history helps with noisy observations. Better prediction alone can&#x27;t establish a physical memory effect.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使如此，長歷史也改善有雜訊預測。這不足以證明物理記憶。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT435.769S">07:15.769</time></a> <span class="until">至 <time datetime="PT443.978S">07:23.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A separate total least squares comparison produced eighty eight nonfinite outcomes. Those failures stay in the record.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一項總最小二乘比較有 88 個非有限結果，保留在紀錄中。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>輸入差一點點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT443.978S">07:23.978</time></a> <span class="until">至 <time datetime="PT451.495S">07:31.495</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if the road itself follows the nonlinear equations? Keep the fitted predictor fixed and change the reference motion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在道路改按非線性方程運動，既有預測器保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT451.495S">07:31.495</time></a> <span class="until">至 <time datetime="PT458.554S">07:38.554</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two of the two hundred eighty eight starting states had negative speeds. The study recorded both as invalid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">288 個起點有兩個含負速度，均記作無效。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT458.554S">07:38.554</time></a> <span class="until">至 <time datetime="PT466.420S">07:46.420</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow one tiny disturbance through the sixteen observation model. Its normalized error comes out above one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看一個極小擾動案例。十六階模型的正規化誤差竟然大於一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT466.420S">07:46.420</time></a> <span class="until">至 <time datetime="PT474.710S">07:54.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Tighten the numerical solver. The same model&#x27;s error drops below two hundredths, then shifts slightly on the next refinement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">收緊求解容差，誤差降至 0.02 以下。再收緊時稍有變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT474.710S">07:54.710</time></a> <span class="until">至 <time datetime="PT482.300S">08:02.300</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Tiny numerical changes in the starting observations can get amplified. The original result mixes more than one effect.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起始觀測中極微小的數值差異會被放大，原結果混合多個效應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT482.300S">08:02.300</time></a> <span class="until">至 <time datetime="PT489.833S">08:09.833</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try a larger disturbance in that same case. This time all three solver settings give an error above seventy two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一案例增大振幅後，三種求解精度的誤差都超過 72。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT489.833S">08:09.833</time></a> <span class="until">至 <time datetime="PT497.559S">08:17.559</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That particular failure survives refinement. We still can&#x27;t give every failed forecast the same explanation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次失準在細化後仍存在，其他失準未必出於同一原因。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>十六筆有多長？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT497.559S">08:17.559</time></a> <span class="until">至 <time datetime="PT504.321S">08:24.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick up the sixteen observations again. Put the most recent one right under the clock at eight seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重新排好十六筆觀測，最新一筆對準第八秒的預測起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT504.321S">08:24.321</time></a> <span class="until">至 <time datetime="PT511.806S">08:31.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the spaces between the marks. Sixteen observations give fifteen gaps of half a second each.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數一數刻度間的空隙。十六筆之間只有十五個半秒間隔。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT511.806S">08:31.806</time></a> <span class="until">至 <time datetime="PT518.456S">08:38.456</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s seven and a half seconds of history. Eight seconds measures back from the next prediction instead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">歷史跨度為 7.5 秒。由下一個預測時點回數才是 8 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT518.456S">08:38.456</time></a> <span class="until">至 <time datetime="PT525.514S">08:45.514</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unpack each observation into four numbers. Keeping sixteen of them takes sixty four slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每筆拆成四個數字，十六筆合共佔 64 個狀態位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT525.514S">08:45.514</time></a> <span class="until">至 <time datetime="PT531.789S">08:51.789</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our original linear system had forty seven coordinates. Measuring less can leave us storing more.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原來完整線性系統只有 47 個座標。量度得少，儲存的可能更多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT531.789S">08:51.789</time></a> <span class="until">至 <time datetime="PT539.750S">08:59.750</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are synthetic tests with local fits. They tell us very little about drivers on a particular real road.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是合成測試，各設定獨立擬合。並未驗證真實道路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT539.750S">08:59.750</time></a> <span class="until">至 <time datetime="PT548.083S">09:08.083</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to that first photograph. Before asking for a longer movie, ask what the picture left out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到第一張相。決定要留多長歷史之前，先問照片漏了甚麼。</dd></div>
+</dl></li>
+<li class="cue" id="cue-77">
+<p class="range"><a href="#cue-77"><time datetime="PT548.083S">09:08.083</time></a> <span class="until">至 <time datetime="PT555.361S">09:15.361</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The photo left out their speeds. The cars are fifteen meters apart, and the faster car behind is closing in.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">照片漏了車速。相距 15 米，後車較快，車距便收窄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-78">
+<p class="range"><a href="#cue-78"><time datetime="PT555.361S">09:15.361</time></a> <span class="until">至 <time datetime="PT562.494S">09:22.494</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Swap their speeds. A gap that was shrinking by one meter per second now grows just as fast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對調兩車速度，車距變化率便由 −1 m/s 轉為 +1 m/s。</dd></div>
+</dl></li>
+<li class="cue" id="cue-79">
+<p class="range"><a href="#cue-79"><time datetime="PT562.494S">09:22.494</time></a> <span class="until">至 <time datetime="PT570.541S">09:30.541</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back on our linear ring with equal response rates, measure the first gap mode twice, half a second apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">等反應率的線性環路上，相隔半秒量兩次第一車距模態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-80">
+<p class="range"><a href="#cue-80"><time datetime="PT570.541S">09:30.541</time></a> <span class="until">至 <time datetime="PT578.162S">09:38.162</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep both parts of each complex reading and the next one follows exactly. Real traffic offers no such guarantee.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每筆保留實部和虛部，下一筆便可精確求出。真實車流未必如此。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/what-must-a-traffic-model-remember/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

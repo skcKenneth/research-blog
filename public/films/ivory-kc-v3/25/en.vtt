@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.249
+Watch the triangle. When should it signal a queue?
+
+00:00:11.249 --> 00:00:18.795
+Equal amounts of traffic move right. The crowded edge moves left.
+
+00:00:18.795 --> 00:00:24.819
+At t = 4 the front arrives. The computed signal is still off.
+
+00:00:24.819 --> 00:00:29.922
+The computed signal comes just over half a time unit late.
+
+00:00:29.922 --> 00:00:36.794
+By one standard measure, the final frame looks almost perfect.
+
+00:00:36.794 --> 00:00:42.021
+How can a nearly exact final picture miss a critical event?
+
+00:00:42.021 --> 00:00:49.148
+Rewind to a dimensionless road from x = 0 to 2.
+
+00:00:49.148 --> 00:00:54.175
+Density starts at 0.10 on the left and 0.95 on the right.
+
+00:00:54.175 --> 00:01:01.413
+Speed is 1 − ρ. Denser traffic moves more slowly.
+
+00:01:01.413 --> 00:01:06.397
+Flow q = ρ(1 − ρ) traces a parabola.
+
+00:01:06.397 --> 00:01:12.057
+The two points give the flows on either side of the front.
+
+00:01:12.057 --> 00:01:18.014
+Inflow exceeds outflow, so the queue grows upstream.
+
+00:01:18.014 --> 00:01:24.548
+Front speed is the secant slope Δq / Δρ.
+
+00:01:24.548 --> 00:01:30.979
+The slope is −0.05. The front moves left.
+
+00:01:30.979 --> 00:01:36.694
+From x = 1 it reaches 0.80 at t = 4 and 0.70 at t = 6.
+
+00:01:36.694 --> 00:01:42.614
+At t = 6, divide the road into 50 equal cells.
+
+00:01:42.614 --> 00:01:50.435
+Each stored number represents a cell average.
+
+00:01:50.435 --> 00:01:56.571
+Each cell spans Δx = 2 / 50 = 0.04.
+
+00:01:56.571 --> 00:02:02.595
+0.70 / 0.04 = 17.5. The front cuts a cell in half.
+
+00:02:02.595 --> 00:02:09.441
+The article calls 0.70 an edge. The grid edges are 0.68 and 0.72.
+
+00:02:09.441 --> 00:02:16.022
+Half the cell is light and half dense. Preserve the shaded area.
+
+00:02:16.022 --> 00:02:23.265
+Level the shaded area to obtain the exact mean, 0.525.
+
+00:02:23.265 --> 00:02:29.190
+Godunov nearly matches this mixed cell. Compare its neighbors too.
+
+00:02:29.190 --> 00:02:37.014
+Final L¹ error sums the absolute cell differences times Δx.
+
+00:02:37.014 --> 00:02:43.959
+The sum is tiny. At 100 cells, 0.70 really is an edge.
+
+00:02:43.959 --> 00:02:49.802
+Follow traffic through one cell face.
+
+00:02:49.802 --> 00:02:56.452
+A single shared flow leaves one cell and enters its neighbor.
+
+00:02:56.452 --> 00:03:03.903
+Density change equals (inflow − outflow) × Δt / Δx.
+
+00:03:03.903 --> 00:03:10.100
+Three methods share the accounting and differ in their face flux.
+
+00:03:10.100 --> 00:03:15.505
+Godunov takes the smaller of upstream demand and downstream supply.
+
+00:03:15.505 --> 00:03:21.426
+Rusanov adds a jump-dependent smoothing term to the mean flux.
+
+00:03:21.426 --> 00:03:27.084
+MUSCL–Godunov limits slopes before computing the flux.
+
+00:03:27.084 --> 00:03:34.208
+MUSCL uses two flux evaluations per step. All share four grids and CFL 0.8.
+
+00:03:34.208 --> 00:03:39.950
+Two numbers happen to match. Keep their roles separate.
+
+00:03:39.950 --> 00:03:44.832
+Position x = 0.8 tells us where to sample.
+
+00:03:44.832 --> 00:03:50.230
+Density ρ = 0.8 sets the trigger.
+
+00:03:50.230 --> 00:03:56.402
+Interpolate between neighboring cell centers at the sensor.
+
+00:03:56.402 --> 00:04:01.665
+Repeat at every step to draw the sensor trace.
+
+00:04:01.665 --> 00:04:08.156
+The exact jump crosses at once. The computed signal rises gradually.
+
+00:04:08.156 --> 00:04:14.466
+At t = 4, the interpolated reading is about 0.525. No signal yet.
+
+00:04:14.466 --> 00:04:20.133
+Join the first pair crossing from below to at or above 0.8.
+
+00:04:20.133 --> 00:04:26.250
+The interpolated arrival is about 4.52.
+
+00:04:26.250 --> 00:04:33.074
+Arrival error = computed time − 4. A positive error means late.
+
+00:04:33.074 --> 00:04:40.774
+At a fixed time, locate the density crossing along the road.
+
+00:04:40.774 --> 00:04:45.857
+Queue length runs from that crossing to the right endpoint.
+
+00:04:45.857 --> 00:04:52.126
+At t = 6, the exact length is 1.3. Coarse Godunov gives 1.2741.
+
+00:04:52.126 --> 00:04:59.089
+The distance between ρ = 0.20 and 0.85 measures transition width.
+
+00:04:59.089 --> 00:05:04.667
+For 50 cells, Rusanov spreads the transition farther and signals later.
+
+00:05:04.667 --> 00:05:11.226
+Plot length against time. A strip covers length times elapsed time.
+
+00:05:11.226 --> 00:05:19.233
+Integrate by trapezoids. Coarse Godunov gives 6.7797 versus 6.9.
+
+00:05:19.233 --> 00:05:26.652
+Threshold accounting changes the area even when traffic is conserved.
+
+00:05:26.652 --> 00:05:33.270
+The declared test doubles the grid three times, starting with 50 cells.
+
+00:05:33.270 --> 00:05:38.482
+Final L¹ error had to fall at every step for both baselines.
+
+00:05:38.482 --> 00:05:44.505
+Follow Godunov on the left. The vertical scale is logarithmic.
+
+00:05:44.505 --> 00:05:51.415
+From 50 to 100 cells, L¹ jumps up while arrival delay halves.
+
+00:05:51.415 --> 00:05:57.434
+Both errors fall on the next two steps. The first increase still counts.
+
+00:05:57.434 --> 00:06:03.565
+Rusanov also rises at first. Both fail the strict test.
+
+00:06:03.565 --> 00:06:10.635
+Across all 12 runs, each grid doubling roughly halves the delay.
+
+00:06:10.635 --> 00:06:16.912
+MUSCL rings nearly coincide with Godunov dots despite twice the flux work.
+
+00:06:16.912 --> 00:06:24.615
+All 12 pass the bounds and recorded mass checks. Timing remains a separate test.
+
+00:06:24.615 --> 00:06:31.262
+Could a lower threshold make the same solver signal early?
+
+00:06:31.262 --> 00:06:38.221
+Keep the computed solution fixed. This is a separate teaching example.
+
+00:06:38.221 --> 00:06:44.029
+Lower the threshold to 0.2. The crossing slides back along the ramp.
+
+00:06:44.029 --> 00:06:50.706
+The alert now comes early. The exact jump still crosses at t = 4.
+
+00:06:50.706 --> 00:06:57.112
+Restore 0.8 and double the cell count. The steeper trace reduces delay.
+
+00:06:57.112 --> 00:07:03.851
+One synthetic wave gives no estimate of real driver delay.
+
+00:07:03.851 --> 00:07:11.367
+Choose the observation in advance. If arrival time matters, check the clock.
+
+00:07:11.367 --> 00:07:15.779
+Back at the triangle, restore the original 50 cells.
+
+00:07:15.779 --> 00:07:22.861
+At t = 4 the front arrives. The computed density is only about 0.525.
+
+00:07:22.861 --> 00:07:29.986
+Follow the ramp to 0.8. The light comes on at about 4.52.
+
+00:07:29.986 --> 00:07:37.683
+Near-perfect final averages. The simulated signal is over half a time unit late.
+
