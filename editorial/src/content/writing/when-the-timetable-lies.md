@@ -27,7 +27,13 @@ The answer is neither “prediction solves it” nor “more air is always bette
 
 That last result matters. A controller can improve the metric it was designed for while making another plausible metric worse.
 
+<div data-research-film="29" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/29/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The control problem hidden inside a timetable
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · The empty room</button>
 
 Demand-controlled ventilation normally varies outdoor-air intake with actual or inferred occupancy. CO₂ can serve as an indirect occupancy signal, but it arrives late: concentration has to accumulate before a reactive controller sees the problem. A timetable provides an earlier signal, but one that can be wrong.
 
@@ -42,6 +48,8 @@ The benchmark contains three classrooms, each with a volume of 180 m³, sharing 
 The second disturbance is mechanical rather than behavioural. Between 10:45 and 13:45, total available command falls from 2.05 to 1.35. No controller can give every room its preferred airflow during that interval. It must allocate scarcity.
 
 ## A small mass balance with visible assumptions
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · One five-minute balance</button>
 
 The room model is intentionally simple. For room (i), the CO₂ state evolves as
 
@@ -72,6 +80,8 @@ The 1000 ppm line needs the same care. Persily and de Jonge explain that the fam
 
 ## Four ways to allocate air
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Four ways to share a fan</button>
+
 The comparison uses four controllers.
 
 1. **Fixed schedule** maps the published headcount directly to airflow. It starts early enough to use timetable information but cannot react to an unrecorded room move.
@@ -94,6 +104,8 @@ This is not an industrial MPC implementation. The command remains constant over 
 *The timetable supplies a forecast, measured CO₂ supplies the current state, and the allocator must respect the shared command limit. Room changes and capacity derating are introduced only for evaluation.*
 
 ## A matched experiment, not four different lucky days
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Five minutes for one person</button>
 
 Each of the four conditions contains 120 replicates per controller:
 
@@ -119,6 +131,8 @@ Means receive bootstrap 95% intervals. The direct buffered-minus-schedule compar
 
 ## What changed under stress
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What does looking ahead cost?</button>
+
 ![Exposure and fan-energy comparison.](/science/occupancy-aware-classroom-ventilation/benchmark-exposure-and-energy.svg)
 
 *Mean occupied exposure and fan-energy proxy across four conditions. Each point uses 120 matched synthetic days; error bars are bootstrap 95% intervals. Markers and line styles make the comparison independent of colour.*
@@ -142,6 +156,8 @@ The correct reading is not that five is an optimal buffer. It is that this parti
 
 ## Why the worst peak moves in the wrong direction
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · The highest point</button>
+
 The whole-day peak exposes a conflict hidden by the primary metric. Schedule MPC averages 1846 ppm under combined stress; buffered MPC averages 1854 ppm. The paired increase is 7.9 ppm, with a 95% interval from 1.1 to 14.6.
 
 Why can a more conservative controller produce a larger maximum?
@@ -151,6 +167,8 @@ The objective protects forecast occupied person-time. When capacity binds, it ca
 This is not a coding footnote. It is a decision question. Is the building trying to minimise total occupied exposure, prevent any room crossing a hard ceiling, protect the worst-served class, or balance these goals? A controller can only optimise the objective it is given.
 
 ## The price of adding more margin
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Changing just the headcount</button>
 
 ![Combined-stress trade-off and buffer sensitivity.](/science/occupancy-aware-classroom-ventilation/tradeoff-and-buffer-sensitivity.svg)
 
@@ -169,6 +187,8 @@ The buffer sweep makes diminishing returns visible:
 Increasing the margin from zero to 12 students changes exposure by only 1.2 percentage points while increasing fan energy by 0.84 kWh/day. The curve does not reveal a universal optimum. Change the fan model, command grid, climate, timetable, room volume, or cost weights, and the preferred point can move.
 
 ## What this experiment leaves unresolved
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Back to the thirteen dots</button>
 
 Four boundaries should travel with the result.
 

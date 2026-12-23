@@ -27,7 +27,13 @@ redirectFrom: []
 
 最後一項結果很重要。控制器可以改善設計時針對的指標，同時令另一個合理指標變差。
 
+<div data-research-film="29" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/29/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 時間表內隱藏的控制問題
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 時間表說零人</button>
 
 需求控制通風通常按實際或推斷佔用情況改變室外空氣流量。CO₂ 可作間接佔用訊號，但它有延遲：濃度必須先累積，反應式控制器才看見問題。時間表能提供較早訊號，卻可能出錯。
 
@@ -42,6 +48,8 @@ redirectFrom: []
 第二項擾動屬機械性而非行為性。10:45 至 13:45 期間，總可用指令由 2.05 降至 1.35。此時沒有任何控制器可以向所有課室提供偏好的風量，只能分配稀缺容量。
 
 ## 一個假設清楚可見的小型質量平衡
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 五分鐘內的收支</button>
 
 課室模型刻意保持簡單。對房間 $i$，CO₂ 狀態按以下方程演化：
 
@@ -72,6 +80,8 @@ $$
 
 ## 四種送風分配方式
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 同一部風機，四種分法</button>
+
 比較包含四個控制器：
 
 1. **固定時間表**把公布人數直接映射成風量。它能提早使用時間表資訊，卻不能回應未記錄的轉房。
@@ -94,6 +104,8 @@ $$
 *時間表提供預測，量得 CO₂ 提供目前狀態，分配器必須遵守共用指令上限。轉房與容量下降只在評估時加入。*
 
 ## 配對實驗，而不是四組運氣不同的日子
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 一個人，五分鐘</button>
 
 每個條件對每個控制器包含 120 次重複：
 
@@ -119,6 +131,8 @@ $$
 
 ## 壓力下改變了甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 預測有甚麼代價？</button>
+
 ![暴露與風機能源比較。](/science/occupancy-aware-classroom-ventilation/benchmark-exposure-and-energy.svg)
 
 *四個條件下的平均有人暴露及風機能源代理。每點使用 120 個配對合成日，誤差棒為 bootstrap 95% 區間；標記和線型令比較不依賴顏色。*
@@ -142,6 +156,8 @@ $$
 
 ## 為何最差峰值向錯誤方向移動
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 最高的一點</button>
+
 全天峰值揭示主要指標隱藏的衝突。綜合壓力下，時間表 MPC 平均為 1846 ppm，緩衝 MPC 為 1854 ppm；配對增加 7.9 ppm，95% 區間為 1.1 至 14.6。
 
 為何更保守的控制器會產生較高最大值？
@@ -151,6 +167,8 @@ $$
 這不是程式細節，而是決策問題。建築物要減少總有人暴露、防止任何課室超越硬上限、保護最差服務班別，還是平衡多項目標？控制器只能最佳化被指定的目標。
 
 ## 增加餘量的代價
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 只改緩衝人數</button>
 
 ![綜合壓力下的取捨與緩衝敏感度。](/science/occupancy-aware-classroom-ventilation/tradeoff-and-buffer-sensitivity.svg)
 
@@ -169,6 +187,8 @@ $$
 餘量由零增至 12 人，暴露只改變 1.2 個百分點，風機能源卻增加 0.84 kWh/day。曲線沒有揭示普遍最優值；只要改變風機模型、指令網格、氣候、時間表、房間體積或成本權重，偏好點都會移動。
 
 ## 實驗仍未解決的問題
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 回到十三個圓點</button>
 
 四項邊界應與結果一同報告。
 
