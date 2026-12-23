@@ -28,7 +28,7 @@ archived: false
 
 <div data-research-film="07" lang="zh" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/07/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/07/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
 
 [閱讀英文報告講稿](/media/adma2026-solar-english-script.txt)。
 

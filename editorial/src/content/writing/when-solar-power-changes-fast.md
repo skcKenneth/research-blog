@@ -27,7 +27,7 @@ This distinction is central to our [ADMA 2026 short paper](https://link.springer
 
 <div data-research-film="07" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/07/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/07/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 [Read the English presentation script](/media/adma2026-solar-english-script.txt).
 

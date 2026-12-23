@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九成覆蓋，漏咗邊啲？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-solar-power-changes-fast/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 07</span>
+<h1>九成覆蓋，漏咗邊啲？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>落喺帶入面嗎？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT66.535S">01:06</time><span>分母點樣揀？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT129.732S">02:09</time><span>五個站，兩個時距</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT203.314S">03:23</time><span>區間點樣擴闊？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT277.506S">04:37</time><span>最差嗰組過關嗎？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT348.175S">05:48</time><span>闊度的代價</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>落喺帶入面嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.550S">00:11.550</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The gold line shows how solar power might change. Where do you think the next reading will land?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金線示範太陽能發電功率。下一個讀數會在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.550S">00:11.550</time></a> <span class="until">至 <time datetime="PT18.056S">00:18.056</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we see it, choose an upper and a lower limit. The band between them is a prediction interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先畫出上下界。兩者之間就是預測區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.056S">00:18.056</time></a> <span class="until">至 <time datetime="PT23.723S">00:23.723</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the reading arrives, it counts as covered if it lands inside the band or touches either edge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際讀數落在區間內或邊界上，就算覆蓋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.723S">00:23.723</time></a> <span class="until">至 <time datetime="PT30.159S">00:30.159</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch what happens when power drops sharply. That gold line slips right through the lower limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">功率急跌，金線穿過下界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.159S">00:30.159</time></a> <span class="until">至 <time datetime="PT34.467S">00:34.467</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the band caught nine out of every ten readings, would you trust it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若覆蓋了九成讀數，這條預測帶可靠嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT34.467S">00:34.467</time></a> <span class="until">至 <time datetime="PT40.244S">00:40.244</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s line up two hundred forecasts. For now, we&#x27;re just working through an arithmetic example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 200 次預測排開。以下是算術示例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.244S">00:40.244</time></a> <span class="until">至 <time datetime="PT46.755S">00:46.755</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the ordinary group, we cover a hundred and seventy-one out of a hundred and eighty. That&#x27;s ninety-five percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">普通組覆蓋 171 / 180，即 95%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT46.755S">00:46.755</time></a> <span class="until">至 <time datetime="PT53.708S">00:53.708</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The harder group gets just nine out of twenty. That&#x27;s forty-five percent, less than half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">困難組只覆蓋 9 / 20，即 45%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT53.708S">00:53.708</time></a> <span class="until">至 <time datetime="PT60.654S">01:00.654</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put them together, and we hit exactly ninety percent. You&#x27;d never see that gap in the overall figure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計恰好是 90%。總數隱藏了兩組的差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.654S">01:00.654</time></a> <span class="until">至 <time datetime="PT66.535S">01:06.535</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let&#x27;s turn to the actual study. Which forecasts belong in the denominator?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到研究資料。哪些預測應該放進分母？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>分母點樣揀？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT66.535S">01:06.535</time></a> <span class="until">至 <time datetime="PT72.352S">01:12.352</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each time we attempt a forecast, put a bead in the first tray. That counts every attempt.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一盤記錄所有預測嘗試 A。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT72.352S">01:12.352</time></a> <span class="until">至 <time datetime="PT78.420S">01:18.420</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we issue an interval, move that bead to the second tray. Otherwise, leave it behind.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二盤只接收成功發出的區間 I。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.420S">01:18.420</time></a> <span class="until">至 <time datetime="PT84.227S">01:24.227</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the target reading arrives, move the bead again if the interval actually covers it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">待目標出現，再數成功覆蓋的次數 K。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT84.227S">01:24.227</time></a> <span class="until">至 <time datetime="PT90.289S">01:30.289</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose we try ten times, issue eight intervals, and cover the reading seven times.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設嘗試 10 次，發出 8 個區間，覆蓋 7 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.289S">01:30.289</time></a> <span class="until">至 <time datetime="PT97.113S">01:37.113</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Among issued intervals, that&#x27;s seven out of eight. Across the whole service, it&#x27;s seven out of ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">發出覆蓋率為 7 / 8，服務覆蓋率為 7 / 10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.113S">01:37.113</time></a> <span class="until">至 <time datetime="PT103.657S">01:43.657</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A missing interval counts as a service miss. Its width is undefined, so we can&#x27;t enter zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未發出的區間計作服務漏失，寬度則沒有定義。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT103.657S">01:43.657</time></a> <span class="until">至 <time datetime="PT109.724S">01:49.724</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this study, all four main methods issued an interval every time they attempted a forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本次四種主要方法的每次嘗試都有發出區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT109.724S">01:49.724</time></a> <span class="until">至 <time datetime="PT116.606S">01:56.606</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes our denominators identical here. But there&#x27;s a check before a bead even enters the first tray.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以兩個分母相等。但嘗試之前仍有篩選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT116.606S">01:56.606</time></a> <span class="until">至 <time datetime="PT122.418S">02:02.418</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this evaluation, we need an observed power reading now and another one at the target time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本次評估要求當前功率和未來目標都有觀測值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT122.418S">02:02.418</time></a> <span class="until">至 <time datetime="PT129.732S">02:09.732</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the current reading is missing entirely, this comparison can&#x27;t tell us how the service would behave.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">完全缺失當前功率的情況不在本次比較範圍內。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>五個站，兩個時距</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT129.732S">02:09.732</time></a> <span class="until">至 <time datetime="PT137.471S">02:17.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Readings come in every fifteen minutes. The researchers used one site for development and five more for confirmation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每 15 分鐘一筆。另設開發站，五站用於確認。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT137.471S">02:17.471</time></a> <span class="until">至 <time datetime="PT146.073S">02:26.073</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Capacity ranges from thirty to a hundred and thirty megawatts. The same power change can represent very different shares.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容量由 30 至 130 兆瓦。同一功率變化所佔比例不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT146.073S">02:26.073</time></a> <span class="until">至 <time datetime="PT152.688S">02:32.688</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each quarter of twenty twenty gets its own test, with only earlier data for training and calibration.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以 2020 年四季測試。每季只用較早的資料訓練和校準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.688S">02:32.688</time></a> <span class="until">至 <time datetime="PT158.551S">02:38.551</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We also drop forecasts whose target times would cross the boundary into the next period.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除目標時間跨越資料分界的預測起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT158.551S">02:38.551</time></a> <span class="until">至 <time datetime="PT164.965S">02:44.965</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We forecast power at two separate horizons, fifteen minutes ahead and one hour ahead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分別預測 15 分鐘及 60 分鐘後的功率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT164.965S">02:44.965</time></a> <span class="until">至 <time datetime="PT173.158S">02:53.158</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes forty combinations of site, quarter, and horizon. We still have just five distinct test sites.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共 40 個站點、季度、時距組合。外部重複單位仍是五個站。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT173.158S">02:53.158</time></a> <span class="until">至 <time datetime="PT181.036S">03:01.036</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What counts as a rapid change, or ramp? Divide the absolute power change by the site&#x27;s capacity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">急變按功率變化的絕對值除以站點容量界定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT181.036S">03:01.036</time></a> <span class="until">至 <time datetime="PT186.841S">03:06.841</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Over fifteen minutes, a rise or fall of at least ten percent of capacity counts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">15 分鐘的門檻為容量的 10%，升跌都計，等於也計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT186.841S">03:06.841</time></a> <span class="until">至 <time datetime="PT192.921S">03:12.921</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Over an hour, the cutoff is twenty percent. The study chose both of these thresholds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">60 分鐘的門檻為 20%。兩者都是研究設定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT192.921S">03:12.921</time></a> <span class="until">至 <time datetime="PT197.624S">03:17.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We only know whether a ramp actually happened once we have the future reading.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要取得未來讀數，才知道是否發生急變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT197.624S">03:17.624</time></a> <span class="until">至 <time datetime="PT203.314S">03:23.314</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A forecast can estimate that risk, but we can&#x27;t give it the answer in advance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測時可估計急變風險，不能使用事後標籤。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>區間點樣擴闊？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT203.314S">03:23.314</time></a> <span class="until">至 <time datetime="PT210.365S">03:30.365</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The main methods share one underlying predictor. Each decision tree contributes a single forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主要方法共用底層預測器，每棵樹提供一個點預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT210.365S">03:30.365</time></a> <span class="until">至 <time datetime="PT216.436S">03:36.436</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort those predictions, then pick two empirical quantiles. They give us the initial band.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按樹的點預測取兩個經驗分位數，形成初始區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.436S">03:36.436</time></a> <span class="until">至 <time datetime="PT223.805S">03:43.805</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try that band on the calibration data. If the observation falls inside, the expansion score is zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在校準期，若目標已在區間內，擴張分數為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT223.805S">03:43.805</time></a> <span class="until">至 <time datetime="PT229.378S">03:49.378</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If it falls outside, measure the distance to the closer edge, whether it&#x27;s above or below.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越界時，量度到最近端點的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT229.378S">03:49.378</time></a> <span class="until">至 <time datetime="PT236.762S">03:56.762</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use those scores to expand both ends, stopping at zero on one side and capacity on the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估計非負修正量，兩端向外擴張，限制在零與容量之間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT236.762S">03:56.762</time></a> <span class="until">至 <time datetime="PT244.938S">04:04.938</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The baseline, Condition C Q R, calibrates separately for each known combination of available sensor information.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Condition CQR 按已知的感測條件分組校準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT244.938S">04:04.938</time></a> <span class="until">至 <time datetime="PT251.923S">04:11.923</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For example, removing weather features and removing recent power features are two different controlled tests.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除天氣特徵與移除近期功率特徵，是兩種受控測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT251.923S">04:11.923</time></a> <span class="until">至 <time datetime="PT259.160S">04:19.160</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Descriptor C Q R uses fifteen pieces of information, including estimated ramp risk and the initial width.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Descriptor CQR 使用 15 項描述量，包括估計風險及初始寬度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT259.160S">04:19.160</time></a> <span class="until">至 <time datetime="PT265.162S">04:25.162</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It learns how much expansion to expect from the first sixty percent of calibration timestamps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先用校準期最早的 60% 時間點擬合分數模型。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT265.162S">04:25.162</time></a> <span class="until">至 <time datetime="PT270.299S">04:30.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Then it uses the remaining forty percent to correct for the errors that are still left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再用後 40% 的殘差作修正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT270.299S">04:30.299</time></a> <span class="until">至 <time datetime="PT277.506S">04:37.506</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That preserves time order. We still need to check coverage separately for each group in the test data.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留時間次序後，仍需逐組檢查測試覆蓋率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>最差嗰組過關嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT277.506S">04:37.506</time></a> <span class="until">至 <time datetime="PT283.834S">04:43.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s open the study table at site two, in the first quarter, and look fifteen minutes ahead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">查看二號站第一季的 15 分鐘預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT283.834S">04:43.834</time></a> <span class="until">至 <time datetime="PT290.490S">04:50.490</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take away the weather features. Outside of ramps, both methods cover more than ninety percent of readings.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除天氣特徵。非急變組兩個方法都覆蓋逾九成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT290.490S">04:50.490</time></a> <span class="until">至 <time datetime="PT296.980S">04:56.980</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the same site and quarter. Switch to ramps alone, and watch those bars drop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只把篩選切換到急變組，覆蓋率就大幅下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT296.980S">04:56.980</time></a> <span class="until">至 <time datetime="PT304.112S">05:04.112</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Out of a hundred and eighty-three ramps, the baseline covers seventy. The descriptor method covers eighty-six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">183 次急變中，Condition 覆蓋 70 次，Descriptor 覆蓋 86 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT304.112S">05:04.112</time></a> <span class="until">至 <time datetime="PT309.882S">05:09.882</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s sixteen more hits, but coverage still comes to only about forty-seven percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多覆蓋 16 次，仍只有約 47.0%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT309.882S">05:09.882</time></a> <span class="until">至 <time datetime="PT316.949S">05:16.949</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At site eight, the weakest one-hour group covers a hundred and twenty-four of two hundred and thirty-one, about fifty-four percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八號站 60 分鐘的最差組只覆蓋 124 / 231，約 53.7%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT316.949S">05:16.949</time></a> <span class="until">至 <time datetime="PT322.234S">05:22.234</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A group needs at least eighty issued intervals to qualify for this comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組至少要有 80 個已發出的區間，才納入比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT322.234S">05:22.234</time></a> <span class="until">至 <time datetime="PT327.415S">05:27.415</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At each site, find the group that falls farthest short of the ninety percent target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每站取最大欠覆蓋，即距離九成目標的最大短缺。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT327.415S">05:27.415</time></a> <span class="until">至 <time datetime="PT336.452S">05:36.452</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each site equal weight. For fifteen-minute forecasts, the worst shortfall shrinks by about eleven percentage points on average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五站等權平均，15 分鐘的最大短缺改善約 11 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT336.452S">05:36.452</time></a> <span class="until">至 <time datetime="PT342.087S">05:42.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An hour ahead, it shrinks by about eight percentage points. There&#x27;s still one more check.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">60 分鐘改善約 8 個百分點。還有另一項檢查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT342.087S">05:42.087</time></a> <span class="until">至 <time datetime="PT348.175S">05:48.175</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even at the study&#x27;s lower bar of eighty percent, no site passes at either horizon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使採用 80% 研究底線，兩個時距都沒有站點通過。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>闊度的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT348.175S">05:48.175</time></a> <span class="until">至 <time datetime="PT355.315S">05:55.315</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A band from zero all the way to capacity would catch almost everything. How useful would that be?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從零畫到容量，幾乎全包。這個區間還有多少用處？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT355.315S">05:55.315</time></a> <span class="until">至 <time datetime="PT360.844S">06:00.844</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the interval score charges for width as well as misses. A lower score is better.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">區間評分也計入寬度，分數越低越好。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT360.844S">06:00.844</time></a> <span class="until">至 <time datetime="PT368.199S">06:08.199</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In units of capacity, suppose the band is point two wide and the reading lands point zero five above it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">算術示例中，區間寬 0.20，實際值高出上界 0.05。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT368.199S">06:08.199</time></a> <span class="until">至 <time datetime="PT376.307S">06:16.307</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At ninety percent coverage, multiply that miss by twenty. Add the width, and the score is one point two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">九成目標下，評分是 0.20 + 20 × 0.05 = 1.20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT376.307S">06:16.307</time></a> <span class="until">至 <time datetime="PT381.744S">06:21.744</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the upper edge just enough to catch that reading. What happens to an earlier hit?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上界剛好納入目標，這次評分下降。原已覆蓋的呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT381.744S">06:21.744</time></a> <span class="until">至 <time datetime="PT388.231S">06:28.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If a reading was already covered, there&#x27;s no miss penalty to save. We just pay for extra width.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原已覆蓋的讀數只會增加寬度成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT388.231S">06:28.231</time></a> <span class="until">至 <time datetime="PT394.723S">06:34.723</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across the five sites, the average band gets wider at both horizons, yet the average score improves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個時距的平均區間都較寬，平均評分都有改善。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT394.723S">06:34.723</time></a> <span class="until">至 <time datetime="PT402.231S">06:42.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep every forecast fixed. Change just the fifteen-minute ramp threshold, raising it to fifteen percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保持預測不變，把 15 分鐘的急變門檻提高至 15%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT402.231S">06:42.231</time></a> <span class="until">至 <time datetime="PT408.705S">06:48.705</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The number of eligible ramp groups drops from a hundred to seventy. Site eight has none left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合資格急變組由 100 減至 70，八號站沒有一組合資格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT408.705S">06:48.705</time></a> <span class="until">至 <time datetime="PT415.084S">06:55.084</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That blank means we lack enough data for a result. We can&#x27;t count it as zero errors.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏資料不足，不能當作零錯誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT415.084S">06:55.084</time></a> <span class="until">至 <time datetime="PT422.933S">07:02.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time you see ninety percent, ask which group missed the most, and which groups couldn&#x27;t even be assessed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看到九成，請問哪組漏得最多，還有哪些組未能評估。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT422.933S">07:02.933</time></a> <span class="until">至 <time datetime="PT428.872S">07:08.872</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Under that stricter cutoff, no ramp group at site eight had eighty issued intervals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">門檻收緊後，第 8 站各急變組發出的區間都少於 80 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT428.872S">07:08.872</time></a> <span class="until">至 <time datetime="PT435.555S">07:15.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the original cutoffs. Find each site&#x27;s lowest coverage among the groups that qualify.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復原門檻，找出各站合資格組別的最低覆蓋率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT435.555S">07:15.555</time></a> <span class="until">至 <time datetime="PT442.176S">07:22.176</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The descriptor method raised that low point at every site, both fifteen minutes and an hour ahead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測 15 和 60 分鐘後，描述量方法都提高了各站的最低值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT442.176S">07:22.176</time></a> <span class="until">至 <time datetime="PT447.057S">07:27.057</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But even the highest of those ten low points fell short of eighty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">十個最低值中，連最高的一個也不到 80%。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-solar-power-changes-fast/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

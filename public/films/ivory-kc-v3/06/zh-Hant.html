@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少一條邊，多一個警報 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 06</span>
+<h1>少一條邊，多一個警報</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一條邊，一個警報</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT88.008S">01:28</time><span>抽到兩次，剩幾條邊？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT163.546S">02:43</time><span>怎樣證明原圖失穩？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT242.273S">04:02</time><span>一百八十次怎樣數？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT306.905S">05:06</time><span>六十三次，除以幾多？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT360.964S">06:00</time><span>證書的代價</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一條邊，一個警報</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.162S">00:11.162</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take three small tanks and connect each pair with a pipe. What happens if we remove one?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個水槽兩兩相連。猜猜拆走一條管會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.162S">00:11.162</time></a> <span class="until">至 <time datetime="PT16.362S">00:16.362</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll widen the two remaining pipes so the total weight stays exactly the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把餘下兩條管加粗，保持總權重不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.362S">00:16.362</time></a> <span class="until">至 <time datetime="PT21.718S">00:21.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the surprise. A tiny difference that used to fade away can now get bigger.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原先漸漸消退的微小差異，現在竟然可以放大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.718S">00:21.718</time></a> <span class="until">至 <time datetime="PT27.087S">00:27.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where did that alarm come from? Put the pipe back, and zoom in on one tank.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先接回水管，放大其中一個水槽，追查警報的來源。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.087S">00:27.087</time></a> <span class="until">至 <time datetime="PT32.915S">00:32.915</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two substances react inside each tank. These two gauges show their concentrations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個水槽有兩種物質互相反應。刻度表示濃度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.915S">00:32.915</time></a> <span class="until">至 <time datetime="PT39.321S">00:39.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the model from the article, the reactions balance at concentrations of one and zero point nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在文章的反應模型中，濃度 1 和 0.9 剛好平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT39.321S">00:39.321</time></a> <span class="until">至 <time datetime="PT45.878S">00:45.878</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the levels a little in every tank by the same amount. That disturbance gradually dies away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各槽同時稍為升高，槽間沒有差異，擾動會逐漸衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.878S">00:45.878</time></a> <span class="until">至 <time datetime="PT53.910S">00:53.910</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now raise the middle tank relative to its neighbors. Diffusion kicks in, and the second substance diffuses ten times faster.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若中間高、兩邊低，擴散就起作用。第二種物質擴散快十倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT53.910S">00:53.910</time></a> <span class="until">至 <time datetime="PT60.917S">01:00.917</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We call each characteristic pattern of highs and lows a mode. Each has a graph eigenvalue, called Q.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每種特定的空間分佈稱為模態，對應一個圖特徵值 q。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.917S">01:00.917</time></a> <span class="until">至 <time datetime="PT67.526S">01:07.526</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Near equilibrium, plug that eigenvalue into a two by two matrix to see what a small disturbance does.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在平衡附近，把 q 代入二階矩陣，便可研究微小擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.526S">01:07.526</time></a> <span class="until">至 <time datetime="PT74.791S">01:14.791</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two diagonal entries always add up to a negative number. Factor the determinant, and two roots appear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對角線之和必為負。行列式因式分解後有兩個根。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT74.791S">01:14.791</time></a> <span class="until">至 <time datetime="PT81.550S">01:21.550</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Between two and five, the determinant is negative. That gives us one positive growth rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當 2 &lt; q &lt; 5，行列式為負，出現一個正增長率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT81.550S">01:21.550</time></a> <span class="until">至 <time datetime="PT88.008S">01:28.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Right at two or five, one rate is zero. That&#x27;s why both ends of the band stay open.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 2 和 5，增長率之一為零。兩個端點均不計入失穩帶。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>抽到兩次，剩幾條邊？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT88.008S">01:28.008</time></a> <span class="until">至 <time datetime="PT94.134S">01:34.134</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to our triangle. Each of the three edges has a weight of zero point six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三角形示例。每條邊的權重都是 0.6。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT94.134S">01:34.134</time></a> <span class="until">至 <time datetime="PT100.463S">01:40.463</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The uniform mode gives zero. The other two eigenvalues are both one point eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">均勻模態對應 0，另外兩個特徵值都是 1.8。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT100.463S">01:40.463</time></a> <span class="until">至 <time datetime="PT107.784S">01:47.784</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those dots overlap just outside the band. Now draw an edge twice, putting it back after each draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩點重疊在失穩帶外。現在有放回地抽邊兩次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT107.784S">01:47.784</time></a> <span class="until">至 <time datetime="PT115.757S">01:55.757</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every edge has the same chance. Each hit adds its weight divided by the draw count times that probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">機率相等。每次抽中，便加入原權重除以次數和機率的乘積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT115.757S">01:55.757</time></a> <span class="until">至 <time datetime="PT121.860S">02:01.860</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That works out to zero point nine per hit. Two different hits give us the network we started with.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次加 0.9。抽中兩條不同的邊，就得到開場的例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT121.860S">02:01.860</time></a> <span class="until">至 <time datetime="PT129.568S">02:09.568</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch those overlapping dots separate. One drops to zero point nine. The other climbs to two point seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重疊的兩點分開了。一個降至 0.9，另一個升至 2.7。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT129.568S">02:09.568</time></a> <span class="until">至 <time datetime="PT136.110S">02:16.110</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The higher dot lands inside the band. Same total weight, but now the alarm goes off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二點進入失穩帶。總權重相同，抽樣圖卻發出警報。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT136.110S">02:16.110</time></a> <span class="until">至 <time datetime="PT141.727S">02:21.727</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick the same edge twice and its weights add up. We&#x27;ve spent both draws on a single edge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若兩次抽中同一條邊，權重相加。兩次抽樣只保留一條邊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT141.727S">02:21.727</time></a> <span class="until">至 <time datetime="PT148.237S">02:28.237</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On a larger network, effective resistance can help us spot edges with few alternative routes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一方法用有效電阻衡量邊的重要性。替代路很少的邊常較重要。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT148.237S">02:28.237</time></a> <span class="until">至 <time datetime="PT156.072S">02:36.072</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a connected graph, multiply the edge weight by its effective resistance, then divide by the node count minus one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在連通圖，權重乘有效電阻，再除以頂點數減一，就是抽樣機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT156.072S">02:36.072</time></a> <span class="until">至 <time datetime="PT163.546S">02:43.546</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both methods recover the original matrix on average. An individual sample can still give the wrong alarm.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種抽法的矩陣期望值都等於原圖。單次警報仍可能出錯。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>怎樣證明原圖失穩？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT163.546S">02:43.546</time></a> <span class="until">至 <time datetime="PT169.611S">02:49.611</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose all we have are the two sampled dots. What else would help us locate the originals?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只拿着抽樣圖上的兩點，還欠甚麼才能倒推原圖？</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT169.611S">02:49.611</time></a> <span class="until">至 <time datetime="PT175.870S">02:55.870</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We need a limit on distortion that controls the relative change in graph energy for every possible profile.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">需要失真上界。任意空間分佈的圖能量，都要滿足相對界限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT175.870S">02:55.870</time></a> <span class="until">至 <time datetime="PT183.633S">03:03.633</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square the difference across each edge, multiply by its weight, and add those contributions. That&#x27;s graph energy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條邊的端點差平方乘以權重，加起來就是圖能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT183.633S">03:03.633</time></a> <span class="until">至 <time datetime="PT189.497S">03:09.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For two distinct hits here, that energy ranges from half to one and a half times the original.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊示例的能量介乎原圖的 0.5 至 1.5 倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT189.497S">03:09.497</time></a> <span class="until">至 <time datetime="PT197.065S">03:17.065</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort both sets of eigenvalues from smallest to largest. The same bounds apply at each matching position.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把特徵值從小到大排列，相同排位也符合這個相對界限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT197.065S">03:17.065</time></a> <span class="until">至 <time datetime="PT204.616S">03:24.616</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take two point seven. Divide by one point five for the lower limit, and by one half for the upper limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用 2.7 除以 1.5 得下界，除以 0.5 得上界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT204.616S">03:24.616</time></a> <span class="until">至 <time datetime="PT212.364S">03:32.364</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The original dot lies somewhere between one point eight and five point four. That interval crosses both boundaries.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖的點被夾在 1.8 至 5.4 之間。區間跨過兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT212.364S">03:32.364</time></a> <span class="until">至 <time datetime="PT220.483S">03:40.483</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other interval sits entirely to the left. The certificate can&#x27;t decide, and trusting this alarm would be a mistake.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個區間在左側。證書未能判定，直接相信警報會出錯。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT220.483S">03:40.483</time></a> <span class="until">至 <time datetime="PT227.081S">03:47.081</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn down all the weights. If every interval misses the band, the original has no strictly growing mode.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">調低權重。所有區間均避開失穩帶，便能排除嚴格失穩。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT227.081S">03:47.081</time></a> <span class="until">至 <time datetime="PT234.624S">03:54.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try a different sample. Just one interval strictly inside the band proves the original network is unstable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換一組抽樣。只要一個完整區間嚴格落在帶內，就能證明失穩。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT234.624S">03:54.624</time></a> <span class="until">至 <time datetime="PT242.273S">04:02.273</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the distortion bound reaches one or more, this division rule breaks down. We have to withhold judgment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">失真上界達 1 或以上，這條區間公式不能使用，須保留判斷。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>一百八十次怎樣數？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT242.273S">04:02.273</time></a> <span class="until">至 <time datetime="PT249.689S">04:09.689</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That triangle was a teaching example. The actual study used three synthetic networks with twenty-four nodes each.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三角形是教學示例。研究採用三幅各有 24 點的合成網絡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.689S">04:09.689</time></a> <span class="until">至 <time datetime="PT256.328S">04:16.328</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with a ring and add random long edges. Choose a sampling method and a draw count.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每幅以環為骨架，加入隨機長邊。先固定方法和抽樣次數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.328S">04:16.328</time></a> <span class="until">至 <time datetime="PT263.559S">04:23.559</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six samples from each network give us eighteen in all. Now scale the weights in each sample together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每圖抽六組，共 18 組。再按比例同時調整各組的權重。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT263.559S">04:23.559</time></a> <span class="until">至 <time datetime="PT270.426S">04:30.426</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Ten scales per sample give a hundred and eighty evaluations. Each row reuses the very same sample.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組重用十個尺度，共 180 次評估。同一行共用一次抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT270.426S">04:30.426</time></a> <span class="until">至 <time datetime="PT277.810S">04:37.810</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a hundred and ten draws, resistance sampling kept about sixty-eight percent of the distinct edges on average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有效電阻法抽 110 次，平均保留約 68% 的相異邊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT277.810S">04:37.810</time></a> <span class="until">至 <time datetime="PT285.033S">04:45.033</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sixty-three decisions differed from the original. The certificate couldn&#x27;t settle any of the hundred and eighty cases.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">63 次判斷與原圖不同。證書在 180 次評估中均未能判定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT285.033S">04:45.033</time></a> <span class="until">至 <time datetime="PT292.638S">04:52.638</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the same draw count, uniform sampling disagreed fifty-seven times. It also kept more edges.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣抽 110 次，均勻法有 57 次不一致，保留的邊也較多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT292.638S">04:52.638</time></a> <span class="until">至 <time datetime="PT298.985S">04:58.985</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the budget to three hundred and fifty draws and the ranking flips. How should we compare them?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為 350 次，兩種方法的不一致次數排名逆轉。怎樣比較才好？</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT298.985S">04:58.985</time></a> <span class="until">至 <time datetime="PT306.905S">05:06.905</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve matched the number of draws. To match compression, we&#x27;d need to compare networks retaining the same number of edges.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏固定抽樣次數。比較相同壓縮程度，還需配對保留邊數。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>六十三次，除以幾多？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT306.905S">05:06.905</time></a> <span class="until">至 <time datetime="PT314.371S">05:14.371</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to a hundred and ten resistance draws. Sixty-three out of a hundred and eighty gives thirty-five percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回看有效電阻法抽 110 次。63 除以 180，等於 35%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT314.371S">05:14.371</time></a> <span class="until">至 <time datetime="PT320.592S">05:20.592</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the false alarm rate, we first need to separate the cases by what the original network did.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要量度誤報比例，先按原圖有沒有失穩分組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT320.592S">05:20.592</time></a> <span class="until">至 <time datetime="PT327.547S">05:27.547</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In ninety-six cases, the original had no growing mode. All sixty-three errors came from that group.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖沒有嚴格失穩的有 96 次。63 次錯誤全部出現在這組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT327.547S">05:27.547</time></a> <span class="until">至 <time datetime="PT334.767S">05:34.767</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With that denominator, the false alarm rate approaches two thirds. Same numerator, different question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用這個分母，誤報比例接近三分之二。分子相同，問題不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT334.767S">05:34.767</time></a> <span class="until">至 <time datetime="PT341.518S">05:41.518</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other eighty-four originals were unstable, and we missed none of them. Does that hold at other budgets?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其餘 84 次的原圖失穩，這組沒有漏報。換個設定又如何？</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT341.518S">05:41.518</time></a> <span class="until">至 <time datetime="PT347.526S">05:47.526</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With just twenty draws, we find one miss. Let&#x27;s go back to the triangle to see how.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只抽 20 次，就有一次漏報。回到三角形看看原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT347.526S">05:47.526</time></a> <span class="until">至 <time datetime="PT354.523S">05:54.523</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both dots start inside the band. One moves left, the other right, and both end up outside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原本兩點都在帶內。分開後，一點在左，一點在右，雙雙離開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT354.523S">05:54.523</time></a> <span class="until">至 <time datetime="PT360.964S">06:00.964</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The sampled network stays quiet, so we miss the alarm the original network should have raised.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">抽樣圖沒有警報，原圖的失穩卻因此被漏掉。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>證書的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT360.964S">06:00.964</time></a> <span class="until">至 <time datetime="PT367.610S">06:07.610</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Will more draws bring down distortion? Each dot here represents one underlying sample.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">增加抽樣次數能否減少失真？每點代表一組基礎抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT367.610S">06:07.610</time></a> <span class="until">至 <time datetime="PT375.074S">06:15.074</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Scaling both graphs together leaves their energy ratio unchanged. That&#x27;s why each sample appears just once.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同時縮放兩圖的權重，能量比不變。每組只畫一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT375.074S">06:15.074</time></a> <span class="until">至 <time datetime="PT382.397S">06:22.397</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the median for resistance sampling. It falls as we go from a hundred and ten to seven hundred draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有效電阻法從 110 增至 700 次，失真中位數確實下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT382.397S">06:22.397</time></a> <span class="until">至 <time datetime="PT388.911S">06:28.911</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By seven hundred draws almost every edge remains, and ninety-four cases are still undecided.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到 700 次，幾乎所有邊都保留，仍有 94 次未能判定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT388.911S">06:28.911</time></a> <span class="until">至 <time datetime="PT396.001S">06:36.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across seven budgets and two sampling methods, just a hundred and ninety-three certificates gave a definite answer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計七個預算及兩種方法，只有 193 次證書有明確結論。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT396.001S">06:36.001</time></a> <span class="until">至 <time datetime="PT403.166S">06:43.166</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All of those answers agreed with the original. We still need to count every case where the certificate abstained.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這 193 次均與原圖吻合。未能判定的次數也要報告。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT403.166S">06:43.166</time></a> <span class="until">至 <time datetime="PT410.941S">06:50.941</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s another cost. Measuring distortion here requires a full eigenvalue decomposition of the original graph.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">量度失真仍需原圖的完整特徵分解。這項成本也要計入。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT410.941S">06:50.941</time></a> <span class="until">至 <time datetime="PT417.638S">06:57.638</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This study hasn&#x27;t demonstrated an overall speedup. Floating-point checks also come with limits on precision.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究未證明整體加速。浮點核對也受數值精度限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT417.638S">06:57.638</time></a> <span class="until">至 <time datetime="PT425.009S">07:05.009</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve asked whether tiny disturbances grow. That alone can&#x27;t tell us what nonlinear pattern eventually forms.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏研究微小擾動會否增長。最終的非線性圖樣仍然未知。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT425.009S">07:05.009</time></a> <span class="until">至 <time datetime="PT434.633S">07:14.633</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When you see a smaller network, ask how many edges it saved, how many answers changed, and how many were certified.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次看網絡縮減，分開問省了多少邊、改了多少答案、證明了多少次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT434.633S">07:14.633</time></a> <span class="until">至 <time datetime="PT439.164S">07:19.164</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back at our three tanks, take out one pipe and widen the other two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到開場的三個水槽。拆掉一條管，再把另外兩條加寬。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT439.164S">07:19.164</time></a> <span class="until">至 <time datetime="PT444.751S">07:24.751</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The total weight stays the same. But watch those two overlapping dots split apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總權重沒變，兩個原本重合的特徵值卻分開了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT444.751S">07:24.751</time></a> <span class="until">至 <time datetime="PT450.846S">07:30.846</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The higher one moves from one point eight to two point seven, right into the growth band.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">較高的特徵值從 1.8 移到 2.7，進入失穩帶。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT450.846S">07:30.846</time></a> <span class="until">至 <time datetime="PT457.613S">07:37.613</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A disturbance that fades in the original network grows in the sample. That&#x27;s the false alarm.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖中會衰減的微擾，抽樣後卻增長。這就是誤報。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

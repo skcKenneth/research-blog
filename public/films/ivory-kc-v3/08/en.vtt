@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.581
+Two areas add up to 100. How many are on the left?
+
+00:00:10.581 --> 00:00:15.329
+Forty on the left and sixty on the right fit perfectly.
+
+00:00:15.329 --> 00:00:20.484
+Fifty-five and forty-five give exactly the same reading.
+
+00:00:20.484 --> 00:00:25.464
+Transfer fifteen units to the left. Does the total move?
+
+00:00:25.464 --> 00:00:30.335
+This small puzzle exposes a direction our measurements can miss.
+
+00:00:30.335 --> 00:00:37.239
+The synthetic study tracks a hidden infected count in each of six areas.
+
+00:00:37.239 --> 00:00:43.409
+The simulation supplies the truth. No patient records are involved.
+
+00:00:43.409 --> 00:00:49.486
+Hide the truth and give the estimator only reports. How close can it get?
+
+00:00:49.486 --> 00:00:56.574
+The number still infected on a given day is a stock.
+
+00:00:56.574 --> 00:01:02.319
+New cases that day are a different quantity. Reports start from these additions.
+
+00:01:02.319 --> 00:01:07.301
+Combine areas 1 and 2, then 3 and 4, then 5 and 6.
+
+00:01:07.301 --> 00:01:14.779
+Six locations become three totals. Each report also blends three days.
+
+00:01:14.779 --> 00:01:22.046
+Today gets 15%, yesterday 35%, and two days ago 50%.
+
+00:01:22.046 --> 00:01:27.976
+Multiply the weighted sum by 62%, then add measurement noise.
+
+00:01:27.976 --> 00:01:33.729
+A report can rise even when today's new count does not.
+
+00:01:33.729 --> 00:01:39.884
+The observation operator maps a hidden state to an expected report.
+
+00:01:39.884 --> 00:01:46.435
+Before adjusting an estimate, work out what it would report.
+
+00:01:46.435 --> 00:01:53.960
+Advance 96 possible states to the next observation date.
+
+00:01:53.960 --> 00:01:58.551
+Use the same reporting rule to predict a reading for each state.
+
+00:01:58.551 --> 00:02:05.523
+Now both quantities are reports. Their difference starts the correction.
+
+00:02:05.523 --> 00:02:11.513
+A report ten above expectation does not add ten to every area.
+
+00:02:11.513 --> 00:02:17.251
+Each point in this illustration pairs an estimate with its predicted reading.
+
+00:02:17.251 --> 00:02:24.135
+The gain depends on how they vary together and on measurement noise.
+
+00:02:24.135 --> 00:02:31.785
+An ensemble Kalman filter uses this relationship. A wrong match can misdirect it.
+
+00:02:31.785 --> 00:02:38.562
+Four comparisons share the same simulated truth and starting ensemble.
+
+00:02:38.562 --> 00:02:45.387
+The open loop receives no reports. It shows how far estimates can drift.
+
+00:02:45.387 --> 00:02:51.849
+The direct arm sees noisy stocks in all six areas. It has extra information.
+
+00:02:51.849 --> 00:02:58.619
+The correct arm knows the grouping, delays and reporting fraction.
+
+00:02:58.619 --> 00:03:04.767
+The wrong arm receives the same reports but pairs areas 1 and 4.
+
+00:03:04.767 --> 00:03:12.620
+It also assumes no delay and an 82% reporting rate. Three things change together.
+
+00:03:12.620 --> 00:03:18.164
+The comparison measures the combined effect. It cannot isolate each cause.
+
+00:03:18.164 --> 00:03:26.254
+Updates run every two days from day 2 through day 44. Then reports stop.
+
+00:03:26.254 --> 00:03:32.733
+In area 1, the solid line shows the truth. As it rises, the open loop falls behind.
+
+00:03:32.733 --> 00:03:39.058
+The correct arm tracks more closely. We need to score every area.
+
+00:03:39.058 --> 00:03:47.290
+Square the daily errors, average across areas and days, then take the square root.
+
+00:03:47.290 --> 00:03:56.033
+Root mean squared error is about 264 without updates and 126 with the wrong rule.
+
+00:03:56.033 --> 00:04:02.640
+The correct arm reaches about 36. Direct measurements bring it down to about 12.
+
+00:04:02.640 --> 00:04:09.155
+Mean spatial correlations nearly tie for the correct and wrong arms.
+
+00:04:09.155 --> 00:04:16.237
+Spatial patterns can look alike while levels remain far apart.
+
+00:04:16.237 --> 00:04:22.260
+The mean is closer. What about the shaded band?
+
+00:04:22.260 --> 00:04:28.269
+For each area and day, order the estimates from low to high.
+
+00:04:28.269 --> 00:04:34.230
+The 5th and 95th percentiles define the nominal 90% interval.
+
+00:04:34.230 --> 00:04:40.635
+The dot on the solid line marks the true value. Count a hit when it lies inside the band.
+
+00:04:40.635 --> 00:04:47.105
+Six areas over days 0 through 44 give 270 area-day comparisons.
+
+00:04:47.105 --> 00:04:53.512
+The correct arm covers only 152, about 56.3%.
+
+00:04:53.512 --> 00:05:00.651
+The accepted range was 70% to 99%. Coverage misses the lower limit.
+
+00:05:00.651 --> 00:05:07.202
+Mean normalized innovation squared for the reports falls inside its target range.
+
+00:05:07.202 --> 00:05:14.227
+Plausible totals cannot guarantee reliable uncertainty for each area.
+
+00:05:14.227 --> 00:05:20.433
+From day 44, follow the combined stock across all six areas.
+
+00:05:20.433 --> 00:05:26.859
+After the final update, the forecasts continue to day 100 without new data.
+
+00:05:26.859 --> 00:05:32.962
+The truth peaks on day 62. The open loop peaks 21 days late.
+
+00:05:32.962 --> 00:05:39.947
+The wrong arm is five days late. The correct arm gets the day right.
+
+00:05:39.947 --> 00:05:45.077
+The correct arm's relative peak-height error is also below 1%.
+
+00:05:45.077 --> 00:05:51.120
+Covering every later total cannot undo the earlier misses in individual areas.
+
+00:05:51.120 --> 00:05:56.546
+Both the time window and the quantity being checked have changed.
+
+00:05:56.546 --> 00:06:02.473
+Return to two areas. This illustration has no delays or noise.
+
+00:06:02.473 --> 00:06:09.769
+Plot the two areas on separate axes. The truth is (40, 60).
+
+00:06:09.769 --> 00:06:16.969
+Our estimate (45, 35) totals 80. The reading is 20 higher.
+
+00:06:16.969 --> 00:06:24.255
+With equal weights, the nearest point on the total line adds ten to each area.
+
+00:06:24.255 --> 00:06:32.329
+The result is (55, 45). The total is exact, yet both areas are off by 15.
+
+00:06:32.329 --> 00:06:39.006
+Move along the diagonal. Add one here and subtract one there. The sum stays fixed.
+
+00:06:39.006 --> 00:06:44.726
+Measure both areas separately. The two lines intersect at just one point.
+
+00:06:44.726 --> 00:06:52.164
+Four of five core checks pass. Failed coverage leaves only partial support.
+
+00:06:52.164 --> 00:07:01.617
+This is one synthetic history. Even with an exact total, what remains invisible?
+
+00:07:01.617 --> 00:07:06.695
+Slide 15 counters left. The left side goes from 40 to 55.
+
+00:07:06.695 --> 00:07:13.432
+The right side loses 15. The total stays at 100, hiding the shift.
+
+00:07:13.432 --> 00:07:22.460
+Local estimates improved, but the 90% intervals covered only 152 of 270 values.
+
+00:07:22.460 --> 00:07:30.352
+Coverage was 56.3%, below the 70% cutoff. A perfect total can hide local errors.
+

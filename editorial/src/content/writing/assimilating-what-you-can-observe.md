@@ -26,7 +26,7 @@ Everything here is synthetic. “Epidemic,” “reporting,” and “forecast�
 
 <div data-research-film="08" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/08/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/08/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## What the comparison found
 

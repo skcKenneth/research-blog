@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.550
+The gold line illustrates solar power. Where will the next reading land?
+
+00:00:11.550 --> 00:00:18.056
+Before it arrives, set two limits. The band between them is a prediction interval.
+
+00:00:18.056 --> 00:00:23.723
+A reading inside the band or on either boundary counts as covered.
+
+00:00:23.723 --> 00:00:30.159
+Power drops sharply and the gold line breaks through the lower limit.
+
+00:00:30.159 --> 00:00:34.467
+Would you trust a band that captured nine out of ten readings?
+
+00:00:34.467 --> 00:00:40.244
+Lay out 200 forecasts. This is an arithmetic example.
+
+00:00:40.244 --> 00:00:46.755
+In the ordinary group, 171 of 180 are covered, or 95%.
+
+00:00:46.755 --> 00:00:53.708
+The difficult group covers just 9 of 20, or 45%.
+
+00:00:53.708 --> 00:01:00.654
+Together they reach exactly 90%. The pooled figure hides the gap.
+
+00:01:00.654 --> 00:01:06.535
+Back to the study. Which forecasts belong in the denominator?
+
+00:01:06.535 --> 00:01:12.352
+The first tray counts all attempted forecasts, A.
+
+00:01:12.352 --> 00:01:18.420
+Only issued intervals reach the second tray, I.
+
+00:01:18.420 --> 00:01:24.227
+When the target arrives, count the covered readings, K.
+
+00:01:24.227 --> 00:01:30.289
+Suppose 10 attempts produce 8 intervals and 7 hits.
+
+00:01:30.289 --> 00:01:37.113
+Issued coverage is 7 / 8. Service coverage is 7 / 10.
+
+00:01:37.113 --> 00:01:43.657
+A missing interval is a service miss. It has no defined width.
+
+00:01:43.657 --> 00:01:49.724
+All four primary methods issued an interval for every attempt in this study.
+
+00:01:49.724 --> 00:01:56.606
+The denominators coincide here. Eligibility was checked before any attempt.
+
+00:01:56.606 --> 00:02:02.418
+This evaluation requires observed current power and an observed future target.
+
+00:02:02.418 --> 00:02:09.732
+The comparison leaves out cases with no current power reading.
+
+00:02:09.732 --> 00:02:17.471
+Readings are 15 minutes apart. Five sites were retained beyond the development site.
+
+00:02:17.471 --> 00:02:26.073
+Capacity ranges from 30 to 130 MW. The same change can represent a different share.
+
+00:02:26.073 --> 00:02:32.688
+Each quarter of 2020 is tested using only earlier training and calibration data.
+
+00:02:32.688 --> 00:02:38.551
+Remove forecast origins whose targets cross into the next period.
+
+00:02:38.551 --> 00:02:44.965
+Forecast power 15 minutes and 60 minutes ahead, separately.
+
+00:02:44.965 --> 00:02:53.158
+That makes 40 site, quarter and horizon combinations, with only five distinct sites.
+
+00:02:53.158 --> 00:03:01.036
+Divide the absolute change in power by the site capacity.
+
+00:03:01.036 --> 00:03:06.841
+At 15 minutes, a rise or fall of at least 10% of capacity counts.
+
+00:03:06.841 --> 00:03:12.921
+The 60-minute threshold is 20%. Both cutoffs belong to this study.
+
+00:03:12.921 --> 00:03:17.624
+Only the future reading can confirm a ramp.
+
+00:03:17.624 --> 00:03:23.314
+A forecast may estimate ramp risk. It cannot use the realised label.
+
+00:03:23.314 --> 00:03:30.365
+The main methods share a predictor. Each tree contributes a point forecast.
+
+00:03:30.365 --> 00:03:36.436
+Two empirical quantiles of the tree predictions form the initial band.
+
+00:03:36.436 --> 00:03:43.805
+During calibration, an observation already inside the band has expansion score zero.
+
+00:03:43.805 --> 00:03:49.378
+For a miss, measure the distance to the nearer endpoint.
+
+00:03:49.378 --> 00:03:56.762
+Expand both ends by a nonnegative correction, clipped to zero and capacity.
+
+00:03:56.762 --> 00:04:04.938
+Condition CQR calibrates separately for each known sensor condition.
+
+00:04:04.938 --> 00:04:11.923
+Removing weather features and removing recent power are distinct controlled tests.
+
+00:04:11.923 --> 00:04:19.160
+Descriptor CQR uses 15 descriptors, including estimated risk and initial width.
+
+00:04:19.160 --> 00:04:25.162
+Fit a score model on the earliest 60% of calibration timestamps.
+
+00:04:25.162 --> 00:04:30.299
+Use residuals from the remaining 40% for a further correction.
+
+00:04:30.299 --> 00:04:37.506
+Even with chronological calibration, each group needs a coverage check.
+
+00:04:37.506 --> 00:04:43.834
+Open the study table at CSGS2, first quarter, 15 minutes ahead.
+
+00:04:43.834 --> 00:04:50.490
+Remove weather features. Both methods cover over 90% of non-ramp cases.
+
+00:04:50.490 --> 00:04:56.980
+Switch only the event group to ramps. Coverage drops sharply.
+
+00:04:56.980 --> 00:05:04.112
+Of 183 ramps, Condition covers 70 and Descriptor covers 86.
+
+00:05:04.112 --> 00:05:09.882
+That is 16 extra hits, yet coverage is only about 47.0%.
+
+00:05:09.882 --> 00:05:16.949
+The weakest 60-minute group at CSGS8 covers 124 of 231, about 53.7%.
+
+00:05:16.949 --> 00:05:22.234
+A group needs at least 80 issued intervals to qualify.
+
+00:05:22.234 --> 00:05:27.415
+At each site, take the largest shortfall from 90%.
+
+00:05:27.415 --> 00:05:36.452
+Averaged equally across sites, worst shortfall falls by about 11 points at 15 minutes.
+
+00:05:36.452 --> 00:05:42.087
+At 60 minutes it falls by about eight points. One more check remains.
+
+00:05:42.087 --> 00:05:48.175
+Even at the study’s 80% floor, no site passes at either horizon.
+
+00:05:48.175 --> 00:05:55.315
+A band from zero to capacity covers almost everything. How useful is it?
+
+00:05:55.315 --> 00:06:00.844
+Interval score also charges for width. Lower is better.
+
+00:06:00.844 --> 00:06:08.199
+In this example the band is 0.20 wide and the reading misses by 0.05.
+
+00:06:08.199 --> 00:06:16.307
+At the 90% target the score is 0.20 + 20 × 0.05 = 1.20.
+
+00:06:16.307 --> 00:06:21.744
+Extend the top just enough to cover this reading. What about an earlier hit?
+
+00:06:21.744 --> 00:06:28.231
+For a reading already inside, only the width charge increases.
+
+00:06:28.231 --> 00:06:34.723
+At both horizons the average band widens, yet the average score improves.
+
+00:06:34.723 --> 00:06:42.231
+Keep the predictions fixed. Raise the 15-minute ramp threshold to 15%.
+
+00:06:42.231 --> 00:06:48.705
+Eligible ramp groups fall from 100 to 70. None remain at CSGS8.
+
+00:06:48.705 --> 00:06:55.084
+There is too little evidence here to report a result. This is not zero error.
+
+00:06:55.084 --> 00:07:02.933
+When you see 90%, ask which group missed most and which could not be assessed.
+
+00:07:02.933 --> 00:07:08.872
+At the stricter cutoff, each site 8 ramp group issued fewer than 80 intervals.
+
+00:07:08.872 --> 00:07:15.555
+Restore the original cutoffs. Find each site's lowest eligible coverage.
+
+00:07:15.555 --> 00:07:22.176
+Descriptor raised every site's minimum at both 15 and 60 minutes.
+
+00:07:22.176 --> 00:07:27.057
+Even the highest of those ten minima fell short of 80%.
+

@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.162
+Three tanks are linked in pairs. What if we take one pipe away?
+
+00:00:11.162 --> 00:00:16.362
+Thicken the two remaining pipes to keep the total weight fixed.
+
+00:00:16.362 --> 00:00:21.718
+A small difference that used to fade can now grow.
+
+00:00:21.718 --> 00:00:27.087
+Reconnect the pipe and zoom in on a single tank.
+
+00:00:27.087 --> 00:00:32.915
+Two substances react in each tank. The gauges show concentrations.
+
+00:00:32.915 --> 00:00:39.321
+In this model, concentrations of 1 and 0.9 are in balance.
+
+00:00:39.321 --> 00:00:45.878
+A small, identical increase in every tank gradually dies away.
+
+00:00:45.878 --> 00:00:53.910
+Differences drive diffusion. The second substance diffuses ten times faster.
+
+00:00:53.910 --> 00:01:00.917
+Each spatial mode comes with a graph eigenvalue q.
+
+00:01:00.917 --> 00:01:07.526
+Near equilibrium, a two-by-two matrix describes each mode.
+
+00:01:07.526 --> 00:01:14.791
+The trace is negative. Factor the determinant to find two roots.
+
+00:01:14.791 --> 00:01:21.550
+For 2 < q < 5 the determinant is negative. One growth rate is positive.
+
+00:01:21.550 --> 00:01:28.008
+At 2 and 5 one rate is zero. Leave both endpoints open.
+
+00:01:28.008 --> 00:01:34.134
+Back to our triangle. Each edge has weight 0.6.
+
+00:01:34.134 --> 00:01:40.463
+The uniform mode gives zero. The other two eigenvalues both equal 1.8.
+
+00:01:40.463 --> 00:01:47.784
+Both dots sit just outside the band. Draw two edges with replacement.
+
+00:01:47.784 --> 00:01:55.757
+Each hit adds its original weight divided by draws times probability.
+
+00:01:55.757 --> 00:02:01.860
+Each hit adds 0.9. Two different hits give our opening network.
+
+00:02:01.860 --> 00:02:09.568
+The pair splits. One drops to 0.9 and the other rises to 2.7.
+
+00:02:09.568 --> 00:02:16.110
+The second dot enters the band. The same total weight now gives an alarm.
+
+00:02:16.110 --> 00:02:21.727
+Hit the same edge twice and its weights add up. Only one edge remains.
+
+00:02:21.727 --> 00:02:28.237
+Effective resistance highlights edges with few alternative routes.
+
+00:02:28.237 --> 00:02:36.072
+On a connected graph, divide weight times resistance by n minus one.
+
+00:02:36.072 --> 00:02:43.546
+Both match the original matrix in expectation. A single alarm can fail.
+
+00:02:43.546 --> 00:02:49.611
+To reason back from the sampled dots, what else do we need?
+
+00:02:49.611 --> 00:02:55.870
+A relative bound must hold for the graph energy of every profile.
+
+00:02:55.870 --> 00:03:03.633
+Sum each squared difference times its edge weight. That is graph energy.
+
+00:03:03.633 --> 00:03:09.497
+With two distinct edges the energy is between 0.5 and 1.5 times the original.
+
+00:03:09.497 --> 00:03:17.065
+Sort the eigenvalues. The same bound applies at each matching rank.
+
+00:03:17.065 --> 00:03:24.616
+Divide 2.7 by 1.5 for the lower end and by 0.5 for the upper end.
+
+00:03:24.616 --> 00:03:32.364
+The original dot lies somewhere in [1.8, 5.4]. That spans both edges.
+
+00:03:32.364 --> 00:03:40.483
+The other interval sits to the left. The certificate cannot decide.
+
+00:03:40.483 --> 00:03:47.081
+Reduce the weights. If all intervals miss the band, no mode grows.
+
+00:03:47.081 --> 00:03:54.624
+One interval strictly inside the band proves instability of the original.
+
+00:03:54.624 --> 00:04:02.273
+At distortion one or above, this interval rule must abstain.
+
+00:04:02.273 --> 00:04:09.689
+The triangle was a teaching example. The audit used three 24-node graphs.
+
+00:04:09.689 --> 00:04:16.328
+Start with a ring and add random long edges. Fix a sampler and draw budget.
+
+00:04:16.328 --> 00:04:23.559
+Six samples per graph give 18. Now scale all the weights together.
+
+00:04:23.559 --> 00:04:30.426
+Ten scales give 180 evaluations. Each row shares a single sample.
+
+00:04:30.426 --> 00:04:37.810
+At 110 draws, resistance sampling keeps about 68% of distinct edges.
+
+00:04:37.810 --> 00:04:45.033
+There are 63 disagreements. All 180 certificates are inconclusive.
+
+00:04:45.033 --> 00:04:52.638
+Uniform sampling disagrees 57 times at that budget and keeps more edges.
+
+00:04:52.638 --> 00:04:58.985
+At 350 draws the ranking reverses. What is a fair comparison?
+
+00:04:58.985 --> 00:05:06.905
+Here we match draws. Matching retained edges would be a different test.
+
+00:05:06.905 --> 00:05:14.371
+Back to 110 resistance draws. 63 out of 180 gives 35%.
+
+00:05:14.371 --> 00:05:20.592
+For a false alarm rate, first split the cases by the original verdict.
+
+00:05:20.592 --> 00:05:27.547
+The original had no growing mode in 96 cases. All 63 errors are here.
+
+00:05:27.547 --> 00:05:34.767
+False alarms are nearly two thirds. Same count, different question.
+
+00:05:34.767 --> 00:05:41.518
+No misses among the 84 unstable originals. What if we change the setup?
+
+00:05:41.518 --> 00:05:47.526
+With only 20 draws we find one miss. The triangle shows how it can happen.
+
+00:05:47.526 --> 00:05:54.523
+Both original dots are inside. They split and leave through opposite ends.
+
+00:05:54.523 --> 00:06:00.964
+The sampled graph is quiet. It has missed the original instability.
+
+00:06:00.964 --> 00:06:07.610
+Do more draws reduce distortion? Each dot is one underlying sample.
+
+00:06:07.610 --> 00:06:15.074
+Scaling both graphs preserves energy ratios. Plot each sample just once.
+
+00:06:15.074 --> 00:06:22.397
+From 110 to 700 resistance draws, median distortion does fall.
+
+00:06:22.397 --> 00:06:28.911
+At 700 draws almost every edge remains. Still, 94 cases are undecided.
+
+00:06:28.911 --> 00:06:36.001
+Across seven budgets and two samplers, 193 certificates are conclusive.
+
+00:06:36.001 --> 00:06:43.166
+All 193 agree with the reference. We must count the abstentions too.
+
+00:06:43.166 --> 00:06:50.941
+Measuring distortion needs a full eigendecomposition of the original.
+
+00:06:50.941 --> 00:06:57.638
+The audit shows no end-to-end speedup. Floating-point checks have limits.
+
+00:06:57.638 --> 00:07:05.009
+Linear growth alone cannot predict the final nonlinear pattern.
+
+00:07:05.009 --> 00:07:14.633
+How many edges saved, how many answers changed, how many certified?
+
+00:07:14.633 --> 00:07:19.164
+Back at the three tanks, remove one pipe and widen the other two.
+
+00:07:19.164 --> 00:07:24.751
+The weight stays the same. The two overlapping dots split apart.
+
+00:07:24.751 --> 00:07:30.846
+The higher one moves from 1.8 to 2.7, inside the growth band.
+
+00:07:30.846 --> 00:07:37.613
+The disturbance fades in the original and grows in the sample. A false alarm.
+

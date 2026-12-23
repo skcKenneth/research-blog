@@ -1,0 +1,197 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.258
+The tall peak is now on the right. Are you sure it moved?
+
+00:00:11.258 --> 00:00:17.596
+Two snapshots preserve the endpoints. The interval is missing.
+
+00:00:17.596 --> 00:00:23.350
+Imagine a circular channel. The far end joins the beginning.
+
+00:00:23.350 --> 00:00:30.495
+Divide the circle into 256 cells. Height represents density.
+
+00:00:30.495 --> 00:00:36.655
+Multiply density by cell width before summing the cell masses.
+
+00:00:36.655 --> 00:00:43.861
+Overlay the maps. The loss on the left cancels the gain on the right.
+
+00:00:43.861 --> 00:00:50.297
+Can equal totals rule out local growth and loss?
+
+00:00:50.297 --> 00:00:58.822
+We construct two synthetic histories without field observations.
+
+00:00:58.822 --> 00:01:06.918
+If more enters than leaves, this cell gains mass.
+
+00:01:06.918 --> 00:01:13.304
+With no flow across the edges, local growth can add just as much.
+
+00:01:13.304 --> 00:01:21.029
+Separate net inflow from local production or loss.
+
+00:01:21.029 --> 00:01:27.686
+Sum around the circle. Each outflow enters the next cell.
+
+00:01:27.686 --> 00:01:33.855
+Internal flows cancel. Local gains and losses can also sum to zero.
+
+00:01:33.855 --> 00:01:39.656
+A known history gives velocity and relative growth rate over time.
+
+00:01:39.656 --> 00:01:47.138
+Integrate density times squared speed over space and time.
+
+00:01:47.138 --> 00:01:53.489
+Do the same for growth rates, then weight the two actions.
+
+00:01:53.489 --> 00:02:01.424
+This share measures weighted activity. Double the speed, quadruple its square.
+
+00:02:01.424 --> 00:02:07.972
+Hide the history. What can we compute from the endpoints alone?
+
+00:02:07.972 --> 00:02:14.641
+Line up sources and destinations. Each link represents paired mass.
+
+00:02:14.641 --> 00:02:21.376
+Take the shorter arc. Its squared length is the unit cost.
+
+00:02:21.376 --> 00:02:27.724
+Exact matching in every cell requires equal totals.
+
+00:02:27.724 --> 00:02:34.976
+Unbalanced transport penalizes deviations from each map.
+
+00:02:34.976 --> 00:02:43.033
+Entropy regularization encourages the pairing to spread out.
+
+00:02:43.033 --> 00:02:51.359
+Minimize all three terms. The links carry no travel times or paths.
+
+00:02:51.359 --> 00:02:59.345
+The static share divides transport cost by transport plus marginal penalty.
+
+00:02:59.345 --> 00:03:05.721
+The regularizer stays outside that ratio but still shapes the pairing.
+
+00:03:05.721 --> 00:03:12.395
+In the first history, two labelled components approach each other.
+
+00:03:12.395 --> 00:03:19.175
+Halfway through, the centres meet. Adding the curves produces a taller peak.
+
+00:03:19.175 --> 00:03:25.782
+In the overlap, divide the combined flux by the total density for velocity.
+
+00:03:25.782 --> 00:03:32.970
+The peaks trade places. With no reaction, the motion share is one.
+
+00:03:32.970 --> 00:03:38.364
+Rewind. In the second history, nothing crosses between cells.
+
+00:03:38.364 --> 00:03:46.363
+Each cell uses its own endpoints. At halfway it takes their geometric mean.
+
+00:03:46.363 --> 00:03:53.353
+The left fades and the right grows in place. The motion share is zero.
+
+00:03:53.353 --> 00:03:58.999
+Overlay the last frames. Every location agrees.
+
+00:03:58.999 --> 00:04:06.032
+One endpoint estimate faces two possible true shares, zero and one.
+
+00:04:06.032 --> 00:04:14.133
+The distances sum to one. The longer one must be at least one half.
+
+00:04:14.133 --> 00:04:22.605
+Among 360 ambiguous fits, the smallest worst discrepancy still exceeds half.
+
+00:04:22.605 --> 00:04:29.667
+Here the static share is near half. The histories sit at opposite ends.
+
+00:04:29.667 --> 00:04:36.808
+Translate the map to the right, keeping shape and total fixed.
+
+00:04:36.808 --> 00:04:43.025
+When mismatches are cheap, the model can pay a penalty and move less.
+
+00:04:43.025 --> 00:04:49.882
+Raise the penalty in steps. The same endpoints now yield different shares.
+
+00:04:49.882 --> 00:04:55.510
+The study calls a share at or below one quarter reaction-dominated.
+
+00:04:55.510 --> 00:05:03.451
+At least three quarters means motion-dominated. The middle is labelled mixed.
+
+00:05:03.451 --> 00:05:11.949
+Excluding unchanged controls, labels changed in 364 of 522 penalty sweeps.
+
+00:05:11.949 --> 00:05:19.607
+Now use two copies of the very same map.
+
+00:05:19.607 --> 00:05:28.318
+The declared history is still. Both actions vanish and their ratio is undefined.
+
+00:05:28.318 --> 00:05:35.552
+Matching each cell only to itself gives a diagonal plan with zero travel cost.
+
+00:05:35.552 --> 00:05:43.995
+Entropy spreads the plan. Neighbouring cells are a positive distance apart.
+
+00:05:43.995 --> 00:05:49.654
+In one setting the transport cost share reaches 99.29%.
+
+00:05:49.654 --> 00:05:56.702
+Two small costs form the denominator. A large share does not imply massive motion.
+
+00:05:56.702 --> 00:06:05.523
+All 4,320 unbalanced fits converged. Fourteen of 540 balanced fits missed the target.
+
+00:06:05.523 --> 00:06:13.466
+Convergence needs numerical checks. Ambiguous histories need extra evidence.
+
+00:06:13.466 --> 00:06:20.162
+You can take one extra reading. Where and when would you sample?
+
+00:06:20.162 --> 00:06:25.638
+Place the probe between the peaks. Too early and both readings are low.
+
+00:06:25.638 --> 00:06:32.199
+Wait until the peaks meet. The moving history gives a density near 8.77.
+
+00:06:32.199 --> 00:06:40.093
+At the same time and place, local change gives about 0.05.
+
+00:06:40.093 --> 00:06:44.509
+Wait until the end and the two readings coincide again.
+
+00:06:44.509 --> 00:06:51.742
+Hold time fixed and move the probe. How does the gap change?
+
+00:06:51.742 --> 00:06:59.468
+Our ideal point probe is noiseless. Real sensors have errors and finite footprints.
+
+00:06:59.468 --> 00:07:05.739
+One well-placed reading separates this pair. Others may need more evidence.
+
+00:07:05.739 --> 00:07:13.967
+When a hotspot seems to move, which observation could rule out the alternative?
+
+00:07:13.967 --> 00:07:19.771
+For this pair, sample cell 110 halfway through.
+
+00:07:19.771 --> 00:07:26.296
+Motion gives about 8.77. Local growth and loss give about 0.05.
+
+00:07:26.296 --> 00:07:32.098
+Now let both histories finish. Every single cell gives the same reading again.
+
+00:07:32.098 --> 00:07:37.164
+So did that hot spot move? The two snapshots alone can't tell us.
+
