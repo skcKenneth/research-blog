@@ -28,7 +28,7 @@ Nazerian 等人在 2026 年把網絡作為開放系統研究，同樣明確處�
 
 <div data-research-film="02" lang="zh" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/02/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-texas-v1/02/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
 
 ## 感測器問的問題，不是穩定性問的問題
 

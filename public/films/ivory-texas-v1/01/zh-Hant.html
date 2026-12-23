@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一條細波紋的故事 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/a-ripple-that-fooled-the-average/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 01</span>
+<h1>一條細波紋的故事</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩個時鐘</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT76.713S">01:16</time><span>大波的投影</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT159.855S">02:39</time><span>漏掉的波紋</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT249.155S">04:09</time><span>共同縮放</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT332.672S">05:32</time><span>剪掉前半段</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT420.331S">07:00</time><span>誤差延遲了嗎？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩個時鐘</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT5.976S">00:05.976</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are three simulations. Each one runs for twice as long as the one before it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三次模擬，每次都將時長加倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT5.976S">00:05.976</time></a> <span class="until">至 <time datetime="PT11.714S">00:11.714</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On the left, we average the whole run. On the right, we wait until halfway to start counting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左欄取全程平均，右欄只取後半段。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT11.714S">00:11.714</time></a> <span class="until">至 <time datetime="PT16.617S">00:16.617</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If you could turn in just one column of answers, which one would you trust?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只能交一欄數字，你會選哪一欄？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT16.617S">00:16.617</time></a> <span class="until">至 <time datetime="PT22.915S">00:22.915</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look down at the bottom right. Those last two numbers differ by only twenty-seven millionths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右欄最後兩次只相差 0.000027。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT22.915S">00:22.915</time></a> <span class="until">至 <time datetime="PT28.313S">00:28.313</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time, we have an exact answer to check against. The reading stays at point two throughout.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次有精確答案，讀數始終是 0.2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT28.313S">00:28.313</time></a> <span class="until">至 <time datetime="PT34.032S">00:34.032</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So how did the column that looks the steadiest end up farthest from the right answer?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為甚麼最穩定的一欄偏差最大？</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT34.032S">00:34.032</time></a> <span class="until">至 <time datetime="PT40.259S">00:40.259</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Wang and Xu designed a numerical counterexample to show exactly how this can happen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Wang 與 Xu 特意構造了這個數值反例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT40.259S">00:40.259</time></a> <span class="until">至 <time datetime="PT48.111S">00:48.111</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture water flowing through a circular pipe. Put the thermometers closer together, and you can see finer ripples.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環形水管只是比喻。測點愈密，可分辨愈細的波紋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT48.111S">00:48.111</time></a> <span class="until">至 <time datetime="PT53.433S">00:53.433</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s keep track of two clocks. The first measures the time between individual updates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個時鐘量度每一步的長度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT53.433S">00:53.433</time></a> <span class="until">至 <time datetime="PT57.696S">00:57.696</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The second tells us how long we&#x27;ve watched, from the very beginning to the end.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個時鐘量度觀察總時長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT57.696S">00:57.696</time></a> <span class="until">至 <time datetime="PT64.385S">01:04.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick a fixed end time. Refine the grid as prescribed, and the error really does approach zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定有限終點，按指定規則細化，誤差趨近零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT64.385S">01:04.385</time></a> <span class="until">至 <time datetime="PT70.700S">01:10.700</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But in our table, every time we double the highest wave number, we also double the end time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這張表卻同時加倍最高波數與終點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT70.700S">01:10.700</time></a> <span class="until">至 <time datetime="PT76.713S">01:16.713</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That means half of each longer run is brand new territory. What happens in that half?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新添的半段佔全程一半。那裏發生了甚麼？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>大波的投影</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT76.713S">01:16.713</time></a> <span class="until">至 <time datetime="PT82.935S">01:22.935</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Make a cut on the right and unroll the pipe. Plot the temperature deviations along its length.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">剪開圓環，依位置展開溫度偏差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT82.935S">01:22.935</time></a> <span class="until">至 <time datetime="PT88.807S">01:28.807</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One rise and fall on a trip around the pipe gives us the broad wave, mode one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一圈起伏一次，就是波數一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT88.807S">01:28.807</time></a> <span class="until">至 <time datetime="PT94.759S">01:34.759</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay a ripple with eight cycles on top. At each position, add the two heights together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再疊加波數八，逐點相加兩道波。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT94.759S">01:34.759</time></a> <span class="until">至 <time datetime="PT99.261S">01:39.261</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now that they&#x27;re mixed, how can we pick out just the broad wave again?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎樣從合成曲線找回大波的成分？</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT99.261S">01:39.261</time></a> <span class="until">至 <time datetime="PT105.455S">01:45.455</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try eight points around the circle. Give each one a score equal to its signed horizontal position.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八點示範中，分數是有正負之分的水平座標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT105.455S">01:45.455</time></a> <span class="until">至 <time datetime="PT113.605S">01:53.605</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply each temperature deviation by its score. Warm on the right and cold on the left both contribute positively.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">溫度偏差乘分數，右暖左冷都能貢獻正值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT113.605S">01:53.605</time></a> <span class="until">至 <time datetime="PT121.320S">02:01.320</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch to two cycles per turn. Opposite points have the same temperature, and their scores have opposite signs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">波數二的對面兩點溫度相同，分數相反。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT121.320S">02:01.320</time></a> <span class="until">至 <time datetime="PT127.576S">02:07.576</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add those products in pairs and they cancel. You can see the wave, yet the reading misses it completely.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乘積兩兩抵銷，波數二對這個讀數沒有貢獻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT127.576S">02:07.576</time></a> <span class="until">至 <time datetime="PT133.061S">02:13.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the sum of the products by the sum of the squared scores. That gives the cosine component.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乘積總和除以分數平方和，得到餘弦分量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT133.061S">02:13.061</time></a> <span class="until">至 <time datetime="PT139.076S">02:19.076</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s switch to the scale used in the study. Picture each wave as a pencil that can turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換成原文刻度，把一個波表示成向量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT139.076S">02:19.076</time></a> <span class="until">至 <time datetime="PT145.718S">02:25.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its length gives the amplitude. Our reading, A, is the horizontal projection of the broad wave.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">長度代表波幅，讀數 A 是大波的水平投影。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT145.718S">02:25.718</time></a> <span class="until">至 <time datetime="PT151.677S">02:31.677</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Flow turns the pencil. Diffusion shortens it. And the heat source keeps pushing it to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平流使向量旋轉，擴散令它縮短，熱源向右推。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT151.677S">02:31.677</time></a> <span class="until">至 <time datetime="PT159.855S">02:39.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At balance, we read one fifth. In the exact model, the fine ripples fade away independently.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平衡時 A = 1/5。精確模型的細波獨立衰減。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>漏掉的波紋</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT159.855S">02:39.855</time></a> <span class="until">至 <time datetime="PT168.713S">02:48.713</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a look at these sample temperatures. Nineteen degrees, twenty-one degrees, back to nineteen, and so on.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看一列在 19 和 21 之間交替的示例讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT168.713S">02:48.713</time></a> <span class="until">至 <time datetime="PT174.098S">02:54.098</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cover up the middle reading. Subtract the number on the left from the number on the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">遮住中央讀數，只算右鄰減左鄰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT174.098S">02:54.098</time></a> <span class="until">至 <time datetime="PT180.732S">03:00.732</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both neighbors read nineteen, so the difference is zero. Slide over one spot and it&#x27;s zero again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊都是 19，差為零。移一格，差仍是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT180.732S">03:00.732</time></a> <span class="until">至 <time datetime="PT187.168S">03:07.168</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every adjacent pair differs by two degrees. But skipping over one reading hides the change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相鄰點差兩度，跨兩格的比較卻漏掉變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT187.168S">03:07.168</time></a> <span class="until">至 <time datetime="PT194.051S">03:14.051</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our actual ring has an odd number of points. Try alternating all the way around and the ends won&#x27;t match.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環上測點數為奇數，交替排列無法完全閉合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT194.051S">03:14.051</time></a> <span class="until">至 <time datetime="PT201.043S">03:21.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Still, for the finest ripple, moving two spots takes us almost exactly one full cycle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最高波數的兩步，已經接近一個週期。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT201.043S">03:21.043</time></a> <span class="until">至 <time datetime="PT208.614S">03:28.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use this centered difference to estimate the slope, then apply it again. We badly underestimate diffusion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">連做兩次中央差分，嚴重低估最高波數的擴散。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT208.614S">03:28.614</time></a> <span class="until">至 <time datetime="PT216.501S">03:36.501</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With diffusion alone, that finest ripple still has about seventy-eight percent of its amplitude after one time unit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只計擴散，細網格的最高波數約保留 78% 波幅。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT216.501S">03:36.501</time></a> <span class="until">至 <time datetime="PT222.511S">03:42.511</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It&#x27;s still getting smaller, though. To see where the growth comes from, watch the transport step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它仍在衰減。增長的線索在平移步驟。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT222.511S">03:42.511</time></a> <span class="until">至 <time datetime="PT227.870S">03:47.870</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An exact shift turns our pencil, keeping the tip right on the circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">精確平移時，向量端點沿圓周轉動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT227.870S">03:47.870</time></a> <span class="until">至 <time datetime="PT234.928S">03:54.928</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The explicit midpoint method estimates a half step, then takes a full step from the start using that new direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">顯式中點法先估半步，再沿中點方向走一整步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT234.928S">03:54.928</time></a> <span class="until">至 <time datetime="PT241.730S">04:01.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in. The tip lands outside the circle. The faster it turns, the more it stretches.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">端點落在圓外。轉動愈快，伸長愈明顯。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT241.730S">04:01.730</time></a> <span class="until">至 <time datetime="PT249.155S">04:09.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put those effects together. Early on, the tiny ripple grows about two point seven times every four time units.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">弱波初期的淨增長，約每四個時間單位乘以 e。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>共同縮放</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT249.155S">04:09.155</time></a> <span class="until">至 <time datetime="PT255.396S">04:15.396</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the puzzle. How can a growing ripple pull down a reading that belongs to a different wave?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細波增長，為何會壓低大波讀數？</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT255.396S">04:15.396</time></a> <span class="until">至 <time datetime="PT261.478S">04:21.478</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we move the waves, draw a square on each amplitude. Watch what happens to their areas.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用兩個正方形表示平移前的波幅平方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT261.478S">04:21.478</time></a> <span class="until">至 <time datetime="PT267.950S">04:27.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give one square a side of three and the other a side of four. Together they cover twenty-five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">示例波幅為 3 和 4，平方和是 25。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT267.950S">04:27.950</time></a> <span class="until">至 <time datetime="PT275.156S">04:35.156</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose the second side stretches to five. The first stays put, and now the total area is thirty-four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二條增至 5，第一條不變，總面積升至 34。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT275.156S">04:35.156</time></a> <span class="until">至 <time datetime="PT280.373S">04:40.373</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One way to bring the total back down is to shrink both squares in the same proportion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要修正總面積，可以將兩個正方形等比例縮小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT280.373S">04:40.373</time></a> <span class="until">至 <time datetime="PT287.824S">04:47.824</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply both lengths by the square root of twenty-five over thirty-four. We&#x27;re back to a total of twenty-five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">邊長同乘 √(25/34)，總面積回到 25。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT287.824S">04:47.824</time></a> <span class="until">至 <time datetime="PT293.578S">04:53.578</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But watch the first side. It was right at three. Now it&#x27;s down to about two point five seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本來準確的第一條，卻由 3 縮至約 2.57。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT293.578S">04:53.578</time></a> <span class="until">至 <time datetime="PT300.079S">05:00.079</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That shared adjustment is called normalization. One scale factor ties the two waves together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共同正規化的同一個比例，令兩條波互相牽連。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT300.079S">05:00.079</time></a> <span class="until">至 <time datetime="PT306.457S">05:06.457</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The algorithm makes this correction after every transport step, before diffusion and the next input of heat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次平移後先正規化，再做擴散和補充熱量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT306.457S">05:06.457</time></a> <span class="until">至 <time datetime="PT312.428S">05:12.428</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">As the ripple grows stronger, the broad wave loses a little extra length at every step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細波增強，大波每一步就多受一點衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT312.428S">05:12.428</time></a> <span class="until">至 <time datetime="PT319.254S">05:19.254</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the limiting calculation for these two modes, the damping rate rises from one to five fourths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩波極限計算中，大波的衰減率由 1 增至 5/4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT319.254S">05:19.254</time></a> <span class="until">至 <time datetime="PT325.986S">05:25.986</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the same push from the heat source, the new horizontal projection settles at five twenty-ninths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣的推力下，新的平衡投影是 5/29。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT325.986S">05:25.986</time></a> <span class="until">至 <time datetime="PT332.672S">05:32.672</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Meanwhile, the fine ripple keeps turning. A steady reading can hide a system that&#x27;s still in motion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細波端點仍在轉動。固定讀數也可以來自持續運動。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>剪掉前半段</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT332.672S">05:32.672</time></a> <span class="until">至 <time datetime="PT338.691S">05:38.691</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s go back to the simulation records. The right edge of each plot marks the end of that run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">橫軸按各次模擬進度排列，右端是各自的終點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT338.691S">05:38.691</time></a> <span class="until">至 <time datetime="PT344.567S">05:44.567</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both traces start near point two and then drop. The difference is when that drop happens.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條線起初都接近 0.2，下降的時機卻不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT344.567S">05:44.567</time></a> <span class="until">至 <time datetime="PT352.805S">05:52.805</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Choose the run with N equal to two hundred and fifty-six. The first ten percent averages almost exactly point two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">N = 256 的首 10% 平均，約為 0.199991。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT352.805S">05:52.805</time></a> <span class="until">至 <time datetime="PT359.230S">05:59.230</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stretch the window out to a quarter of the run. The average drops to about point one eight eight five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">終點移到四分之一，平均約為 0.188468。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT359.230S">05:59.230</time></a> <span class="until">至 <time datetime="PT364.772S">06:04.772</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep going. That long, low stretch carries more and more weight in the average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拉到終點，低平台佔比增加，全程平均是 0.176512。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT364.772S">06:04.772</time></a> <span class="until">至 <time datetime="PT370.509S">06:10.509</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now drag the left edge to halfway. You just cut away the most accurate part of the run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把起點移到一半。捨去的部分恰好包含最準確的讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT370.509S">06:10.509</time></a> <span class="until">至 <time datetime="PT377.406S">06:17.406</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What&#x27;s left averages point one seven two five two seven. There&#x27;s the number we saw at the beginning.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">後半段只剩 0.172527，回到開場的數字。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT377.406S">06:17.406</time></a> <span class="until">至 <time datetime="PT384.002S">06:24.002</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Why didn&#x27;t a finer grid rescue the average? Take a look at how small the ripple started.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為何細化仍救不了平均？關鍵在細波的初始高度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT384.002S">06:24.002</time></a> <span class="until">至 <time datetime="PT390.093S">06:30.093</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With these initial conditions, sixty-four more modes add about four time units to the wait.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按指定初值，最高波數每增 64，約多等 4 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT390.093S">06:30.093</time></a> <span class="until">至 <time datetime="PT398.786S">06:38.786</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four over sixty-four gives one sixteenth. That&#x27;s a limiting fraction, so don&#x27;t expect an exact jump there on a finite grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">4/64 給出極限比例 1/16，並非有限網格的跳變時刻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT398.786S">06:38.786</time></a> <span class="until">至 <time datetime="PT407.091S">06:47.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture sixteen equal slices of time. The first stands at one fifth. The other fifteen stand at five twenty-ninths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">極限示意中，首格是 1/5，其餘十五格是 5/29。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT407.091S">06:47.091</time></a> <span class="until">至 <time datetime="PT413.913S">06:53.913</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remove the dividers and level everything out. The limiting average comes in almost thirteen percent too low.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">攤平十六格，極限全程平均為 101/580，偏低 12.93%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT413.913S">06:53.913</time></a> <span class="until">至 <time datetime="PT420.331S">07:00.331</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep just the last eight slices and the gap grows. Now we&#x27;re nearly fourteen percent too low.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只取後八格，極限平均為 5/29，偏低 13.79%。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>誤差延遲了嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT420.331S">07:00.331</time></a> <span class="until">至 <time datetime="PT426.485S">07:06.485</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we start with even weaker ripples, will the error disappear, or just show up later?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">減弱初始細波，誤差會消失，還是延後出現？</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT426.485S">07:06.485</time></a> <span class="until">至 <time datetime="PT433.954S">07:13.954</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this follow-up, hold N at two hundred and fifty-six. Try four ways of tapering the initial amplitudes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">延伸實驗先固定 N = 256，比較四種初始衰減率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT433.954S">07:13.954</time></a> <span class="until">至 <time datetime="PT440.013S">07:20.013</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The dot marks the first time the finest ripple reaches an amplitude of point zero one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圓點標示最高波數的波幅首次達到 0.01。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT440.013S">07:20.013</time></a> <span class="until">至 <time datetime="PT445.439S">07:25.439</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The diamond marks the first time the broad wave&#x27;s reading is off by at least one percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">菱形標示即時讀數首次偏離真值至少 1%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT445.439S">07:25.439</time></a> <span class="until">至 <time datetime="PT452.265S">07:32.265</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compare the top row with the bottom. Both markers slide about fifty-six time units to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一行與末行比較，兩個時刻都延後約 56 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT452.265S">07:32.265</time></a> <span class="until">至 <time datetime="PT458.572S">07:38.572</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now read across each row. The gap between those markers stays close to six point one eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每行兩個時刻的間距都接近 6.18。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT458.572S">07:38.572</time></a> <span class="until">至 <time datetime="PT465.092S">07:45.092</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With a weaker starting ripple, the full average moves closer to point two. That looks promising.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細波愈弱，全程平均愈接近 0.2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT465.092S">07:45.092</time></a> <span class="until">至 <time datetime="PT472.646S">07:52.646</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try keeping only the second half again. To six decimal places, all four averages are identical.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但四組後半段平均，取六位小數後全是 0.172527。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT472.646S">07:52.646</time></a> <span class="until">至 <time datetime="PT478.950S">07:58.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the second-half average throws away the very clue that told us how long the error was delayed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只保留後半段的平均，便失去了延遲的線索。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT478.950S">07:58.950</time></a> <span class="until">至 <time datetime="PT485.614S">08:05.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across six grids, the ripple led in all twenty-four runs. We still don&#x27;t know the false alarm rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六個網格共 24 組，都是細波先達標。誤鳴率仍未知。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT485.614S">08:05.614</time></a> <span class="until">至 <time datetime="PT491.428S">08:11.428</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One counterexample can&#x27;t tell us how often a different algorithm would run into the same problem.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個反例不能推斷這種失誤在其他算法有多普遍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-77">
+<p class="range"><a href="#cue-77"><time datetime="PT491.428S">08:11.428</time></a> <span class="until">至 <time datetime="PT497.524S">08:17.524</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s make one last comparison. Watch both runs from zero to a hundred and twenty-eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩次觀察都固定在 0 到 128，比較網格細化的效果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-78">
+<p class="range"><a href="#cue-78"><time datetime="PT497.524S">08:17.524</time></a> <span class="until">至 <time datetime="PT504.894S">08:24.894</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time, refining the grid moves the average closer to point two. Now extend just the lower window.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細化讓平均更接近 0.2。再延長下方的觀察時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-79">
+<p class="range"><a href="#cue-79"><time datetime="PT504.894S">08:24.894</time></a> <span class="until">至 <time datetime="PT510.711S">08:30.711</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The result flips again. All we changed was the stretch of time that went into the average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結論逆轉，改動的只有取平均的範圍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-80">
+<p class="range"><a href="#cue-80"><time datetime="PT510.711S">08:30.711</time></a> <span class="until">至 <time datetime="PT516.121S">08:36.121</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time two numbers look close, ask whether they came from the same stretch of time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個數字很接近，先問兩次觀察的時段是否相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-81">
+<p class="range"><a href="#cue-81"><time datetime="PT516.121S">08:36.121</time></a> <span class="until">至 <time datetime="PT522.855S">08:42.855</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Then look for an independent way to check. How far are both of them from the truth?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再找一把獨立的尺，量度它們離真值有多遠。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/a-ripple-that-fooled-the-average/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
