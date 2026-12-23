@@ -20,7 +20,13 @@ The distinction matters whenever parameters carry interpretation. A fitted rate 
 
 The accompanying [identifiability laboratory](/teaching/research-inquiry-studio/#identifiability) makes that problem visible through a deliberately small inverse problem. It is not a substitute for a full structural or profile-likelihood analysis. Its purpose is to show why an excellent fit can be the beginning of an inquiry rather than its conclusion.
 
+<div data-research-film="09" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/09/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## A ridge hidden behind one optimum
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Twelve dots, two answers</button>
 
 Consider the Michaelis–Menten response
 
@@ -55,6 +61,8 @@ The third point is easy to miss. Thirty measurements within the same narrow line
 
 ## Structural and practical identifiability are different questions
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · What perfect data reveal</button>
+
 Structural identifiability concerns the model and observation process under ideal information. In simplified terms, it asks whether perfect, noise-free observations could uniquely recover the parameters. If two parameter vectors generate exactly the same observable output for all admissible inputs, no improvement in measurement precision can separate them. The model must be reparameterised, a new quantity must be observed, or a different input must be applied.
 
 Practical identifiability concerns the experiment actually performed. A structurally identifiable model can remain practically non-identifiable because observations are sparse, noisy, restricted to an uninformative time window, or insensitive to one parameter. [Raue and colleagues](https://doi.org/10.1093/bioinformatics/btp358) formalised a profile-likelihood approach that exposes both flat parameter relationships and confidence regions that remain unbounded under finite data. [Wieland and colleagues](https://doi.org/10.1016/j.coisb.2021.03.005) later emphasised that practical identifiability should not be reduced to a local covariance calculation around one optimum.
@@ -62,6 +70,8 @@ Practical identifiability concerns the experiment actually performed. A structur
 The interactive example illustrates only the practical side. The displayed ridge arises because the synthetic experiment does not sufficiently excite the saturating part of a structurally identifiable response. It would be incorrect to look at that heatmap and declare the Michaelis–Menten form structurally non-identifiable in general.
 
 ## Why a Hessian can look more certain than the problem
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Following the valley</button>
 
 A common uncertainty calculation approximates the loss surface by a quadratic near the optimum. This local approximation is attractive because the inverse Hessian can be interpreted as a parameter covariance matrix under suitable assumptions.
 
@@ -72,6 +82,8 @@ Profile likelihood takes a more global view. To profile one parameter, fix it at
 No uncertainty method removes the need to inspect the observation model. If the noise distribution, censoring process, measurement scale, or experimental input is wrong, a mathematically precise interval can still answer the wrong question.
 
 ## Turn non-identifiability into an experimental design problem
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Where should the next dot go?</button>
 
 An identifiability diagnosis becomes useful when it changes what is measured next. A disciplined workflow is:
 
@@ -94,6 +106,8 @@ This also changes how models should be simplified. If only a parameter combinati
 
 ## A research programme rather than a diagnostic checkbox
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Which prediction matters?</button>
+
 The laboratory suggests several studies that go beyond demonstrating a ridge.
 
 One direction is **cost-aware experimental design**. Given candidate measurement times or substrate levels with different costs, choose the smallest design that bounds the parameter or prediction of interest. The objective need not be a generic determinant of the Fisher information matrix; it can target the width of a profile-likelihood interval or disagreement between plausible models.
@@ -105,6 +119,8 @@ A third direction is **prediction-focused identifiability**. Parameters can be p
 These questions are especially relevant for student research because they join mathematical analysis, computation, and experimental reasoning. They also reward negative results. Showing that a proposed measurement cannot distinguish two mechanisms is useful evidence when the conclusion leads to a better design.
 
 ## What this demonstration does not establish
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Stating the limits</button>
 
 The browser experiment uses deterministic pseudo-noise, a finite parameter grid, mean squared error, and a known two-parameter response. The “near-optimal” count is a visual diagnostic, not a confidence region. It does not account for correlated errors, parameter bounds selected from prior information, model discrepancy, multiple outputs, or uncertainty in the substrate values.
 

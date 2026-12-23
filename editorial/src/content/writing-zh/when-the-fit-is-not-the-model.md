@@ -21,7 +21,13 @@ redirectFrom: []
 
 配套的[可識別性實驗室](/teaching/research-inquiry-studio/#identifiability)用一個刻意縮小的反問題，把這種困難呈現出來。它不能取代完整的結構可識別性或 profile likelihood 分析；其用途是說明，優秀擬合可以是一項探究的起點，而不是結論。
 
+<div data-research-film="09" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/09/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
 ## 一個最優點背後隱藏的山脊
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 十二個點，兩個答案</button>
 
 考慮 Michaelis–Menten 反應：
 
@@ -56,6 +62,8 @@ $$
 
 ## 結構與實務可識別性是不同問題
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 理想資料能否分辨？</button>
+
 結構可識別性關注理想資訊下的模型與觀測過程。簡單而言，它問的是：完美、無雜訊的觀測能否唯一恢復參數？如果兩個參數向量在所有容許輸入下都產生完全相同的可觀測輸出，提高量度精度也不能把它們分開。此時必須重新參數化、觀測一個新量，或施加不同輸入。
 
 實務可識別性則關注真正做過的實驗。一個結構上可識別的模型，仍可因觀測稀疏、雜訊大、時間窗缺乏資訊，或對某個參數不敏感，而在實務上不可識別。[Raue 等人](https://doi.org/10.1093/bioinformatics/btp358)把 profile likelihood 方法形式化，顯示平坦的參數關係，以及在有限資料下仍無界的置信區域。[Wieland 等人](https://doi.org/10.1016/j.coisb.2021.03.005)其後強調，實務可識別性不能被簡化成一個最優點附近的局部協方差計算。
@@ -63,6 +71,8 @@ $$
 互動例子只展示實務層面。畫面中的山脊源於合成實驗未能充分激發一個結構上可識別的反應之飽和部分。單憑這張熱圖便聲稱 Michaelis–Menten 形式一般在結構上不可識別，是不正確的。
 
 ## 為何 Hessian 會令問題看起來比實際更確定
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 沿着低谷走</button>
 
 常見的不確定性計算會用最優點附近的二次函數近似損失表面。在合適假設下，逆 Hessian 可被解釋成參數協方差矩陣，所以這種局部近似很吸引。
 
@@ -73,6 +83,8 @@ Profile likelihood 採用較全局的視角。要分析一個參數，先依次�
 任何不確定性方法都不能省略對觀測模型的檢查。如果雜訊分佈、設限過程、量度尺度或實驗輸入錯誤，一個數學上精確的區間仍可回答錯誤問題。
 
 ## 把不可識別性轉化成實驗設計問題
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 下一點放在哪裏？</button>
 
 只有當診斷能改變下一步量度甚麼，可識別性分析才真正有用。一個有紀律的流程是：
 
@@ -95,6 +107,8 @@ Profile likelihood 採用較全局的視角。要分析一個參數，先依次�
 
 ## 一個研究計劃，而非診斷核取方格
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 究竟想預測甚麼？</button>
+
 實驗室提出多個超越「展示一條山脊」的研究方向。
 
 第一個方向是**考慮成本的實驗設計**。給定成本不同的候選量度時間或底物水平，找出能約束目標參數或預測的最小設計。目標不必是 Fisher 資訊矩陣的一般行列式；它可以直接針對 profile-likelihood 區間寬度，或合理模型之間的分歧。
@@ -106,6 +120,8 @@ Profile likelihood 採用較全局的視角。要分析一個參數，先依次�
 這些問題特別適合學生研究，因為它們連接數學分析、計算與實驗推理，亦能讓負面結果產生價值。如果證明一項建議量度不能分辨兩個機制，並因此導向更好的設計，這就是有用證據。
 
 ## 這個示範沒有證明甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 把結論說清楚</button>
 
 瀏覽器實驗使用確定性偽雜訊、有限參數網格、均方誤差，以及一個已知的雙參數反應。「近似最優」數量只是視覺診斷，不是置信區域。它沒有處理相關誤差、由先驗資訊選定的參數邊界、模型偏差、多個輸出，或底物濃度本身的不確定性。
 

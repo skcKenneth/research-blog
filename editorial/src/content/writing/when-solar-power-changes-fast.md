@@ -23,16 +23,17 @@ This distinction is central to our [ADMA 2026 short paper](https://link.springer
 
 ## Poster presentation animation
 
-This approximately four-and-a-half-minute animation explains the research question, evaluation and findings. It is silent, with Traditional Chinese and English text on screen.
 
-<video controls preload="metadata" playsinline width="960" style="width: 100%; height: auto;" aria-label="Bilingual ADMA 2026 poster presentation animation">
-  <source src="/media/adma2026-solar-presentation.mp4" type="video/mp4" />
-  Your browser cannot play this video. <a href="/media/adma2026-solar-presentation.mp4">Download the animation</a>.
-</video>
+
+<div data-research-film="07" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/07/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
 
 [Read the English presentation script](/media/adma2026-solar-english-script.txt).
 
 ## What the solar experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Inside the band?</button>
 
 We evaluated five stations across four chronological folds and two forecast horizons, giving **40 station–fold–horizon combinations**. The leading calibration candidate, Descriptor CQR, reduced mean station worst-group undercoverage by **0.110 at 15 minutes and 0.080 at 60 minutes**. Those are absolute changes in coverage shortfall, equivalent to 11.0 and 8.0 percentage points, not relative percentage improvements.
 
@@ -46,6 +47,8 @@ The remaining worst shortfalls were **0.430 and 0.363** below a nominal coverage
 The contrast is already visible without knowing how the models work. Moving an interval method in the right direction does not establish that it has arrived. We therefore need to understand both the meaning of coverage and the sequence of choices that determines which observations enter its denominator.
 
 ## What does the 90% actually describe?
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Which denominator?</button>
 
 At forecast time, an interval supplies a lower endpoint and an upper endpoint. Once the future power measurement arrives, we can ask whether that measurement lies between them. Coverage is the fraction of evaluated targets contained in their respective intervals. It describes a repeated forecasting procedure, not a claim that every particular interval has been assigned a separately verified probability.
 
@@ -65,6 +68,8 @@ For the primary baseline and three main candidates in this experiment, every att
 There is another population boundary before either denominator. The study requires observed current power and an observed future target for its main evaluation and ramp labels. An origin excluded before forecasting is not secretly included in the service denominator. We return to this distinction when examining natural missingness, because it limits what even 100% prediction availability can mean.
 
 ## Why inspect stations and events separately?
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Five sites, two horizons</button>
 
 The data come from the public Chinese State Grid competition dataset documented by Chen and Xu: measurements collected every 15 minutes during 2019–2020. We use its solar-site files, not a simulated solar plant. The original dataset is described in [the data paper](https://doi.org/10.1038/s41597-022-01696-6).
 
@@ -114,6 +119,8 @@ A separate recent study of national-scale solar ramps motivates treating rapid c
 The figure explains why a single average is insufficient. Calibration improves both strata, but a substantial ramp deficit remains. It also explains why the worst group can be much worse than the mean ramp group. The latter averages across sites, seasons and sensor conditions; the former deliberately asks where that averaging is least reassuring.
 
 ## How the calibration changes the interval
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · How bands widen</button>
 
 The principal comparison holds the underlying forecaster fixed. Condition CQR, Descriptor CQR, Risk-Mondrian, Rolling CQR and the future-label diagnostic share a degradation-augmented Extra-Trees model within each station–fold–horizon run. Changes among them therefore concern calibration on a shared forecasting base, not a contest in which every method receives a different predictor.
 
@@ -170,6 +177,8 @@ This is a controlled way to ask how forecasts respond to missing information at 
 
 ## Improvement is a comparison; reliability is a requirement
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Does the weakest group pass?</button>
+
 For each eligible group, define undercoverage relative to the 90% target. For each station and horizon, take the largest such shortfall:
 
 $$
@@ -219,6 +228,8 @@ There is useful negative evidence here. A more recent calibration window is not 
 The five-site design also limits the strength of uncertainty statements. Station-level bootstrap calculations summarize variation among the observed stations; they do not create additional sites. Showing the individual pairs remains important even when a summary interval supports a favourable average comparison. The common data source and limited number of stations prevent a broad geographical or climatic reliability claim.
 
 ## Wider intervals are not a free improvement
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · The cost of width</button>
 
 An interval spanning every plausible power value would often cover the target, but offer little discrimination. Coverage alone therefore rewards a trivial response to uncertainty: make every band wider. The study reports width alongside a proper interval score that also penalizes misses.
 

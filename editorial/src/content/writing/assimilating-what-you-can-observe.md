@@ -24,6 +24,10 @@ But the uncertainty result fails. The nominal 90% infected-state interval covers
 
 Everything here is synthetic. “Epidemic,” “reporting,” and “forecast” describe a controlled six-patch mathematical benchmark. No dengue records, patients, districts, case reports, interventions, clinical decisions, or public-health recommendations are involved. The experiment teaches how an observation operator affects state recovery; it does not validate an operational outbreak system.
 
+<div data-research-film="08" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/08/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
 ## What the comparison found
 
 | Question | Finding | Why it matters |
@@ -60,6 +64,8 @@ That last clause is essential. Without it, favorable RMSE could hide an overconf
 
 ## What the model stores
 
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two areas, one reading</button>
+
 Each patch $i$ has susceptible, infected, and recovered states. In a generic metapopulation SIR representation,
 
 $$
@@ -83,6 +89,8 @@ Three incidence queues carry recent simulated incidence so that a 0/1/2-day repo
 
 ## What the filter sees
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · How a report forms</button>
+
 An observation operator $h$ maps a latent state vector $x$ into the space of measurable quantities:
 
 $$
@@ -102,6 +110,8 @@ The **misspecified** arm receives exactly the same noisy aggregate data but inte
 The **open loop** propagates the same ensemble without analysis updates. It shows how the biased prior evolves in the absence of data.
 
 ## A compact EnKF update
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Predicting the report</button>
 
 Let $x_k^{f,(m)}$ be forecast ensemble member $m$ at update time $k$, with forecast mean $\bar x_k^f$. Applying the observation operator to every member gives predicted observations $y_k^{f,(m)}=h(x_k^{f,(m)})$. The ensemble anomalies estimate forecast–observation and observation–observation covariances. A stochastic EnKF update has the form
 
@@ -124,6 +134,8 @@ After every analysis, this implementation projects epidemiological components to
 
 ## A matched four-arm comparison
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Four comparisons</button>
+
 All arms use assimilation days $2,4,\ldots,44$ and forecast without further observations through day 100. The prior ensemble contains 96 members. Separate frozen seeds control the prior, direct observations, aggregate observations, and each arm's propagation/update perturbations. No arm is tuned after seeing the final truth.
 
 The main assimilation metrics are infected-state RMSE across all patches and days, mean spatial correlation, empirical 90% interval coverage, interval width, final transmission-scale bias and coverage, and mean normalized innovation squared. The held-out metrics are total-infected RMSE, total interval coverage, peak-day error, and peak-intensity relative error.
@@ -137,6 +149,8 @@ The truth's total-infected peak is $12{,}025.316$ on day 62. Because observation
 
 ## Point recovery: better, but not direct
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Tracking the mean</button>
+
 Open-loop assimilation-window infected-state RMSE is $264.255$, with mean spatial correlation $0.8068$ and coverage $0.3593$. The biased prior cannot track the growing latent field.
 
 Direct latent observations reduce RMSE to $11.677$, raise spatial correlation to $0.9601$, and achieve coverage $0.7481$. That result establishes an optimistic comparator: its RMSE is $0.3236$ times the correct aggregate arm's RMSE, below the frozen $0.8$ ratio. The comparison is deliberately unfair in information content and must not be presented as a deployable alternative.
@@ -149,6 +163,8 @@ The correct operator does not recover everything. Aggregating six patches into t
 
 ## The coverage failure
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Does the interval cover?</button>
+
 Nominal coverage is not a decorative uncertainty band. For every fixed patch-day state in the comparison, the experiment checks whether the truth falls between the ensemble's 5th and 95th percentiles. A well-calibrated nominal 90% interval need not equal exactly 0.9 in one finite dependent sample, but the protocol declares a deliberately broad admissible band $[0.70,0.99]$. Falling below $0.70$ is treated as material undercoverage; exceeding $0.99$ would flag excessive width.
 
 The correct arm covers only $0.562963$ of state-time points. Its mean interval width is $48.21$, yet its latent error grows enough that many truth values fall outside. The coverage gate G4 therefore fails.
@@ -158,6 +174,8 @@ At the same time, mean normalized innovation squared is $0.9591$, comfortably in
 This distinction is the strongest finding in the benchmark. It shows why observation-space calibration cannot automatically certify latent-state calibration. A filter can explain what it sees and remain too certain about what it cannot separately observe.
 
 ## Held-out peak forecasts
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · After the last report</button>
 
 After day 44, all arms propagate without new observations. Open loop predicts a peak 21 days late and misses intensity by $57.857\%$; total-infected holdout RMSE is $5364.98$. Direct latent assimilation predicts the correct peak day with $0.221\%$ intensity error and holdout RMSE $15.65$.
 
@@ -241,6 +259,8 @@ The following claims are outside the evidence:
 No real person or case record is used. There is no claim of clinical, public-health, or policy readiness.
 
 ## Why aggregation leaves invisible directions
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · The invisible direction</button>
 
 The simplest pair-total observation already shows the identifiability problem. Ignore delay for a moment and suppose the first report is $y=I_1+I_2$. The states $(I_1,I_2)=(40,60)$ and $(55,45)$ both produce $y=100$. Moving along the contrast direction $(1,-1)$ changes the two latent patch values while leaving the observed total unchanged. That direction lies in the null space of the aggregation operator.
 

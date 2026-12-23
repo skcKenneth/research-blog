@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九成覆蓋，漏咗邊啲？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#7FD1EC}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-solar-power-changes-fast/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 07</span>
+<h1>九成覆蓋，漏咗邊啲？</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>落喺帶入面嗎？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT58.215S">00:58</time><span>分母點樣揀？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT118.530S">01:58</time><span>五個站，兩個時距</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT184.060S">03:04</time><span>區間點樣擴闊？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT246.950S">04:06</time><span>最差嗰組過關嗎？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT312.080S">05:12</time><span>闊度的代價</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>落喺帶入面嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT7.150S">00:07.150</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓估一估。呢條金線代表太陽能發電嘅功率。下一步，佢會去邊？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金線示範太陽能發電功率。下一個讀數會在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT7.150S">00:07.150</time></a> <span class="until">至 <time datetime="PT13.325S">00:13.325</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">未到下一刻，先畫兩條邊界。中間嗰條帶，就係預測區間。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先畫出上下界。兩者之間就是預測區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT13.325S">00:13.325</time></a> <span class="until">至 <time datetime="PT18.380S">00:18.380</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">等到實際數字出現，喺帶入面，或者掂到條邊，都算中。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際讀數落在區間內或邊界上，就算覆蓋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT18.380S">00:18.380</time></a> <span class="until">至 <time datetime="PT23.595S">00:23.595</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">留意功率急跌嗰一刻。金色嗰條線，已經穿過咗下面條邊。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">功率急跌，金線穿過下界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT23.595S">00:23.595</time></a> <span class="until">至 <time datetime="PT29.530S">00:29.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果九成嘅讀數都包得住，你覺得呢條帶，夠唔夠可靠呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若覆蓋了九成讀數，這條預測帶可靠嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT29.530S">00:29.530</time></a> <span class="until">至 <time datetime="PT34.825S">00:34.825</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓將二百次預測，逐次排開。呢幅圖係用嚟做算術嘅。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 200 次預測排開。以下是算術示例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT34.825S">00:34.825</time></a> <span class="until">至 <time datetime="PT39.960S">00:39.960</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">普通嗰組有一百八十次，當中有九成半命中。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">普通組覆蓋 171 / 180，即 95%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT39.960S">00:39.960</time></a> <span class="until">至 <time datetime="PT45.655S">00:45.655</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">剩低二十次，係比較難嗰組。今次連一半都包唔住。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">困難組只覆蓋 9 / 20，即 45%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT45.655S">00:45.655</time></a> <span class="until">至 <time datetime="PT52.150S">00:52.150</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩組加埋，啱啱好九成。個總數，完全睇唔出邊組特別差。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計恰好是 90%。總數隱藏了兩組的差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT52.150S">00:52.150</time></a> <span class="until">至 <time datetime="PT58.215S">00:58.215</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家換返真正嘅研究記錄。先睇清楚，邊啲預測會計入分母。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到研究資料。哪些預測應該放進分母？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>分母點樣揀？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT58.215S">00:58.215</time></a> <span class="until">至 <time datetime="PT64.185S">01:04.185</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每次可以開始做預測，就放一粒珠入第一個盤，記低一次嘗試。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一盤記錄所有預測嘗試 A。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT64.185S">01:04.185</time></a> <span class="until">至 <time datetime="PT69.640S">01:09.640</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">有交到區間，就將佢送去第二個盤。冇交到，就留低。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二盤只接收成功發出的區間 I。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT69.640S">01:09.640</time></a> <span class="until">至 <time datetime="PT75.815S">01:15.815</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">到咗目標時間，實際功率喺區間入面，先至可以再過一關。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">待目標出現，再數成功覆蓋的次數 K。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT75.815S">01:15.815</time></a> <span class="until">至 <time datetime="PT81.990S">01:21.990</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">舉個例。如果試咗十次，交到八次，當中有七次包得住。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設嘗試 10 次，發出 8 個區間，覆蓋 7 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT81.990S">01:21.990</time></a> <span class="until">至 <time datetime="PT87.925S">01:27.925</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">淨係計交到嗰啲，分母係八。如果問成個服務，分母就係十。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">發出覆蓋率為 7 / 8，服務覆蓋率為 7 / 10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT87.925S">01:27.925</time></a> <span class="until">至 <time datetime="PT94.980S">01:34.980</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">假如交唔到答案，服務就少咗一次機會。條帶有幾闊，亦唔可以填零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未發出的區間計作服務漏失，寬度則沒有定義。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT94.980S">01:34.980</time></a> <span class="until">至 <time datetime="PT100.035S">01:40.035</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原文主要比較嘅四種方法，今次每次嘗試，都交到區間。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本次四種主要方法的每次嘗試都有發出區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT100.035S">01:40.035</time></a> <span class="until">至 <time datetime="PT106.610S">01:46.610</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以兩個計法，得出嚟嘅比例相同。不過，入第一個盤之前，仲有條件。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以兩個分母相等。但嘗試之前仍有篩選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT106.610S">01:46.610</time></a> <span class="until">至 <time datetime="PT112.225S">01:52.225</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">評估之前，要確定當前功率，同埋未來目標，兩個數都有記錄。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">本次評估要求當前功率和未來目標都有觀測值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT112.225S">01:52.225</time></a> <span class="until">至 <time datetime="PT118.530S">01:58.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果連當前功率都收唔到，呢次比較就答唔到，個服務會點做。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">完全缺失當前功率的情況不在本次比較範圍內。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>五個站，兩個時距</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT118.530S">01:58.530</time></a> <span class="until">至 <time datetime="PT125.780S">02:05.780</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每隔十五分鐘，就會記錄一次。研究留起一個站開發，另外五個站做確認。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每 15 分鐘一筆。另設開發站，五站用於確認。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT125.780S">02:05.780</time></a> <span class="until">至 <time datetime="PT132.355S">02:12.355</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢幾個站嘅容量有大有細。升同樣咁多，佔成個站嘅比例可以差好遠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容量由 30 至 130 兆瓦。同一功率變化所佔比例不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT132.355S">02:12.355</time></a> <span class="until">至 <time datetime="PT138.850S">02:18.850</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">研究將二零二零年，分成四季。每一季，先用之前嘅資料訓練同校準。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以 2020 年四季測試。每季只用較早的資料訓練和校準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT138.850S">02:18.850</time></a> <span class="until">至 <time datetime="PT144.305S">02:24.305</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲要留意時間。預測嘅目標，都要留喺同一段時間入面。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除目標時間跨越資料分界的預測起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT144.305S">02:24.305</time></a> <span class="until">至 <time datetime="PT149.760S">02:29.760</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">預測要分開做。睇十五分鐘之後，同埋一個鐘之後嘅功率。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分別預測 15 分鐘及 60 分鐘後的功率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT149.760S">02:29.760</time></a> <span class="until">至 <time datetime="PT155.215S">02:35.215</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">合共有四十個組合。不過，講到唔同地方，仍然得五個站。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共 40 個站點、季度、時距組合。外部重複單位仍是五個站。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT155.215S">02:35.215</time></a> <span class="until">至 <time datetime="PT160.990S">02:40.990</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">點先算急變呢？將前後功率嘅差取絕對值，再除以個站嘅容量。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">急變按功率變化的絕對值除以站點容量界定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT160.990S">02:40.990</time></a> <span class="until">至 <time datetime="PT166.605S">02:46.605</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">十五分鐘之內，去到容量嘅一成，就算急變。上落兩邊都計。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">15 分鐘的門檻為容量的 10%，升跌都計，等於也計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT166.605S">02:46.605</time></a> <span class="until">至 <time datetime="PT173.260S">02:53.260</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果係一個鐘，門檻就係兩成。兩條線，係研究自己定嘅。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">60 分鐘的門檻為 20%。兩者都是研究設定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT173.260S">02:53.260</time></a> <span class="until">至 <time datetime="PT178.235S">02:58.235</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">記住，要睇埋未來嗰個數，先知今次究竟有冇急變。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要取得未來讀數，才知道是否發生急變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT178.235S">02:58.235</time></a> <span class="until">至 <time datetime="PT184.060S">03:04.060</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">發出預測嗰陣，可以估風險，但係唔可以偷睇未來嘅答案。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測時可估計急變風險，不能使用事後標籤。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>區間點樣擴闊？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT184.060S">03:04.060</time></a> <span class="until">至 <time datetime="PT189.630S">03:09.630</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">主要比較用同一個底層模型。好多棵決策樹，各自交一個數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主要方法共用底層預測器，每棵樹提供一個點預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT189.630S">03:09.630</time></a> <span class="until">至 <time datetime="PT194.685S">03:14.685</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將啲數排好，攞兩個分位數，畫出最初嗰條帶。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按樹的點預測取兩個經驗分位數，形成初始區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT194.685S">03:14.685</time></a> <span class="until">至 <time datetime="PT200.300S">03:20.300</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">用校準期嘅資料試一次。真值喺帶入面，今次嘅擴張分數就係零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在校準期，若目標已在區間內，擴張分數為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT200.300S">03:20.300</time></a> <span class="until">至 <time datetime="PT205.435S">03:25.435</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果跌穿下界，就量吓差幾遠。升穿上界，做法都一樣。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越界時，量度到最近端點的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT205.435S">03:25.435</time></a> <span class="until">至 <time datetime="PT211.850S">03:31.850</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">由呢啲分數估計修正量，向兩邊擴闊，去到零同容量就停。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估計非負修正量，兩端向外擴張，限制在零與容量之間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT211.850S">03:31.850</time></a> <span class="until">至 <time datetime="PT218.025S">03:38.025</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">基準方法，按邊啲感測資料用得，分組決定要加幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Condition CQR 按已知的感測條件分組校準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT218.025S">03:38.025</time></a> <span class="until">至 <time datetime="PT223.400S">03:43.400</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">例如攞走天氣資料，同攞走近期功率，就係兩種唔同嘅測試。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除天氣特徵與移除近期功率特徵，是兩種受控測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT223.400S">03:43.400</time></a> <span class="until">至 <time datetime="PT229.335S">03:49.335</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">另一種方法，再睇十五項描述，包括估計風險，同埋初始闊度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Descriptor CQR 使用 15 項描述量，包括估計風險及初始寬度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT229.335S">03:49.335</time></a> <span class="until">至 <time datetime="PT235.270S">03:55.270</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先用校準期前面六成嘅時間點，學習咩情況需要擴闊幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先用校準期最早的 60% 時間點擬合分數模型。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT235.270S">03:55.270</time></a> <span class="until">至 <time datetime="PT239.925S">03:59.925</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再用後面四成，睇吓仲差幾多，做多一次修正。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再用後 40% 的殘差作修正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT239.925S">03:59.925</time></a> <span class="until">至 <time datetime="PT246.950S">04:06.950</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個次序保留咗時間先後，但係咪每一組都夠準，要用測試資料睇。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留時間次序後，仍需逐組檢查測試覆蓋率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>最差嗰組過關嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT246.950S">04:06.950</time></a> <span class="until">至 <time datetime="PT252.840S">04:12.840</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">打開原文嘅表，揀二號站，第一季，預測十五分鐘之後。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">查看二號站第一季的 15 分鐘預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT252.840S">04:12.840</time></a> <span class="until">至 <time datetime="PT259.335S">04:19.335</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓攞走天氣特徵，先睇普通時段。兩種方法都包到九成以上。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移除天氣特徵。非急變組兩個方法都覆蓋逾九成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT259.335S">04:19.335</time></a> <span class="until">至 <time datetime="PT266.230S">04:26.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">同一個站，同一季。淨係轉去急變嗰組，條柱就跌咗一大截。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只把篩選切換到急變組，覆蓋率就大幅下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT266.230S">04:26.230</time></a> <span class="until">至 <time datetime="PT272.885S">04:32.885</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一百八十三次入面，基準包到七十次，新方法就包到八十六次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">183 次急變中，Condition 覆蓋 70 次，Descriptor 覆蓋 86 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT272.885S">04:32.885</time></a> <span class="until">至 <time datetime="PT277.460S">04:37.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">雖然多咗十六次，實際命中嘅比例，連一半都未到。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多覆蓋 16 次，仍只有約 47.0%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT277.460S">04:37.460</time></a> <span class="until">至 <time datetime="PT283.795S">04:43.795</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再睇八號站一個鐘嘅預測，最差嗰組，亦只係包到五成幾。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八號站 60 分鐘的最差組只覆蓋 124 / 231，約 53.7%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT283.795S">04:43.795</time></a> <span class="until">至 <time datetime="PT289.650S">04:49.650</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢項研究規定，每組起碼要發出八十個區間，先有資格參加比較。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每組至少要有 80 個已發出的區間，才納入比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT289.650S">04:49.650</time></a> <span class="until">至 <time datetime="PT294.065S">04:54.065</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個站搵出最差嗰組，睇吓離九成仲差幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每站取最大欠覆蓋，即距離九成目標的最大短缺。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT294.065S">04:54.065</time></a> <span class="until">至 <time datetime="PT300.240S">05:00.240</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將五個站嘅改善平均，十五分鐘嗰邊，收窄咗十一個百分點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五站等權平均，15 分鐘的最大短缺改善約 11 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT300.240S">05:00.240</time></a> <span class="until">至 <time datetime="PT305.135S">05:05.135</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一個鐘嗰邊，收窄咗八個百分點。但仲有另一條線要過。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">60 分鐘改善約 8 個百分點。還有另一項檢查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT305.135S">05:05.135</time></a> <span class="until">至 <time datetime="PT312.080S">05:12.080</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">即使將研究底線放低到八成，兩個時距，都未有一個站過關。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使採用 80% 研究底線，兩個時距都沒有站點通過。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>闊度的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT312.080S">05:12.080</time></a> <span class="until">至 <time datetime="PT317.890S">05:17.890</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果由零畫到成個站嘅容量，幾乎乜都包晒。咁仲有幾多用？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從零畫到容量，幾乎全包。這個區間還有多少用處？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT317.890S">05:17.890</time></a> <span class="until">至 <time datetime="PT324.145S">05:24.145</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以除咗數中幾多次，仲要為條帶嘅闊度畀分。分數愈低愈好。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">區間評分也計入寬度，分數越低越好。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT324.145S">05:24.145</time></a> <span class="until">至 <time datetime="PT330.560S">05:30.560</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">假設條帶咁闊，佔容量嘅兩成。超出上界嗰段，佔容量嘅百分之五。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">算術示例中，區間寬 0.20，實際值高出上界 0.05。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT330.560S">05:30.560</time></a> <span class="until">至 <time datetime="PT336.735S">05:36.735</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">目標定喺九成，就要將越界距離乘二十。再加埋闊度，得一點二。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">九成目標下，評分是 0.20 + 20 × 0.05 = 1.20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT336.735S">05:36.735</time></a> <span class="until">至 <time datetime="PT343.790S">05:43.790</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將上界推到啱啱包住，今次慳咗好多分。咁原本已經中嘅又點呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上界剛好納入目標，這次評分下降。原已覆蓋的呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT343.790S">05:43.790</time></a> <span class="until">至 <time datetime="PT349.405S">05:49.405</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原本已經包住嗰個，冇越界代價可以慳，淨係多咗闊度成本。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原已覆蓋的讀數只會增加寬度成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT349.405S">05:49.405</time></a> <span class="until">至 <time datetime="PT354.460S">05:54.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">喺五個站，兩個時距平均都闊咗，整體評分反而好咗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個時距的平均區間都較寬，平均評分都有改善。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT354.460S">05:54.460</time></a> <span class="until">至 <time datetime="PT360.315S">06:00.315</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家鎖住所有預測。淨係將十五分鐘嘅急變門檻，調高到一成半。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保持預測不變，把 15 分鐘的急變門檻提高至 15%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT360.315S">06:00.315</time></a> <span class="until">至 <time datetime="PT366.330S">06:06.330</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">合資格嘅急變組，由一百組減到七十組。八號站連一組都唔夠數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合資格急變組由 100 減至 70，八號站沒有一組合資格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT366.330S">06:06.330</time></a> <span class="until">至 <time datetime="PT372.425S">06:12.425</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢度留白，係因為唔夠資料判斷。千祈唔好當成零次出錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏資料不足，不能當作零錯誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT372.425S">06:12.425</time></a> <span class="until">至 <time datetime="PT380.170S">06:20.170</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以再見到九成呢個數，記得問，邊組漏得最多，仲有邊組根本未計？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看到九成，請問哪組漏得最多，還有哪些組未能評估。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-solar-power-changes-fast/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

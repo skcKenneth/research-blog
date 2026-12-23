@@ -25,6 +25,10 @@ redirectFrom: []
 
 本文所有數據均為 synthetic。「epidemic」、「reporting」與「forecast」只描述一個受控的六區數學 benchmark。沒有使用登革熱資料、病人紀錄、行政區個案、醫院報告、公共衞生介入或資源配置資料，也沒有臨床或政策建議。本實驗只用來說明 observation operator 如何改變 state recovery，並不驗證任何實際疫情系統。
 
+<div data-research-film="08" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/08/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
 ## 比較結果顯示了甚麼
 
 | 問題 | 結果 | 為何重要 |
@@ -61,6 +65,8 @@ Reporting delay 同樣是既有的 measurement problem。Bastos 等人建立明�
 
 ## 模型儲存甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩區，一個讀數</button>
+
 每個 patch $i$ 包含 susceptible、infected、recovered 三個狀態。一般的 metapopulation SIR 可寫成
 
 $$
@@ -84,6 +90,8 @@ Truth 的初始 infected counts 是 $(25,10,3,1,0.5,0.2)$；prior ensemble 則�
 
 ## Filter 實際看見甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 報告如何形成</button>
+
 Observation operator $h$ 把 latent state vector $x$ 映射至可量度空間：
 
 $$
@@ -103,6 +111,8 @@ $$
 **Open loop** 只傳播同一 ensemble，不作 analysis update。它顯示 biased prior 在沒有資料時如何偏離 truth。
 
 ## 一個精簡的 EnKF update
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 把估計翻成報告</button>
 
 令 $x_k^{f,(m)}$ 是更新時刻 $k$ 的第 $m$ 個 forecast ensemble member，forecast mean 為 $\bar x_k^f$。把 observation operator 套用到每個 member，得到 $y_k^{f,(m)}=h(x_k^{f,(m)})$。Ensemble anomalies 估計 forecast–observation 及 observation–observation covariance。Stochastic EnKF update 可以寫成
 
@@ -124,6 +134,8 @@ $$
 
 ## 四組配對比較
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 四條比較路線</button>
+
 四個 arms 都在第 $2,4,\ldots,44$ 日同化，之後不再接收 observation，直接 forecast 至第 100 日。Prior ensemble 有 96 members；prior、direct observations、aggregate observations 及各 arm 的 propagation/update perturbations 均使用分開而固定的 seeds。沒有任何 arm 在看見 final truth 後再調參。
 
 Assimilation-window metrics 包括：所有 patches 與 days 的 infected-state RMSE、mean spatial correlation、empirical 90% interval coverage、interval width、final transmission-scale bias 與 coverage，以及 mean normalized innovation squared。Held-out metrics 則包括 total-infected RMSE、total interval coverage、peak-day error 與 peak-intensity relative error。
@@ -137,6 +149,8 @@ Truth 的 total-infected peak 是第 62 日的 $12{,}025.316$。因 observation 
 
 ## Point recovery：顯著改善，但仍不及 direct arm
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 平均值追得上嗎？</button>
+
 Open loop 的 assimilation-window infected-state RMSE 是 $264.255$，mean spatial correlation $0.8068$，coverage $0.3593$。帶偏 prior 在沒有 data updates 時無法跟上增長中的 latent field。
 
 Direct latent observations 把 RMSE 降至 $11.677$，spatial correlation 升至 $0.9601$，coverage 是 $0.7481$。這建立一個 optimistic comparator：其 RMSE 是 correct aggregate arm 的 $0.3236$ 倍，低於固定的 $0.8$ ratio。這項比較在 information content 上刻意不公平，所以不能被寫成 deployable alternative。
@@ -149,6 +163,8 @@ Correct arm 仍然無法找回所有資訊。把六區壓縮成三個 pair total
 
 ## Coverage 為何失敗
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 九成區間包得住嗎？</button>
+
 Nominal coverage 不是裝飾用的 uncertainty band。對每個受審核 patch-day state，protocol 檢查 truth 是否落在 ensemble 第 5 與第 95 百分位之間。有限且相關的樣本不必剛好得到 $0.9$；所以 protocol 已預先給出寬闊 admissible band $[0.70,0.99]$。低於 $0.70$ 視為 material undercoverage，高於 $0.99$ 則會提示 interval 過寬。
 
 Correct arm 只覆蓋 $0.562963$ 的 state-time points。Mean interval width 雖有 $48.21$，latent error 增長後仍使大量 truth 落在 interval 外，因此 G4 明確失敗。
@@ -158,6 +174,8 @@ Correct arm 只覆蓋 $0.562963$ 的 state-time points。Mean interval width 雖
 這正是 benchmark 最重要的發現：observation-space calibration 不能自動證明 latent-state calibration。Filter 可以解釋它看見的東西，同時對無法分開觀察的量過度肯定。
 
 ## Held-out peak forecasts
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 停收報告之後</button>
 
 第 44 日之後，所有 arms 都沒有新 observations。Open loop 把 peak 預測遲 21 日，intensity error $57.857\%$，total-infected holdout RMSE $5364.98$。Direct latent arm 預測正確 peak day，intensity error $0.221\%$，holdout RMSE $15.65$。
 
@@ -239,6 +257,8 @@ Wrong arm 同時改變 spatial grouping、delay 與 reporting fraction。較差�
 本文沒有使用任何真實人物或 case record，亦沒有 clinical、public-health 或 policy readiness claim。
 
 ## 從線性代數看「看不見」的方向
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 看不見的方向</button>
 
 聚合觀察為何不能自動還原逐區狀態，可以用一個很簡單的例子理解。假設第一個觀察只提供第一區與第二區的總和，忽略延遲後可寫成 $y=I_1+I_2$。狀態 $(I_1,I_2)=(40,60)$ 與 $(55,45)$ 都給出同一個觀察 $y=100$。只要把第一區增加的量，等量從第二區減去，觀察便完全不變。向量 $(1,-1)$ 因此位於該聚合算子的零空間：沿這個方向移動，儀器看不到任何差別。
 
