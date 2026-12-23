@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.561
+You can cut twelve cells in half. Which twelve would you pick?
+
+00:00:12.561 --> 00:00:17.602
+You might look for the sharpest bends in the pattern.
+
+00:00:17.602 --> 00:00:22.784
+We want a time. When do two wave patterns trade places?
+
+00:00:22.784 --> 00:00:28.844
+Tell the computer which event matters. Where does it cut now?
+
+00:00:28.844 --> 00:00:35.037
+For a third option, divide the whole interval into 36 equal cells.
+
+00:00:35.037 --> 00:00:41.733
+Pick a winner. An absolute time error above 1.5 fails the test.
+
+00:00:41.733 --> 00:00:46.778
+Scan from left to right and count the peaks.
+
+00:00:46.778 --> 00:00:52.100
+A shallow bump can change the count. Does it qualify?
+
+00:00:52.100 --> 00:00:58.902
+The study measures overlap with two cosine modes instead.
+
+00:00:58.902 --> 00:01:05.014
+In the two modes below, count six half-waves on the solid curve and seven on the dashed one.
+
+00:01:05.014 --> 00:01:11.404
+Subtract the mean and multiply by the cosine at each position.
+
+00:01:11.404 --> 00:01:18.684
+Aligned parts add and opposing parts subtract. Double the integral.
+
+00:01:18.684 --> 00:01:25.413
+Flip the wave and its coefficient changes sign. Its square stays the same.
+
+00:01:25.413 --> 00:01:32.779
+Subtract the squared sixth coefficient from the seventh squared. Negative means six leads.
+
+00:01:32.779 --> 00:01:38.958
+From t = 10, find the first upward crossing with positive slope.
+
+00:01:38.958 --> 00:01:45.519
+That times a change in modal dominance. Peak splitting remains unverified.
+
+00:01:45.519 --> 00:01:52.635
+In this synthetic model two quantities interact and diffuse.
+
+00:01:52.635 --> 00:01:58.986
+Neither quantity flows through the ends. The interval itself grows.
+
+00:01:58.986 --> 00:02:05.314
+The gold point stays at 40% of the length but moves away from the left end.
+
+00:02:05.314 --> 00:02:12.392
+On the unit interval, divide the diffusion coefficient by length squared.
+
+00:02:12.392 --> 00:02:19.905
+Doubling the length quarters that coefficient. Expansion also dilutes the fields.
+
+00:02:19.905 --> 00:02:26.611
+An extra growth pulse is centred at t = 45. Watch the two modes.
+
+00:02:26.611 --> 00:02:33.691
+An independent reference method handles diffusion in cosine space.
+
+00:02:33.691 --> 00:02:40.609
+The reference time is about 46.79. Double the cells and halve the time step.
+
+00:02:40.609 --> 00:02:46.481
+Zoom in on the two crossings. Their times differ by less than 0.001.
+
+00:02:46.481 --> 00:02:53.655
+The slope clears its minimum by a wide margin. Both reference checks pass.
+
+00:02:53.655 --> 00:03:01.644
+All three finite element schemes join neighbouring nodal values with straight lines.
+
+00:03:01.644 --> 00:03:09.226
+There are 37 nodes, two quantities per node, and 3,000 time steps.
+
+00:03:09.226 --> 00:03:16.046
+The production solves match in degree-of-freedom steps. Preparation costs extra.
+
+00:03:16.046 --> 00:03:22.812
+Uniform placement is direct. The other two start with a 24-element pilot.
+
+00:03:22.812 --> 00:03:29.312
+The residual method inspects slope jumps across each joint.
+
+00:03:29.312 --> 00:03:34.775
+Accumulate jumps from both fields and bisect the twelve highest-scoring cells.
+
+00:03:34.775 --> 00:03:41.124
+The goal-oriented method asks which deviations can shift the event time.
+
+00:03:41.124 --> 00:03:47.146
+An adjoint works backward from the event to weight earlier residuals.
+
+00:03:47.146 --> 00:03:55.507
+Each adds twelve nodes in different places. Both meshes are then frozen.
+
+00:03:55.507 --> 00:04:01.301
+Overlay the three results with the reference. Gold marks the reference time.
+
+00:04:01.301 --> 00:04:07.591
+At the gold line the reference switches. Mode six still leads in all three runs.
+
+00:04:07.591 --> 00:04:13.077
+Another 1.5 units pass. The tolerance window closes without a crossing.
+
+00:04:13.077 --> 00:04:19.324
+Uniform arrives first, still about 2.6 units late.
+
+00:04:19.324 --> 00:04:24.789
+Goal-oriented DWR comes next, about 3.28 units late.
+
+00:04:24.789 --> 00:04:31.416
+Residual refinement is last, about 4.40 units late.
+
+00:04:31.416 --> 00:04:39.257
+All three detect the event. All three fail the timing test.
+
+00:04:39.257 --> 00:04:45.774
+Rank the final fields by relative error and second and third swap.
+
+00:04:45.774 --> 00:04:52.367
+Final-field agreement alone cannot tell us how accurately the switch was timed.
+
+00:04:52.367 --> 00:04:58.711
+Why did knowing the goal fall short? First check the sensitivity formula.
+
+00:04:58.711 --> 00:05:04.824
+Near the crossing, approximate the curve by a line. Nudge it up.
+
+00:05:04.824 --> 00:05:12.174
+The crossing moves left. An upward shift makes it earlier, giving the minus sign.
+
+00:05:12.174 --> 00:05:19.462
+A shallower line moves the crossing farther. Divide by the slope.
+
+00:05:19.462 --> 00:05:26.670
+For a specified modal perturbation, compare a centred difference with the derivative.
+
+00:05:26.670 --> 00:05:32.324
+They agree closely. This checks sensitivity near the reference crossing.
+
+00:05:32.324 --> 00:05:37.349
+Estimating error over a whole run is a separate challenge.
+
+00:05:37.349 --> 00:05:46.011
+Divide estimated error magnitude by actual magnitude. All three overshoot the ideal of one.
+
+00:05:46.011 --> 00:05:52.290
+Return to the 24-element pilot. Both adaptive designs rely on it.
+
+00:05:52.290 --> 00:05:57.002
+The pilot is already over seven time units late.
+
+00:05:57.002 --> 00:06:04.068
+The first-order DWR correction suggests moving back over eighty units.
+
+00:06:04.068 --> 00:06:11.229
+Far from the reference, a local approximation may fail. That is a hypothesis to test.
+
+00:06:11.229 --> 00:06:19.358
+Residuals mix spatial, time and splitting effects. Spatial cuts address only part of that.
+
+00:06:19.358 --> 00:06:26.215
+A future study should vary space and time separately and include pilot and adjoint costs.
+
+00:06:26.215 --> 00:06:33.508
+The verdict is REFRAME. One coarse test cannot establish a general ranking.
+
+00:06:33.508 --> 00:06:42.283
+When you see a beautiful mesh, ask whether the event it must preserve arrives on time.
+
+00:06:42.283 --> 00:06:48.095
+Come back to the instant the waves trade places. Line up all three predictions.
+
+00:06:48.095 --> 00:06:53.131
+The gold line marks the reference. The tolerance is ±1.5.
+
+00:06:53.131 --> 00:07:00.310
+The uniform mesh came closest, still 2.60 late. All three missed.
+
+00:07:00.310 --> 00:07:06.452
+So none of these meshes caught the switch in time. A finer test could change the ranking.
+

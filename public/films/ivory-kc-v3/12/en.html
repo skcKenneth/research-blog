@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three meshes, one switch · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/can-a-mesh-preserve-the-event/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 12</span>
+<h1>Three meshes, one switch</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>Where would you cut?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT41.733S">00:41</time><span>When do the modes switch?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT105.519S">01:45</time><span>A stretching interval</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT173.655S">02:53</time><span>The same 36 elements</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT235.507S">03:55</time><span>How late?</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT292.367S">04:52</time><span>Moving a crossing</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT346.011S">05:46</time><span>Back to the pilot</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>Where would you cut?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.561S">00:12.561</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">You get twelve cuts. Each cut splits one cell in half. Which twelve cells would you choose?</dd></div>
+<div><dt>English captions</dt><dd lang="en">You can cut twelve cells in half. Which twelve would you pick?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.561S">00:12.561</time></a> <span class="until">to <time datetime="PT17.602S">00:17.602</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">You might study the pattern and put your cuts wherever the curve bends most sharply.</dd></div>
+<div><dt>English captions</dt><dd lang="en">You might look for the sharpest bends in the pattern.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.602S">00:17.602</time></a> <span class="until">to <time datetime="PT22.784S">00:22.784</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But we&#x27;re trying to estimate a time. When does one wave pattern overtake the other?</dd></div>
+<div><dt>English captions</dt><dd lang="en">We want a time. When do two wave patterns trade places?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.784S">00:22.784</time></a> <span class="until">to <time datetime="PT28.844S">00:28.844</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Tell the computer exactly which event matters. How will it spend those twelve cuts now?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Tell the computer which event matters. Where does it cut now?</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.844S">00:28.844</time></a> <span class="until">to <time datetime="PT35.037S">00:35.037</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a third option, let&#x27;s skip the selection entirely and make thirty six equal cells.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For a third option, divide the whole interval into 36 equal cells.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.037S">00:35.037</time></a> <span class="until">to <time datetime="PT41.733S">00:41.733</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Which one will come closest? An error of more than one and a half time units fails the test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Pick a winner. An absolute time error above 1.5 fails the test.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>When do the modes switch?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.733S">00:41.733</time></a> <span class="until">to <time datetime="PT46.778S">00:46.778</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try scanning this curve from left to right. How many peaks do you see?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Scan from left to right and count the peaks.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT46.778S">00:46.778</time></a> <span class="until">to <time datetime="PT52.100S">00:52.100</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add one tiny bump and your answer could change. Is it high enough to count?</dd></div>
+<div><dt>English captions</dt><dd lang="en">A shallow bump can change the count. Does it qualify?</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT52.100S">00:52.100</time></a> <span class="until">to <time datetime="PT58.902S">00:58.902</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study uses a different measure. How closely does the curve match each of two cosine waves?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The study measures overlap with two cosine modes instead.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT58.902S">00:58.902</time></a> <span class="until">to <time datetime="PT65.014S">01:05.014</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look at the two modes below. Count six half waves on the solid curve and seven on the dashed one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the two modes below, count six half-waves on the solid curve and seven on the dashed one.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.014S">01:05.014</time></a> <span class="until">to <time datetime="PT71.404S">01:11.404</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract the average height. Then multiply each remaining fluctuation by the cosine at that point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract the mean and multiply by the cosine at each position.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT71.404S">01:11.404</time></a> <span class="until">to <time datetime="PT78.684S">01:18.684</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Matching signs add to the total. Opposite signs subtract. Twice the integral gives the coefficient.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Aligned parts add and opposing parts subtract. Double the integral.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.684S">01:18.684</time></a> <span class="until">to <time datetime="PT85.413S">01:25.413</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Flip the whole wave upside down and the coefficient changes sign. Its square stays exactly the same.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Flip the wave and its coefficient changes sign. Its square stays the same.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT85.413S">01:25.413</time></a> <span class="until">to <time datetime="PT92.779S">01:32.779</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Square the seventh coefficient and subtract the square of the sixth. A negative result puts mode six ahead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract the squared sixth coefficient from the seventh squared. Negative means six leads.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT92.779S">01:32.779</time></a> <span class="until">to <time datetime="PT98.958S">01:38.958</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Starting at time ten, look for the first crossing from negative to positive with a positive slope.</dd></div>
+<div><dt>English captions</dt><dd lang="en">From t = 10, find the first upward crossing with positive slope.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT98.958S">01:38.958</time></a> <span class="until">to <time datetime="PT105.519S">01:45.519</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That tells us when the leading mode changes. It doesn&#x27;t establish that a peak actually split.</dd></div>
+<div><dt>English captions</dt><dd lang="en">That times a change in modal dominance. Peak splitting remains unverified.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>A stretching interval</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.519S">01:45.519</time></a> <span class="until">to <time datetime="PT112.635S">01:52.635</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These waves come from a synthetic model. Two quantities interact, and each can spread out in space.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In this synthetic model two quantities interact and diffuse.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT112.635S">01:52.635</time></a> <span class="until">to <time datetime="PT118.986S">01:58.986</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Neither quantity flows through the ends. What&#x27;s unusual here is that the whole interval grows.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Neither quantity flows through the ends. The interval itself grows.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT118.986S">01:58.986</time></a> <span class="until">to <time datetime="PT125.314S">02:05.314</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the gold dot. It stays forty percent of the way across, yet moves farther from the left end.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold point stays at 40% of the length but moves away from the left end.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT125.314S">02:05.314</time></a> <span class="until">to <time datetime="PT132.392S">02:12.392</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Scale the growing interval back to unit length. Now divide the diffusion coefficient by the length squared.</dd></div>
+<div><dt>English captions</dt><dd lang="en">On the unit interval, divide the diffusion coefficient by length squared.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT132.392S">02:12.392</time></a> <span class="until">to <time datetime="PT139.905S">02:19.905</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Double the length and that coefficient drops to a quarter of its value. Growth also dilutes both fields.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Doubling the length quarters that coefficient. Expansion also dilutes the fields.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT139.905S">02:19.905</time></a> <span class="until">to <time datetime="PT146.611S">02:26.611</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The model adds an extra pulse of growth around time forty five. Watch the strengths of the two modes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">An extra growth pulse is centred at t = 45. Watch the two modes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT146.611S">02:26.611</time></a> <span class="until">to <time datetime="PT153.691S">02:33.691</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We use a separate calculation as our reference. It handles diffusion by breaking the pattern into cosine waves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">An independent reference method handles diffusion in cosine space.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT153.691S">02:33.691</time></a> <span class="until">to <time datetime="PT160.609S">02:40.609</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The reference switch comes at about forty six point eight. Now double the cells and halve the time step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reference time is about 46.79. Double the cells and halve the time step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT160.609S">02:40.609</time></a> <span class="until">to <time datetime="PT166.481S">02:46.481</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Zoom in on the two crossings. They&#x27;re less than one thousandth of a time unit apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Zoom in on the two crossings. Their times differ by less than 0.001.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT166.481S">02:46.481</time></a> <span class="until">to <time datetime="PT173.655S">02:53.655</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The slope also clears the required minimum by a wide margin. Both reference checks pass.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The slope clears its minimum by a wide margin. Both reference checks pass.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>The same 36 elements</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT173.655S">02:53.655</time></a> <span class="until">to <time datetime="PT181.644S">03:01.644</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back to our three finite element methods. Each stores values at nodes and connects neighboring values with straight lines.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All three finite element schemes join neighbouring nodal values with straight lines.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT181.644S">03:01.644</time></a> <span class="until">to <time datetime="PT189.226S">03:09.226</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Thirty six segments give us thirty seven nodes. We track two quantities per node for three thousand steps.</dd></div>
+<div><dt>English captions</dt><dd lang="en">There are 37 nodes, two quantities per node, and 3,000 time steps.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT189.226S">03:09.226</time></a> <span class="until">to <time datetime="PT196.046S">03:16.046</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The final runs have identical counts of unknowns and time steps. Preparing the meshes costs extra.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The production solves match in degree-of-freedom steps. Preparation costs extra.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT196.046S">03:16.046</time></a> <span class="until">to <time datetime="PT202.812S">03:22.812</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A uniform mesh is easy to lay out. The other two methods start with a trial run on twenty four cells.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Uniform placement is direct. The other two start with a 24-element pilot.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT202.812S">03:22.812</time></a> <span class="until">to <time datetime="PT209.312S">03:29.312</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The residual method checks each joint. How much does the slope change from one side to the other?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The residual method inspects slope jumps across each joint.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT209.312S">03:29.312</time></a> <span class="until">to <time datetime="PT214.775S">03:34.775</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add up the jumps for both fields. Split the twelve cells with the highest scores in half.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Accumulate jumps from both fields and bisect the twelve highest-scoring cells.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT214.775S">03:34.775</time></a> <span class="until">to <time datetime="PT221.124S">03:41.124</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The goal oriented method starts with the switch itself. Which errors could change the timing?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The goal-oriented method asks which deviations can shift the event time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT221.124S">03:41.124</time></a> <span class="until">to <time datetime="PT227.146S">03:47.146</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">An adjoint equation works backward from that moment to give earlier residuals different weights.</dd></div>
+<div><dt>English captions</dt><dd lang="en">An adjoint works backward from the event to weight earlier residuals.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT227.146S">03:47.146</time></a> <span class="until">to <time datetime="PT235.507S">03:55.507</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each design adds twelve nodes, but the locations differ. Once we make those cuts, the meshes stay fixed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each adds twelve nodes in different places. Both meshes are then frozen.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>How late?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT235.507S">03:55.507</time></a> <span class="until">to <time datetime="PT241.301S">04:01.301</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Overlay the three results and advance the clock. The gold line marks the reference time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Overlay the three results with the reference. Gold marks the reference time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT241.301S">04:01.301</time></a> <span class="until">to <time datetime="PT247.591S">04:07.591</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the gold line, the reference has switched. Mode six is still ahead on all three meshes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the gold line the reference switches. Mode six still leads in all three runs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT247.591S">04:07.591</time></a> <span class="until">to <time datetime="PT253.077S">04:13.077</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Another one and a half units go by. The window closes without a single crossing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Another 1.5 units pass. The tolerance window closes without a crossing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT253.077S">04:13.077</time></a> <span class="until">to <time datetime="PT259.324S">04:19.324</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The uniform mesh gets there first. Even that one is about two point six time units late.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Uniform arrives first, still about 2.6 units late.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT259.324S">04:19.324</time></a> <span class="until">to <time datetime="PT264.789S">04:24.789</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The design focused on the event comes next, about three and a quarter units late.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Goal-oriented DWR comes next, about 3.28 units late.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT264.789S">04:24.789</time></a> <span class="until">to <time datetime="PT271.416S">04:31.416</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The mesh refined by residuals comes in last, about four point four time units late.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Residual refinement is last, about 4.40 units late.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT271.416S">04:31.416</time></a> <span class="until">to <time datetime="PT279.257S">04:39.257</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">All three detect the event. All three fail the timing test. Finishing first still leaves room for error.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All three detect the event. All three fail the timing test.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT279.257S">04:39.257</time></a> <span class="until">to <time datetime="PT285.774S">04:45.774</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now compare relative errors in the final patterns. Second and third place actually switch.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Rank the final fields by relative error and second and third swap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT285.774S">04:45.774</time></a> <span class="until">to <time datetime="PT292.367S">04:52.367</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How well the final picture matches tells us little about how accurately we timed the earlier switch.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Final-field agreement alone cannot tell us how accurately the switch was timed.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Moving a crossing</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT292.367S">04:52.367</time></a> <span class="until">to <time datetime="PT298.711S">04:58.711</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Why didn&#x27;t knowing the goal help more? Let&#x27;s check the formula for how the event time changes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Why did knowing the goal fall short? First check the sensitivity formula.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT298.711S">04:58.711</time></a> <span class="until">to <time datetime="PT304.824S">05:04.824</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Zoom in near the crossing. The curve looks almost straight. Move that line up a little.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Near the crossing, approximate the curve by a line. Nudge it up.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT304.824S">05:04.824</time></a> <span class="until">to <time datetime="PT312.174S">05:12.174</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The new crossing moves left. Raising the line makes the event earlier. That&#x27;s where the minus sign comes from.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The crossing moves left. An upward shift makes it earlier, giving the minus sign.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT312.174S">05:12.174</time></a> <span class="until">to <time datetime="PT319.462S">05:19.462</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the same upward shift, a gentler slope moves the crossing farther. That&#x27;s why we divide by the slope.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A shallower line moves the crossing farther. Divide by the slope.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT319.462S">05:19.462</time></a> <span class="until">to <time datetime="PT326.670S">05:26.670</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Perturb the chosen mode in both directions. Compare the resulting centered difference with the derivative from the formula.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For a specified modal perturbation, compare a centred difference with the derivative.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT326.670S">05:26.670</time></a> <span class="until">to <time datetime="PT332.324S">05:32.324</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The answers agree closely. That checks the local sensitivity near the reference event.</dd></div>
+<div><dt>English captions</dt><dd lang="en">They agree closely. This checks sensitivity near the reference crossing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT332.324S">05:32.324</time></a> <span class="until">to <time datetime="PT337.349S">05:37.349</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But estimating the error across an entire simulation is a much bigger step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Estimating error over a whole run is a separate challenge.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT337.349S">05:37.349</time></a> <span class="until">to <time datetime="PT346.011S">05:46.011</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide the estimated error magnitude by the actual one. Ideally we&#x27;d get one. All three estimates came out high.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Divide estimated error magnitude by actual magnitude. All three overshoot the ideal of one.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>Back to the pilot</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT346.011S">05:46.011</time></a> <span class="until">to <time datetime="PT352.290S">05:52.290</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Remember the trial run on twenty four cells? Both refinement methods used it to choose their cuts.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to the 24-element pilot. Both adaptive designs rely on it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT352.290S">05:52.290</time></a> <span class="until">to <time datetime="PT357.002S">05:57.002</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That trial run was already more than seven time units late.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The pilot is already over seven time units late.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT357.002S">05:57.002</time></a> <span class="until">to <time datetime="PT364.068S">06:04.068</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s the surprise. The first order correction suggested moving the event earlier by more than eighty time units.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first-order DWR correction suggests moving back over eighty units.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT364.068S">06:04.068</time></a> <span class="until">to <time datetime="PT371.229S">06:11.229</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That far from the reference, the local approximation may break down. That&#x27;s a possibility worth testing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Far from the reference, a local approximation may fail. That is a hypothesis to test.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT371.229S">06:11.229</time></a> <span class="until">to <time datetime="PT379.358S">06:19.358</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The residual also mixes errors from space, time, and splitting. Smaller cells can address only part of that.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Residuals mix spatial, time and splitting effects. Spatial cuts address only part of that.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT379.358S">06:19.358</time></a> <span class="until">to <time datetime="PT386.215S">06:26.215</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A follow up should vary the mesh and time step separately and include the trial and adjoint costs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A future study should vary space and time separately and include pilot and adjoint costs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT386.215S">06:26.215</time></a> <span class="until">to <time datetime="PT393.508S">06:33.508</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This comparison calls for a redesign. One coarse test can&#x27;t tell us which method is best in general.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The verdict is REFRAME. One coarse test cannot establish a general ranking.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT393.508S">06:33.508</time></a> <span class="until">to <time datetime="PT402.283S">06:42.283</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Next time you see a beautiful mesh, ask whether the event it needs to capture actually arrives on time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">When you see a beautiful mesh, ask whether the event it must preserve arrives on time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT402.283S">06:42.283</time></a> <span class="until">to <time datetime="PT408.095S">06:48.095</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Come back to the instant the waves trade places. Line up all three predictions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Come back to the instant the waves trade places. Line up all three predictions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT408.095S">06:48.095</time></a> <span class="until">to <time datetime="PT413.131S">06:53.131</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Gold marks the reference. We allowed a unit and a half on either side.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold line marks the reference. The tolerance is ±1.5.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT413.131S">06:53.131</time></a> <span class="until">to <time datetime="PT420.310S">07:00.310</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even the closest prediction, from the uniform mesh, came two point six units late. All three missed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The uniform mesh came closest, still 2.60 late. All three missed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT420.310S">07:00.310</time></a> <span class="until">to <time datetime="PT426.452S">07:06.452</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So none of these meshes caught the switch in time. A finer test could change the ranking.</dd></div>
+<div><dt>English captions</dt><dd lang="en">So none of these meshes caught the switch in time. A finer test could change the ranking.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/can-a-mesh-preserve-the-event/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

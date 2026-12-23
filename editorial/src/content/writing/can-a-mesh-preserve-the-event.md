@@ -22,7 +22,7 @@ That distinction matters. DWR is not disproved by one coarse, one-shot trial. In
 
 <div data-research-film="12" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/12/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/12/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## What the experiment found
 

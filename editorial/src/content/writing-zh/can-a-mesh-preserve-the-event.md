@@ -23,7 +23,7 @@ redirectFrom: []
 
 <div data-research-film="12" lang="zh" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/12/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/12/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
 
 ## 這個實驗發現了甚麼
 

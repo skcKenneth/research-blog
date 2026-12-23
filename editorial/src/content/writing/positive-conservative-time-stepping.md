@@ -26,7 +26,7 @@ The experiment uses linear conservative transfer networks. This narrow setting i
 
 <div data-research-film="13" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/13/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/13/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## A conservative transfer network
 
