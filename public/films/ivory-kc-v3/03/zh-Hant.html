@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一格像素，兩個融池 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 03</span>
+<h1>一格像素，兩個融池</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>搬一格水</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT56.724S">00:56</time><span>數水，也數洞</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT130.478S">02:10</time><span>同一幅冰面，兩部相機</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT216.104S">03:36</time><span>六種判斷方法</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT298.088S">04:58</time><span>鎖定考題與及格線</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT376.162S">06:16</time><span>最準的一種也過不了關</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT435.351S">07:15</time><span>兩張真實冰面紀錄</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>搬一格水</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT12.417S">00:12.417</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine flying over the Arctic Ocean. Down on the white ice, two patches of blue catch your eye.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從北冰洋上空望下去，白色浮冰上有兩片藍色。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.417S">00:12.417</time></a> <span class="until">至 <time datetime="PT20.214S">00:20.214</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In summer, the ice starts melting. Water collects in the low spots and forms little pools called melt ponds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">夏季，冰面融化，水在低窪處積成融池。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT20.214S">00:20.214</time></a> <span class="until">至 <time datetime="PT25.747S">00:25.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s draw them on a grid. Can you get from left to right without ever leaving the water?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把圖簡化成方格。你能沿水面從左走到右嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT25.747S">00:25.747</time></a> <span class="until">至 <time datetime="PT31.744S">00:31.744</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Right in the middle, we&#x27;re one square short. Keep your eye on that blue square sticking out at the top.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">走到中間還差一格。請留意上方突出的水格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.744S">00:31.744</time></a> <span class="until">至 <time datetime="PT37.204S">00:37.204</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">I&#x27;ll slide it down into the gap. Now try taking that same trip across the grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把它移到缺口，再試一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT37.204S">00:37.204</time></a> <span class="until">至 <time datetime="PT43.345S">00:43.345</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time we can go all the way across. How much did the fraction covered by water change?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次可以走完。水面佔全圖的比例變了多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.345S">00:43.345</time></a> <span class="until">至 <time datetime="PT50.538S">00:50.538</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Exactly zero. Moving just one square joined two ponds together without adding a drop of water.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">完全沒變。只移動一格，兩個融池就連成一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.538S">00:50.538</time></a> <span class="until">至 <time datetime="PT56.724S">00:56.724</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if the camera misses that very square? Could we still tell when the ponds first connected?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果相機偏偏漏掉這一格，還能辨認何時連通嗎？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>數水，也數洞</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT56.724S">00:56.724</time></a> <span class="until">至 <time datetime="PT61.834S">01:01.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we answer that, let&#x27;s agree on what counts as a step across the water.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要回答這個問題，先定義相連的規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT61.834S">01:01.834</time></a> <span class="until">至 <time datetime="PT67.544S">01:07.544</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose two blue squares touch at just one corner. Should we call them connected?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩格水只在角上相接，算相連嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.544S">01:07.544</time></a> <span class="until">至 <time datetime="PT74.484S">01:14.484</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here, water has to share an edge. Ice can cross diagonally. That settles who gets the corner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水格須共邊，冰格可斜接，角位就有明確歸屬。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT74.484S">01:14.484</time></a> <span class="until">至 <time datetime="PT80.782S">01:20.782</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our first count, beta zero, tells us how many separate bodies of water we have. Right now, two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個數 β₀ 記錄分開的水域。現在有兩片。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT80.782S">01:20.782</time></a> <span class="until">至 <time datetime="PT86.088S">01:26.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the water level until the ponds meet. Watch beta zero drop from two to one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水位升高，兩片水相連，β₀ 由 2 變成 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT86.088S">01:26.088</time></a> <span class="until">至 <time datetime="PT90.950S">01:30.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise it a little more. A second arm wraps around the ice and closes a loop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再升一點，水繞過冰塊，在另一邊合攏成環。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.950S">01:30.950</time></a> <span class="until">至 <time datetime="PT97.226S">01:37.226</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Beta one counts the holes inside the water. Leave out any ice that still connects to the frame.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">β₁ 數這些洞。連着圖像邊界的冰不算在內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.226S">01:37.226</time></a> <span class="until">至 <time datetime="PT104.195S">01:44.195</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the holes from the number of ponds to get the Euler characteristic. One minus one gives zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">歐拉數 χ 等於水域數減洞數。一減一，剛好是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT104.195S">01:44.195</time></a> <span class="until">至 <time datetime="PT110.639S">01:50.639</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The hole fills in, and our count goes back up. We still can&#x27;t cross from top to bottom.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">洞被淹沒，χ 又上升。這段時間仍沒有上下通路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.639S">01:50.639</time></a> <span class="until">至 <time datetime="PT116.359S">01:56.359</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now that vertical path opens. For the first time we can get across the picture both ways.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直至上下也貫通，才首次同時有橫向和縱向通路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT116.359S">01:56.359</time></a> <span class="until">至 <time datetime="PT122.655S">02:02.655</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Mark how much of the picture is water at that instant. That&#x27;s the critical fraction we&#x27;re trying to estimate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一刻的水面比例，就是要估計的臨界覆蓋率 φ*。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT122.655S">02:02.655</time></a> <span class="until">至 <time datetime="PT130.478S">02:10.478</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The picture shows a path. We&#x27;d need more information to tell which way water flows, or how fast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圖像顯示有通路。水流方向和速度仍需其他資料。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>同一幅冰面，兩部相機</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT130.478S">02:10.478</time></a> <span class="until">至 <time datetime="PT137.489S">02:17.489</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a more complicated synthetic ice field. The simulated camera on the right is looking at that same field.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換成合成冰面。左為原圖，右為模擬觀測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT137.489S">02:17.489</time></a> <span class="until">至 <time datetime="PT144.499S">02:24.499</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Water covers about forty-six percent of each image. Follow the lines and you&#x27;ll find both crossings in each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩圖水面均約佔 46%。沿線看，兩圖都雙向貫通。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT144.499S">02:24.499</time></a> <span class="until">至 <time datetime="PT152.087S">02:32.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now count the ponds. Twelve on the left, just eight on the right. Some detail has already changed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左圖有 12 片水，右圖只有 8 片。細節已變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.087S">02:32.087</time></a> <span class="until">至 <time datetime="PT159.038S">02:39.038</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To isolate the effect of resolution, let&#x27;s turn off the boundary noise and change only the pixel size.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先關掉邊界雜訊，再單獨調整像素大小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT159.038S">02:39.038</time></a> <span class="until">至 <time datetime="PT166.724S">02:46.724</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Shrink the picture to twelve pixels across. We can still go top to bottom, but the horizontal path breaks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每邊縮至 12 格。縱向仍通，橫向通路卻斷了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT166.724S">02:46.724</time></a> <span class="until">至 <time datetime="PT172.828S">02:52.828</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What do you think happens at eight pixels across? That horizontal route actually comes back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">縮至 8 格，橫向通路竟然再次出現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT172.828S">02:52.828</time></a> <span class="until">至 <time datetime="PT179.361S">02:59.361</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each larger square gets a vote based on how much water it contains. That can flip the answer twice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每格涵蓋的冰水比例會影響分類。連通性可反覆改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT179.361S">02:59.361</time></a> <span class="until">至 <time datetime="PT186.606S">03:06.606</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our demonstration started with water and ice already labeled. The study starts with a continuous score at each point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">教學實驗先分冰水。正式研究從連續的水域分數開始。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT186.606S">03:06.606</time></a> <span class="until">至 <time datetime="PT193.978S">03:13.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">First blur the scores. Then sample, add noise, adjust the boundaries, and crop the image.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">依次模糊、取樣、加雜訊，然後調整邊界及裁切。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT193.978S">03:13.978</time></a> <span class="until">至 <time datetime="PT202.164S">03:22.164</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only then do we decide which pixels count as water. Lower the cutoff and the ponds grow, layer by layer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後才分類。降低門檻，就得到一疊水面漸大的圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT202.164S">03:22.164</time></a> <span class="until">至 <time datetime="PT209.403S">03:29.403</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One pair of views even shares the same noise. In one view, we expand the water&#x27;s edge by a pixel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一組配對共用相同雜訊，只在其中一張把水邊向外擴一格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT209.403S">03:29.403</time></a> <span class="until">至 <time datetime="PT216.104S">03:36.104</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Push out from both banks and a narrow strip of ice can disappear, connecting the ponds early.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩岸同時擴張，窄冰帶可能消失，水域提早相連。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>六種判斷方法</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT216.104S">03:36.104</time></a> <span class="until">至 <time datetime="PT222.257S">03:42.257</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the stack. How would you pick the critical layer? The study compared six ways of doing it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">給你這疊圖，怎樣找出臨界點？研究比較六種方法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT222.257S">03:42.257</time></a> <span class="until">至 <time datetime="PT228.425S">03:48.425</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The most direct approach traces the water paths and picks the first layer that spans both ways.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直接法逐張追蹤，找出首張橫直都貫通的圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT228.425S">03:48.425</time></a> <span class="until">至 <time datetime="PT234.797S">03:54.797</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a baseline, hide the pictures and always guess the median threshold from the earlier discovery fields.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定法每次都猜探索組原圖臨界值的中位數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT234.797S">03:54.797</time></a> <span class="until">至 <time datetime="PT241.738S">04:01.738</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The third approach looks at shape. Give a pond a more jagged outline and the same area takes a longer rim.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三種看形狀。面積相同，邊界越曲折，周界越長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT241.738S">04:01.738</time></a> <span class="until">至 <time datetime="PT249.543S">04:09.543</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compare area and perimeter to estimate boundary dimension at each level. Smooth the curve and find its steepest change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐層估計邊界維數，找出平滑曲線變化最快之處。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT249.543S">04:09.543</time></a> <span class="until">至 <time datetime="PT257.233S">04:17.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next, look for an Euler count crossing zero in the chosen range. Otherwise take the sample closest to zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在指定範圍找 χ 過零的位置，沒有就取最接近零的樣本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT257.233S">04:17.233</time></a> <span class="until">至 <time datetime="PT264.833S">04:24.833</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The fifth method follows each pond and hole from birth to disappearance. A bar records the score range it spans.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第五種先追蹤水域和洞從出現到消失所跨的分數區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT264.833S">04:24.833</time></a> <span class="until">至 <time datetime="PT271.721S">04:31.721</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Filter out bars shorter than point one eight units of contrast, then apply the same Euler rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先濾去跨度小於 0.18 的短線，再套用同一歐拉規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT271.721S">04:31.721</time></a> <span class="until">至 <time datetime="PT278.226S">04:38.226</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the sixth method, measure the distance from each step along a path to the nearest ice pixel&#x27;s center.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第六種沿水路逐格量度到最近冰格中心的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT278.226S">04:38.226</time></a> <span class="until">至 <time datetime="PT283.916S">04:43.916</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Find the tightest spot on each route. Among those bottlenecks, choose the one with the most room.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先找各路徑的瓶頸，再取瓶頸半徑最大的路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT283.916S">04:43.916</time></a> <span class="until">至 <time datetime="PT290.070S">04:50.070</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In both directions, we need a bottleneck radius of at least one and a half observed pixels.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩方向的瓶頸半徑均須達到 1.5 個觀測像素。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT290.070S">04:50.070</time></a> <span class="until">至 <time datetime="PT298.088S">04:58.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One test measures contrast, the other measures width. A channel lost by the camera can still escape both.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分數跨度和空間寬度，都未必能補回相機遺失的通路。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>鎖定考題與及格線</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT298.088S">04:58.088</time></a> <span class="until">至 <time datetime="PT304.170S">05:04.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How do we get a reliable answer key? We start by generating the original ice fields ourselves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">公平比較需要已知答案。為何自行生成冰面？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT304.170S">05:04.170</time></a> <span class="until">至 <time datetime="PT311.881S">05:11.881</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each field is five hundred and twelve pixels across. Adding water in score order gives us the exact crossing point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖每邊 512 格，按分數加水，精確找出雙向貫通點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT311.881S">05:11.881</time></a> <span class="until">至 <time datetime="PT319.716S">05:19.716</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the gap between the estimate and that original answer. Its size in either direction is our absolute error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估計值與原圖答案之差的大小，就是絕對誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT319.716S">05:19.716</time></a> <span class="until">至 <time datetime="PT326.370S">05:26.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two families of ice patterns come from directional random textures and a collection of overlapping ellipses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">前兩類形態取自有方向的隨機紋理，以及重疊的橢圓。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT326.370S">05:26.370</time></a> <span class="until">至 <time datetime="PT333.779S">05:33.779</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We settle the rules after ninety-six discovery fields. A third family makes its first appearance on the actual test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用 96 幅探索圖定下規則，第三類形態留到正式測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT333.779S">05:33.779</time></a> <span class="until">至 <time datetime="PT340.986S">05:40.986</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That family uses a random field Ising model. Neighbors and local preferences work together to form patches.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三類是隨機場伊辛模型。鄰格與局部偏好共同形成斑塊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT340.986S">05:40.986</time></a> <span class="until">至 <time datetime="PT348.622S">05:48.622</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take forty-eight fresh fields from each family and six views of each field. That makes eight hundred and sixty-four stacks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三類各 48 幅新圖，每幅作六種觀測，共 864 疊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT348.622S">05:48.622</time></a> <span class="until">至 <time datetime="PT355.121S">05:55.121</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those six views share an underlying field. When we resample the results, we keep the six together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一原圖的觀測有關連，重抽樣以原圖為單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT355.121S">05:55.121</time></a> <span class="until">至 <time datetime="PT361.639S">06:01.639</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three families and six views give us eighteen groups. Every group has to meet all three requirements.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三類形態配六種觀測。18 組各自要通過三項標準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT361.639S">06:01.639</time></a> <span class="until">至 <time datetime="PT369.522S">06:09.522</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Among resolved estimates, median error can reach two percentage points. At the ninetieth percentile, the limit is five points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">成功估計的誤差中位數須 ≤ 0.02，第 90 百分位須 ≤ 0.05。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT369.522S">06:09.522</time></a> <span class="until">至 <time datetime="PT376.162S">06:16.162</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At most five percent can go unresolved. That puts a cost on skipping the hard cases.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">無法估計的比例須 ≤ 5%，以免跳過難題。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>最準的一種也過不了關</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT376.162S">06:16.162</time></a> <span class="until">至 <time datetime="PT383.549S">06:23.549</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start by pooling the tests. Each row represents a method. Farther left means a smaller median error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先合併測試結果。每行一種方法，點越靠左，中位誤差越小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT383.549S">06:23.549</time></a> <span class="until">至 <time datetime="PT391.321S">06:31.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The winner on that measure is direct path tracing. Its median gap is just one point four four percentage points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直接追蹤的中位誤差最小，只有 1.44 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT391.321S">06:31.321</time></a> <span class="until">至 <time datetime="PT398.157S">06:38.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now follow the results out to the ninetieth percentile. The gap reaches six point six six percentage points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但它的第 90 百分位誤差達 6.66 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT398.157S">06:38.157</time></a> <span class="until">至 <time datetime="PT404.676S">06:44.676</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s past our five point limit. Let&#x27;s split the results back into eighteen groups and see what happened.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">尾部超過五個百分點。拆回 18 組，問題在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT404.676S">06:44.676</time></a> <span class="until">至 <time datetime="PT411.668S">06:51.668</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember pushing the water&#x27;s edge out one pixel? Look at the forty-eight Matérn texture fields under that setting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到邊界外擴一格的觀測。Matérn 紋理有 48 個案例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT411.668S">06:51.668</time></a> <span class="until">至 <time datetime="PT421.125S">07:01.125</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a guess. How many came within two percentage points? Zero. Only five came within five points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">48 個中沒有一個誤差在 0.02 以內，只有 5 個在 0.05 以內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT421.125S">07:01.125</time></a> <span class="until">至 <time datetime="PT427.941S">07:07.941</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The median error in this group alone tops eight and a half percentage points. Pooling makes that easy to miss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一組的中位誤差超過 8.5 個百分點，合併時容易忽略。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT427.941S">07:07.941</time></a> <span class="until">至 <time datetime="PT435.351S">07:15.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each of the other five methods also stumbled in at least one group. All six fell short of the original test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其餘五種方法也各有失準的組別。按預設標準，六種均未通過。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>兩張真實冰面紀錄</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT435.351S">07:15.351</time></a> <span class="until">至 <time datetime="PT442.027S">07:22.027</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s head back to the Arctic. We have aerial surveys from two days in twenty twenty. How can we compare them?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到北冰洋。怎樣比較 2020 年兩天的航空觀測？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT442.027S">07:22.027</time></a> <span class="until">至 <time datetime="PT450.220S">07:30.220</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up the grids. Keep the seventy-one thousand eight hundred and seventy-five ice floe cells classified on both days.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對齊網格，只取兩天都完成分類的共同浮冰區，共 71,875 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT450.220S">07:30.220</time></a> <span class="until">至 <time datetime="PT458.331S">07:38.331</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each cell measures about three point four meters across. We leave out unclassified areas so they won&#x27;t get counted as ice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分析格邊長約 3.4 米。剔除未分類區域，避免當成冰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT458.331S">07:38.331</time></a> <span class="until">至 <time datetime="PT465.325S">07:45.325</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On June thirtieth, water covered about thirty-three percent. We couldn&#x27;t trace a crossing in either direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">6 月 30 日，水面約佔 33%，橫縱均不通。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT465.325S">07:45.325</time></a> <span class="until">至 <time datetime="PT473.196S">07:53.196</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By July twenty-second, water covered nearly forty-four percent. We could go left to right, but still couldn&#x27;t cross vertically.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">7 月 22 日，水面接近 44%。橫向貫通，縱向仍不通。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT473.196S">07:53.196</time></a> <span class="until">至 <time datetime="PT482.581S">08:02.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What happened in between? Melting, drainage, changes in the ice shape, and even the classification process could all play a part.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其間可能涉及融化、排水、冰面變形與分類差異。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT482.581S">08:02.581</time></a> <span class="until">至 <time datetime="PT488.684S">08:08.684</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two snapshots can&#x27;t tell us which day that summer first had an open path in both directions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩次觀測不足以推斷整個夏季何日首次雙向貫通。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT488.684S">08:08.684</time></a> <span class="until">至 <time datetime="PT494.636S">08:14.636</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time you spot a narrow channel, try moving one pixel, just like we did at the beginning.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次看見窄水路，試試像開頭一樣移動一格，看答案會否改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT494.636S">08:14.636</time></a> <span class="until">至 <time datetime="PT502.233S">08:22.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If that changes your answer, tell us how big the pixels were and how you distinguished ice from water.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果答案會變，請同時交代像素大小和冰水分類方法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT502.233S">08:22.233</time></a> <span class="until">至 <time datetime="PT507.385S">08:27.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put that first square of water back up top, and the two ponds separate again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把開頭那一格水放回上方，兩個融池又分開了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT507.385S">08:27.385</time></a> <span class="until">至 <time datetime="PT512.312S">08:32.312</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move it into the gap, and you can trace a path all the way across.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把它移到缺口，就能從左走到右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT512.312S">08:32.312</time></a> <span class="until">至 <time datetime="PT517.538S">08:37.538</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Forty-seven squares of water either way. What matters here is where they are.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩次都是 47 格水，改變的是水格的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT517.538S">08:37.538</time></a> <span class="until">至 <time datetime="PT522.653S">08:42.653</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That path on the map alone can&#x27;t tell us whether water actually flowed through.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單憑圖上的通路，無法證明水真的流過。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
