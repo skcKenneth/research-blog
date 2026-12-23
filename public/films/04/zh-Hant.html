@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱源喺邊一邊？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--accent:#FFAA69}
+
+:root {
+  color-scheme:dark; --ink:#17141c; --ivory:#fff3e7; --rose:#ffacc0;
+  --wine:#7a1e3a; --muted:#d4c9d7; --line:#554653; --gold:#ffd27a;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ivory); background:var(--ink); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--rose); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--ivory) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:#fff; background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:#7a1e3a38 }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:600; font-size:.83em; color:var(--rose); margin-bottom:.25rem }
+dl>div+div dt { color:var(--accent) }
+dd { line-height:1.75 }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 04</span>
+<h1>熱源喺邊一邊？</h1>
+<p>每段列出粵語口述原稿及對應的繁體中文字幕。時間按字幕出現及消失的時刻標示。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>溫度紙帶</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT56.615S">00:56</time><span>反射與標籤</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT116.050S">01:56</time><span>走出局部</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT171.325S">02:51</time><span>挪動一個測點</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT242.230S">04:02</time><span>八次讀數點分配</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT318.175S">05:18</time><span>留低左右嘅線索</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>溫度紙帶</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT0.000S">00:00.000</time></a> <span class="until">至 <time datetime="PT5.950S">00:05.950</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">枱面有一條紙帶，八格都記低咗溫度。你估，邊邊發過熱？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">紙帶記下了八次溫度。熱源在哪一邊？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT5.950S">00:05.950</time></a> <span class="until">至 <time datetime="PT11.325S">00:11.325</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">支溫度計喺條棒嘅正中間。兩端封好，熱量走唔出去。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">溫度計在棒的正中，兩端絕熱。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT11.325S">00:11.325</time></a> <span class="until">至 <time datetime="PT17.660S">00:17.660</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每次實驗只係加熱一下。左邊同右邊，係兩個可能嘅解釋。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次只有一個熱脈衝，左右是兩個候選解釋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT17.660S">00:17.660</time></a> <span class="until">至 <time datetime="PT23.115S">00:23.115</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩邊加熱嘅時刻同強度都一樣，連擴散嘅速度都一樣。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個候選的起始時間、強度和擴散率都相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT23.115S">00:23.115</time></a> <span class="until">至 <time datetime="PT28.570S">00:28.570</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先睇左邊。熱量慢慢散開，尖峰降低，兩邊就闊咗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左側脈衝擴散，尖峰變低、變闊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT28.570S">00:28.570</time></a> <span class="until">至 <time datetime="PT33.625S">00:33.625</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">喺呢個模型，曲線下面嘅總面積，一路都冇變過。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整條棒上的曲線下面積保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT33.625S">00:33.625</time></a> <span class="until">至 <time datetime="PT38.920S">00:38.920</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家將右邊嗰次實驗，同步放喺下面。兩個尖峰離得好遠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同步看右側實驗。兩個峰的位置相距很遠。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT38.920S">00:38.920</time></a> <span class="until">至 <time datetime="PT45.015S">00:45.015</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但係望住中間條直線。每逢紙帶行一格，上下兩個讀數就相同。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在中央取樣，兩個實驗每一格都讀到同一個數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT45.015S">00:45.015</time></a> <span class="until">至 <time datetime="PT50.230S">00:50.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">就算畀你量足成日，喺正中間，仍然分唔出係左定右。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使持續量度，中點也無法分辨左右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT50.230S">00:50.230</time></a> <span class="until">至 <time datetime="PT56.615S">00:56.615</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">呢個係無量綱嘅假想實驗。我哋可以逐步拆開，睇吓線索點樣消失。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是無量綱的模型實驗。左右線索在哪裏消失？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>反射與標籤</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT56.615S">00:56.615</time></a> <span class="until">至 <time datetime="PT62.505S">01:02.505</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓將條棒左右反轉。左邊嘅熱源，就落喺右邊嗰個位置。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反射整條棒，左側熱源移到右側的候選位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT62.505S">01:02.505</time></a> <span class="until">至 <time datetime="PT68.040S">01:08.040</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩端嘅條件相同，所以成條溫度曲線，亦都一齊反轉。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">邊界條件相同，整條溫度曲線都反射過去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT68.040S">01:08.040</time></a> <span class="until">至 <time datetime="PT73.495S">01:13.495</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">只有正中間嗰一點，反轉之前同之後，都係留喺原位。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中點是唯一在反射下不動的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT73.495S">01:13.495</time></a> <span class="until">至 <time datetime="PT80.230S">01:20.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">仲可以將兩條曲線拆開。先攞平均，得出共同嗰一部分。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取兩條曲線的平均，得到共同部分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT80.230S">01:20.230</time></a> <span class="until">至 <time datetime="PT84.965S">01:24.965</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">剩低嗰部分，一邊有幾多凸出，另一邊就有幾多凹入。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">餘下的部分左右反號，大小相等。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT84.965S">01:24.965</time></a> <span class="until">至 <time datetime="PT90.660S">01:30.660</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">正中間嘅差值，一定係零。偏開少少，先有機會睇到分別。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中點的差必為零。移開測點，才可能看到差別。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT90.660S">01:30.660</time></a> <span class="until">至 <time datetime="PT96.595S">01:36.595</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓放兩支溫度計。左邊一支，右邊一支，咁又分唔分得到呢？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左右各設一個對稱測點，也會失去線索嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT96.595S">01:36.595</time></a> <span class="until">至 <time datetime="PT104.530S">01:44.530</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩支同時量度。左邊嘅數擺先，右邊嘅數擺後。換邊加熱，兩個數就對調。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按左右排列同一時刻的讀數。反射會交換兩個數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT104.530S">01:44.530</time></a> <span class="until">至 <time datetime="PT110.065S">01:50.065</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">記低邊個數屬於邊一支，次序本身已經幫你分到左右。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留測點標籤，次序本身就能區分兩個候選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT110.065S">01:50.065</time></a> <span class="until">至 <time datetime="PT116.050S">01:56.050</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">但係如果每次淨係抄低個總和，啱啱搵返嘅線索又冇咗。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若只記錄總和，這個區分便消失。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>走出局部</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT116.050S">01:56.050</time></a> <span class="until">至 <time datetime="PT122.020S">02:02.020</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家只用中央嘅紙帶。假設我哋由左邊出發，試吓搵返熱源。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只用中央的讀數，從左側開始尋找熱源。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT122.020S">02:02.020</time></a> <span class="until">至 <time datetime="PT127.715S">02:07.715</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">先固定擴散率。如果加強熱源，八格嘅預測會一齊按比例升高。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定擴散率。增強脈衝，八個預測會按比例升高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT127.715S">02:07.715</time></a> <span class="until">至 <time datetime="PT132.610S">02:12.610</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果只係將熱源推近中央，早段同後段嘅反應就唔同。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只把熱源移近中央，早晚的讀數反應不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT132.610S">02:12.610</time></a> <span class="until">至 <time datetime="PT137.825S">02:17.825</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將呢兩種微小改動畫成兩排箭嘴。兩排嘅比例對唔上。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種微小改動形成的響應向量不成比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT137.825S">02:17.825</time></a> <span class="until">至 <time datetime="PT144.160S">02:24.160</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">所以淨係睇附近，強度改咗，定係位置改咗，的確有得分。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個位置附近，強度與位置的影響可以分辨。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT144.160S">02:24.160</time></a> <span class="until">至 <time datetime="PT149.455S">02:29.455</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓將每個候選位置，都配返一個最合適嘅熱源強度。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為每個候選位置，選取範圍內最合適的強度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT149.455S">02:29.455</time></a> <span class="until">至 <time datetime="PT154.910S">02:34.910</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個預測減去對應嘅讀數。將八個差逐個平方，再加埋一齊。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把八個殘差平方相加，畫出擬合誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT154.910S">02:34.910</time></a> <span class="until">至 <time datetime="PT159.805S">02:39.805</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">左邊有個好窄嘅谷底。離開少少，誤差已經開始升。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊的谷底很窄，稍微移動誤差便上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT159.805S">02:39.805</time></a> <span class="until">至 <time datetime="PT164.940S">02:44.940</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家將鏡頭拉遠。右邊仲有一個谷底，誤差一樣係零。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拉遠視野，右邊還有一個零誤差的谷底。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT164.940S">02:44.940</time></a> <span class="until">至 <time datetime="PT171.325S">02:51.325</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">左邊同右邊兩個答案，隔咗超過半條棒。局部好準，都會揀錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個解相距 0.54。局部精準仍可選錯分支。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>挪動一個測點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT171.325S">02:51.325</time></a> <span class="until">至 <time datetime="PT179.935S">02:59.935</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">要分清楚左右，究竟支溫度計要移幾遠？我哋先玩一個二選一嘅遊戲。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">測點要移多遠？先試一個二選一問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT179.935S">02:59.935</time></a> <span class="until">至 <time datetime="PT186.030S">03:06.030</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩邊機會各佔一半。兩個位置、強度同擴散率，事先全部知道。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個候選機會相等，位置、強度及擴散率全已知。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT186.030S">03:06.030</time></a> <span class="until">至 <time datetime="PT191.245S">03:11.245</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每格讀數都加咗獨立嘅高斯噪聲，噪聲大小保持固定。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八次讀數各有獨立高斯噪聲，標準差固定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT191.245S">03:11.245</time></a> <span class="until">至 <time datetime="PT196.860S">03:16.860</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">比較兩張預測紙帶。八格差距逐格平方，加埋再開平方根。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八格差值的平方和開根號，就是兩組預測的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT196.860S">03:16.860</time></a> <span class="until">至 <time datetime="PT201.835S">03:21.835</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">將個距離除以噪聲嘅標準差，就知道訊號分開幾多。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用噪聲標準差量度預測之間的距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT201.835S">03:21.835</time></a> <span class="until">至 <time datetime="PT208.330S">03:28.330</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">正中央兩組預測重疊晒，最好嘅揀法，都有一半機會錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在中點，最佳判決的誤判率也是 50%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT208.330S">03:28.330</time></a> <span class="until">至 <time datetime="PT214.745S">03:34.745</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">向左移半個百分點，重疊嘅部分縮細，誤判率跌到一成左右。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左移棒長的 0.5%，誤判率降至約 9.70%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT214.745S">03:34.745</time></a> <span class="until">至 <time datetime="PT220.360S">03:40.360</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">由中央計起，移足百分之一，理論上就連半個百分點都唔夠。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從中點左移棒長的 1%，理論誤判率約為 0.47%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT220.360S">03:40.360</time></a> <span class="until">至 <time datetime="PT225.815S">03:45.815</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">原文喺呢個位置模擬咗一萬次，入面有四十七次揀錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原文在這個測點的 10,000 次模擬中，誤判了 47 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT225.815S">03:45.815</time></a> <span class="until">至 <time datetime="PT230.550S">03:50.550</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">再移遠啲，試足一萬次都啱。真係零風險？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再移到 0.48，模擬有 0 次誤判。風險等於零嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT230.550S">03:50.550</time></a> <span class="until">至 <time datetime="PT236.325S">03:56.325</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">只要兩邊嘅噪聲分布仲有重疊，就算好細，都有機會揀錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">高斯分布仍有重疊，理論風險仍然大於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT236.325S">03:56.325</time></a> <span class="until">至 <time datetime="PT242.230S">04:02.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一旦要連強度同擴散率都估埋，呢條算式就答唔到新問題。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若需估計強度與擴散率，這個兩選一公式便不適用。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>八次讀數點分配</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT242.230S">04:02.230</time></a> <span class="until">至 <time datetime="PT249.480S">04:09.480</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">而家換兩支有標籤嘅溫度計，每支量四次，總數仍然係八次。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用兩個有標籤的測點，各量四次，合共八次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT249.480S">04:09.480</time></a> <span class="until">至 <time datetime="PT254.615S">04:14.615</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩支一齊讀，喺十一個位置揀兩個，七個時間揀四個。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同步讀取。從 11 個位置選 2 個，7 個時間選 4 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT254.615S">04:14.615</time></a> <span class="until">至 <time datetime="PT262.310S">04:22.310</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">每個延遲設定，都有一千九百二十五種方法，去分配八次讀數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個延遲設定共有 1,925 種可行配置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT262.310S">04:22.310</time></a> <span class="until">至 <time datetime="PT269.285S">04:29.285</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">最直接嘅做法係平均分配。另一種做法，係保留中央，再加一個偏心測點。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個對照方案為等間距，以及中央配偏心測點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT269.285S">04:29.285</time></a> <span class="until">至 <time datetime="PT275.460S">04:35.460</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">另外四種方法，有啲專睇附近嘅反應，有啲會考慮較遠嘅對手。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另外四種準則分別考慮局部資訊或較遠的競爭解釋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT275.460S">04:35.460</time></a> <span class="until">至 <time datetime="PT282.115S">04:42.115</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">今次容許熱源強度同擴散率變動。每個解釋由頭到尾只用同一組數。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">強度與擴散率未知，每個解釋須在八格共用一組參數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT282.115S">04:42.115</time></a> <span class="until">至 <time datetime="PT288.210S">04:48.210</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果估錯嘅距離，去到成條棒嘅五分之一，就記做一次大錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估計位置相差至少棒長的 20%，計為大幅錯誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT288.210S">04:48.210</time></a> <span class="until">至 <time datetime="PT295.425S">04:55.425</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">拎六十四組預留真值，每組試三十二次噪聲，畀六種方法做同一份試卷。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六種方法共用 64 組預留真值，每組配 32 組噪聲。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT295.425S">04:55.425</time></a> <span class="until">至 <time datetime="PT300.800S">05:00.800</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一開始就量，喺呢組噪聲水平，每種方法都冇犯過大錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">零延遲、噪聲標準差 0.05，每種方法均為 0 / 2,048。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT300.800S">05:00.800</time></a> <span class="until">至 <time datetime="PT306.335S">05:06.335</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">如果比較位置誤差嘅中位數，最簡單嘅等間距，今次反而最細。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較位置誤差中位數，等間距在此設定下最小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT306.335S">05:06.335</time></a> <span class="until">至 <time datetime="PT311.550S">05:11.550</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">等四個時間單位先開始，六種方法就全部都有大錯。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">延遲四個時間單位，六種方法都出現大幅錯誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT311.550S">05:11.550</time></a> <span class="until">至 <time datetime="PT318.175S">05:18.175</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">最少嗰組，同附近幾組只係差兩次，唔足以話佢次次都贏。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最低的 29 次與 31 次只差兩次，不能確立普遍優勢。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>留低左右嘅線索</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT318.175S">05:18.175</time></a> <span class="until">至 <time datetime="PT323.985S">05:23.985</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試咗一批例子，係咪就代表，可以排除晒其他相隔好遠嘅答案？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">測試一批例子，距離排除所有遠距對手還有多遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT323.985S">05:23.985</time></a> <span class="until">至 <time datetime="PT329.680S">05:29.680</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">兩個試過嘅位置之間，仲可以夾住未試過嘅位置同擴散率。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">網格點之間仍有未測試的位置和擴散率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT329.680S">05:29.680</time></a> <span class="until">至 <time datetime="PT335.615S">05:35.615</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">一共有八組計算，要檢查成個連續範圍。每組都用晒預定嘅資源。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八項連續範圍認證計算都達到預設工作量上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT335.615S">05:35.615</time></a> <span class="until">至 <time datetime="PT343.230S">05:43.230</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">八組入面，有五組證明距離一定大過零。另外三組，暫時未有答案。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五項有正分離下界，三項未決。零下界未能證明重合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT343.230S">05:43.230</time></a> <span class="until">至 <time datetime="PT350.365S">05:50.365</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">即使假設搵到全局最好嘅擬合，八項都未能證明大錯機會低過百分之五。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使採用理想全局估計器，八項也未能證立 5% 目標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT350.365S">05:50.365</time></a> <span class="until">至 <time datetime="PT356.060S">05:56.060</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">返去頭先二選一嗰支溫度計，今次固定喺中央偏左少少。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩個已知候選的問題，固定測點在 0.49。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT356.060S">05:56.060</time></a> <span class="until">至 <time datetime="PT361.675S">06:01.675</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">試吓將八個讀數一齊推遲。睇住兩條溫度曲線愈嚟愈貼。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把八次取樣一起延後。兩組預測逐漸接近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT361.675S">06:01.675</time></a> <span class="until">至 <time datetime="PT367.210S">06:07.210</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">遲四個單位先量，誤判接近四成。遲八個單位，就差唔多靠估。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">延遲 4 和 8 時，理論誤判率分別約為 37.86% 和 48.29%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT367.210S">06:07.210</time></a> <span class="until">至 <time datetime="PT373.545S">06:13.545</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">噪聲冇變大，熱量亦冇走失。係左右嘅溫度差，慢慢畀擴散抹走。</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">噪聲與總熱量不變。擴散逐漸抹去左右的溫差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT373.545S">06:13.545</time></a> <span class="until">至 <time datetime="PT382.090S">06:22.090</time></span></p>
+<dl>
+<div><dt>粵語旁白</dt><dd lang="yue-Hant-HK">下次你見到一個好精準嘅答案，試吓先問，仲有邊個位置講得通？</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看到精準的答案，先問還有哪些位置符合讀數。</dd></div>
+</dl></li>
+</ol></section>
+</main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

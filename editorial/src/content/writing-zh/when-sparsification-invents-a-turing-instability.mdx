@@ -28,16 +28,19 @@ import TuringAuditExplorer from "../../components/TuringAuditExplorer.astro";
 
 由抽樣邊一路追蹤到特徵值，看一個模態如何進入線性失穩帶，再看特徵值區間何時能判定原圖有否嚴格失穩模態。
 
-<video id="research-film" controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/media/turing-certificate-audit.jpg" aria-label="刪邊為何引發失穩警報？">
-  <source src="/media/turing-certificate-audit.mp4" type="video/mp4" />
-  <track kind="captions" src="/media/turing-certificate-audit.zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" />
-  <track kind="captions" src="/media/turing-certificate-audit.en.vtt" srclang="en" label="English" />
-  <a href="/media/turing-certificate-audit.mp4">開啟 MP4 影片</a>
-</video>
+<div data-research-film="06" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/06/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
+<details class="rb-original-film"><summary>原版動畫資料</summary>
 
 靜音影片，附繁體中文及英文字幕。 [完整雙語文字稿](/media/turing-certificate-audit.transcript.txt) · [開啟 MP4 影片](/media/turing-certificate-audit.mp4)
 
+</details>
+
 ## 反應模型如何把特徵值變成判斷
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 一條邊，一個警報</button>
 
 在每個頂點放置兩種會反應的物種。無因次 Schnakenberg 反應動力學為
 
@@ -74,6 +77,8 @@ $$
 
 ## 邊抽樣不會保證每一次實現都保真
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 抽到兩次，剩幾條邊？</button>
+
 有效電阻抽樣是經典方法。對權重為 $w_e$ 的邊 $e=(i,j)$，定義
 
 $$
@@ -88,6 +93,8 @@ $$
 這個期望等式不代表某一次抽得的 $L_s$ 必然保留譜或失穩判斷。重新加權可能把特徵值移入或移出失穩帶。此外，110 次抽樣不等於保留 110 條相異邊：重複抽中仍會消耗預算。構造沿用 [Spielman 與 Srivastava（2011）](https://doi.org/10.1137/080734029) 的既有框架；本次使用小型圖的稠密參考計算，並非實作該論文的快速演算法。
 
 ## 證書實際證明甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 怎樣證明原圖失穩？</button>
 
 假設事後計算建立以下 Loewner 半正定序夾逼：
 
@@ -114,6 +121,8 @@ $$
 計算成本也有明確界線。參考實作在與常數向量正交的子空間上，利用 $L^{-1/2}L_sL^{-1/2}$ 的極端特徵值求失真。這一步需要原圖的完整特徵分解。因此，這項計算是在審核保證，並未示範一種能更快避開原圖分析的方法。數學推論以夾逼不等式確實成立為前提；浮點特徵值計算本身，不是以區間算術嚴格證明該不等式。
 
 ## 凍結實驗與每個分母
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 一百八十次怎樣數？</button>
 
 三組 24 頂點的圖種子，都有連通的環狀骨架，再加入隨機長距離連接。十個正權重尺度形成 30 個原圖／尺度個案，其中 16 個沒有嚴格失穩模態，14 個失穩。完整的 $48\times48$ 線性化矩陣，另用來數值交叉核對模態計算。
 
@@ -142,6 +151,8 @@ $$
 
 ## 錯誤警報與漏報失穩並不相同
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 六十三次，除以幾多？</button>
+
 **假失穩（false unstable）**是原圖沒有嚴格失穩模態，抽樣圖卻被判為失穩；**假穩定（false stable）**則漏掉原圖存在的失穩。兩者的條件分母不同。
 
 110 次抽樣時，ER 在原圖沒有嚴格失穩模態的 96 次評估中，產生 63 次錯誤警報，即 **63/96 = 65.625%**；在原圖失穩的 84 次評估中，則沒有漏報，即 **0/84**。同樣的 63 次錯誤，放在全體評估中便是 **63/180 = 35%** 不一致。均勻方法對應的錯誤警報為 57/96，漏報為 0/84。
@@ -157,6 +168,8 @@ $$
 這種不對稱屬於本組網絡。原本小於 2 的特徵值被推高，可能進入失穩帶；但原本已在失穩帶內的特徵值繼續增大，也可能越過 5 而離開失穩帶。其他譜配置，可能改變哪一類錯誤較常見。
 
 ## 為何失真減少，仍然沒有答案
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 證書的代價</button>
 
 <figure class="article-figure">
   <picture>

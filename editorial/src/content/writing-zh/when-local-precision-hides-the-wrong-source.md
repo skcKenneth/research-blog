@@ -26,16 +26,19 @@ archived: false
 
 兩個鏡像熱脈衝令中央溫度計畫出同一條曲線。移動探頭後，兩條曲線逐漸分開。把同樣八次量測延後，分辨來源的訊號也逐漸減弱。
 
-<video id="research-film" controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/media/heat-source-aliasing.jpg" aria-label="兩個熱源，一條溫度曲線">
-  <source src="/media/heat-source-aliasing.mp4" type="video/mp4" />
-  <track kind="captions" src="/media/heat-source-aliasing.zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" />
-  <track kind="captions" src="/media/heat-source-aliasing.en.vtt" srclang="en" label="English" />
-  <a href="/media/heat-source-aliasing.mp4">開啟 MP4 影片</a>
-</video>
+<div data-research-film="04" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/04/zh-Hant.html" hreflang="zh-Hant">完整文字稿（粵語旁白及繁體中文字幕）</a></p>
+
+<details class="rb-original-film"><summary>原版動畫資料</summary>
 
 靜音影片，附繁體中文及英文字幕。 [完整雙語文字稿](/media/heat-source-aliasing.transcript.txt) · [開啟 MP4 影片](/media/heat-source-aliasing.mp4)
 
+</details>
+
 ## 溫度計究竟觀察了甚麼？
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 溫度紙帶</button>
 
 熱棒以無量綱區間 $0<x<1$ 表示，溫度遵從擴散係數為 $D>0$ 的熱方程。兩端不讓熱量流出；脈衝發生時間已知。正的熱源強度記作 $A$，位置記作 $a$，模型為
 
@@ -70,6 +73,8 @@ $$
 
 ## 反射對稱移除了哪些資訊？
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 反射與標籤</button>
+
 在中央，所有奇數 $n$ 都滿足 $\cos(n\pi/2)=0$。對偶數模態，把來源由 $a$ 反射到 $1-a$，來源的餘弦係數不變。因此
 
 $$
@@ -96,6 +101,8 @@ $$
 
 ## 為甚麼滿秩Jacobian仍未解答全局問題？
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 走出局部</button>
+
 局部資訊問的是：圍繞一個指定解釋，把參數稍為改動，輸出會如何變化？先假設 $D$ 已知，參數只有 $(A,a)$。Jacobian的兩欄是 $K_D$ 與 $A\partial_aK_D$；在獨立高斯量測誤差下，Fisher資訊矩陣為
 
 $$
@@ -117,6 +124,8 @@ $$
 </figure>
 
 ## 一個只知道兩個完整解釋的oracle
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 挪動一個測點</button>
 
 加入 nuisance parameters之前，有一個很有用的統計控制。假設只有兩個固定、完整指定的均值向量 $\mu_0$ 與 $\mu_1$，共同協方差為 $\sigma^2 I$，兩個先驗機率相同。最佳分類器比較兩個高斯概似，精確錯誤機率為
 
@@ -162,6 +171,8 @@ $$
 </figure>
 
 ## 同樣八次讀數，可以怎樣花？
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 八次讀數點分配</button>
 
 主比較固定硬件及量測預算：兩個不同而有標籤的感測器，各在四個共同時刻讀數。十一個候選位置為 $j/12$，其中 $j=1,\ldots,11$；七個候選時刻為 $\tau+0.08+0.92j/6$，其中 $j=0,\ldots,6$。選兩個位置及四個時間，每個dead time剛好有1,925種可行配置，可以完整枚舉，不必依賴某次佈局最佳化剛好運氣好。
 
@@ -242,6 +253,8 @@ $$
 因此圖上的零與非零都會保留，而結論的語氣取決於問題尺度。零延遲下各方法沒有大幅錯誤，是一個清楚的有限負面比較：沒有證據支持這次研究必須用更複雜方法，才能避免宣告的大幅誤判。但它既不是每個連續真值都不會出錯的定理，也不能掩蓋中位誤差、參數邊界與求解狀態之間仍有差別。
 
 ## 認證必須覆蓋網格點之間的空間
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 留低左右嘅線索</button>
 
 連續下界需要的不只是畫更密的圖。對選定配置，計算以向外捨入的實數球運算包絡熱核及導數，納入明確的無窮級數尾項，再細分四個非線性的來源／擴散率座標；強度仍維持有界剖面。每個保留區間單元提供下界，可行參數見證提供上界。
 

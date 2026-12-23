@@ -27,12 +27,15 @@ The [project overview](/projects/did-the-hotspot-move-or-did-it-grow/) gives a s
 
 Watch the two peaks trade places, then rewind and let one fade while the other grows in place. Both histories end on the same image. If you could take one more measurement, where and when would you look?
 
-<video id="hotspot-film" controls playsinline preload="metadata" width="960" height="540" style="width: 100%; height: auto;" poster="/media/hotspot-move-or-grow.jpg" aria-label="Did the Hotspot Move, or Did It Grow? Bilingual research animation">
-  <source src="/media/hotspot-move-or-grow.mp4" type="video/mp4" />
-  <a href="/media/hotspot-move-or-grow.mp4">Open the animation as an MP4</a>.
-</video>
+<span id="hotspot-film" aria-hidden="true"></span><div data-research-film="05" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/05/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
+<details class="rb-original-film"><summary>Original film resources</summary>
 
 10 minutes · English and Traditional Chinese captions · Original piano and strings. [Download the bilingual subtitles (SRT)](/media/hotspot-move-or-grow.srt).
+
+</details>
 
 ## What the comparison found
 
@@ -45,6 +48,8 @@ An even simpler warning needs no classification threshold. When the initial and 
 The strongest result is an ambiguity, rather than a ranking. We construct endpoint pairs compatible with both a moving history and a stationary growth-and-decay history. The two histories remain indistinguishable to every estimator that receives only those endpoints and the same auxiliary information. UOT is not uniquely responsible for this limitation; it makes the limitation particularly visible because its output is so easy to read as a physical explanation.
 
 ## Four ways to change a map
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two snapshots</button>
 
 Our spatial coordinate runs from zero to one and wraps around. Positions near zero and one are neighbours. This circle avoids boundary inflow and outflow, which would otherwise add another mechanism for changing total mass. It is a modelling convenience, not a claim that a real channel forms a closed ring.
 
@@ -64,6 +69,8 @@ Two details keep the controls honest. A pure translation cannot also be assigned
 The term “mass” also needs care when transferring the argument to images. Biomass, population density and a calibrated concentration field may support an extensive interpretation. Brightness is not automatically biomass. Changing illumination, sensor response or segmentation thresholds can alter image intensity without either transport or biological growth. Our synthetic fields deliberately avoid that measurement problem. Real applications must solve it before treating an image integral as a physical total.
 
 ## The history lives between the maps
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Two ways to change</button>
 
 A density can change through movement and through local creation or destruction. A standard continuum representation is
 
@@ -101,6 +108,8 @@ It reaches the desired endpoint after one unit of time. Pure translation sets $c
 The distinction between a declared path and an optimal path is central. We are free to generate data with a history that is not cheapest under a chosen action. The optimizer is not wrong merely because it prefers a cheaper explanation. The question is whether the user is justified in interpreting that cheaper explanation as the generating history.
 
 ## What unbalanced transport optimizes
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · The price of a match</button>
 
 Balanced optimal transport matches two measures while preserving their marginals. In a discrete problem, a nonnegative matrix $P$ specifies how much source mass is paired with each destination. Row sums match the initial measure; column sums match the final measure. This is a correspondence between snapshots, not a set of individually tracked particles.
 
@@ -148,6 +157,8 @@ This comparison intentionally places two different mathematical objects side by 
 
 ## Two histories, exactly the same evidence
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One ending, two histories</button>
+
 Consider the unchanged-total example in the last panel of Figure 1. One way to swap the peak weights is to move the larger component to the smaller component's original location, while moving the smaller component in the opposite direction. The components overlap while passing. Their combined density obeys the continuity equation without reaction.
 
 When components overlap, the physical velocity of the combined density is their density-weighted velocity. We calculate the kinetic action from that combined field. Adding the two labelled-component energies instead would generally give a different quantity. Labels that we introduced to build the example are not extra observations supplied to the estimator.
@@ -182,6 +193,8 @@ The fixed grid contains 360 equal-mass ambiguous fits across geometry, displacem
 Nor does the example establish that every ecological inverse problem is impossible. Restricting allowable velocities, measuring reaction, or observing intermediate states may exclude one of the histories. Identifiability is always relative to a model class and an observation system. The failure here concerns endpoints alone when both declared mechanisms remain admissible.
 
 ## The price of growth changes the explanation
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Changing the price</button>
 
 We vary requested displacement over 0, 0.03, 0.06, 0.10 and 0.16; mass ratio over 0.60, 0.80, 1, 1.25 and 1.60; penalty scale over eight values from 0.02 to 0.46; and entropy weight over 0.0025, 0.005 and 0.01. The same endpoint pair is fitted at every relevant cost setting.
 
@@ -229,6 +242,8 @@ As a descriptive check, imposing a 5% ceiling on both marginal errors leaves 221
 This is a useful distinction when interpreting an attractive visualization. Ask whether the arrows have been validated against trajectories, whether the growth map has been checked against a separate measurement, or whether both are merely components of an endpoint discrepancy. Those can all be legitimate outputs, but they justify different sentences.
 
 ## Why an unchanged map still has a transport cost
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · When nothing moves</button>
 
 Entropy regularization makes a coupling spread its mass across more than the exact diagonal. Pairing a source cell with a nearby destination then contributes positive squared-distance cost, even if the two marginal maps are identical. The marginal penalty can also remain positive because the problem permits marginal relaxation.
 
@@ -299,6 +314,8 @@ All 4,320 main UOT fits and 4,248 cached self-cost fits meet the declared criter
 This matters scientifically because a failed solver and a non-identifiable mechanism demand different responses. A failed solver calls for numerical investigation. An endpoint ambiguity calls for additional information or narrower assumptions. Treating both as “the model needs more training” would obscure the difference.
 
 ## What would make a physical explanation more credible?
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · One extra measurement</button>
 
 The middle panel of Figure 2 suggests the most direct experiment: observe the system between the two endpoints. The two constructed histories have different intermediate shapes, so a suitably timed and resolved observation could distinguish them. A noisy or heavily aggregated observation may not; the information gain depends on what the sensor actually measures.
 

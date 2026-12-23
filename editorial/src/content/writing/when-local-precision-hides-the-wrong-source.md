@@ -25,16 +25,19 @@ The answer from this finite study is conditional. The midpoint counterexample is
 
 A midpoint thermometer draws the same trace for two reflected heat pulses. Watch what changes when the sensor moves, and how delaying the same eight measurements weakens the signal.
 
-<video id="research-film" controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/media/heat-source-aliasing.jpg" aria-label="Two Heat Sources, One Temperature Trace">
-  <source src="/media/heat-source-aliasing.mp4" type="video/mp4" />
-  <track kind="captions" src="/media/heat-source-aliasing.zh-Hant.vtt" srclang="zh-Hant" label="繁體中文" />
-  <track kind="captions" src="/media/heat-source-aliasing.en.vtt" srclang="en" label="English" />
-  <a href="/media/heat-source-aliasing.mp4">Open the MP4</a>
-</video>
+<div data-research-film="04" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/04/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+
+<details class="rb-original-film"><summary>Original film resources</summary>
 
 Silent film with Traditional Chinese and English captions. [Full bilingual transcript](/media/heat-source-aliasing.transcript.txt) · [Open the MP4](/media/heat-source-aliasing.mp4)
 
+</details>
+
 ## What does the thermometer actually observe?
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A strip of readings</button>
 
 The rod is represented by the dimensionless interval $0<x<1$. Temperature evolves according to a heat equation with diffusion coefficient $D>0$. The boundaries reflect heat rather than letting it escape, and the pulse time is known. If the pulse has positive strength $A$ and location $a$, the mathematical model is
 
@@ -69,6 +72,8 @@ The fixed Gaussian standard deviation is a study assumption, not a calibrated se
 
 ## The information that reflection removes
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Reflection and labels</button>
+
 At the midpoint, $\cos(n\pi/2)=0$ for every odd $n$. For even modes, reflecting the source from $a$ to $1-a$ leaves its cosine coefficient unchanged. Consequently,
 
 $$
@@ -95,6 +100,8 @@ There is a second, easily missed distinction. Two labeled sensors at reflected p
 
 ## Why a full-rank Jacobian does not settle the question
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Beyond the local fit</button>
+
 Local information asks what changes when parameters move a little around one nominated explanation. For known $D$ and parameters $(A,a)$, the Jacobian columns are $K_D$ and $A\partial_aK_D$. With independent Gaussian measurement errors, the Fisher information matrix is
 
 $$
@@ -116,6 +123,8 @@ Fisher information is not being disproved. It answers a local question very well
 </figure>
 
 ## An oracle that knows exactly two explanations
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Moving one probe</button>
 
 Before introducing nuisance parameters, there is a useful statistical control. Suppose the only possibilities are two fixed, specified mean vectors $\mu_0$ and $\mu_1$, both with covariance $\sigma^2 I$ and equal prior probability. The best classifier compares the two Gaussian likelihoods. Its exact error probability is
 
@@ -161,6 +170,8 @@ Unknown-amplitude point-source recovery already has a substantial literature. Hu
 </figure>
 
 ## Eight readings, six ways of spending them
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Spending eight readings</button>
 
 The main design comparison has a fixed hardware and measurement budget: two distinct labeled sensors, each observed at four common times. Eleven possible positions are $j/12$ for $j=1,\ldots,11$. Seven possible times are $\tau+0.08+0.92j/6$, where $j=0,\ldots,6$. Choosing two positions and four times gives exactly 1,925 feasible layouts for each dead time. They can all be enumerated rather than relying on a lucky layout optimizer.
 
@@ -233,6 +244,8 @@ $$
 For 32 noise repetitions it is about 0.108881. Pooling all 2,048 outcomes mixes 64 potentially different error probabilities; it does not establish a common zero risk at every source. The per-truth intervals and finite counts answer the modest question the experiment actually repeats, without treating time points or parameter-grid locations as interchangeable independent evidence.
 
 ## A certificate must cover the space between grid points
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Keeping the clue</button>
 
 A continuous lower bound needs something more than denser plotting. For selected final layouts, the calculation encloses the heat kernel and its derivatives with outward-rounded real-ball arithmetic, includes explicit infinite-series tails and subdivides the four nonlinear source/diffusivity coordinates. Amplitude profiling remains bounded. Every retained cell contributes a lower bound; feasible parameter witnesses contribute upper bounds.
 

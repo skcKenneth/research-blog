@@ -73,10 +73,11 @@ async function setup(root){
    try{await root.requestFullscreen()}catch{root.classList.add('rb-expanded');resize()}
  })
  const back=button('back',view,L('返回原文','Back to article'),()=>{
+   ++intent
    audio.pause()
    if(document.fullscreenElement===root)document.exitFullscreen()
    root.classList.remove('rb-expanded');resize()
-   anchor?.scrollIntoView({block:'center'});anchor?.focus({preventScroll:true})
+   anchor?.scrollIntoView({block:'center',behavior:'instant'});anchor?.focus({preventScroll:true})
  })
  back.hidden=true
  function resize(){expand.textContent=document.fullscreenElement===root||root.classList.contains('rb-expanded')?L('離開全螢幕','Exit full screen'):L('全螢幕','Full screen')}
@@ -96,7 +97,7 @@ async function setup(root){
  }
 
  let scene=null,request=null,frame=0,params=null,saved=null,endsAt=d.duration,limited=-1,anchor=null,active=false,stopped=false
- function focusFilm(){root.scrollIntoView({block:'center'});play.focus({preventScroll:true})}
+ function focusFilm(){root.scrollIntoView({block:'center',behavior:'instant'});play.focus({preventScroll:true})}
  async function prepare(){
    if(!scene){
       request??=import(local('scene.mjs'))
@@ -134,10 +135,20 @@ async function setup(root){
    render()
  }
 
- function listen(){
-   note.textContent=''
-   prepare().catch(error)
-   audio.play().catch(e=>{if(e.name!=='AbortError')error()})
+ let intent=0
+ async function listen(){
+   const mine=++intent
+   note.textContent=scene?'':L('正在載入動畫…','Loading the animation…')
+   try{
+     await prepare()
+     if(mine!==intent||params)return
+     note.textContent=''
+     await audio.play()
+   }catch(e){
+     if(mine!==intent || e.name==='AbortError')return
+     if(e.name==='NotAllowedError')note.textContent=L('請按播放開始講解。','Press Play to begin the narration.')
+     else error()
+   }
  }
  function select(i){
    jump.value=String(i);limited=i
@@ -160,7 +171,7 @@ async function setup(root){
  audio.addEventListener('error',error)
  audio.addEventListener('timeupdate',()=>{if(!audio.paused&&limited>=0&&audio.currentTime>=endsAt)finish()})
  audio.addEventListener('seeked',render)
- document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){++intent;audio.pause();note.textContent=''}})
  subs.onchange=render
  jump.onchange=()=>playFrom(+jump.value)
  seek.oninput=()=>{
@@ -180,9 +191,12 @@ async function setup(root){
  }
 
  async function enter(){
+   const mine=++intent
+   note.textContent=''
    audio.pause()
    saved={time:audio.currentTime,subs:subs.value,stopped}
    await prepare()
+   if(mine!==intent)return
    audio.pause()
    const {lab}=scene
    deck.hidden=true; panel.hidden=false;panel.replaceChildren()
