@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多算幾步，會估得更準嗎？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/do-more-test-time-steps-make-better-forecasts/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 17</span>
+<h1>多算幾步，會估得更準嗎？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩個時鐘</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT76.046S">01:16</time><span>把過去排成兩欄</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT159.902S">02:39</time><span>小模型的三次訓練</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT248.818S">04:08</time><span>波浪的兩種變化</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT323.489S">05:23</time><span>同一預算，不同起點</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT424.192S">07:04</time><span>兩種速度，同一組相片</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩個時鐘</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.196S">00:11.196</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Freeze that wave right there. If I handed you a pencil, where would you put the next point?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">如果波浪在這裏停住，你會怎樣畫出下一步？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.196S">00:11.196</time></a> <span class="until">至 <time datetime="PT17.579S">00:17.579</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s cover the right side. On the left are your observations. Under that cover is the future.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先遮住右邊。左側是已收到的觀測，右側是待預測的未來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.579S">00:17.579</time></a> <span class="until">至 <time datetime="PT24.750S">00:24.750</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine a button that lets you revise your answer. Every press takes another look at those same observations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按一次，用同一段已知資料更新一次答案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.750S">00:24.750</time></a> <span class="until">至 <time datetime="PT31.877S">00:31.877</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep an eye on both clocks. The top one counts revisions. The bottom one tells you how far ahead you&#x27;ve predicted.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上面的時鐘記錄更新次數，下面的時鐘記錄預測距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.877S">00:31.877</time></a> <span class="until">至 <time datetime="PT39.883S">00:39.883</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve made eight updates, and that second clock still reads zero. We haven&#x27;t seen a single new observation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">更新八次，預測時鐘仍在原點，沒有新增觀測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.883S">00:39.883</time></a> <span class="until">至 <time datetime="PT46.558S">00:46.558</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now start the forecast right at the last reading. Whatever noise came with it comes along for the ride.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測從最後一次觀測出發，包括其中的噪聲。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT46.558S">00:46.558</time></a> <span class="until">至 <time datetime="PT53.446S">00:53.446</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this linear example, the window slides over. Your first prediction becomes part of the input for the second.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線性系統的滑動視窗會加入上一步的預測，供下一步使用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT53.446S">00:53.446</time></a> <span class="until">至 <time datetime="PT60.250S">01:00.250</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Say that first point lands a little high. Watch how the error can work its way through the forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一步稍微偏高，誤差可能沿後續預測傳下去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT60.250S">01:00.250</time></a> <span class="until">至 <time datetime="PT66.891S">01:06.891</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We uncover the clean future for scoring. To decide when to stop, we use separate validation data.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乾淨未來只供評分。停止規則用獨立的驗證資料選擇。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT66.891S">01:06.891</time></a> <span class="until">至 <time datetime="PT76.046S">01:16.046</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This independent study looks at two small synthetic problems. Let&#x27;s warm up with just three numbers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究獨立重實作了兩個小型合成案例。先看三個數的教學例子。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>把過去排成兩欄</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT76.046S">01:16.046</time></a> <span class="until">至 <time datetime="PT83.192S">01:23.192</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose the true value stays at one. We read one, then one and a half, then one again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">教學例子中真值恆為 1，三次讀數是 1、1.5、1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT83.192S">01:23.192</time></a> <span class="until">至 <time datetime="PT92.663S">01:32.663</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Make a copy of those readings and slide it over one spot. Now we&#x27;ve got two consecutive pairs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">複製並平移一格，排成兩對相鄰讀數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT92.663S">01:32.663</time></a> <span class="until">至 <time datetime="PT99.960S">01:39.960</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We want one multiplier, called B, that takes each number on the left close to its partner on the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">找一個倍率 b，使左欄乘以 b 後盡量接近右欄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT99.960S">01:39.960</time></a> <span class="until">至 <time datetime="PT107.293S">01:47.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first pair calls for a bigger number. The second calls for a smaller one. No multiplier can do both exactly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一對需要放大，第二對需要縮小，無法同時精確吻合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT107.293S">01:47.293</time></a> <span class="until">至 <time datetime="PT115.091S">01:55.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square those two gaps, add them up, and divide by two. Try different multipliers and you trace out this bowl.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩項殘差平方相加再除以二，得到碗形的損失曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT115.091S">01:55.091</time></a> <span class="until">至 <time datetime="PT123.347S">02:03.347</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s take a small step downhill. Here, each update closes six percent of the remaining horizontal distance to the bottom.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個例子用梯度下降，每次縮短到最低點的距離 6%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT123.347S">02:03.347</time></a> <span class="until">至 <time datetime="PT130.402S">02:10.402</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start at one point zero five. After eight updates, our multiplier is just a hair above one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 1.05 出發，更新 8 次後 b 約為 1.00045。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT130.402S">02:10.402</time></a> <span class="until">至 <time datetime="PT137.577S">02:17.577</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to that last reading and apply the multiplier eight times. Our forecast almost hugs the true value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從最後的讀數連乘八次，預測幾乎貼着真值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT137.577S">02:17.577</time></a> <span class="until">至 <time datetime="PT144.528S">02:24.528</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let the solver run for a hundred and twenty-eight updates. Sure enough, the dot sinks a little lower.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">增至 128 次更新，觀測損失由約 0.2501 降到 0.2404。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT144.528S">02:24.528</time></a> <span class="until">至 <time datetime="PT151.321S">02:31.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But look at the forecast. By step eight we&#x27;re barely above a half, and the true value is still one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第八步的預測跌至約 0.527，真值仍是 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT151.321S">02:31.321</time></a> <span class="until">至 <time datetime="PT159.902S">02:39.902</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That high reading showed up on both sides of the regression. Taking more steps leaves us with the same conflicting demands.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">偏高的讀數在兩欄各出現一次。求解更精細，矛盾依然存在。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>小模型的三次訓練</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT159.902S">02:39.902</time></a> <span class="until">至 <time datetime="PT166.873S">02:46.873</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back in the first study case, each state has eight numbers. A whole matrix takes the place of our single multiplier.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到研究，每個狀態有八個分量，倍率換成矩陣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT166.873S">02:46.873</time></a> <span class="until">至 <time datetime="PT175.342S">02:55.342</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Transpose the input matrix and multiply it by the residual. That&#x27;s the gradient. We take a step in the opposite direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">觀測矩陣的轉置乘殘差給出梯度，沿負梯度更新。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT175.342S">02:55.342</time></a> <span class="until">至 <time datetime="PT182.892S">03:02.892</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can write that same update directly in terms of predictions. That&#x27;s where linear attention connects with this regression.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一解析更新可直接作用於預測，展示線性注意力與回歸的關係。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT182.892S">03:02.892</time></a> <span class="until">至 <time datetime="PT191.382S">03:11.382</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study also trained a recurrent model with six hundred and twenty parameters. That algebra alone can&#x27;t tell us how well it&#x27;ll forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另行訓練的 620 參數循環模型沒有自動繼承解析保證。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT191.382S">03:11.382</time></a> <span class="until">至 <time datetime="PT199.439S">03:19.439</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study compared two ways to scale each update. Look at the denominator. In one version, the norm gets squared.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個版本的步長正規化有別，分母的範數是否平方是關鍵。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT199.439S">03:19.439</time></a> <span class="until">至 <time datetime="PT208.831S">03:28.831</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each version trained three times. With the original rule, all three runs finished training, yet every forecast in this comparison failed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每版訓練三次。原規則三次皆完成訓練，在此預留比較全部失敗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT208.831S">03:28.831</time></a> <span class="until">至 <time datetime="PT217.519S">03:37.519</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each run faced a hundred and twenty-eight clean, held out paths. The update count and forecast length were both a hundred and twenty-eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乾淨預留線性系統、128 次更新、128 步預測，每次測試 128 條軌跡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT217.519S">03:37.519</time></a> <span class="until">至 <time datetime="PT225.867S">03:45.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the squared rule, every path passed. All three median errors beat the simple strategy of repeating the last reading.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平方版三次均全數通過，原始相對誤差中位數低於重複最後觀測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT225.867S">03:45.867</time></a> <span class="until">至 <time datetime="PT233.137S">03:53.137</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now measure the error against the smaller motion around equilibrium. Watch how much larger the relative errors get.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">評分改用扣除平衡值後的運動作尺度，相對誤差明顯增大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT233.137S">03:53.137</time></a> <span class="until">至 <time datetime="PT241.311S">04:01.311</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Ordinary dynamic mode decomposition gives a tiny median error, but only seventy paths made it through. Fifty-eight failed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">普通 DMD 的中位數很小，只涵蓋 70 條成功軌跡，另有 58 條失敗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT241.311S">04:01.311</time></a> <span class="until">至 <time datetime="PT248.818S">04:08.818</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add a ridge penalty and all the paths make it through, with a small median error. Always check who&#x27;s counted.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Ridge-DMD 全部 128 條成功，中位數仍很小。比較時要看分母。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>波浪的兩種變化</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT248.818S">04:08.818</time></a> <span class="until">至 <time datetime="PT256.025S">04:16.025</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For our second case, join the two ends of a wave. Anything that slides off the right comes back on the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個案例使用週期場，從右邊移出就會在左邊出現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT256.025S">04:16.025</time></a> <span class="until">至 <time datetime="PT264.332S">04:24.332</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can split that pattern into Fourier modes. One carries the broad shape. Others fill in the fine ripples.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">傅立葉分解把整體輪廓和細紋分成不同頻率的波。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT264.332S">04:24.332</time></a> <span class="until">至 <time datetime="PT270.936S">04:30.936</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each wave gets an arrow. The angle tracks its phase, and the length tells us how big the wave is.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">箭頭轉角記錄相位變化，長度記錄振幅。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT270.936S">04:30.936</time></a> <span class="until">至 <time datetime="PT278.743S">04:38.743</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Advection carries the pattern along. Diffusion smooths it out. Watch the closely spaced ripples fade the fastest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平流平移圖樣，擴散削弱振幅，頻率越高衰減越快。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT278.743S">04:38.743</time></a> <span class="until">至 <time datetime="PT285.795S">04:45.795</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this linear example, each mode evolves on its own. That lets the small model work with just seven modes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個線性問題各模態分開演化，小模型保留七個模態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT285.795S">04:45.795</time></a> <span class="until">至 <time datetime="PT293.480S">04:53.480</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We observe thirty-two frames and forecast a hundred and twenty-eight. Half the twenty parameter pairs are held back for testing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">觀測 32 個時刻，預測 128 步。20 組參數中留起 10 組作外推。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT293.480S">04:53.480</time></a> <span class="until">至 <time datetime="PT300.316S">05:00.316</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember those three readings? The study also checked what happened going from eight updates to a hundred and twenty-eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三個數的問題，研究也比較了 8 次和 128 次更新。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT300.316S">05:00.316</time></a> <span class="until">至 <time datetime="PT307.942S">05:07.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the linear case, ninety-two pairs showed that same split. A closer fit to the past came with a worse forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線性系統 4,608 對有限比較中，92 對殘差下降、未來誤差上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT307.942S">05:07.942</time></a> <span class="until">至 <time datetime="PT315.357S">05:15.357</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the wave case, it happened in two thousand and eighty-four pairs. Every one of those came from a random start.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">週期場 6,720 對中有 2,084 對如此，全屬隨機初始化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT315.357S">05:15.357</time></a> <span class="until">至 <time datetime="PT323.489S">05:23.489</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Some of those observations were perfectly clean. So noise alone can&#x27;t explain all the reversals we just counted.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">部分個案沒有觀測噪聲。這些合併計數不能單以噪聲解釋。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>同一預算，不同起點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT323.489S">05:23.489</time></a> <span class="until">至 <time datetime="PT331.932S">05:31.932</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How much does the starting point matter? One choice starts by passing the input straight through. Another learns a starting point ahead of time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較恆等初始化和預訓練學得的起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT331.932S">05:31.932</time></a> <span class="until">至 <time datetime="PT338.347S">05:38.347</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each new test uses a single path. We reload the starting point and clear the optimizer&#x27;s memory.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次測試只用一條軌跡，重新載入起點並清空最佳化器狀態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT338.347S">05:38.347</time></a> <span class="until">至 <time datetime="PT346.282S">05:46.282</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The nine positions along the bottom are the update counts we tested. Move up one grid line and the error grows tenfold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圖 7b 的九個更新預算。縱軸採對數刻度，每格十倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT346.282S">05:46.282</time></a> <span class="until">至 <time datetime="PT355.756S">05:55.756</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the first curve with a starting point learned in advance. Its median error starts near the identity baseline. Then the curves pull apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個預訓練起點的中位數與恆等起點一度接近，末段才拉開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT355.756S">05:55.756</time></a> <span class="until">至 <time datetime="PT363.540S">06:03.540</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a hundred and twenty-eight updates, all three starting points from training give lower median errors than the identity baseline.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">更新 128 次，三個預訓練中位數均低於恆等起點的 0.0683804。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT363.540S">06:03.540</time></a> <span class="until">至 <time datetime="PT372.629S">06:12.629</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now try the second random start. Double the updates from sixty-four, and the median error jumps from about one to over two hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個隨機起點由 64 到 128 次更新，中位數從約 0.989 升至 244.0531。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT372.629S">06:12.629</time></a> <span class="until">至 <time datetime="PT380.583S">06:20.583</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even then, all one hundred and sixty paths pass the failure check. We keep those poor forecasts right here in the comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">160 條軌跡仍全數通過失敗檢查。很差的有限預測也要保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT380.583S">06:20.583</time></a> <span class="until">至 <time datetime="PT390.345S">06:30.345</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The medians for those three starting points from training look promising. But at the seventy-fifth percentile, all three errors are close to a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預訓練的第 75 百分位誤差遠高於中位數，三次均接近 0.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT390.345S">06:30.345</time></a> <span class="until">至 <time datetime="PT399.351S">06:39.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try solving directly with Fourier least squares. On these clean, held out examples, the median error is down near roundoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同類傅立葉最小平方在乾淨外推的中位數約為 1.0954 × 10^(−14)。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT399.351S">06:39.351</time></a> <span class="until">至 <time datetime="PT408.571S">06:48.571</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add noise at five percent of the typical fluctuation in the training observations. That tiny error climbs to about point zero one eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加入訓練觀測波動均方根 5% 的噪聲，直接解中位數升至 0.0183728。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT408.571S">06:48.571</time></a> <span class="until">至 <time datetime="PT415.551S">06:55.551</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Could we just look at the test plot and pick the lowest point? We&#x27;d be using the answer key to make our choice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看完測試曲線才挑最低點，選擇過程便用到了測試答案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT415.551S">06:55.551</time></a> <span class="until">至 <time datetime="PT424.192S">07:04.192</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Instead, validation gives us one update count for each start. We use that same choice across all the noise levels.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個起點以驗證資料選定更新數，跨噪聲水平共用。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>兩種速度，同一組相片</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT424.192S">07:04.192</time></a> <span class="until">至 <time datetime="PT431.194S">07:11.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s run one last, separate check. Imagine taking pictures of a moving wave at regular intervals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後是一個獨立的採樣對照。每隔相同時間記錄一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT431.194S">07:11.194</time></a> <span class="until">至 <time datetime="PT438.361S">07:18.361</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both points start together. The smaller dot moves at a speed of twenty, and the larger one at eighty-four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩點同時出發。小點的速度是 20，大點的速度是 84。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT438.361S">07:18.361</time></a> <span class="until">至 <time datetime="PT446.989S">07:26.989</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One lap covers one unit. After one sixty-fourth of a time unit, the gold point has traveled exactly one extra lap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">週期長度為 1。經過 1/64 個時間單位，金色恰好多走一圈。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT446.989S">07:26.989</time></a> <span class="until">至 <time datetime="PT453.347S">07:33.347</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a picture now. The two points line up again. They&#x27;ll line up in every picture we take.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次取樣兩點都重合，下一張相也一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT453.347S">07:33.347</time></a> <span class="until">至 <time datetime="PT460.821S">07:40.821</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pause halfway between two pictures. The points are half a lap apart. The peaks of one wave meet the valleys of the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在兩次取樣的中點，兩點相差半圈，單一正弦波反相。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT460.821S">07:40.821</time></a> <span class="until">至 <time datetime="PT466.475S">07:46.475</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">You could predict every picture perfectly and still have no way to tell which speed was right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使全部樣本預測正確，單靠這些樣本也無法辨別速度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT466.475S">07:46.475</time></a> <span class="until">至 <time datetime="PT474.133S">07:54.133</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The main study sampled much more often. This separate example shows why identifying a speed can take extra information.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主實驗的採樣間距是 1/2048。這個對照說明速度辨識需要額外條件。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT474.133S">07:54.133</time></a> <span class="until">至 <time datetime="PT481.339S">08:01.339</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So what is one more update worth? Count the work it takes, and keep the failed forecasts in the picture.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要衡量多算一步的價值，還要看運算成本和保留的失敗紀錄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT481.339S">08:01.339</time></a> <span class="until">至 <time datetime="PT489.231S">08:09.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Several scores can come from the very same path. Counting every score as a separate training run would overstate the evidence.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多筆評分紀錄共用軌跡，不能當作獨立訓練次數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT489.231S">08:09.231</time></a> <span class="until">至 <time datetime="PT499.833S">08:19.833</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next time you see an error drop, ask what got better. The fit to the past? The forecast? Or our understanding of the rule behind it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">誤差下降時，先分清是在擬合過去、預測未來，還是辨識規律。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT499.833S">08:19.833</time></a> <span class="until">至 <time datetime="PT506.433S">08:26.433</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cover the future again. Take the same observations from eight updates to a hundred and twenty eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">遮住未來，把更新次數從 8 加到 128。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT506.433S">08:26.433</time></a> <span class="until">至 <time datetime="PT514.361S">08:34.361</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the gap on the left shrink. Now lift the cover. Our forecast on the right has drifted farther away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊的誤差縮小了。揭開右邊，預測反而離得更遠。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT514.361S">08:34.361</time></a> <span class="until">至 <time datetime="PT522.637S">08:42.637</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We saw that split in ninety two pairs for the linear system. For the wave, all two thousand and eighty four came from random starts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">線性系統 92 對。波形 2,084 對，均從隨機起點出發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT522.637S">08:42.637</time></a> <span class="until">至 <time datetime="PT530.194S">08:50.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So what got better here? Our fit to the past. To judge a forecast, check it against a future it hasn&#x27;t seen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">過去擬合得更好。預測要用未見過的未來檢驗。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/do-more-test-time-steps-make-better-forecasts/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

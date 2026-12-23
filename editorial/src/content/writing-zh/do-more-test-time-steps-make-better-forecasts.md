@@ -24,7 +24,13 @@ archived: false
 
 答案有條件。額外更新改善了部分宣告的預測，但更好的 context fit 與更好的未來預測，亦有分道揚鑣的個案。平方正規化 LDS 模型可用，原文規則版本卻失敗；pretrained Fourier 初始化改善 identity，但乾淨資料的直接最小平方更準。這些結果都不是 test-time scaling 的普遍定律。
 
+<div data-research-film="17" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/17/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 模型究竟可以看見甚麼？
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩個時鐘</button>
 
 Context 是發出預測時已經收到的一段觀測；未來則是另一段序列。這個分別看似理所當然，實驗卻可以用很不起眼的方式越界：看過未來誤差後才選最好的迭代次數、用較後的真值平滑先前量測，或者讓滾動預測器每一步都讀到真實下一狀態，而不是自己的上一個預測。
 
@@ -40,6 +46,8 @@ Context 是發出預測時已經收到的一段觀測；未來則是另一段序
 </figure>
 
 ## 為甚麼先從線性回歸開始？
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 把過去排成兩欄</button>
 
 Dynamic mode decomposition，簡稱 DMD，是回答「哪個傳播規則符合這些連續 snapshots？」的一個起點。它不等於宣稱所有物理系統都是線性的，而是一個幾何結構可檢查、答案也能由獨立方法計算的回歸問題 [2,3]。先把這個問題做清楚，再加入學習型更新，才容易知道改進來自哪裏。
 
@@ -105,6 +113,8 @@ Linear attention 可以實現梯度式回歸的基本想法，早於本研究 [6
 這種構造的吸引力，不在於把預測變成自動正確，而是讓部分計算可以解釋。研究者能逐項追問：它降低哪種殘差？Context 告訴了哪些方向？加入訓練後，哪些精確條件已經不再成立？這些問題比只把模型稱為「會思考的網絡」更有操作性。
 
 ## 620 個參數，學到的是甚麼？
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 小模型的三次訓練</button>
 
 線性系統案例重建小型循環架構，而不是換成大型通用網絡。8→9 affine encoder 有 81 個參數，9→8 decoder 有 80 個；五組 9×9 Q/K/V/Z/O projections 共 405 個，兩點時間濾波器共 54 個，總數為 620。參數數量和時間對齊都需要測試：名稱相同、filter convention 不同的模型，實際上可能在回答另一個數值問題。
 
@@ -181,6 +191,8 @@ Persistence 重複最新觀測；SVD-DMD 直接求解最小平方傳播；ridge-
 
 ## 當狀態是一個場，問題改變了甚麼？
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 波浪的兩種變化</button>
+
 第二個案例是週期場，由下式輸送及平滑：
 
 $$
@@ -226,6 +238,8 @@ Fourier least squares 提供直接參照。對觀測 power 非零的 mode，可�
 
 ## 預訓練為適應提供了甚麼？
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 同一預算，不同起點</button>
+
 Identity、random、pretrained 三種初始化，在主比較中使用相同 inner AdamW：learning rate 0.01、betas $(0.85,0.999)$、weight decay 零。原文為 random initialization 使用的不同 preset，只保留為另列診斷。否則所謂初始化優勢，可能其實是 optimizer hyperparameters 的優勢。
 
 預訓練學的是起點，不是替每個測試個案預先知道 PDE 參數。三個 seeds 各執行 3,000 outer steps，每個 batch 由同一系統的八條軌跡組成，共用一套 fast weights 適應。評估時卻只有一條軌跡，而且每個獨立測試都重新載入初始化、清空 optimizer moments。若跨個案保留 moments，便加入了一條沒有宣告的額外資訊流。
@@ -265,6 +279,8 @@ Inner loss 是 context 上平均 space–time MSE；outer loss 是下一步誤�
 </figure>
 
 ## 完美預測，仍可能辨識錯速度嗎？
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 兩種速度，同一組相片</button>
 
 對 magnitude 非零的 Fourier multiplier，可以嘗試由下式估計速度與擴散率：
 

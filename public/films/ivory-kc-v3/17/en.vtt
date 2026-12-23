@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.196
+Freeze the wave here. Where would you draw its next step?
+
+00:00:11.196 --> 00:00:17.579
+Cover the right side. Observations are on the left and the future is on the right.
+
+00:00:17.579 --> 00:00:24.750
+Press once to revise your answer using the same observations.
+
+00:00:24.750 --> 00:00:31.877
+The upper clock counts updates. The lower one counts steps into the future.
+
+00:00:31.877 --> 00:00:39.883
+Eight updates later the forecast clock is still at zero. No new data came in.
+
+00:00:39.883 --> 00:00:46.558
+Forecasts start at the last observation, noise included.
+
+00:00:46.558 --> 00:00:53.446
+In the linear case the moving window takes in the previous prediction.
+
+00:00:53.446 --> 00:01:00.250
+A small upward error can feed into the steps that follow.
+
+00:01:00.250 --> 00:01:06.891
+The clean future is for scoring. Select a stopping rule on validation data.
+
+00:01:06.891 --> 00:01:16.046
+This independent study uses two small synthetic cases. First try a three-number example.
+
+00:01:16.046 --> 00:01:23.192
+In this example the truth stays at 1. The readings are 1, 1.5 and 1.
+
+00:01:23.192 --> 00:01:32.663
+Copy and shift by one place to form two adjacent pairs.
+
+00:01:32.663 --> 00:01:39.960
+Find a multiplier b that maps the left column close to the right.
+
+00:01:39.960 --> 00:01:47.293
+The first pair asks for growth, the second for shrinkage. No exact match exists.
+
+00:01:47.293 --> 00:01:55.091
+Half the sum of squared gaps gives this bowl-shaped loss.
+
+00:01:55.091 --> 00:02:03.347
+Our gradient step closes 6% of the remaining distance to the minimum.
+
+00:02:03.347 --> 00:02:10.402
+Starting at 1.05, eight updates bring b to about 1.00045.
+
+00:02:10.402 --> 00:02:17.577
+Multiply eight times from the last reading. The forecast nearly follows the truth.
+
+00:02:17.577 --> 00:02:24.528
+At 128 updates the observed loss falls from about 0.2501 to 0.2404.
+
+00:02:24.528 --> 00:02:31.321
+The eighth forecast drops to about 0.527. The truth is still 1.
+
+00:02:31.321 --> 00:02:39.902
+The high reading appears in both columns. Solving more closely leaves that conflict intact.
+
+00:02:39.902 --> 00:02:46.873
+Back in the study, states have eight components. A matrix replaces the multiplier.
+
+00:02:46.873 --> 00:02:55.342
+Multiply the residual by the transposed input to get the gradient. Move against it.
+
+00:02:55.342 --> 00:03:02.892
+The analytic update also acts on predictions, connecting linear attention with regression.
+
+00:03:02.892 --> 00:03:11.382
+A separately trained 620-parameter recurrence does not inherit the analytic guarantee.
+
+00:03:11.382 --> 00:03:19.439
+Two normalisations differ in whether the norm in the denominator is squared.
+
+00:03:19.439 --> 00:03:28.831
+Three runs per version. The source rule finished training but failed every forecast in this comparison.
+
+00:03:28.831 --> 00:03:37.519
+Clean held-out systems, 128 updates and a 128-step horizon. Each run faces 128 paths.
+
+00:03:37.519 --> 00:03:45.867
+All paths pass for each squared run. Raw median relative errors beat persistence.
+
+00:03:45.867 --> 00:03:53.137
+Normalise by motion around equilibrium instead. Relative errors rise sharply.
+
+00:03:53.137 --> 00:04:01.311
+Ordinary DMD has a tiny median over 70 successful paths. The other 58 failed.
+
+00:04:01.311 --> 00:04:08.818
+Ridge-DMD covers all 128 paths with a small median. Keep the denominator in view.
+
+00:04:08.818 --> 00:04:16.025
+The second case is periodic. A wave leaving on the right returns on the left.
+
+00:04:16.025 --> 00:04:24.332
+Fourier modes separate the broad shape from finer ripples.
+
+00:04:24.332 --> 00:04:30.936
+The arrow turns with the phase. Its length gives the amplitude.
+
+00:04:30.936 --> 00:04:38.743
+Advection shifts the pattern. Diffusion damps higher frequencies faster.
+
+00:04:38.743 --> 00:04:45.795
+The modes evolve separately in this linear case. The small model retains seven.
+
+00:04:45.795 --> 00:04:53.480
+Observe 32 times and forecast 128 steps. Ten of twenty parameter pairs are held out.
+
+00:04:53.480 --> 00:05:00.316
+Recall our three readings. The study also compared 8 with 128 updates.
+
+00:05:00.316 --> 00:05:07.942
+In 92 of 4,608 finite linear-system pairs, residuals fell while future error rose.
+
+00:05:07.942 --> 00:05:15.357
+The field case has 2,084 such pairs out of 6,720, all from random starts.
+
+00:05:15.357 --> 00:05:23.489
+Some cases had no observation noise. Noise alone cannot explain these pooled counts.
+
+00:05:23.489 --> 00:05:31.932
+How much does the starting point matter? Compare identity with a learned start.
+
+00:05:31.932 --> 00:05:38.347
+Each test uses one path, reloading the start and resetting optimiser memory.
+
+00:05:38.347 --> 00:05:46.282
+Nine tested budgets from Fig. 7b. Each vertical interval multiplies error by ten.
+
+00:05:46.282 --> 00:05:55.756
+The first pretrained median tracks identity closely for a while, then separates late.
+
+00:05:55.756 --> 00:06:03.540
+At 128 updates all three pretrained medians beat identity at 0.0683804.
+
+00:06:03.540 --> 00:06:12.629
+For random start two the median jumps from about 0.989 at 64 updates to 244.0531 at 128.
+
+00:06:12.629 --> 00:06:20.583
+All 160 paths still pass the failure check. Poor finite forecasts stay in the comparison.
+
+00:06:20.583 --> 00:06:30.345
+The pretrained 75th percentiles are much larger than the medians, all near 0.5.
+
+00:06:30.345 --> 00:06:39.351
+Direct Fourier least squares has a clean held-out median near 1.0954 × 10^(−14).
+
+00:06:39.351 --> 00:06:48.571
+With noise at 5% of training-context fluctuation RMS, the direct median rises to 0.0183728.
+
+00:06:48.571 --> 00:06:55.551
+Choosing the lowest test point after seeing this plot uses the answers.
+
+00:06:55.551 --> 00:07:04.192
+Validation selects one budget per start, shared across noise levels.
+
+00:07:04.192 --> 00:07:11.194
+Finish with a separate sampling control. Take snapshots at regular intervals.
+
+00:07:11.194 --> 00:07:18.361
+Both points start together. The smaller one moves at speed 20, the larger at 84.
+
+00:07:18.361 --> 00:07:26.989
+The period is one. In 1/64 of a time unit the gold point travels one extra lap.
+
+00:07:26.989 --> 00:07:33.347
+Take the picture. They coincide again, and will do so at every snapshot.
+
+00:07:33.347 --> 00:07:40.821
+Halfway between frames the points are half a lap apart. The sine waves are opposite.
+
+00:07:40.821 --> 00:07:46.475
+Even a perfect forecast of every sample cannot distinguish these two speeds.
+
+00:07:46.475 --> 00:07:54.133
+The main study sampled every 1/2048. The control shows why identification needs assumptions.
+
+00:07:54.133 --> 00:08:01.339
+To value an extra update, count the work and the failures too.
+
+00:08:01.339 --> 00:08:09.231
+Several scores reuse a trajectory. They are not independent training runs.
+
+00:08:09.231 --> 00:08:19.833
+When error falls, ask what improved. Fitting the past, forecasting, or identifying the law?
+
+00:08:19.833 --> 00:08:26.433
+Hide the future. Increase the updates from 8 to 128.
+
+00:08:26.433 --> 00:08:34.361
+Watch the gap on the left shrink. Now lift the cover. Our forecast on the right has drifted farther away.
+
+00:08:34.361 --> 00:08:42.637
+92 linear pairs. All 2,084 wave pairs came from random starts.
+
+00:08:42.637 --> 00:08:50.194
+The fit improved. Test the forecast on a future it hasn't seen.
+

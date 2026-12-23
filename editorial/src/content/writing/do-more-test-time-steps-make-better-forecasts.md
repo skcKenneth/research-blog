@@ -23,7 +23,13 @@ The starting point is Lai and colleagues' *Test-Time Forecasting*, a 2026 prepri
 
 The answer was conditional. Extra updates helped several declared forecasts, yet better context fit and better future prediction sometimes separated. A squared-normalization LDS model was usable where the source-rule variant failed; pretrained Fourier starts improved on identity, but clean direct least squares was substantially more accurate. None establishes a universal law of test-time scaling.
 
+<div data-research-film="17" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/17/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What is the model allowed to look at?
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two clocks</button>
 
 A context is a sequence of observations already available when the prediction is issued. The future is a separate sequence. This sounds obvious, but a forecasting experiment can quietly cross the boundary in several ways: selecting the best iteration after seeing future error, smoothing observations with later truth, or allowing a rolling predictor to use the real next state instead of its own last prediction.
 
@@ -37,6 +43,8 @@ The experiments keep that separation explicit. All methods see the same initial 
 </figure>
 
 ## Why start with a linear regression?
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Pair the past</button>
 
 Dynamic mode decomposition, or DMD, provides a useful first answer to the question “what propagation rule fits these successive snapshots?” It is not a claim that every physical system is linear. It is a particular regression whose geometry can be inspected and whose solution can be computed by independent methods [2,3].
 
@@ -100,6 +108,8 @@ The general idea that linear attention can implement gradient-based regression p
 The appeal of the construction is therefore not that it makes forecasting automatic. It makes part of the computation interpretable. We can ask which residual it reduces, which directions the context informs and which assumptions cease to hold after training.
 
 ## What did the 620-parameter model learn?
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Three training runs</button>
 
 The linear-system case reconstructs the small recurrent architecture rather than replacing it with a large generic network. An 8→9 affine encoder and a 9→8 decoder contribute 81 and 80 parameters. Five 9×9 Q/K/V/Z/O projections contribute 405, and the two-point temporal filters contribute 54. The total is 620. Parameter-count and time-alignment checks are important: a model with the right name but a different filter convention is not the same numerical question.
 
@@ -168,6 +178,8 @@ From eight to 128 updates, 92 of 4,608 finite LDS pairs had a lower context resi
 
 ## What changes when the state is a field?
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Shifting and fading</button>
+
 The second case is a periodic field transported and smoothed by
 
 $$
@@ -209,6 +221,8 @@ A direct optimum does not eliminate noisy-input bias. The observed coefficient a
 
 ## What does pretraining contribute to adaptation?
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Same budget, different starts</button>
+
 Identity, random and pretrained initializations begin the same inner AdamW procedure in the main comparison. Its learning rate is 0.01, its betas are $(0.85,0.999)$ and its weight decay is zero. The source's different random-initialization preset is retained only as a separately labelled diagnostic. Otherwise an apparent initialization advantage could instead be an optimizer-setting advantage.
 
 Pretraining learns a starting point, not a new PDE parameter for every test example. Three seeds each run 3,000 outer steps with eight trajectories from one system per batch. The same fast weights are adapted jointly to those eight trajectories. Evaluation adapts to just one trajectory, and resets both initialization and optimizer moments for every independent test. Carrying moments between examples would introduce an undeclared stream of extra information.
@@ -244,6 +258,8 @@ The global validation rule selects 128 updates for identity and all three pretra
 </figure>
 
 ## Can a perfect forecast still identify the wrong speed?
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Two speeds, one record</button>
 
 For a Fourier multiplier with nonzero magnitude, one might estimate speed and diffusion from
 
