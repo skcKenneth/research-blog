@@ -21,7 +21,7 @@ This project asks a narrower question than “can we detect every real leak?” 
 
 <div data-research-film="11" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/11/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/11/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## Research question and claim boundary
 
