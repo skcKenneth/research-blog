@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.912
+Here are twelve observations. Where would you put the next dot?
+
+00:00:10.912 --> 00:00:16.921
+The solid curve fits the observations closely. The dashed curve looks close too.
+
+00:00:16.921 --> 00:00:22.123
+For another point in this small window, the choice might matter little.
+
+00:00:22.123 --> 00:00:26.019
+What if the prediction we want lies far beyond the frame?
+
+00:00:26.019 --> 00:00:31.760
+Zoom out. One curve now predicts more than twice as much as the other.
+
+00:00:31.760 --> 00:00:38.396
+Both curves use the same formula. Only two numbers differ.
+
+00:00:38.396 --> 00:00:45.707
+The first parameter, V, sets the height of the plateau.
+
+00:00:45.707 --> 00:00:53.449
+Go halfway up, across to the curve and down to read the second number K.
+
+00:00:53.449 --> 00:01:00.777
+Double both numbers. The plateau and the half-height input both double.
+
+00:01:00.777 --> 00:01:06.151
+Back at the origin, the two curves have exactly the same initial slope.
+
+00:01:06.151 --> 00:01:14.172
+For inputs much smaller than K, the initial slope is the ratio V over K.
+
+00:01:14.172 --> 00:01:19.888
+A well-measured initial slope may leave both parameters uncertain.
+
+00:01:19.888 --> 00:01:27.395
+Map each pair to a cell. V runs across and K runs up.
+
+00:01:27.395 --> 00:01:33.906
+Average the squared vertical gaps. Dark cells have lower mean squared error.
+
+00:01:33.906 --> 00:01:40.798
+Follow the dark ridge, then cut across it. Compare the fit.
+
+00:01:40.798 --> 00:01:47.472
+The cross marks the grid optimum. Its surroundings tell us much more.
+
+00:01:47.472 --> 00:01:54.194
+Does the formula itself prevent us from telling the parameters apart?
+
+00:01:54.194 --> 00:02:01.560
+Start with positive parameters and perfectly precise observations.
+
+00:02:01.560 --> 00:02:07.501
+Take two distinct positive inputs. Plot input divided by output.
+
+00:02:07.501 --> 00:02:14.277
+Substitute the formula and cancel the common input factor.
+
+00:02:14.277 --> 00:02:20.487
+The result is a line. Two points fix its slope and intercept.
+
+00:02:20.487 --> 00:02:26.414
+Invert the slope for V. Divide the intercept by the slope for K.
+
+00:02:26.414 --> 00:02:34.540
+Both parameters are structurally identifiable under this observation rule.
+
+00:02:34.540 --> 00:02:41.811
+Add a small error. Two nearby points give a line that can pivot sharply.
+
+00:02:41.811 --> 00:02:47.936
+Dividing by a tiny output can magnify its measurement error.
+
+00:02:47.936 --> 00:02:56.096
+The line shows uniqueness. Compare fits back on the original output scale.
+
+00:02:56.096 --> 00:03:02.106
+Stand at the minimum and feel the ground in different directions.
+
+00:03:02.106 --> 00:03:08.852
+One way climbs quickly. Turn and you can travel much farther.
+
+00:03:08.852 --> 00:03:15.339
+Build a bowl from the local curvature. This is a quadratic approximation.
+
+00:03:15.339 --> 00:03:21.140
+When the valley bends, the bowl can miss its distant floor.
+
+00:03:21.140 --> 00:03:28.482
+Suppose we insist on one value of K. How much fit must we sacrifice?
+
+00:03:28.482 --> 00:03:34.785
+Fix a row of K. Search across V for the smallest loss on that row.
+
+00:03:34.785 --> 00:03:40.155
+Repeat the search and plot the best loss for every row.
+
+00:03:40.155 --> 00:03:45.893
+Hold V fixed instead and the loss can look much steeper.
+
+00:03:45.893 --> 00:03:52.869
+This grid loss profile shares the refitting idea of profile likelihood.
+
+00:03:52.869 --> 00:03:59.134
+Confidence bounds also need an error model and a justified cutoff.
+
+00:03:59.134 --> 00:04:05.728
+If the scan stops below a cutoff, the region beyond remains untested.
+
+00:04:05.728 --> 00:04:11.205
+Your turn. If you could add just one dot, where would it go?
+
+00:04:11.205 --> 00:04:18.381
+In the synthetic demo, a circle marks truth and a cross the grid fit.
+
+00:04:18.381 --> 00:04:24.941
+Under the original settings, 46 of 900 cells meet the near-fit rule.
+
+00:04:24.941 --> 00:04:31.794
+Narrow the window back to the opening example. Keep sample count and noise.
+
+00:04:31.794 --> 00:04:37.845
+Now 107 cells qualify.
+
+00:04:37.845 --> 00:04:44.104
+Even with 30 points packed into this window, over 100 cells remain.
+
+00:04:44.104 --> 00:04:50.909
+For a new comparison, return to the twelve narrow-window points. Add one.
+
+00:04:50.909 --> 00:04:57.403
+Place it where the curves nearly meet. The ridge hardly narrows.
+
+00:04:57.403 --> 00:05:04.182
+Move that dot to where the curves diverge. Keep its noise value fixed.
+
+00:05:04.182 --> 00:05:10.653
+Only 20 cells remain. One extra dot each time, with very different effects.
+
+00:05:10.653 --> 00:05:16.570
+The same formula generated and fitted these synthetic data.
+
+00:05:16.570 --> 00:05:22.630
+Should we always choose the farthest possible point?
+
+00:05:22.630 --> 00:05:29.049
+It depends on the goal. Draw all 107 candidates from the opening example.
+
+00:05:29.049 --> 00:05:36.611
+Slide a ruler to the right. Record the highest and lowest predictions.
+
+00:05:36.611 --> 00:05:42.805
+For this point on the left, very different plateaus can give similar answers.
+
+00:05:42.805 --> 00:05:50.252
+Farther right, reporting more decimals cannot resolve the disagreement.
+
+00:05:50.252 --> 00:05:57.556
+If distant points are costly, compare designs at equal cost.
+
+00:05:57.556 --> 00:06:03.405
+Every candidate might omit the same effect and miss the new point.
+
+00:06:03.405 --> 00:06:09.940
+Set some data aside before fitting, then check predictions against them.
+
+00:06:09.940 --> 00:06:16.392
+Turn the demo noise off. Why are so many cells still dark?
+
+00:06:16.392 --> 00:06:23.657
+A finite grid tests only certain values. The truth can fall between them.
+
+00:06:23.657 --> 00:06:31.742
+The demo allows some excess loss. That allowance remains at zero noise.
+
+00:06:31.742 --> 00:06:37.548
+Use the counts to compare settings. They have no confidence level.
+
+00:06:37.548 --> 00:06:43.830
+If the ratio is what the data support, report it and the observed range.
+
+00:06:43.830 --> 00:06:49.903
+When a curve fits beautifully, ask which other curves could do as well.
+
+00:06:49.903 --> 00:06:57.117
+And where could one more dot help tell them apart?
+
+00:06:57.117 --> 00:07:03.842
+At S = 2, the two predictions differ by almost a full unit.
+
+00:07:03.842 --> 00:07:10.185
+Add dot 13 at S = 0.10 and 108 parameter pairs meet the cutoff.
+
+00:07:10.185 --> 00:07:17.786
+At S = 2 with the same simulated error, only 20 pairs qualify.
+
+00:07:17.786 --> 00:07:23.343
+We narrowed the field, but several answers still fit.
+

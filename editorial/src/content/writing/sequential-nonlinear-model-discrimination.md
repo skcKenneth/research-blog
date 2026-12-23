@@ -26,7 +26,7 @@ Three candidate families compete: Van der Pol, Rayleigh, and Duffing. The proble
 
 <div data-research-film="10" lang="en" id="research-film"></div>
 
-<p class="rb-transcript"><a href="/research-blog/films/10/en.html" hreflang="en">Full transcript with Cantonese narration and English captions</a></p>
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/10/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
 
 ## Competing mechanisms
 

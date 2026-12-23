@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.769
+You have six experiments. How would you drive an oscillator to identify its mechanism?
+
+00:00:11.769 --> 00:00:16.767
+Using the strongest drive every time sounds tempting.
+
+00:00:16.767 --> 00:00:22.284
+If three models predict the same motion, a large swing hardly helps us tell them apart.
+
+00:00:22.284 --> 00:00:28.742
+Look at the nonlinear terms in the three candidate models.
+
+00:00:28.742 --> 00:00:35.089
+In Van der Pol, the effective damping changes with position.
+
+00:00:35.089 --> 00:00:42.415
+In Rayleigh, the effective damping changes with speed.
+
+00:00:42.415 --> 00:00:48.223
+Duffing has a restoring force with a cubic displacement term.
+
+00:00:48.223 --> 00:00:56.068
+The article illustrates cosine forcing. The code uses a sine drive.
+
+00:00:56.068 --> 00:01:02.678
+Five amplitudes and three angular frequencies give 15 drives.
+
+00:01:02.678 --> 00:01:09.243
+Change the frequency. Watch the three example paths converge and separate.
+
+00:01:09.243 --> 00:01:16.128
+The three families start with equal prior probability.
+
+00:01:16.128 --> 00:01:23.909
+Each family has 26 initially equally weighted parameter samples.
+
+00:01:23.909 --> 00:01:31.165
+Under one drive, different parameters produce a cloud of predictions.
+
+00:01:31.165 --> 00:01:36.900
+Score the unused drives by how well their predictions separate.
+
+00:01:36.900 --> 00:01:42.976
+Apply the highest-scoring unused drive and collect an observation.
+
+00:01:42.976 --> 00:01:49.409
+With the same Gaussian noise, closer predictions have higher likelihood.
+
+00:01:49.409 --> 00:01:56.649
+Multiply prior weights by likelihoods, sum by family and normalize.
+
+00:01:56.649 --> 00:02:04.538
+In one simulated trial, Van der Pol exceeds 95% by round three.
+
+00:02:04.538 --> 00:02:11.772
+It drops in round four. New evidence can weaken a previous conclusion.
+
+00:02:11.772 --> 00:02:18.798
+Rescore with the updated weights. The six drives are distinct.
+
+00:02:18.798 --> 00:02:26.438
+The article reports near-perfect results with long, low-noise trajectories.
+
+00:02:26.438 --> 00:02:32.502
+The final benchmark compresses the observations to expose differences in design.
+
+00:02:32.502 --> 00:02:39.822
+Each experiment samples nine states at integer times 10 through 18.
+
+00:02:39.822 --> 00:02:46.090
+Only four summaries survive. The first is the final position.
+
+00:02:46.090 --> 00:02:50.847
+Next come the mean and standard deviation of the nine positions.
+
+00:02:50.847 --> 00:02:56.134
+The fourth is 0.35 times the final velocity.
+
+00:02:56.134 --> 00:03:03.244
+Each summary receives independent Gaussian noise with standard deviation 0.65.
+
+00:03:03.244 --> 00:03:10.003
+Three strategies get six rounds each. Fixed follows a preset schedule.
+
+00:03:10.003 --> 00:03:15.112
+Adaptive uses the observations so far to choose the next drive.
+
+00:03:15.112 --> 00:03:22.931
+Oracle knows the generating family, but not its parameters.
+
+00:03:22.931 --> 00:03:30.253
+Oracle is a benchmark with privileged knowledge of the answer.
+
+00:03:30.253 --> 00:03:37.122
+Seventy trials per generating family give 210 trials per strategy.
+
+00:03:37.122 --> 00:03:43.359
+Strategy seeds differ. The noise draws are not matched across strategies.
+
+00:03:43.359 --> 00:03:50.880
+After six rounds Fixed misses eight. Adaptive and Oracle each get all 210 right.
+
+00:03:50.880 --> 00:03:57.462
+Even with the right label, 60% and 90% confidence differ.
+
+00:03:57.462 --> 00:04:04.790
+The Brier score sums squared errors against the true label. Lower is better.
+
+00:04:04.790 --> 00:04:11.563
+Adaptive has much lower mean Brier loss than Fixed, but higher loss than Oracle.
+
+00:04:11.563 --> 00:04:18.032
+Return to round one. How do we rank drives before seeing any data?
+
+00:04:18.032 --> 00:04:25.132
+Shift all three clouds to the right. Larger numbers leave the gaps unchanged.
+
+00:04:25.132 --> 00:04:31.292
+Spread out each cloud without moving its centre. Identification gets harder.
+
+00:04:31.292 --> 00:04:37.999
+Compare between-family variation with within-family variation plus noise variance.
+
+00:04:37.999 --> 00:04:44.314
+Average the four ratios. This contributes 72% of the design score.
+
+00:04:44.314 --> 00:04:50.092
+One distant family can hide a pair that is hard to distinguish.
+
+00:04:50.092 --> 00:04:56.720
+Compare all three pairs. The smallest standardized separation contributes 28%.
+
+00:04:56.720 --> 00:05:02.679
+Combine the terms to obtain the 15 initial design scores.
+
+00:05:02.679 --> 00:05:10.297
+At fixed amplitude, frequency matters. Later rounds require fresh scores.
+
+00:05:10.297 --> 00:05:16.498
+Could numerical errors alone explain the differences?
+
+00:05:16.498 --> 00:05:23.703
+The code checks one Van der Pol parameter sample and one drive.
+
+00:05:23.703 --> 00:05:29.951
+The drive at zero-based index 7 is the eighth option.
+
+00:05:29.951 --> 00:05:36.592
+Tighten the tolerance and compare the four summaries with a stricter reference.
+
+00:05:36.592 --> 00:05:43.743
+At these two middle points, a tighter tolerance slightly increases the relative error.
+
+00:05:43.743 --> 00:05:50.705
+The final relative discrepancy is about 7.72 × 10⁻⁸.
+
+00:05:50.705 --> 00:05:58.566
+This spot check covers one summary vector. Other combinations remain unverified.
+
+00:05:58.566 --> 00:06:06.271
+Adaptive assigns the generating family about 99.2% probability on average.
+
+00:06:06.271 --> 00:06:12.261
+That is an average over 210 synthetic trials.
+
+00:06:12.261 --> 00:06:19.238
+The generating family and parameter sample are both in the library.
+
+00:06:19.238 --> 00:06:26.776
+A family can rank first even when all three miss the real mechanism.
+
+00:06:26.776 --> 00:06:34.516
+Check predictions against new data to expose shared failures.
+
+00:06:34.516 --> 00:06:40.915
+Back to the question. With six chances, how should we drive the oscillator?
+
+00:06:40.915 --> 00:06:47.084
+Choose a drive in the lab and move the time cursor.
+
+00:06:47.084 --> 00:06:53.449
+Compare all three positions at the same instant, then change frequency.
+
+00:06:53.449 --> 00:07:01.413
+The lab uses one sample per family. An instantaneous gap differs from the design score.
+
+00:07:01.413 --> 00:07:08.853
+Adaptive performs better here. Different priors could change the six-round result.
+
+00:07:08.853 --> 00:07:16.900
+Before the next experiment, ask which input would make the explanations disagree.
+
+00:07:16.900 --> 00:07:22.872
+Even a big swing tells us little if all three predictions agree.
+
+00:07:22.872 --> 00:07:29.464
+Update the weights. Pick the highest-scoring unused drive.
+
+00:07:29.464 --> 00:07:36.641
+After six rounds, adaptive got 210 out of 210. Fixed missed 8.
+
+00:07:36.641 --> 00:07:43.192
+The answer was on our list in every simulation. A real spring may differ.
+
