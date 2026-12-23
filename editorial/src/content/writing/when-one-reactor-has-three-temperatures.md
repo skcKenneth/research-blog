@@ -23,7 +23,13 @@ This study asks a more operational question than “how many roots does the stea
 
 The experiment is dimensionless and synthetic. It demonstrates mechanism and numerical workflow; it is not a safety calculation for a named plant.
 
+<div data-research-film="27" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/27/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A two-state heat–reaction model
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · One dial, three temperatures</button>
 
 Let \(x\) be the dimensionless concentration of unreacted material and \(T\) the dimensionless reactor temperature. The model is
 
@@ -73,6 +79,8 @@ This is preferable to repeatedly asking a nonlinear root solver for one solution
 
 ## Three equilibria do not mean three operating choices
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Which points pull you back?</button>
+
 Stability is determined from the Jacobian
 
 $$
@@ -92,6 +100,8 @@ At a fold, a stable and an unstable equilibrium collide. The branch being follow
 
 ## Why warming and cooling disagree
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two passes through the same settings</button>
+
 The continuation experiment begins on the cold branch and changes the coolant in small steps. At each step, the previous settled state initializes the next simulation. A second sweep begins on the hot branch and reverses the direction.
 
 <figure class="article-figure">
@@ -107,6 +117,8 @@ That is the first practical lesson: input measurements alone may not identify th
 
 ## A dynamic coolant cycle
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The dial turns before the temperature</button>
+
 A quasistatic sweep pauses for relaxation. A real controller changes continuously. The next experiment therefore drives the coolant through a triangular cycle: warming at a constant rate and then cooling at the same rate.
 
 <figure class="article-figure">
@@ -120,6 +132,8 @@ This difference between a static safety envelope and a dynamic transition is eas
 
 ## Returning the input is not the same as restoring the state
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · One start, two numerical outcomes</button>
+
 Choose \(T_c=-4\), inside the multiplicity interval. Start the model from a grid of concentration–temperature pairs and integrate each point until it approaches either the cold or hot attractor.
 
 <figure class="article-figure">
@@ -132,6 +146,8 @@ This provides a precise version of path dependence. A disturbance can cross the 
 The basin map is not a plant operating chart: it assumes perfect mixing and exact parameters. Its value is conceptual and diagnostic. It tells us what additional analysis becomes necessary in a calibrated study—uncertain basin boundaries, reachable disturbances, sensor coverage, and control actions that guarantee return rather than merely restore an input.
 
 ## Recovery time as a proximity signal
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Slowing down near the fold</button>
 
 Suppose a stable equilibrium is perturbed slightly. Linearisation gives
 
@@ -158,6 +174,8 @@ Absolute temperature can remain inside a familiar band while dynamic resilience 
 Critical slowing is not a universal detector. Measurement delay, coloured noise, unobserved states, drifting parameters, and feedback control can obscure or imitate it. A credible warning system would estimate recovery uncertainty, compare several indicators, and validate false-alarm performance on representative disturbances.
 
 ## What was actually verified
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What did we check?</button>
 
 The project does more than draw an S-curve. It parameterises the branch, classifies stability from Jacobian eigenvalues, integrates stiff trajectories with a Radau solver, performs warm and cold continuation, maps \(55\times55\) initial conditions, and calculates recovery time along the stable branch.
 

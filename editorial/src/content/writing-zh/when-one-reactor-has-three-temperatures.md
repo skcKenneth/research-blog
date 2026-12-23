@@ -24,7 +24,13 @@ redirectFrom: []
 
 研究使用無因次合成模型，目的在於展示機制與可重現分析流程，並非任何指定工廠的安全計算。
 
+<div data-research-film="27" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/27/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 反應與熱回饋的二狀態模型
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 一個旋鈕，三個溫度</button>
 
 以 \(x\) 表示未反應物的無因次濃度，\(T\) 表示反應器無因次溫度：
 
@@ -74,6 +80,8 @@ $$
 
 ## 三個平衡並不等於三個可選操作點
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 哪個交點會拉你回來？</button>
+
 局部穩定性由 Jacobian 決定：
 
 $$
@@ -91,6 +99,8 @@ $$
 
 ## 為甚麼升溫與降溫不同路
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 沿兩個方向走</button>
+
 延拓實驗先從低溫穩態開始，以小步改變冷卻參數，每一步都用上一個已收斂狀態作新初值。第二次則從高溫分支開始，反方向掃描。
 
 <figure class="article-figure">
@@ -106,6 +116,8 @@ $$
 
 ## 動態冷卻循環
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 旋鈕轉向，溫度仍上升</button>
+
 準靜態掃描會在每一步等待收斂，但真實控制通常持續改變。下一個實驗使用三角形冷卻週期：以固定速率升溫，再以相同速率降溫。
 
 <figure class="article-figure">
@@ -119,6 +131,8 @@ $$
 
 ## 把輸入復原，不等於把狀態復原
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 同一起點，兩種計算結果</button>
+
 在多重穩態區間選取 \(T_c=-4\)，由不同初始濃度與溫度出發，把每條軌跡積分至低溫或高溫吸引子。
 
 <figure class="article-figure">
@@ -131,6 +145,8 @@ $$
 吸引域圖不是工業操作圖，因為它假設完全混合與精確參數。它的作用是指出校準研究還需要回答甚麼：邊界的不確定性有多大、哪些擾動可達、感測器能否辨認接近邊界，以及控制器如何保證狀態返回，而不只是把輸入調回原值。
 
 ## 恢復時間是一種距離訊號
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 愈近折點，恢復愈慢</button>
 
 在穩定平衡附近加入小擾動，線性化系統為
 
@@ -157,6 +173,8 @@ $$
 不過，臨界減速並非萬能預警。量測延遲、有色噪聲、未觀察狀態、參數漂移與閉迴路控制都可能遮蔽或模仿這個訊號。可信警報需要估計恢復率的不確定性、結合多個指標，並在代表性擾動下驗證誤報率。
 
 ## 已核證的是甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 哪些結果經得起核對？</button>
 
 本專案並非只畫一條 S 形曲線。它包括完整平衡分支參數化、Jacobian 特徵值分類、Radau 剛性積分、冷熱兩方向延拓、\(55\times55\) 初始條件吸引域，以及沿穩定分支計算恢復時間。
 

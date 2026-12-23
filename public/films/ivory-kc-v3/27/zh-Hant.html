@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一個旋鈕，三個平衡溫度 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-one-reactor-has-three-temperatures/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 27</span>
+<h1>一個旋鈕，三個平衡溫度</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一個旋鈕，三個溫度</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT113.986S">01:53</time><span>哪個交點會拉你回來？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT177.720S">02:57</time><span>沿兩個方向走</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT227.373S">03:47</time><span>旋鈕轉向，溫度仍上升</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT274.797S">04:34</time><span>同一起點，兩種計算結果</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT368.462S">06:08</time><span>愈近折點，恢復愈慢</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT425.773S">07:05</time><span>哪些結果經得起核對？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一個旋鈕，三個溫度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT12.894S">00:12.894</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lock this dial at minus four. Watch the two colored dots. They start at exactly the same temperature.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把旋鈕鎖在 −4。兩個色點由相同溫度出發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.894S">00:12.894</time></a> <span class="until">至 <time datetime="PT19.686S">00:19.686</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One heads down. The other climbs. Give them time, and they settle almost four units apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個下降，一個上升。兩者最後相差接近 4 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT19.686S">00:19.686</time></a> <span class="until">至 <time datetime="PT23.623S">00:23.623</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The dial never moved. What did we leave out of that picture?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">旋鈕從未轉動。這幅圖漏了甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.623S">00:23.623</time></a> <span class="until">至 <time datetime="PT30.262S">00:30.262</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the dots sideways to show concentration. Now you can see how different those starts were.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用橫向位置表示濃度，便看出兩個起點有多不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.262S">00:30.262</time></a> <span class="until">至 <time datetime="PT36.443S">00:36.443</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And right between them, at half concentration and zero temperature, there&#x27;s a third place to stay.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在正中間，濃度 0.5、溫度 0，還有第三個平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.443S">00:36.443</time></a> <span class="until">至 <time datetime="PT43.433S">00:43.433</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re looking at a synthetic model of a well mixed tank with a steady feed. All the scales are dimensionless.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是持續進料、完全混合的合成槽模型，所有量均無因次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.433S">00:43.433</time></a> <span class="until">至 <time datetime="PT51.981S">00:51.981</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The dial sets the coolant temperature. Inside the tank, we track temperature and the concentration of unreacted material.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">旋鈕設定冷卻溫度。槽內追蹤溫度和未反應物濃度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.981S">00:51.981</time></a> <span class="until">至 <time datetime="PT57.554S">00:57.554</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn up the temperature in that expression. The reaction factor grows exponentially.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把式中的溫度調高，反應係數就按指數增長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.554S">00:57.554</time></a> <span class="until">至 <time datetime="PT63.512S">01:03.512</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply by the material still available. That&#x27;s how fast the reaction uses it up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再乘剩餘的未反應物濃度，便是反應消耗速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.512S">01:03.512</time></a> <span class="until">至 <time datetime="PT70.005S">01:10.005</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The feed replaces material. At equilibrium, replacement and consumption have to match.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">進料補充物料。平衡時，補充速率和消耗速率相等。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.005S">01:10.005</time></a> <span class="until">至 <time datetime="PT77.591S">01:17.591</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That balance pins down the concentration for any proposed temperature. Watch it fall as the temperature rises.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對每個候選溫度，物料平衡都決定唯一濃度。溫度愈高，濃度愈低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT77.591S">01:17.591</time></a> <span class="until">至 <time datetime="PT84.730S">01:24.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now follow the heat. The reaction releases heat, and that extra warmth speeds up the reaction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看熱量。反應放熱，升溫又加快反應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.730S">01:24.730</time></a> <span class="until">至 <time datetime="PT90.801S">01:30.801</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But there&#x27;s less material left. On the balance curve, heat release eventually levels off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可是剩餘物料也愈少。沿物料平衡曲線，放熱量逐漸趨平。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.801S">01:30.801</time></a> <span class="until">至 <time datetime="PT96.391S">01:36.391</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The other side of the heat balance is a straight line. Look where the two curves cross.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">熱平衡的另一側是一條直線。看看兩條線在哪裏相交。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.391S">01:36.391</time></a> <span class="until">至 <time datetime="PT100.834S">01:40.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s our cold point, our hot point, and that third point in the middle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">低溫點、高溫點，還有中間的第三點，都在交點上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT100.834S">01:40.834</time></a> <span class="until">至 <time datetime="PT106.764S">01:46.764</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Instead of guessing a root, pick a tank temperature. How would you set the dial to balance it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先選槽內溫度。要達到平衡，旋鈕應在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT106.764S">01:46.764</time></a> <span class="until">至 <time datetime="PT113.986S">01:53.986</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace that answer for every temperature. See how the line doubles back, then doubles back again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐個溫度畫出答案。曲線先折返，再折返一次。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>哪個交點會拉你回來？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT113.986S">01:53.986</time></a> <span class="until">至 <time datetime="PT120.849S">02:00.849</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read the dial across the bottom and temperature up the side. One vertical line hits three points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">橫軸讀旋鈕，縱軸讀槽溫。一條垂線穿過三個點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT120.849S">02:00.849</time></a> <span class="until">至 <time datetime="PT127.190S">02:07.190</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Drag that line toward either bend. Two intersections slide together until they meet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把垂線拉向任何一個折點。兩個交點逐漸靠攏，最後相遇。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT127.190S">02:07.190</time></a> <span class="until">至 <time datetime="PT132.471S">02:12.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cross the bend and that pair disappears. Only one candidate remains.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越過折點，這一對便消失，只餘一個候選平衡。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT132.471S">02:12.471</time></a> <span class="until">至 <time datetime="PT138.594S">02:18.594</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring the dial back to minus four. Which of those three points can pull a small disturbance back?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 −4。三個平衡之中，哪些能把小擾動拉回去？</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT138.594S">02:18.594</time></a> <span class="until">至 <time datetime="PT145.317S">02:25.317</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A disturbance can change concentration and temperature together. That&#x27;s why we need both directions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">擾動可以同時改變濃度和溫度，所以要考慮兩個方向。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT145.317S">02:25.317</time></a> <span class="until">至 <time datetime="PT152.177S">02:32.177</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The Jacobian tells us how little changes evolve nearby. Check the real parts of both eigenvalues.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雅可比矩陣描述附近的小變化。檢查兩個特徵值的實部。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.177S">02:32.177</time></a> <span class="until">至 <time datetime="PT157.288S">02:37.288</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the cold point they&#x27;re both negative. At the hot point they&#x27;re both negative too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">低溫點的兩個實部都負。高溫點也一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT157.288S">02:37.288</time></a> <span class="until">至 <time datetime="PT162.390S">02:42.390</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the middle point, one direction contracts while another expands. That&#x27;s a saddle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到了中間，一個方向收縮，另一個方向擴張。這就是鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT162.390S">02:42.390</time></a> <span class="until">至 <time datetime="PT169.923S">02:49.923</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start exactly there and nothing moves. A tiny shift along the expanding direction changes the story.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恰好在鞍點就會靜止。沿擴張方向稍移一點，結果便不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT169.923S">02:49.923</time></a> <span class="until">至 <time datetime="PT177.720S">02:57.720</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the cold branch to its fold. The rate closest to zero reaches zero as the two states meet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿低溫分支走向折點。兩個平衡相遇時，最接近零的速率也到達零。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>沿兩個方向走</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT177.720S">02:57.720</time></a> <span class="until">至 <time datetime="PT184.786S">03:04.786</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now turn the dial in small steps. Start cold and carry the last state into the next step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由低溫開始，每次轉一小格，把上一步的終態帶到下一步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT184.786S">03:04.786</time></a> <span class="until">至 <time datetime="PT190.888S">03:10.888</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study used a hundred settings in each direction and waited fifty five time units at each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究每個方向取 100 個設定，每次等 55 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT190.888S">03:10.888</time></a> <span class="until">至 <time datetime="PT197.804S">03:17.804</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The cold equilibrium ends near minus two point nine three. Watch the last few recorded dots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">低溫平衡約在 −2.93 結束。留意最後幾個紀錄點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT197.804S">03:17.804</time></a> <span class="until">至 <time datetime="PT204.378S">03:24.378</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first hot reading comes a little later. The grid has finite spacing, and the wait is finite too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首次高溫讀數稍後才出現。網格有間距，等待時間也有限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT204.378S">03:24.378</time></a> <span class="until">至 <time datetime="PT209.534S">03:29.534</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the return pass, start hot. At minus four we&#x27;re still on the upper track.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反向掃描從高溫開始。回到 −4 仍在上方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT209.534S">03:29.534</time></a> <span class="until">至 <time datetime="PT216.194S">03:36.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That branch lasts down to about minus five point zero seven. Then the return readings drop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">高溫分支延續到約 −5.07。反向掃描的讀數隨後急降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.194S">03:36.194</time></a> <span class="until">至 <time datetime="PT222.341S">03:42.341</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the two tracks together. The same setting can give different temperatures depending on the way we arrived.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">疊起兩條路徑。同一個設定，來路不同，溫度便可不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT222.341S">03:42.341</time></a> <span class="until">至 <time datetime="PT227.373S">03:47.373</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s hysteresis. We didn&#x27;t add a random kick to make the loop appear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是滯後。這個迴圈無須隨機衝擊。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>旋鈕轉向，溫度仍上升</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT227.373S">03:47.373</time></a> <span class="until">至 <time datetime="PT234.381S">03:54.381</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take away the pauses. This time the dial climbs at a steady rate, then comes back just as fast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取消停頓。旋鈕先勻速上升，再以相同速率下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT234.381S">03:54.381</time></a> <span class="until">至 <time datetime="PT241.064S">04:01.064</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We start near minus two point eight inside the tank. Follow the moving dot against the equilibrium curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起始槽溫約 −2.8。把移動點和旁邊的平衡曲線作比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT241.064S">04:01.064</time></a> <span class="until">至 <time datetime="PT246.541S">04:06.541</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ve passed the cold fold, but the temperature hasn&#x27;t made its steep climb yet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">已越過低溫折點，槽溫卻還未急升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT246.541S">04:06.541</time></a> <span class="until">至 <time datetime="PT251.907S">04:11.907</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Near the bend, recovery gets slower. The dial keeps moving all the while.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">接近折點，恢復愈來愈慢，旋鈕仍在移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT251.907S">04:11.907</time></a> <span class="until">至 <time datetime="PT258.022S">04:18.022</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the turn. The coolant is getting colder again, yet the tank is still warming up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在旋鈕反向。冷卻介質開始降溫，槽內卻仍在升溫。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT258.022S">04:18.022</time></a> <span class="until">至 <time datetime="PT262.632S">04:22.632</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The recorded peak comes after the turn, just above two point six three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">紀錄中的最高點出現在轉向之後，略高於 2.63。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT262.632S">04:22.632</time></a> <span class="until">至 <time datetime="PT268.502S">04:28.502</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By the end we&#x27;ve restored the original setting. Look how far the temperature still has to go.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">週期結束時，旋鈕已回到原位，槽溫卻仍未回到起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT268.502S">04:28.502</time></a> <span class="until">至 <time datetime="PT274.797S">04:34.797</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fold tells us where an equilibrium ends. Timing a transition takes a trajectory.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">折點指出平衡在哪裏消失。要知道何時跳轉，還要看軌跡。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>同一起點，兩種計算結果</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT274.797S">04:34.797</time></a> <span class="until">至 <time datetime="PT281.912S">04:41.912</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lock the dial at minus four again. Now each dot records a starting concentration and temperature.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再次把旋鈕鎖在 −4。每點標記一對初始濃度與溫度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT281.912S">04:41.912</time></a> <span class="until">至 <time datetime="PT289.241S">04:49.241</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our opening pair started at zero temperature, one with no material left and one at full concentration.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開場兩點的溫度同為 0。初始濃度一個是 0，一個是 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT289.241S">04:49.241</time></a> <span class="until">至 <time datetime="PT293.443S">04:53.443</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the end of the run, the first is cold and the second is hot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">計算結束時，第一點到了低溫端，第二點到了高溫端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT293.443S">04:53.443</time></a> <span class="until">至 <time datetime="PT301.945S">05:01.945</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep half the material instead. Starting two units above or below zero also sends us to opposite ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用濃度 0.5。從溫度 +2 或 −2 起步，也會走向兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT301.945S">05:01.945</time></a> <span class="until">至 <time datetime="PT309.530S">05:09.530</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The original map colored over three thousand starts. For this animation, we checked seven of those starts more closely.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖標示逾三千個起點。製作動畫時另抽查了其中七個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT309.530S">05:09.530</time></a> <span class="until">至 <time datetime="PT315.525S">05:15.525</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">First look at the center. The file calls it cold, even though the point sits exactly at the saddle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看正中。檔案標作低溫，這點卻恰好停在鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT315.525S">05:15.525</time></a> <span class="until">至 <time datetime="PT323.207S">05:23.207</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The label just asks whether the final temperature exceeds zero point eight. Zero gets grouped with cold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">標籤只問終溫是否高於 0.8。零也歸入低溫。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT323.207S">05:23.207</time></a> <span class="until">至 <time datetime="PT329.247S">05:29.247</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now look at the two upper corners. Both start at temperature three. The map marks both cold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看兩個上角。初溫都是 3，原圖都標成低溫。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT329.247S">05:29.247</time></a> <span class="until">至 <time datetime="PT335.021S">05:35.021</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We matched those results with the original clipped calculation, taking steps of four hundredths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿用原來的截斷計算，步長 0.04，便重現這兩個結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT335.021S">05:35.021</time></a> <span class="until">至 <time datetime="PT342.684S">05:42.684</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the first step from full concentration. It lands right on the imposed temperature floor of minus six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看濃度 1 的第一步。計算結果碰到人為設定的溫度下限 −6。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT342.684S">05:42.684</time></a> <span class="until">至 <time datetime="PT348.498S">05:48.498</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut the step to two thousandths. At time sixty five, both runs now end hot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把步長縮到 0.002。到時間 65，兩次計算都到了高溫端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT348.498S">05:48.498</time></a> <span class="until">至 <time datetime="PT355.772S">05:55.772</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two more checks, using Radau and B D F, put both temperatures near positive one point nine two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另用 Radau 和 BDF 核對，兩個終溫都接近 +1.92。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT355.772S">05:55.772</time></a> <span class="until">至 <time datetime="PT361.813S">06:01.813</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So these two labels depend on how we computed the paths. We haven&#x27;t rechecked the entire map.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以這兩個標籤受計算方法影響。其餘起點並未全面覆核。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT361.813S">06:01.813</time></a> <span class="until">至 <time datetime="PT368.462S">06:08.462</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two attracting states are still there. Finding their boundary reliably is a separate question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個吸引態仍然存在。能否可靠地畫出分界，須另作檢查。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>愈近折點，恢復愈慢</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT368.462S">06:08.462</time></a> <span class="until">至 <time datetime="PT373.993S">06:13.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s return to the cold branch. Give the slowest decaying mode a tiny nudge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到低溫分支。沿衰減最慢的模態，加入很小的擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT373.993S">06:13.993</time></a> <span class="until">至 <time datetime="PT380.376S">06:20.376</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Measure how long the deviation takes to shrink to about thirty seven percent of its starting size.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">量度偏差縮到原來約 37% 所需的時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT380.376S">06:20.376</time></a> <span class="until">至 <time datetime="PT386.185S">06:26.185</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the local linear picture, that time is the negative reciprocal of the leading real part.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在線性近似下，這個時間是最大實部的負倒數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT386.185S">06:26.185</time></a> <span class="until">至 <time datetime="PT391.664S">06:31.664</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At this first marked point, the recovery time is about seven time units.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在第一個標記點，恢復時間約為 7 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT391.664S">06:31.664</time></a> <span class="until">至 <time datetime="PT397.239S">06:37.239</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move closer to the fold. The rate stays negative but creeps toward zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移近折點。速率仍然是負數，卻愈來愈接近零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT397.239S">06:37.239</time></a> <span class="until">至 <time datetime="PT404.171S">06:44.171</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the closest cold point in this sample, the same calculation gives over eight hundred sixty time units.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這批樣本最接近折點的低溫點，同樣的計算給出超過 860 個時間單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT404.171S">06:44.171</time></a> <span class="until">至 <time datetime="PT411.332S">06:51.332</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We calculated that from the local slope. Nobody waited eight hundred sixty units for a measured disturbance to fade.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數值來自局部線性化，並非實測擾動經過 860 個單位才消退。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT411.332S">06:51.332</time></a> <span class="until">至 <time datetime="PT417.616S">06:57.616</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is critical slowing. A state can still attract nearby points and take much longer to do it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是臨界減速。附近的點仍會被拉回，所需時間卻長得多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT417.616S">06:57.616</time></a> <span class="until">至 <time datetime="PT425.773S">07:05.773</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Noise, delays and feedback can hide that pattern or imitate it. A slow return alone gives no universal alarm.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雜訊、延遲和回饋都可掩蓋或模仿這個現象。恢復慢並非通用警報。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>哪些結果經得起核對？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT425.773S">07:05.773</time></a> <span class="until">至 <time datetime="PT433.060S">07:13.060</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The original tests checked the equilibrium equations, the two folds and stability at selected outer points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原測試核對了平衡方程、兩個折點及指定外側點的穩定性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT433.060S">07:13.060</time></a> <span class="until">至 <time datetime="PT439.565S">07:19.565</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The file checks passed too. A matching file can still contain a result that changes with step size.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">檔案核對亦通過，但相符的檔案仍可載有對步長敏感的結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT439.565S">07:19.565</time></a> <span class="until">至 <time datetime="PT447.154S">07:27.154</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This example has no plant measurements behind it. Every number here belongs to the synthetic model or its numerical checks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏沒有工廠量測。所有數值來自合成模型或數值核對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT447.154S">07:27.154</time></a> <span class="until">至 <time datetime="PT453.197S">07:33.197</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try sliding the temperature in the experiment. Watch the required dial setting turn around twice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在實驗中拖動槽溫，看看所需的旋鈕設定怎樣折返兩次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT453.197S">07:33.197</time></a> <span class="until">至 <time datetime="PT461.267S">07:41.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Then bring the dial back to minus four. Can that single reading tell you which temperature you&#x27;ll find?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再把旋鈕帶回 −4。只憑這一個讀數，能知道槽內是哪個溫度嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT461.267S">07:41.267</time></a> <span class="until">至 <time datetime="PT468.684S">07:48.684</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No. Keep the dial at minus four. Both dots start at zero temperature, but their concentrations differ.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">不能。旋鈕固定在 −4。兩點都由 T = 0 出發，初始濃度不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT468.684S">07:48.684</time></a> <span class="until">至 <time datetime="PT475.622S">07:55.622</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With no material left, the tank cools. Start at full concentration and it warms up instead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由濃度 0 出發會降溫，由濃度 1 出發會升溫。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT475.622S">07:55.622</time></a> <span class="until">至 <time datetime="PT483.329S">08:03.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They settle almost four units apart. Start halfway between them at zero temperature, and you stay right on the saddle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩者最後相差近 4。由 (0.5, 0) 出發，會一直停在鞍點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT483.329S">08:03.329</time></a> <span class="until">至 <time datetime="PT490.993S">08:10.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One dial setting gives three equilibrium temperatures. In this model, only the outer two attract nearby states.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一設定，三個平衡溫度。模型中只有外側兩個吸引附近狀態。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-one-reactor-has-three-temperatures/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

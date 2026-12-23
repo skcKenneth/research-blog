@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One dial, three equilibrium temperatures · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/when-one-reactor-has-three-temperatures/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 27</span>
+<h1>One dial, three equilibrium temperatures</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>One dial, three temperatures</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT113.986S">01:53</time><span>Which points pull you back?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT177.720S">02:57</time><span>Two passes through the same settings</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT227.373S">03:47</time><span>The dial turns before the temperature</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT274.797S">04:34</time><span>One start, two numerical outcomes</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT368.462S">06:08</time><span>Slowing down near the fold</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT425.773S">07:05</time><span>What did we check?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>One dial, three temperatures</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.894S">00:12.894</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Lock this dial at minus four. Watch the two colored dots. They start at exactly the same temperature.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Lock the dial at −4. Both dots start at the same temperature.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.894S">00:12.894</time></a> <span class="until">to <time datetime="PT19.686S">00:19.686</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One heads down. The other climbs. Give them time, and they settle almost four units apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One falls, one rises. They settle almost four units apart.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT19.686S">00:19.686</time></a> <span class="until">to <time datetime="PT23.623S">00:23.623</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The dial never moved. What did we leave out of that picture?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dial never moved. What did we leave out?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.623S">00:23.623</time></a> <span class="until">to <time datetime="PT30.262S">00:30.262</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide the dots sideways to show concentration. Now you can see how different those starts were.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move sideways to reveal the different starting concentrations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.262S">00:30.262</time></a> <span class="until">to <time datetime="PT36.443S">00:36.443</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And right between them, at half concentration and zero temperature, there&#x27;s a third place to stay.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At x = 0.5 and T = 0, there&#x27;s a third equilibrium.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.443S">00:36.443</time></a> <span class="until">to <time datetime="PT43.433S">00:43.433</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;re looking at a synthetic model of a well mixed tank with a steady feed. All the scales are dimensionless.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A well-mixed tank with steady feed. All quantities are dimensionless.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.433S">00:43.433</time></a> <span class="until">to <time datetime="PT51.981S">00:51.981</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The dial sets the coolant temperature. Inside the tank, we track temperature and the concentration of unreacted material.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dial sets coolant temperature. Inside, track T and concentration x.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.981S">00:51.981</time></a> <span class="until">to <time datetime="PT57.554S">00:57.554</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn up the temperature in that expression. The reaction factor grows exponentially.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reaction factor grows exponentially with temperature.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.554S">00:57.554</time></a> <span class="until">to <time datetime="PT63.512S">01:03.512</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply by the material still available. That&#x27;s how fast the reaction uses it up.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply by x to get the rate of consumption.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.512S">01:03.512</time></a> <span class="until">to <time datetime="PT70.005S">01:10.005</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The feed replaces material. At equilibrium, replacement and consumption have to match.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At equilibrium, replenishment balances consumption.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.005S">01:10.005</time></a> <span class="until">to <time datetime="PT77.591S">01:17.591</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That balance pins down the concentration for any proposed temperature. Watch it fall as the temperature rises.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each proposed temperature fixes x. Higher T leaves less material.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT77.591S">01:17.591</time></a> <span class="until">to <time datetime="PT84.730S">01:24.730</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now follow the heat. The reaction releases heat, and that extra warmth speeds up the reaction.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Heat from the reaction can speed up the reaction itself.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.730S">01:24.730</time></a> <span class="until">to <time datetime="PT90.801S">01:30.801</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But there&#x27;s less material left. On the balance curve, heat release eventually levels off.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Along the material balance, heat release levels off.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.801S">01:30.801</time></a> <span class="until">to <time datetime="PT96.391S">01:36.391</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The other side of the heat balance is a straight line. Look where the two curves cross.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Heat removal is linear here. Find the intersections.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.391S">01:36.391</time></a> <span class="until">to <time datetime="PT100.834S">01:40.834</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s our cold point, our hot point, and that third point in the middle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The cold, hot and middle states are all intersections.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT100.834S">01:40.834</time></a> <span class="until">to <time datetime="PT106.764S">01:46.764</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Instead of guessing a root, pick a tank temperature. How would you set the dial to balance it?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Choose T first. Which dial setting would balance it?</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT106.764S">01:46.764</time></a> <span class="until">to <time datetime="PT113.986S">01:53.986</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Trace that answer for every temperature. See how the line doubles back, then doubles back again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Trace the required setting. The curve doubles back twice.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Which points pull you back?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT113.986S">01:53.986</time></a> <span class="until">to <time datetime="PT120.849S">02:00.849</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Read the dial across the bottom and temperature up the side. One vertical line hits three points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Read coolant horizontally and T vertically. One line hits three points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT120.849S">02:00.849</time></a> <span class="until">to <time datetime="PT127.190S">02:07.190</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Drag that line toward either bend. Two intersections slide together until they meet.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move toward a fold. Two intersections meet.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT127.190S">02:07.190</time></a> <span class="until">to <time datetime="PT132.471S">02:12.471</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Cross the bend and that pair disappears. Only one candidate remains.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Beyond the fold, only one equilibrium remains.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT132.471S">02:12.471</time></a> <span class="until">to <time datetime="PT138.594S">02:18.594</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring the dial back to minus four. Which of those three points can pull a small disturbance back?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Back at −4, which points pull small disturbances back?</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT138.594S">02:18.594</time></a> <span class="until">to <time datetime="PT145.317S">02:25.317</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A disturbance can change concentration and temperature together. That&#x27;s why we need both directions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A disturbance can affect both x and T.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT145.317S">02:25.317</time></a> <span class="until">to <time datetime="PT152.177S">02:32.177</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The Jacobian tells us how little changes evolve nearby. Check the real parts of both eigenvalues.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The Jacobian gives two local rates. Check both real parts.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.177S">02:32.177</time></a> <span class="until">to <time datetime="PT157.288S">02:37.288</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the cold point they&#x27;re both negative. At the hot point they&#x27;re both negative too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both real parts are negative at each outer point.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT157.288S">02:37.288</time></a> <span class="until">to <time datetime="PT162.390S">02:42.390</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the middle point, one direction contracts while another expands. That&#x27;s a saddle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The middle point attracts in one direction and repels in another.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT162.390S">02:42.390</time></a> <span class="until">to <time datetime="PT169.923S">02:49.923</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start exactly there and nothing moves. A tiny shift along the expanding direction changes the story.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Exactly at the saddle, nothing moves. Shift along its growing direction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT169.923S">02:49.923</time></a> <span class="until">to <time datetime="PT177.720S">02:57.720</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the cold branch to its fold. The rate closest to zero reaches zero as the two states meet.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the cold branch&#x27;s fold, the leading rate reaches zero.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Two passes through the same settings</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT177.720S">02:57.720</time></a> <span class="until">to <time datetime="PT184.786S">03:04.786</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now turn the dial in small steps. Start cold and carry the last state into the next step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Warm in steps, carrying the last state into the next step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT184.786S">03:04.786</time></a> <span class="until">to <time datetime="PT190.888S">03:10.888</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study used a hundred settings in each direction and waited fifty five time units at each one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each pass used 100 settings and waited 55 time units at each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT190.888S">03:10.888</time></a> <span class="until">to <time datetime="PT197.804S">03:17.804</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The cold equilibrium ends near minus two point nine three. Watch the last few recorded dots.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The cold branch ends near −2.93. Watch the recorded dots.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT197.804S">03:17.804</time></a> <span class="until">to <time datetime="PT204.378S">03:24.378</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first hot reading comes a little later. The grid has finite spacing, and the wait is finite too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first hot reading comes later. Steps and waits are finite.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT204.378S">03:24.378</time></a> <span class="until">to <time datetime="PT209.534S">03:29.534</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the return pass, start hot. At minus four we&#x27;re still on the upper track.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start the return pass hot. At −4 we remain on the upper track.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT209.534S">03:29.534</time></a> <span class="until">to <time datetime="PT216.194S">03:36.194</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That branch lasts down to about minus five point zero seven. Then the return readings drop.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The hot branch ends near −5.07. The return readings then fall.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.194S">03:36.194</time></a> <span class="until">to <time datetime="PT222.341S">03:42.341</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put the two tracks together. The same setting can give different temperatures depending on the way we arrived.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One setting, two temperatures. The path matters.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT222.341S">03:42.341</time></a> <span class="until">to <time datetime="PT227.373S">03:47.373</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s hysteresis. We didn&#x27;t add a random kick to make the loop appear.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This is hysteresis. No random shock was needed.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>The dial turns before the temperature</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT227.373S">03:47.373</time></a> <span class="until">to <time datetime="PT234.381S">03:54.381</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take away the pauses. This time the dial climbs at a steady rate, then comes back just as fast.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Remove the pauses. Ramp up, then back down at the same speed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT234.381S">03:54.381</time></a> <span class="until">to <time datetime="PT241.064S">04:01.064</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We start near minus two point eight inside the tank. Follow the moving dot against the equilibrium curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start near T = −2.8. Compare the moving state with the equilibria.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT241.064S">04:01.064</time></a> <span class="until">to <time datetime="PT246.541S">04:06.541</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;ve passed the cold fold, but the temperature hasn&#x27;t made its steep climb yet.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dial has passed the cold fold. The sharp rise still lies ahead.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT246.541S">04:06.541</time></a> <span class="until">to <time datetime="PT251.907S">04:11.907</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Near the bend, recovery gets slower. The dial keeps moving all the while.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Recovery slows near the fold while the dial keeps moving.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT251.907S">04:11.907</time></a> <span class="until">to <time datetime="PT258.022S">04:18.022</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s the turn. The coolant is getting colder again, yet the tank is still warming up.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Coolant temperature starts falling while tank temperature keeps rising.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT258.022S">04:18.022</time></a> <span class="until">to <time datetime="PT262.632S">04:22.632</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The recorded peak comes after the turn, just above two point six three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The recorded peak comes later, just above 2.63.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT262.632S">04:22.632</time></a> <span class="until">to <time datetime="PT268.502S">04:28.502</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">By the end we&#x27;ve restored the original setting. Look how far the temperature still has to go.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dial is back at its starting value. The tank temperature isn&#x27;t.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT268.502S">04:28.502</time></a> <span class="until">to <time datetime="PT274.797S">04:34.797</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A fold tells us where an equilibrium ends. Timing a transition takes a trajectory.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A fold locates a lost equilibrium. A trajectory gives the timing.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>One start, two numerical outcomes</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT274.797S">04:34.797</time></a> <span class="until">to <time datetime="PT281.912S">04:41.912</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Lock the dial at minus four again. Now each dot records a starting concentration and temperature.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fix the dial at −4. Mark the two starting coordinates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT281.912S">04:41.912</time></a> <span class="until">to <time datetime="PT289.241S">04:49.241</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Our opening pair started at zero temperature, one with no material left and one at full concentration.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both start at T = 0, with x = 0 or x = 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT289.241S">04:49.241</time></a> <span class="until">to <time datetime="PT293.443S">04:53.443</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the end of the run, the first is cold and the second is hot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first ends cold. The second ends hot.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT293.443S">04:53.443</time></a> <span class="until">to <time datetime="PT301.945S">05:01.945</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep half the material instead. Starting two units above or below zero also sends us to opposite ends.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At x = 0.5, starts at T = ±2 also separate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT301.945S">05:01.945</time></a> <span class="until">to <time datetime="PT309.530S">05:09.530</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The original map colored over three thousand starts. For this animation, we checked seven of those starts more closely.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The map has 3,025 starts. We spot-checked seven for this film.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT309.530S">05:09.530</time></a> <span class="until">to <time datetime="PT315.525S">05:15.525</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First look at the center. The file calls it cold, even though the point sits exactly at the saddle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The file labels the center cold. It sits exactly at the saddle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT315.525S">05:15.525</time></a> <span class="until">to <time datetime="PT323.207S">05:23.207</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The label just asks whether the final temperature exceeds zero point eight. Zero gets grouped with cold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The rule calls T above 0.8 hot. Zero falls into the cold bin.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT323.207S">05:23.207</time></a> <span class="until">to <time datetime="PT329.247S">05:29.247</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now look at the two upper corners. Both start at temperature three. The map marks both cold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At T = 3, the map marks both x = 0 and x = 1 cold.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT329.247S">05:29.247</time></a> <span class="until">to <time datetime="PT335.021S">05:35.021</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We matched those results with the original clipped calculation, taking steps of four hundredths.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The original clipped calculation with step 0.04 reproduces both labels.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT335.021S">05:35.021</time></a> <span class="until">to <time datetime="PT342.684S">05:42.684</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the first step from full concentration. It lands right on the imposed temperature floor of minus six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">From x = 1, the first step hits the imposed floor T = −6.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT342.684S">05:42.684</time></a> <span class="until">to <time datetime="PT348.498S">05:48.498</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Cut the step to two thousandths. At time sixty five, both runs now end hot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With step 0.002, both end hot at t = 65.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT348.498S">05:48.498</time></a> <span class="until">to <time datetime="PT355.772S">05:55.772</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two more checks, using Radau and B D F, put both temperatures near positive one point nine two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Radau and BDF also give both final temperatures near +1.92.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT355.772S">05:55.772</time></a> <span class="until">to <time datetime="PT361.813S">06:01.813</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So these two labels depend on how we computed the paths. We haven&#x27;t rechecked the entire map.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These two labels depend on the calculation. The full map remains unchecked.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT361.813S">06:01.813</time></a> <span class="until">to <time datetime="PT368.462S">06:08.462</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The two attracting states are still there. Finding their boundary reliably is a separate question.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two attractors remain. Mapping their boundary takes a separate check.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Slowing down near the fold</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT368.462S">06:08.462</time></a> <span class="until">to <time datetime="PT373.993S">06:13.993</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s return to the cold branch. Give the slowest decaying mode a tiny nudge.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Nudge the slowest decaying mode on the cold branch.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT373.993S">06:13.993</time></a> <span class="until">to <time datetime="PT380.376S">06:20.376</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Measure how long the deviation takes to shrink to about thirty seven percent of its starting size.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Measure the time to reach about 37% of the starting deviation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT380.376S">06:20.376</time></a> <span class="until">to <time datetime="PT386.185S">06:26.185</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the local linear picture, that time is the negative reciprocal of the leading real part.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the linear picture, this time equals −1 divided by the leading real part.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT386.185S">06:26.185</time></a> <span class="until">to <time datetime="PT391.664S">06:31.664</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At this first marked point, the recovery time is about seven time units.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Here the recovery time is about 7 time units.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT391.664S">06:31.664</time></a> <span class="until">to <time datetime="PT397.239S">06:37.239</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move closer to the fold. The rate stays negative but creeps toward zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The leading rate stays negative and approaches zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT397.239S">06:37.239</time></a> <span class="until">to <time datetime="PT404.171S">06:44.171</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the closest cold point in this sample, the same calculation gives over eight hundred sixty time units.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the nearest sampled cold point, the time exceeds 860 units.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT404.171S">06:44.171</time></a> <span class="until">to <time datetime="PT411.332S">06:51.332</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We calculated that from the local slope. Nobody waited eight hundred sixty units for a measured disturbance to fade.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This is a local calculation, not a measured waiting time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT411.332S">06:51.332</time></a> <span class="until">to <time datetime="PT417.616S">06:57.616</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This is critical slowing. A state can still attract nearby points and take much longer to do it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Critical slowing means attraction persists while recovery takes longer.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT417.616S">06:57.616</time></a> <span class="until">to <time datetime="PT425.773S">07:05.773</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Noise, delays and feedback can hide that pattern or imitate it. A slow return alone gives no universal alarm.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Noise, delays and feedback can mimic or hide slowing. No universal alarm.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>What did we check?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT425.773S">07:05.773</time></a> <span class="until">to <time datetime="PT433.060S">07:13.060</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The original tests checked the equilibrium equations, the two folds and stability at selected outer points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The study tested equilibrium, both folds and selected outer points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT433.060S">07:13.060</time></a> <span class="until">to <time datetime="PT439.565S">07:19.565</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The file checks passed too. A matching file can still contain a result that changes with step size.</dd></div>
+<div><dt>English captions</dt><dd lang="en">File checks passed. A result can still depend on step size.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT439.565S">07:19.565</time></a> <span class="until">to <time datetime="PT447.154S">07:27.154</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This example has no plant measurements behind it. Every number here belongs to the synthetic model or its numerical checks.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These numbers come from a synthetic model and its checks, without plant data.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT447.154S">07:27.154</time></a> <span class="until">to <time datetime="PT453.197S">07:33.197</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try sliding the temperature in the experiment. Watch the required dial setting turn around twice.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Drag T in the experiment. Watch the dial reverse twice.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT453.197S">07:33.197</time></a> <span class="until">to <time datetime="PT461.267S">07:41.267</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Then bring the dial back to minus four. Can that single reading tell you which temperature you&#x27;ll find?</dd></div>
+<div><dt>English captions</dt><dd lang="en">At −4 again, can that one reading tell you the tank temperature?</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT461.267S">07:41.267</time></a> <span class="until">to <time datetime="PT468.684S">07:48.684</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">No. Keep the dial at minus four. Both dots start at zero temperature, but their concentrations differ.</dd></div>
+<div><dt>English captions</dt><dd lang="en">No. Keep the dial at −4. Both start at T = 0, with different concentrations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT468.684S">07:48.684</time></a> <span class="until">to <time datetime="PT475.622S">07:55.622</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With no material left, the tank cools. Start at full concentration and it warms up instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Starting at x = 0 gives cooling. Starting at x = 1 gives warming.</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT475.622S">07:55.622</time></a> <span class="until">to <time datetime="PT483.329S">08:03.329</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">They settle almost four units apart. Start halfway between them at zero temperature, and you stay right on the saddle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">They settle almost 4 units apart. Start at (0.5, 0) and stay on the saddle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT483.329S">08:03.329</time></a> <span class="until">to <time datetime="PT490.993S">08:10.993</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One dial setting gives three equilibrium temperatures. In this model, only the outer two attract nearby states.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three equilibria at one setting. Only the outer two attract nearby states here.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/when-one-reactor-has-three-temperatures/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
