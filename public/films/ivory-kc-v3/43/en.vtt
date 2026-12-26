@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.872
+A gold bead has a 5% advantage. How often will it take over?
+
+00:00:11.872 --> 00:00:17.718
+Each bead represents one copy in the Wright–Fisher model.
+
+00:00:17.718 --> 00:00:22.900
+Twenty pairs give 40 places. Just one is gold.
+
+00:00:22.900 --> 00:00:28.102
+Unroll the ring into a line of tickets.
+
+00:00:28.102 --> 00:00:33.370
+Widen the gold ticket a little. Divide by the new total width.
+
+00:00:33.370 --> 00:00:38.735
+The weighted frequency gives the chance of gold on each draw.
+
+00:00:38.735 --> 00:00:45.707
+Draw 40 times with replacement. Count the hits.
+
+00:00:45.707 --> 00:00:51.188
+The expected count is just over one. The draw gives a whole number.
+
+00:00:51.188 --> 00:00:57.815
+Raise the chance of one miss to the 40th power.
+
+00:00:57.815 --> 00:01:04.829
+Even with the advantage, the first round loses gold about a third of the time.
+
+00:01:04.829 --> 00:01:11.582
+Each count sets up a new ring. Follow several histories.
+
+00:01:11.582 --> 00:01:18.863
+Zero means loss. All gold means fixation.
+
+00:01:18.863 --> 00:01:26.699
+Both ends absorb the path without migration or mutation.
+
+00:01:26.699 --> 00:01:34.078
+Each size and advantage pair starts 2,500 paths from one copy.
+
+00:01:34.078 --> 00:01:42.223
+At N = 20 with equal weights, 62 fixed. The expectation is 62.5.
+
+00:01:42.223 --> 00:01:49.786
+With a 5% advantage, 238 fixed and 2,262 were lost.
+
+00:01:49.786 --> 00:01:57.114
+At this advantage, about one in ten fixed across the five sizes.
+
+00:01:57.114 --> 00:02:03.860
+Gold gets extra weight on the left and less on the right.
+
+00:02:03.860 --> 00:02:12.006
+The article gives two orders. The simulation applies local weights first.
+
+00:02:12.006 --> 00:02:17.452
+Each ring replaces the same fraction with the other weighted mix.
+
+00:02:17.452 --> 00:02:24.519
+During exchange the midpoint stays fixed and the gap contracts.
+
+00:02:24.519 --> 00:02:31.220
+Sample each ring. A neighbor can now restore a missing color.
+
+00:02:31.220 --> 00:02:38.181
+Return to one neutral ring. Look at pairs of draws.
+
+00:02:38.181 --> 00:02:45.458
+Two independent draws give a point in a square.
+
+00:02:45.458 --> 00:02:52.043
+Two rectangles give different colors. Each has area p times one minus p.
+
+00:02:52.043 --> 00:02:59.481
+Diversity peaks at half gold and vanishes at either endpoint.
+
+00:02:59.481 --> 00:03:07.014
+Moving away from the middle shrinks the area. One path can return.
+
+00:03:07.014 --> 00:03:14.251
+Across independent trials, expected area follows a simple rule.
+
+00:03:14.251 --> 00:03:20.573
+Draw two positions from the new ring with replacement.
+
+00:03:20.573 --> 00:03:26.361
+With 40 places the chance of the same position is 1/40.
+
+00:03:26.361 --> 00:03:33.385
+Different positions carry independent draws. The same one always matches.
+
+00:03:33.385 --> 00:03:41.964
+A draw, an endpoint, a gap and an average area measure different things.
+
+00:03:41.964 --> 00:03:49.110
+With equal weights the expected fraction stays at its starting value.
+
+00:03:49.110 --> 00:03:56.884
+At absorption the average of zeros and ones is fixation probability.
+
+00:03:56.884 --> 00:04:02.488
+One neutral copy fixes with probability 1/(2N).
+
+00:04:02.488 --> 00:04:09.577
+At N = 500, two fixed compared with an expectation of 2.5.
+
+00:04:09.577 --> 00:04:16.657
+Kimura’s diffusion approximation gives a comparison curve.
+
+00:04:16.657 --> 00:04:24.204
+The whiskers show sampling uncertainty from a finite run count.
+
+00:04:24.204 --> 00:04:30.685
+After local weighting, how much of the gap survives exchange?
+
+00:04:30.685 --> 00:04:37.365
+A 10% exchange on each side closes 20% of the gap.
+
+00:04:37.365 --> 00:04:44.990
+Average the absolute gap after 500 rounds over 1,800 runs.
+
+00:04:44.990 --> 00:04:53.097
+The gap shrank with stronger exchange here. Size also mattered.
+
+00:04:53.097 --> 00:05:00.140
+Start with 500 pairs and equal shares of the two colors.
+
+00:05:00.140 --> 00:05:07.043
+With 1,000 places, each round retains 99.9% of expected diversity.
+
+00:05:07.043 --> 00:05:13.318
+At round 40 the ring shrinks to 10 pairs for 10 rounds.
+
+00:05:13.318 --> 00:05:20.970
+Ten factors of 0.95 leave about 60%.
+
+00:05:20.970 --> 00:05:29.293
+Restoring 500 pairs slows future loss. The expectation stays lower.
+
+00:05:29.293 --> 00:05:35.672
+At round 180 mean diversity was 0.252 after the squeeze and 0.417 without it.
+
+00:05:35.672 --> 00:05:43.525
+Each scenario averages 10,000 independent sites. Compare the two means with theory.
+
+00:05:43.525 --> 00:05:50.932
+A separate constant-size check used 8,000 sites per size.
+
+00:05:50.932 --> 00:05:58.320
+For fixation count whole histories. A single long path gives just one ending.
+
+00:05:58.320 --> 00:06:05.040
+A mean can lie between the endpoints after most paths have stopped.
+
+00:06:05.040 --> 00:06:11.821
+More runs steady the estimate. The next draw remains random.
+
+00:06:11.821 --> 00:06:17.388
+Hide all but the final dot. How many paths could have led there?
+
+00:06:17.388 --> 00:06:23.154
+A few intermediate observations can still fit several histories.
+
+00:06:23.154 --> 00:06:29.854
+What we observe and what the model omits also matter.
+
+00:06:29.854 --> 00:06:36.520
+Six source tests passed. We can also check the arithmetic.
+
+00:06:36.520 --> 00:06:43.761
+Halving the place count doubles the neutral prediction.
+
+00:06:43.761 --> 00:06:51.174
+A path at zero stays there in this isolated model.
+
+00:06:51.174 --> 00:06:57.942
+These checks concern the simulation. No real population was measured.
+
+00:06:57.942 --> 00:07:04.954
+The experiment begins with one gold bead in 40. These are new teaching paths.
+
+00:07:04.954 --> 00:07:10.552
+Advance the slider. Each thin line follows a separate sequence of draws.
+
+00:07:10.552 --> 00:07:17.305
+The thick line is the sample mean. The dashed line skips sampling.
+
+00:07:17.305 --> 00:07:23.582
+Change the batch. The dashed curve stays fixed while the endpoint counts can change.
+
+00:07:23.582 --> 00:07:30.471
+One gold bead becomes rarer in a larger ring. A fixed fraction stays the same.
+
+00:07:30.471 --> 00:07:38.117
+Which starting rule did you keep, and how many rounds did you allow?
+
+00:07:38.117 --> 00:07:44.834
+With the advantage, the next count averages just over one.
+
+00:07:44.834 --> 00:07:50.620
+The chance of no gold on the first 40 draws is about one third.
+
+00:07:50.620 --> 00:07:58.155
+At N = 20 only 238 of 2,500 runs eventually fixed.
+
+00:07:58.155 --> 00:08:05.924
+The advantage changes the odds. Each draw shapes the path.
+

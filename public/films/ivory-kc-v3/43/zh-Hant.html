@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當隨機性戰勝自然選擇 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-randomness-defeats-natural-selection/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 43</span>
+<h1>當隨機性戰勝自然選擇</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一份拷貝的勝算</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT64.829S">01:04</time><span>沿路分岔</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT117.114S">01:57</time><span>相向拉動的兩個圓環</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT151.220S">02:31</time><span>把多樣性畫成面積</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT194.251S">03:14</time><span>四種問題的尺度</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT221.964S">03:41</time><span>理論曲線可以查出甚麼？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT264.204S">04:24</time><span>兩地的差距</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT293.097S">04:53</time><span>十輪之後</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT335.672S">05:35</time><span>重複的是甚麼？</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT371.821S">06:11</time><span>單看結局</span></a></li>
+<li><a href="#chapter-11"><time datetime="PT389.854S">06:29</time><span>核對抽樣規則</span></a></li>
+<li><a href="#chapter-12"><time datetime="PT417.942S">06:57</time><span>再抽一次</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一份拷貝的勝算</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.872S">00:11.872</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One gold bead gets a five percent advantage. How often do you think it takes over the whole ring?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金珠有 5% 的優勢。它有多大機會佔滿整個圓環？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.872S">00:11.872</time></a> <span class="until">至 <time datetime="PT17.718S">00:17.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is a counting model called the Wright Fisher model. Each bead stands for one copy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是萊特–費雪計數模型，每顆珠代表一份拷貝。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.718S">00:17.718</time></a> <span class="until">至 <time datetime="PT22.900S">00:22.900</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Twenty pairs give us forty places. Right now, just one of those places is gold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">二十對共有四十個位置，目前只有一個是金色。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.900S">00:22.900</time></a> <span class="until">至 <time datetime="PT28.102S">00:28.102</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unroll the ring. Think of each section as a ticket we might draw from a line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把圓環攤開，每一段都是可供抽選的票。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.102S">00:28.102</time></a> <span class="until">至 <time datetime="PT33.370S">00:33.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give the gold ticket a little extra width. Now divide by the new total width.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把金票稍為加寬，再除以新的總寬度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.370S">00:33.370</time></a> <span class="until">至 <time datetime="PT38.735S">00:38.735</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That fraction is the chance of drawing gold once. Call it the weighted frequency.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所得比例就是每次抽中金票的機率，稱為加權頻率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.735S">00:38.735</time></a> <span class="until">至 <time datetime="PT45.707S">00:45.707</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw forty times, putting the ticket back each time. Count how many draws hit the gold strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有放回地抽四十次，數一數有多少次落在金色區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.707S">00:45.707</time></a> <span class="until">至 <time datetime="PT51.188S">00:51.188</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On average we&#x27;d get a little more than one gold bead. But we can only draw whole beads.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均會抽到略多於一顆金珠，實際顆數卻只能是整數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.188S">00:51.188</time></a> <span class="until">至 <time datetime="PT57.815S">00:57.815</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The chance of missing every time is the chance of one miss multiplied by itself forty times.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次都落空的機率，是單次落空機率的四十次方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT57.815S">00:57.815</time></a> <span class="until">至 <time datetime="PT64.829S">01:04.829</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s about one chance in three of losing gold on the very first round. The advantage is already there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使已有優勢，第一輪就失去金色的機率仍約為三分之一。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>沿路分岔</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT64.829S">01:04.829</time></a> <span class="until">至 <time datetime="PT71.582S">01:11.582</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every possible count sets up a different ring for the next draw. Follow several histories at once.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個可能的顆數都決定下一輪的圓環。一起追蹤幾條路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT71.582S">01:11.582</time></a> <span class="until">至 <time datetime="PT78.863S">01:18.863</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If gold disappears, there&#x27;s no gold ticket left. If every ticket turns gold, we call that fixation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金色消失後就沒有金票。全部變成金色，便稱為固定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.863S">01:18.863</time></a> <span class="until">至 <time datetime="PT86.699S">01:26.699</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both ends hold you there in this isolated model. Nothing enters, and no ticket ever changes its kind.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個封閉模型沒有遷入或突變。抵達任何一端就會停留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT86.699S">01:26.699</time></a> <span class="until">至 <time datetime="PT94.078S">01:34.078</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study began with one copy and ran twenty-five hundred histories for each combination of size and advantage.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究從一份拷貝開始，每組規模與優勢跑 2,500 條路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT94.078S">01:34.078</time></a> <span class="until">至 <time datetime="PT102.223S">01:42.223</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with equal weights. At size twenty, sixty-two histories reached all gold. We&#x27;d expect about sixty-three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先用相同權重。規模 20 時有 62 次固定，期望約為 63 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.223S">01:42.223</time></a> <span class="until">至 <time datetime="PT109.786S">01:49.786</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now give gold its five percent advantage. Two hundred thirty-eight reached the top. The rest ended at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加上 5% 的優勢，238 次固定，其餘全都消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT109.786S">01:49.786</time></a> <span class="until">至 <time datetime="PT117.114S">01:57.114</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across all five sizes, around one in ten fixed at that advantage. That&#x27;s the eventual outcome.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個優勢下，五種規模的最終固定比例都約為一成。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>相向拉動的兩個圓環</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT117.114S">01:57.114</time></a> <span class="until">至 <time datetime="PT123.860S">02:03.860</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now cut a window between two rings. Gold gets extra weight on the left and less on the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓兩個圓環相通。金色在左邊獲加權，在右邊則減重。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT123.860S">02:03.860</time></a> <span class="until">至 <time datetime="PT132.006S">02:12.006</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article describes two possible orders. For the reported simulation, the code applies those local weights first.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章提到兩種次序。產生研究結果的程式先按各地權重調整。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT132.006S">02:12.006</time></a> <span class="until">至 <time datetime="PT137.452S">02:17.452</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Next, replace the same fraction of each weighted mix with a share from the other ring.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">然後在兩邊各取相同比例，用對方的加權組合取代。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT137.452S">02:17.452</time></a> <span class="until">至 <time datetime="PT144.519S">02:24.519</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The midpoint stays put during that exchange. Each side moves toward it. The gap shrinks from both ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交換時中點不變，兩端同時向中間靠攏，差距縮小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT144.519S">02:24.519</time></a> <span class="until">至 <time datetime="PT151.220S">02:31.220</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Finally, sample each ring. A ring with no gold can now get some back from its neighbor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後各自抽樣。沒有金色的一邊，現在能從另一邊重新取得金色。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把多樣性畫成面積</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT151.220S">02:31.220</time></a> <span class="until">至 <time datetime="PT158.181S">02:38.181</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Return to one ring and give both colors equal weight. This time we&#x27;re asking about pairs of draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到一個圓環，兩色權重相同。這次關心一對抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT158.181S">02:38.181</time></a> <span class="until">至 <time datetime="PT165.458S">02:45.458</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stretch the strip into a square. The horizontal position gives one draw and the vertical position gives another.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把長條展成正方形，橫向與縱向各代表一次獨立抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT165.458S">02:45.458</time></a> <span class="until">至 <time datetime="PT172.043S">02:52.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The colors differ in two rectangles. Each covers the gold fraction times the remaining fraction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個長方形內的抽樣顏色不同。每塊面積都是金色比例乘以其餘比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT172.043S">02:52.043</time></a> <span class="until">至 <time datetime="PT179.481S">02:59.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Their combined area measures diversity. It&#x27;s largest at half gold and disappears when either color is gone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總面積量度多樣性。兩色各半時最大，任何一色消失後便歸零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT179.481S">02:59.481</time></a> <span class="until">至 <time datetime="PT187.014S">03:07.014</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">As the fraction wanders away from the middle, that area shrinks. A single path can also wander back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比例偏離中間時面積縮小，單一路徑也可能走回來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT187.014S">03:07.014</time></a> <span class="until">至 <time datetime="PT194.251S">03:14.251</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average over many independent copies of this experiment. Now the expected area follows a simple rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把許多獨立實驗取平均，期望面積便遵循一條簡單規律。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>四種問題的尺度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.251S">03:14.251</time></a> <span class="until">至 <time datetime="PT200.573S">03:20.573</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw two positions independently from the new ring. Put the first one back before you pick the second.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從新圓環獨立抽兩個位置，先放回第一個位置才抽第二次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.573S">03:20.573</time></a> <span class="until">至 <time datetime="PT206.361S">03:26.361</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a one in forty chance both draws use the very same position when there are forty places.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若有四十個位置，兩次落在同一位置的機率為四十分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT206.361S">03:26.361</time></a> <span class="until">至 <time datetime="PT213.385S">03:33.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The same position always gives matching colors. Different positions carry independent draws from the previous ring.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一位置必然同色。不同位置承載上一輪中獨立抽取的顏色。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.385S">03:33.385</time></a> <span class="until">至 <time datetime="PT221.964S">03:41.964</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One draw, an eventual outcome, a gap between rings, and an average area answer four different questions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一次抽樣、最終結局、兩環差距與平均面積，分別回答四個問題。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>理論曲線可以查出甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT221.964S">03:41.964</time></a> <span class="until">至 <time datetime="PT229.110S">03:49.110</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a way to check the simulation. With equal weights, the expected gold fraction stays where it started.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">權重相同時，金色比例的期望值維持在起點，可用來核對模擬。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT229.110S">03:49.110</time></a> <span class="until">至 <time datetime="PT236.884S">03:56.884</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the end, each path has either zero or one. So the average must equal the chance of fixation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條路徑最後只有零或一，因此終值的平均就是固定機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT236.884S">03:56.884</time></a> <span class="until">至 <time datetime="PT242.488S">04:02.488</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes one over twice the population size our neutral benchmark for a single copy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單一拷貝的中性固定機率就是一除以兩倍族群規模。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT242.488S">04:02.488</time></a> <span class="until">至 <time datetime="PT249.577S">04:09.577</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At size five hundred, the study saw only two fixations. That&#x27;s close to the expected two and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規模 500 時只觀察到 2 次固定，與期望的 2.5 次接近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.577S">04:09.577</time></a> <span class="until">至 <time datetime="PT256.657S">04:16.657</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With unequal weights, Kimura&#x27;s diffusion approximation gives a curve to compare with the simulated points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">權重不同時，可用木村的擴散近似曲線與模擬點比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.657S">04:16.657</time></a> <span class="until">至 <time datetime="PT264.204S">04:24.204</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each whisker shows the uncertainty from a finite number of runs. A smooth curve needn&#x27;t hit every dot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條鬚線表示有限次重複的估計不確定性。曲線不必穿過每點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>兩地的差距</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT264.204S">04:24.204</time></a> <span class="until">至 <time datetime="PT270.685S">04:30.685</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the two rings. After weighting, how much of the gap does the exchange leave?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩個圓環。加權之後，交換會留下多少差距？</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT270.685S">04:30.685</time></a> <span class="until">至 <time datetime="PT277.365S">04:37.365</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Exchange ten percent from each side. One fifth of the gap closes before the next random draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊各交換一成。下次隨機抽樣前，差距已縮小五分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT277.365S">04:37.365</time></a> <span class="until">至 <time datetime="PT284.990S">04:44.990</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the study, each setting had eighteen hundred runs. Take the absolute gap after five hundred rounds, then average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究每個設定有 1,800 次重複。先取第 500 輪的絕對差距再平均。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT284.990S">04:44.990</time></a> <span class="until">至 <time datetime="PT293.097S">04:53.097</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here, stronger exchange left a smaller average gap. Changing the size changed that comparison, too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這些設定下，較強交換留下較小的平均差距。規模也影響比較結果。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>十輪之後</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT293.097S">04:53.097</time></a> <span class="until">至 <time datetime="PT300.140S">05:00.140</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s take away the second ring. Start with five hundred pairs and an even split between colors.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移走第二個圓環，從五百對、兩色各半開始。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT300.140S">05:00.140</time></a> <span class="until">至 <time datetime="PT307.043S">05:07.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At that size, the expected diversity keeps nine hundred ninety-nine parts out of a thousand each round.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個規模下，期望多樣性每輪保留千分之九百九十九。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT307.043S">05:07.043</time></a> <span class="until">至 <time datetime="PT313.318S">05:13.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At round forty, squeeze the ring down to ten pairs. Keep it that small for ten draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 40 輪把圓環縮到十對，維持十輪。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT313.318S">05:13.318</time></a> <span class="until">至 <time datetime="PT320.970S">05:20.970</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now each round keeps ninety-five percent. Multiply ten of those factors and about sixty percent survives.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在每輪保留 95%。連乘十次，約留下 60%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT320.970S">05:20.970</time></a> <span class="until">至 <time datetime="PT329.293S">05:29.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Restore all five hundred pairs. Future losses slow down, but there&#x27;s no factor that lifts the expectation back up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復五百對後，往後的損失減慢，期望值卻沒有回升的因子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT329.293S">05:29.293</time></a> <span class="until">至 <time datetime="PT335.672S">05:35.672</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a hundred eighty rounds, the study found about a quarter instead of a little over four tenths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 180 輪，經歷瓶頸的平均多樣性約 0.252，對照組約 0.417。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>重複的是甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT335.672S">05:35.672</time></a> <span class="until">至 <time datetime="PT343.525S">05:43.525</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That comparison averaged ten thousand independent sites in each scenario. Watch the two means beside their expected curves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個情境平均一萬個獨立位置的結果。把兩個平均值與期望曲線對照。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT343.525S">05:43.525</time></a> <span class="until">至 <time datetime="PT350.932S">05:50.932</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A separate check used eight thousand sites at each constant size. The same one-step rule predicts the decay.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一項檢查每個固定規模用八千個位置，同一條單步規則可預測衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT350.932S">05:50.932</time></a> <span class="until">至 <time datetime="PT358.320S">05:58.320</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For fixation we count whole histories instead. One long path can&#x27;t tell us how often different histories end at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究固定時要數完整路徑。單一路徑再長，也無法告訴我們多少路徑終於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT358.320S">05:58.320</time></a> <span class="until">至 <time datetime="PT365.040S">06:05.040</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the average of many paths can run straight through the middle while most individual paths have already stopped.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使多數路徑已經停下，許多路徑的平均仍可能落在中間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT365.040S">06:05.040</time></a> <span class="until">至 <time datetime="PT371.821S">06:11.821</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Running more trials can steady that average. It can&#x27;t tell us which path the next draw will take.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">增加重複次數可令平均較穩定，卻不能預知下一次抽樣的路徑。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>單看結局</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT371.821S">06:11.821</time></a> <span class="until">至 <time datetime="PT377.388S">06:17.388</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cover everything except the final dot. How many different histories could have put it there?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">遮住最後一點以外的部分。多少種歷史能到達這一點？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT377.388S">06:17.388</time></a> <span class="until">至 <time datetime="PT383.154S">06:23.154</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even seeing a few points along the way can leave several histories consistent with what we saw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使看見沿途幾個點，仍可能有多條路徑符合這些觀察。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT383.154S">06:23.154</time></a> <span class="until">至 <time datetime="PT389.854S">06:29.854</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a different uncertainty. It comes from what we can observe and what the model leaves out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是另一種不確定性，來自觀察的限制與模型省略的部分。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-11" aria-labelledby="heading-11">
+<div class="ch">
+<h2 id="heading-11"><b>11</b>核對抽樣規則</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-11">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT389.854S">06:29.854</time></a> <span class="until">至 <time datetime="PT396.520S">06:36.520</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The project passed six software tests. We can also check the arithmetic directly on this ring.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原研究通過六項軟件測試。也可直接在圓環上核對算式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT396.520S">06:36.520</time></a> <span class="until">至 <time datetime="PT403.761S">06:43.761</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A pair contributes two places. Halving the number of places would double our single-copy neutral benchmark.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每對有兩個位置。如果少算一半，單份拷貝的中性固定機率就會加倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT403.761S">06:43.761</time></a> <span class="until">至 <time datetime="PT411.174S">06:51.174</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And once an isolated path reaches zero, every later dot has to stay there. That&#x27;s a check on the boundaries.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">封閉路徑到達零後，所有後續點都要停在零。這能核對邊界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT411.174S">06:51.174</time></a> <span class="until">至 <time datetime="PT417.942S">06:57.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These checks tell us about a mathematical simulation. We haven&#x27;t measured any real population.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些檢查針對數學模擬，沒有量度真實族群。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-12" aria-labelledby="heading-12">
+<div class="ch">
+<h2 id="heading-12"><b>12</b>再抽一次</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-12">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT417.942S">06:57.942</time></a> <span class="until">至 <time datetime="PT424.954S">07:04.954</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the experiment below, start with one gold bead in forty. These are fresh classroom paths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在下方實驗，先從四十顆中一顆金珠開始。這些是新設計的教學路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT424.954S">07:04.954</time></a> <span class="until">至 <time datetime="PT430.552S">07:10.552</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the slider forward. Each thin line follows a separate set of random draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向前移動滑桿。每條細線追蹤一組獨立抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT430.552S">07:10.552</time></a> <span class="until">至 <time datetime="PT437.305S">07:17.305</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The thick line follows their average. The dashed line keeps applying the weights without drawing anything.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">粗線表示路徑平均，虛線則只重複加權，略過抽樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT437.305S">07:17.305</time></a> <span class="until">至 <time datetime="PT443.582S">07:23.582</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try another batch. The dashed curve stays put while the number of paths reaching either end can change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換一批抽樣，虛線保持不變，抵達兩端的路徑數卻可能改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT443.582S">07:23.582</time></a> <span class="until">至 <time datetime="PT450.471S">07:30.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now compare two starting rules. One gold bead gets rarer in a bigger ring. A fixed fraction doesn&#x27;t.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較兩種起點。圓環越大，單顆金珠越罕見。固定比例則不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT450.471S">07:30.471</time></a> <span class="until">至 <time datetime="PT458.117S">07:38.117</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before you predict the outcome, ask which starting rule you kept and how many draws you allowed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測結果前，先問起點按甚麼規則設定，以及容許抽多少輪。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT458.117S">07:38.117</time></a> <span class="until">至 <time datetime="PT464.834S">07:44.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to that one gold bead. The extra weight puts the expected count just above one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加權後，下一輪的期望金珠數略高於一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT464.834S">07:44.834</time></a> <span class="until">至 <time datetime="PT470.620S">07:50.620</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Yet about a third of the time, the very first draw of forty misses gold altogether.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一輪四十次全落空的機率約為三分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT470.620S">07:50.620</time></a> <span class="until">至 <time datetime="PT478.155S">07:58.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep going to the end. At this size, just two hundred thirty-eight of twenty-five hundred runs ended in all gold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">規模 20 時，2,500 條路徑中只有 238 條最終固定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT478.155S">07:58.155</time></a> <span class="until">至 <time datetime="PT485.924S">08:05.924</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The advantage changes the odds. The path you actually get still depends on the draw, every single round.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">優勢改變勝算，每輪抽樣仍決定實際路徑。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-randomness-defeats-natural-selection/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

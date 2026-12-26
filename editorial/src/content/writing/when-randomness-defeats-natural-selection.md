@@ -21,7 +21,13 @@ A new allele can increase expected reproductive success and still disappear in i
 
 This study uses a diploid Wright–Fisher model to connect four ideas—drift, selection, migration, and bottlenecks—inside one reproducible synthetic experiment. The purpose is not to infer the history of a real population. It is to show which qualitative claims survive explicit simulation and which require empirical data.
 
+<div data-research-film="43" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/43/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The model starts with copies, not percentages
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · The odds of one copy</button>
 
 Consider a diploid population of size \(N\). If allele \(A\) has frequency \(p_t\), there are \(2N p_t\) copies before reproduction. With genic selection coefficient \(s\), the expected frequency after selection is
 
@@ -56,6 +62,8 @@ Larger populations reduce drift per generation, but they also make a single copy
 
 ## Selection changes odds, not destiny
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Where paths split</button>
+
 The fixation grid used five population sizes and six selection coefficients, with 2,500 independent replicates for every parameter pair. Under neutrality, the fixation probability of one copy should equal \(1/(2N)\). The simulation recovered that benchmark closely: \(0.0248\) for \(N=20\), \(0.0056\) for \(N=100\), and \(0.0008\) for \(N=500\), compared with theoretical values \(0.025\), \(0.005\), and \(0.001\).
 
 <figure class="article-figure">
@@ -68,6 +76,8 @@ At \(s=0.05\), fixation increased to \(0.0952\), \(0.1016\), \(0.0868\), \(0.092
 The practical lesson is sharper than “small populations have more drift.” A beneficial allele introduced once has a high probability of early loss even when its expected trajectory points upward. Reporting only the deterministic recurrence hides the event that dominates most realizations.
 
 ## Migration can oppose local adaptation
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two rings pull together</button>
 
 The model extends to two demes by applying migration before selection and sampling. If \(m\) is the symmetric migration fraction,
 
@@ -83,6 +93,8 @@ This is not a contest between a universally “good” allele and random noise. 
 The synthetic results support a trade-off, not a universal migration threshold. An empirical application would require defensible effective population sizes, direction-specific migration, dominance, linked loci, and an observation model for sampled genotypes.
 
 ## A bottleneck is remembered after abundance recovers
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Diversity as an area</button>
 
 Expected heterozygosity,
 
@@ -110,6 +122,8 @@ This is a useful separation of state variables. Census size can rebound in one g
 
 ## One simulation, four different clocks
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Four different questions</button>
+
 Fixation, local adaptation, migration balance, and diversity loss are often discussed together, but they run on different clocks.
 
 The **copy-number clock** is one generation long: parents produce a finite sample of \(2N\) copies. The **fixation clock** can run for many generations until an allele reaches 0 or 1. The **migration-selection clock** concerns a balance that may persist without either boundary being reached. The **diversity clock** averages over many loci and responds strongly to short periods of small effective population size.
@@ -125,6 +139,8 @@ $$
 and its probability of eventual fixation is also \(p_0\). The verified simulations give \(0.0248\) at \(N=20\), \(0.0056\) at \(N=100\), and \(0.0008\) at \(N=500\), compared with theoretical values \(0.0250\), \(0.0050\), and \(0.0010\). With 2,500 replicates per cell, differences of a few events are expected; agreement should be assessed with binomial uncertainty, not decimal matching.
 
 ## A theoretical curve is a diagnostic
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Checking the curve</button>
 
 For a new allele with additive selective advantage \(s\), a common diffusion approximation is
 
@@ -148,6 +164,8 @@ It also marks the model boundary. Dominance, frequency dependence, linked backgr
 
 ## Migration can maintain what selection removes
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Measuring the gap</button>
+
 Consider two demes. After local selection transforms \(p_i\) into \(p_i^\ast\), symmetric migration at rate \(m\) gives
 
 $$
@@ -166,6 +184,8 @@ Sampling then adds drift. If the allele is favoured in one deme and disfavoured 
 The relevant comparison depends on the quantity of interest: mean frequency, between-deme differentiation, local load, probability of loss, or time to equilibrium. One time series cannot support a universal claim that migration is “stronger” than selection.
 
 ## Why bottlenecks leave a mathematical scar
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · After ten small draws</button>
 
 Under neutral random mating, expected heterozygosity approximately follows
 
@@ -190,6 +210,8 @@ In the supplied 10,000-locus experiment, the severe bottleneck ends around \(H\a
 
 ## Designing a simulation that answers the question
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · What gets repeated?</button>
+
 The project uses different replication units for different tasks:
 
 - 2,500 trajectories per fixation-grid cell for rare absorbing events;
@@ -202,11 +224,15 @@ More trajectories reduce Monte Carlo error, but they do not correct a wrong biol
 
 ## Research extensions with inferential value
 
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · An endpoint alone</button>
+
 A next version could add dominance, recessive beneficial alleles, asymmetric migration, time-varying population size, linked loci with recombination, and background selection. Approximate Bayesian computation or a likelihood-based state-space model could then ask whether distinct demographic histories produce distinguishable summaries.
 
 For empirical use, begin with sampling design and data provenance, specify which effective population size the model represents, account for genotype uncertainty, and validate the observation model. Fixation experiments are most informative when they expose the conditions under which intuition fails—not when one stylised trajectory is treated as a forecast.
 
 ## What the computation validates
+
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Checking the draw</button>
 
 The supplied run completed a five-by-six fixation grid, neutral diversity checks, migration experiments, and bottleneck experiments. It used 2,500 fixation replicates per cell, 8,000 loci for the neutral validation, 1,800 replicates per migration setting, and 10,000 loci per bottleneck scenario. Six unit tests and the output-manifest checks passed.
 
@@ -215,6 +241,8 @@ Those checks support the implementation of the stated model. They do not validat
 The next research step is therefore not simply a larger simulation. A stronger study would add an observation layer and ask which combinations of \(N_e\), \(s\), and \(m\) are identifiable from finite time-series or genomic samples. It could then compare conservation policies under posterior uncertainty rather than under known parameters.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="11">Watch this chapter · Try another draw</button>
 
 Selection supplies a direction; drift supplies a distribution of possible histories. Migration couples those histories across space, and bottlenecks remove options that later demographic growth cannot automatically recreate.
 
