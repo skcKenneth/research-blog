@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Should an American Put Be Exercised? · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/when-an-american-put-should-be-exercised/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 49</span>
+<h1>When Should an American Put Be Exercised?</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>A curve resting on a floor</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT152.008S">02:32</time><span>Watching the slope change</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT216.701S">03:36</time><span>Two gaps cannot both open</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT303.132S">05:03</time><span>Three paths to a value</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT374.098S">06:14</time><span>When price and boundary diverge</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT436.513S">07:16</time><span>How precise is the gold dot?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>A curve resting on a floor</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.589S">00:11.589</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch where the gold dot sits. That&#x27;s the last place this curve seems to touch the floor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold dot marks where the curve appears to leave the floor.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.589S">00:11.589</time></a> <span class="until">to <time datetime="PT16.384S">00:16.384</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move a little to the right. You might need a magnifying glass to see the gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move right and magnify the gap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.384S">00:16.384</time></a> <span class="until">to <time datetime="PT23.140S">00:23.140</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That tiny separation changes the answer to a question. Would exercising now give up something valuable?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Would immediate exercise give up something valuable?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.140S">00:23.140</time></a> <span class="until">to <time datetime="PT28.555S">00:28.555</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s build the floor first. Imagine a right to sell a share for a hundred.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Build the floor from a right to sell at 100.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.555S">00:28.555</time></a> <span class="until">to <time datetime="PT33.813S">00:33.813</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At a share price of eighty, selling for a hundred gives a difference of twenty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At a share price of 80 the difference is 20.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.813S">00:33.813</time></a> <span class="until">to <time datetime="PT39.842S">00:39.842</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At a hundred and ten, you can simply let the right go. Its immediate payoff is zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 110 the immediate payoff is zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT39.842S">00:39.842</time></a> <span class="until">to <time datetime="PT47.481S">00:47.481</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Join those possibilities. The bend marks the strike, and this whole broken line is the payoff of a put.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The bend marks the strike on the put payoff.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.481S">00:47.481</time></a> <span class="until">to <time datetime="PT54.722S">00:54.722</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A European put allows exercise at expiry. An American put also allows earlier exercise.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A European put permits exercise at expiry. An American put allows earlier exercise.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.722S">00:54.722</time></a> <span class="until">to <time datetime="PT61.062S">01:01.062</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To isolate that choice, try a toy world with only two decision dates and no dividends.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Try a separate example with two decision dates and no dividends.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT61.062S">01:01.062</time></a> <span class="until">to <time datetime="PT67.519S">01:07.519</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start at eighty. After one period, the two equally weighted prices are sixty four and a hundred and four.</dd></div>
+<div><dt>English captions</dt><dd lang="en">From 80 the two equally weighted prices are 64 and 104.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.519S">01:07.519</time></a> <span class="until">to <time datetime="PT73.982S">01:13.982</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">They average eighty four. That&#x27;s eighty grown by five percent, the interest rate for this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The mean is 84, equal to 80 grown by 5%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT73.982S">01:13.982</time></a> <span class="until">to <time datetime="PT78.893S">01:18.893</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The two put payoffs are thirty six and zero. Their average is eighteen.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The two payoffs, 36 and 0, average 18.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.893S">01:18.893</time></a> <span class="until">to <time datetime="PT85.149S">01:25.149</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide by one point oh five to bring that average back to today. It&#x27;s less than twenty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Discounting 18 by a factor of 1.05 gives less than 20.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT85.149S">01:25.149</time></a> <span class="until">to <time datetime="PT90.968S">01:30.968</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now spread the two branches farther apart, keeping the same average share price.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Spread the branches while keeping the mean share price fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.968S">01:30.968</time></a> <span class="until">to <time datetime="PT97.891S">01:37.891</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At fifty four and a hundred and fourteen, waiting is worth almost twenty two. It wins this time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 54 and 114 the value of waiting rises to nearly 22, above 20.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.891S">01:37.891</time></a> <span class="until">to <time datetime="PT103.310S">01:43.310</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The higher branch still pays zero. All the extra payoff comes from the lower one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The upper branch still pays zero. The gain comes from the lower branch.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT103.310S">01:43.310</time></a> <span class="until">to <time datetime="PT110.710S">01:50.710</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the larger of immediate payoff and discounted future value. Repeat that comparison at earlier dates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep the larger value and repeat the comparison at earlier dates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.710S">01:50.710</time></a> <span class="until">to <time datetime="PT117.620S">01:57.620</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the actual study, replace those two branches with a risk neutral model called geometric Brownian motion.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The study uses risk-neutral geometric Brownian motion.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.620S">01:57.620</time></a> <span class="until">to <time datetime="PT124.804S">02:04.804</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The strike is a hundred. There&#x27;s one year left, with five percent interest and a two percent dividend yield.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Strike 100, one year, interest 5%, dividend yield 2%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT124.804S">02:04.804</time></a> <span class="until">to <time datetime="PT132.526S">02:12.526</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Volatility is twenty five percent. The moving curve shows how the calculated value changes with time remaining.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Volatility is 25%. Watch the value curve as remaining time changes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT132.526S">02:12.526</time></a> <span class="until">to <time datetime="PT137.734S">02:17.734</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The right to exercise immediately keeps the entire curve on or above our floor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The right to exercise keeps value on or above the payoff.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT137.734S">02:17.734</time></a> <span class="until">to <time datetime="PT145.216S">02:25.216</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Where the curve lifts away, keeping the right has extra value. Where they meet, immediate exercise matches the value.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A gap favors waiting. At contact, exercise attains model value.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT145.216S">02:25.216</time></a> <span class="until">to <time datetime="PT152.008S">02:32.008</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The edge of that contact region moves. Finding the edge is part of solving the problem.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The moving edge of the contact region is an unknown.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Watching the slope change</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.008S">02:32.008</time></a> <span class="until">to <time datetime="PT159.265S">02:39.265</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide a short ruler along the curve. Its slope measures how much the put value changes when the stock moves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The tangent slope measures how put value responds to the stock price.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT159.265S">02:39.265</time></a> <span class="until">to <time datetime="PT165.938S">02:45.938</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s delta. On the sloping part of the floor, one step right costs exactly one step down.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Delta is −1 along the sloping contact region.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT165.938S">02:45.938</time></a> <span class="until">to <time datetime="PT173.006S">02:53.006</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Beyond contact the ruler gradually flattens. Track how quickly that slope changes, and you get gamma.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Gamma measures how quickly delta changes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT173.006S">02:53.006</time></a> <span class="until">to <time datetime="PT179.048S">02:59.048</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now rewind to expiry. The smooth bend collapses to a corner right at the strike.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At expiry the smooth bend becomes a corner at the strike.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT179.048S">02:59.048</time></a> <span class="until">to <time datetime="PT183.796S">03:03.796</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That corner can cause trouble on the first numerical step away from expiry.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The corner can cause trouble on the first numerical step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT183.796S">03:03.796</time></a> <span class="until">to <time datetime="PT189.561S">03:09.561</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are two versions of that step on the same test grid. The prices look fairly close.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two starts on the same diagnostic grid give similar-looking prices.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT189.561S">03:09.561</time></a> <span class="until">to <time datetime="PT196.869S">03:16.869</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look instead at their curvature. The plain Crank Nicolson calculation produces a deep negative spike.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Raw Crank–Nicolson produces a deep negative gamma spike.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT196.869S">03:16.869</time></a> <span class="until">to <time datetime="PT204.268S">03:24.268</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Near a hundred, gamma plunges below negative point five. A convex put shouldn&#x27;t bend that way here.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Near 100, gamma falls below −0.5, violating the expected convex shape.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT204.268S">03:24.268</time></a> <span class="until">to <time datetime="PT210.962S">03:30.962</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Split the first step into two backward Euler half steps. The spike gives way to a smooth positive peak.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two backward Euler half steps smooth the first-step gamma curve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT210.962S">03:30.962</time></a> <span class="until">to <time datetime="PT216.701S">03:36.701</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The main run does this for each of its first two steps before switching to Crank Nicolson.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The main run splits each of its first two steps before switching schemes.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Two gaps cannot both open</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.701S">03:36.701</time></a> <span class="until">to <time datetime="PT223.323S">03:43.323</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s zoom down to one grid point. A tentative update can land below immediate payoff.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A tentative update can fall below the payoff.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT223.323S">03:43.323</time></a> <span class="until">to <time datetime="PT230.061S">03:50.061</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Push it back onto the floor. That projection happens as the solver sweeps through neighboring points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Project it back onto the floor during the grid sweep.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT230.061S">03:50.061</time></a> <span class="until">to <time datetime="PT237.942S">03:57.942</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The final answer has to pass two checks together. First, the height above payoff can never be negative.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First, the gap above the payoff must be nonnegative.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT237.942S">03:57.942</time></a> <span class="until">to <time datetime="PT246.504S">04:06.504</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Second, apply the discrete pricing equation and subtract its right hand side. That remainder must also be nonnegative.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The discrete remainder AV − b must also be nonnegative.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT246.504S">04:06.504</time></a> <span class="until">to <time datetime="PT253.253S">04:13.253</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Where the height is positive, the equation must balance exactly. The remainder has to vanish.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A positive payoff gap forces the equation remainder to zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT253.253S">04:13.253</time></a> <span class="until">to <time datetime="PT260.277S">04:20.277</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Where the remainder is positive, the curve must touch the floor. The two quantities can also vanish together.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A positive remainder forces contact. Both terms can also vanish.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT260.277S">04:20.277</time></a> <span class="until">to <time datetime="PT266.856S">04:26.856</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the pair trace the two axes. Their product stays zero. That&#x27;s complementarity.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The pair stays on the axes. Their product is zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT266.856S">04:26.856</time></a> <span class="until">to <time datetime="PT274.555S">04:34.555</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study records the largest of both inequality violations and the absolute product error across the grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The diagnostic takes the largest violation or absolute product on the grid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT274.555S">04:34.555</time></a> <span class="until">to <time datetime="PT281.524S">04:41.524</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its peak is about one point two times ten to the negative eighth. The largest iteration count is sixty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Peak residual is about 1.2 × 10⁻⁸. The largest recorded iteration count is 60.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT281.524S">04:41.524</time></a> <span class="until">to <time datetime="PT287.816S">04:47.816</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A tiny residual tells us about the chosen grid. What happens when we change that grid?</dd></div>
+<div><dt>English captions</dt><dd lang="en">A small residual concerns one grid. What if the grid changes?</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT287.816S">04:47.816</time></a> <span class="until">to <time datetime="PT295.062S">04:55.062</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Compare five grids against a finer calculation. The first refinement actually makes the price error larger.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Against a finer reference, the first refinement increases price error.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT295.062S">04:55.062</time></a> <span class="until">to <time datetime="PT303.132S">05:03.132</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s another bump before the last drop. The reference itself is numerical, so these are differences from a benchmark.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A second bump precedes the final drop. The reference is itself numerical.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Three paths to a value</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT303.132S">05:03.132</time></a> <span class="until">to <time datetime="PT310.779S">05:10.779</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring back our two branches. A binomial tree repeats that split across many possible exercise dates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A binomial tree repeats the split across many exercise dates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT310.779S">05:10.779</time></a> <span class="until">to <time datetime="PT316.223S">05:16.223</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">An up move followed by a down move meets a down move followed by an up move.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Up then down and down then up reach the same node.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT316.223S">05:16.223</time></a> <span class="until">to <time datetime="PT323.329S">05:23.329</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Work backward through those shared nodes. At every one, keep the better of exercise and continuation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Work backward through shared nodes, taking the larger value at each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT323.329S">05:23.329</time></a> <span class="until">to <time datetime="PT330.157S">05:30.157</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At seven hundred fifty steps, the tree gives about eight point five six four at the starting price of a hundred.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The 750-step tree gives about 8.564 at a stock price of 100.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT330.157S">05:30.157</time></a> <span class="until">to <time datetime="PT337.462S">05:37.462</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now let a cloud of simulated paths replace the tree. Pick one decision date and slice through the cloud.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Slice a cloud of simulated paths at one decision date.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT337.462S">05:37.462</time></a> <span class="until">to <time datetime="PT344.832S">05:44.832</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For each path where immediate payoff is positive, pair today&#x27;s share price with a discounted future payment.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Pair each in-the-money stock price with its discounted future cash flow.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT344.832S">05:44.832</time></a> <span class="until">to <time datetime="PT351.982S">05:51.982</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A least squares curve estimates the average future value at each price. Compare that curve with immediate payoff.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fit average continuation by least squares and compare with immediate payoff.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT351.982S">05:51.982</time></a> <span class="until">to <time datetime="PT358.183S">05:58.183</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those dots illustrate the idea. The study used thirty thousand paths and eighty steps.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dots are illustrative. The study used 30,000 paths and 80 steps.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT358.183S">05:58.183</time></a> <span class="until">to <time datetime="PT366.890S">06:06.890</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its simulated estimate was about eight point five four five. The main grid gave about eight point five six five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Simulation gave about 8.545. The main grid gave about 8.565.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT366.890S">06:06.890</time></a> <span class="until">to <time datetime="PT374.098S">06:14.098</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The prices cluster together. A close price alone still can&#x27;t tell us where the stopping boundary lies.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The prices cluster together. Price agreement alone cannot locate the boundary.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>When price and boundary diverge</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT374.098S">06:14.098</time></a> <span class="until">to <time datetime="PT380.023S">06:20.023</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s change volatility on a separate grid. Hold the interest rate at four point six percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">On a separate grid hold interest at 4.6% and change volatility.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT380.023S">06:20.023</time></a> <span class="until">to <time datetime="PT387.583S">06:27.583</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At fourteen percent volatility, the put value is about four and a half. The boundary sits near eighty five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 14% volatility, put value is about 4.5 and the boundary is near 85.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT387.583S">06:27.583</time></a> <span class="until">to <time datetime="PT395.371S">06:35.371</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn volatility up to forty four percent. The price rises to almost sixteen while the boundary drops close to fifty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 44% volatility, value rises to almost 16 as the boundary falls near 50.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT395.371S">06:35.371</time></a> <span class="until">to <time datetime="PT401.157S">06:41.157</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Remember our widening branches. A greater spread can make the option to wait worth more.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Recall the widening branches. More spread can make waiting more valuable.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT401.157S">06:41.157</time></a> <span class="until">to <time datetime="PT407.984S">06:47.984</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the experiment you can hold volatility fixed instead. Raise the rate and follow both points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the experiment, fix volatility, raise the rate and follow both points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT407.984S">06:47.984</time></a> <span class="until">to <time datetime="PT415.412S">06:55.412</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These thirty six pairs come from the study. Each setting has its own price and its own stopping threshold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All 36 settings have their own calculated value and threshold.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT415.412S">06:55.412</time></a> <span class="until">to <time datetime="PT422.108S">07:02.108</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s one more way to change the problem. Let rates, dividends, and volatility vary over the year.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Allow rates, dividend yield and volatility to vary over the year.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT422.108S">07:02.108</time></a> <span class="until">to <time datetime="PT429.618S">07:09.618</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Trace both boundaries from expiry. With a quarter year remaining, the varying case sits below the constant one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With a quarter year left, the varying case has the lower boundary.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT429.618S">07:09.618</time></a> <span class="until">to <time datetime="PT436.513S">07:16.513</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With three quarters left, their order reverses. A single number would hide that crossing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With three quarters left, the ordering reverses.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>How precise is the gold dot?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT436.513S">07:16.513</time></a> <span class="until">to <time datetime="PT444.743S">07:24.743</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Come back to our first graph, with constant inputs and a full year left. How precisely can we place that gold dot?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to the constant case with one year left. How precise is the dot?</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT444.743S">07:24.743</time></a> <span class="until">to <time datetime="PT450.822S">07:30.822</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are the actual grid points near contact. Look at the distance above the payoff at each one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Inspect the observed gaps above payoff near contact.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT450.822S">07:30.822</time></a> <span class="until">to <time datetime="PT457.158S">07:37.158</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The code counts a point as touching if payoff is positive and the gap is at most two thousandths here.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Here contact requires positive payoff and a gap of at most 0.002.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT457.158S">07:37.158</time></a> <span class="until">to <time datetime="PT463.896S">07:43.896</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At about seventy one point eight the gap is zero. At the next point it exceeds five thousandths.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Near 71.8 the gap is zero. At the next grid point it exceeds 0.005.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT463.896S">07:43.896</time></a> <span class="until">to <time datetime="PT470.398S">07:50.398</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The last qualifying point becomes the reported boundary. More decimal places wouldn&#x27;t give us a finer grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reported boundary is the last qualifying node. More digits add no resolution.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT470.398S">07:50.398</time></a> <span class="until">to <time datetime="PT478.381S">07:58.381</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study checks a synthetic pricing model. Jumps, trading costs, and market calibration are outside this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This synthetic study excludes jumps, trading costs and market calibration.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT478.381S">07:58.381</time></a> <span class="until">to <time datetime="PT485.017S">08:05.017</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So what does that little gap tell us, under exactly these assumptions?</dd></div>
+<div><dt>English captions</dt><dd lang="en">What does the gap tell us under these assumptions?</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT485.017S">08:05.017</time></a> <span class="until">to <time datetime="PT491.383S">08:11.383</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this model, immediate exercise gives the full option value wherever the curve rests on the floor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At contact, exercise gives the full model value.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT491.383S">08:11.383</time></a> <span class="until">to <time datetime="PT496.808S">08:16.808</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With a year left, that last point of contact sits near seventy one point eight.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With one year left, the last contact node is near 71.8.</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT496.808S">08:16.808</time></a> <span class="until">to <time datetime="PT503.754S">08:23.754</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At a hundred, immediate payoff is zero. Keeping the right is worth about eight point five six five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 100 the immediate payoff is zero and keeping the right is worth about 8.565.</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT503.754S">08:23.754</time></a> <span class="until">to <time datetime="PT510.087S">08:30.087</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a synthetic estimate. The boundary moves with the assumptions and the time that&#x27;s left.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This synthetic boundary moves with assumptions and time remaining.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/when-an-american-put-should-be-exercised/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

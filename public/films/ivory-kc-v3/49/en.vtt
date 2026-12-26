@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.589
+The gold dot marks where the curve appears to leave the floor.
+
+00:00:11.589 --> 00:00:16.384
+Move right and magnify the gap.
+
+00:00:16.384 --> 00:00:23.140
+Would immediate exercise give up something valuable?
+
+00:00:23.140 --> 00:00:28.555
+Build the floor from a right to sell at 100.
+
+00:00:28.555 --> 00:00:33.813
+At a share price of 80 the difference is 20.
+
+00:00:33.813 --> 00:00:39.842
+At 110 the immediate payoff is zero.
+
+00:00:39.842 --> 00:00:47.481
+The bend marks the strike on the put payoff.
+
+00:00:47.481 --> 00:00:54.722
+A European put permits exercise at expiry. An American put allows earlier exercise.
+
+00:00:54.722 --> 00:01:01.062
+Try a separate example with two decision dates and no dividends.
+
+00:01:01.062 --> 00:01:07.519
+From 80 the two equally weighted prices are 64 and 104.
+
+00:01:07.519 --> 00:01:13.982
+The mean is 84, equal to 80 grown by 5%.
+
+00:01:13.982 --> 00:01:18.893
+The two payoffs, 36 and 0, average 18.
+
+00:01:18.893 --> 00:01:25.149
+Discounting 18 by a factor of 1.05 gives less than 20.
+
+00:01:25.149 --> 00:01:30.968
+Spread the branches while keeping the mean share price fixed.
+
+00:01:30.968 --> 00:01:37.891
+At 54 and 114 the value of waiting rises to nearly 22, above 20.
+
+00:01:37.891 --> 00:01:43.310
+The upper branch still pays zero. The gain comes from the lower branch.
+
+00:01:43.310 --> 00:01:50.710
+Keep the larger value and repeat the comparison at earlier dates.
+
+00:01:50.710 --> 00:01:57.620
+The study uses risk-neutral geometric Brownian motion.
+
+00:01:57.620 --> 00:02:04.804
+Strike 100, one year, interest 5%, dividend yield 2%.
+
+00:02:04.804 --> 00:02:12.526
+Volatility is 25%. Watch the value curve as remaining time changes.
+
+00:02:12.526 --> 00:02:17.734
+The right to exercise keeps value on or above the payoff.
+
+00:02:17.734 --> 00:02:25.216
+A gap favors waiting. At contact, exercise attains model value.
+
+00:02:25.216 --> 00:02:32.008
+The moving edge of the contact region is an unknown.
+
+00:02:32.008 --> 00:02:39.265
+The tangent slope measures how put value responds to the stock price.
+
+00:02:39.265 --> 00:02:45.938
+Delta is −1 along the sloping contact region.
+
+00:02:45.938 --> 00:02:53.006
+Gamma measures how quickly delta changes.
+
+00:02:53.006 --> 00:02:59.048
+At expiry the smooth bend becomes a corner at the strike.
+
+00:02:59.048 --> 00:03:03.796
+The corner can cause trouble on the first numerical step.
+
+00:03:03.796 --> 00:03:09.561
+Two starts on the same diagnostic grid give similar-looking prices.
+
+00:03:09.561 --> 00:03:16.869
+Raw Crank–Nicolson produces a deep negative gamma spike.
+
+00:03:16.869 --> 00:03:24.268
+Near 100, gamma falls below −0.5, violating the expected convex shape.
+
+00:03:24.268 --> 00:03:30.962
+Two backward Euler half steps smooth the first-step gamma curve.
+
+00:03:30.962 --> 00:03:36.701
+The main run splits each of its first two steps before switching schemes.
+
+00:03:36.701 --> 00:03:43.323
+A tentative update can fall below the payoff.
+
+00:03:43.323 --> 00:03:50.061
+Project it back onto the floor during the grid sweep.
+
+00:03:50.061 --> 00:03:57.942
+First, the gap above the payoff must be nonnegative.
+
+00:03:57.942 --> 00:04:06.504
+The discrete remainder AV − b must also be nonnegative.
+
+00:04:06.504 --> 00:04:13.253
+A positive payoff gap forces the equation remainder to zero.
+
+00:04:13.253 --> 00:04:20.277
+A positive remainder forces contact. Both terms can also vanish.
+
+00:04:20.277 --> 00:04:26.856
+The pair stays on the axes. Their product is zero.
+
+00:04:26.856 --> 00:04:34.555
+The diagnostic takes the largest violation or absolute product on the grid.
+
+00:04:34.555 --> 00:04:41.524
+Peak residual is about 1.2 × 10⁻⁸. The largest recorded iteration count is 60.
+
+00:04:41.524 --> 00:04:47.816
+A small residual concerns one grid. What if the grid changes?
+
+00:04:47.816 --> 00:04:55.062
+Against a finer reference, the first refinement increases price error.
+
+00:04:55.062 --> 00:05:03.132
+A second bump precedes the final drop. The reference is itself numerical.
+
+00:05:03.132 --> 00:05:10.779
+A binomial tree repeats the split across many exercise dates.
+
+00:05:10.779 --> 00:05:16.223
+Up then down and down then up reach the same node.
+
+00:05:16.223 --> 00:05:23.329
+Work backward through shared nodes, taking the larger value at each.
+
+00:05:23.329 --> 00:05:30.157
+The 750-step tree gives about 8.564 at a stock price of 100.
+
+00:05:30.157 --> 00:05:37.462
+Slice a cloud of simulated paths at one decision date.
+
+00:05:37.462 --> 00:05:44.832
+Pair each in-the-money stock price with its discounted future cash flow.
+
+00:05:44.832 --> 00:05:51.982
+Fit average continuation by least squares and compare with immediate payoff.
+
+00:05:51.982 --> 00:05:58.183
+The dots are illustrative. The study used 30,000 paths and 80 steps.
+
+00:05:58.183 --> 00:06:06.890
+Simulation gave about 8.545. The main grid gave about 8.565.
+
+00:06:06.890 --> 00:06:14.098
+The prices cluster together. Price agreement alone cannot locate the boundary.
+
+00:06:14.098 --> 00:06:20.023
+On a separate grid hold interest at 4.6% and change volatility.
+
+00:06:20.023 --> 00:06:27.583
+At 14% volatility, put value is about 4.5 and the boundary is near 85.
+
+00:06:27.583 --> 00:06:35.371
+At 44% volatility, value rises to almost 16 as the boundary falls near 50.
+
+00:06:35.371 --> 00:06:41.157
+Recall the widening branches. More spread can make waiting more valuable.
+
+00:06:41.157 --> 00:06:47.984
+In the experiment, fix volatility, raise the rate and follow both points.
+
+00:06:47.984 --> 00:06:55.412
+All 36 settings have their own calculated value and threshold.
+
+00:06:55.412 --> 00:07:02.108
+Allow rates, dividend yield and volatility to vary over the year.
+
+00:07:02.108 --> 00:07:09.618
+With a quarter year left, the varying case has the lower boundary.
+
+00:07:09.618 --> 00:07:16.513
+With three quarters left, the ordering reverses.
+
+00:07:16.513 --> 00:07:24.743
+Return to the constant case with one year left. How precise is the dot?
+
+00:07:24.743 --> 00:07:30.822
+Inspect the observed gaps above payoff near contact.
+
+00:07:30.822 --> 00:07:37.158
+Here contact requires positive payoff and a gap of at most 0.002.
+
+00:07:37.158 --> 00:07:43.896
+Near 71.8 the gap is zero. At the next grid point it exceeds 0.005.
+
+00:07:43.896 --> 00:07:50.398
+The reported boundary is the last qualifying node. More digits add no resolution.
+
+00:07:50.398 --> 00:07:58.381
+This synthetic study excludes jumps, trading costs and market calibration.
+
+00:07:58.381 --> 00:08:05.017
+What does the gap tell us under these assumptions?
+
+00:08:05.017 --> 00:08:11.383
+At contact, exercise gives the full model value.
+
+00:08:11.383 --> 00:08:16.808
+With one year left, the last contact node is near 71.8.
+
+00:08:16.808 --> 00:08:23.754
+At 100 the immediate payoff is zero and keeping the right is worth about 8.565.
+
+00:08:23.754 --> 00:08:30.087
+This synthetic boundary moves with assumptions and time remaining.
+

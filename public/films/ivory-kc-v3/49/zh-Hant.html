@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美式認沽期權應在何時行使？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-an-american-put-should-be-exercised/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 49</span>
+<h1>美式認沽期權應在何時行使？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>貼住地面的曲線</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT152.008S">02:32</time><span>看見斜率的變化</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT216.701S">03:36</time><span>兩個空隙不能同時張開</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT303.132S">05:03</time><span>同一個起點，三條路</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT374.098S">06:14</time><span>價格和邊界分道而行</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT436.513S">07:16</time><span>金點有多精確</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>貼住地面的曲線</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.589S">00:11.589</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch where the gold dot sits. That&#x27;s the last place this curve seems to touch the floor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意金點。曲線看來最後一次貼着地面，就在這裏。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.589S">00:11.589</time></a> <span class="until">至 <time datetime="PT16.384S">00:16.384</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move a little to the right. You might need a magnifying glass to see the gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">稍微向右移。這道縫隙小得要放大才看得清。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.384S">00:16.384</time></a> <span class="until">至 <time datetime="PT23.140S">00:23.140</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That tiny separation changes the answer to a question. Would exercising now give up something valuable?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這道小縫隙改變了答案。現在行使，會否放棄有價值的機會？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.140S">00:23.140</time></a> <span class="until">至 <time datetime="PT28.555S">00:28.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s build the floor first. Imagine a right to sell a share for a hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先畫出地面。想像有權以 100 賣出一股。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.555S">00:28.555</time></a> <span class="until">至 <time datetime="PT33.813S">00:33.813</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a share price of eighty, selling for a hundred gives a difference of twenty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">股價為 80，按 100 賣出，差額為 20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.813S">00:33.813</time></a> <span class="until">至 <time datetime="PT39.842S">00:39.842</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a hundred and ten, you can simply let the right go. Its immediate payoff is zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">股價為 110，可以放棄行使。即時收益是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT39.842S">00:39.842</time></a> <span class="until">至 <time datetime="PT47.481S">00:47.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Join those possibilities. The bend marks the strike, and this whole broken line is the payoff of a put.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把可能性連起來。折點是履約價，整條折線是認沽收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.481S">00:47.481</time></a> <span class="until">至 <time datetime="PT54.722S">00:54.722</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A European put allows exercise at expiry. An American put also allows earlier exercise.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">歐式認沽期權到期才可行使，美式則可提早行使。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.722S">00:54.722</time></a> <span class="until">至 <time datetime="PT61.062S">01:01.062</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To isolate that choice, try a toy world with only two decision dates and no dividends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看一個只有兩個決定日期、沒有股息的教學例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT61.062S">01:01.062</time></a> <span class="until">至 <time datetime="PT67.519S">01:07.519</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start at eighty. After one period, the two equally weighted prices are sixty four and a hundred and four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 80 出發。下一期兩個等權股價為 64 和 104。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.519S">01:07.519</time></a> <span class="until">至 <time datetime="PT73.982S">01:13.982</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They average eighty four. That&#x27;s eighty grown by five percent, the interest rate for this example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均為 84，正是 80 按例子中的 5% 利率增長一期。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT73.982S">01:13.982</time></a> <span class="until">至 <time datetime="PT78.893S">01:18.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two put payoffs are thirty six and zero. Their average is eighteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">認沽收益分別為 36 和零，平均為 18。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.893S">01:18.893</time></a> <span class="until">至 <time datetime="PT85.149S">01:25.149</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide by one point oh five to bring that average back to today. It&#x27;s less than twenty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除以 1.05 把平均收益折回今天，結果低於 20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT85.149S">01:25.149</time></a> <span class="until">至 <time datetime="PT90.968S">01:30.968</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now spread the two branches farther apart, keeping the same average share price.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩條分支拉開，保持平均股價不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.968S">01:30.968</time></a> <span class="until">至 <time datetime="PT97.891S">01:37.891</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At fifty four and a hundred and fourteen, waiting is worth almost twenty two. It wins this time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">股價改為 54 和 114，等待的價值接近 22，現在等待較高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.891S">01:37.891</time></a> <span class="until">至 <time datetime="PT103.310S">01:43.310</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The higher branch still pays zero. All the extra payoff comes from the lower one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">較高的一支仍然收益為零，增加的收益全來自較低的一支。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT103.310S">01:43.310</time></a> <span class="until">至 <time datetime="PT110.710S">01:50.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the larger of immediate payoff and discounted future value. Repeat that comparison at earlier dates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留即時收益和折現未來價值中較大的一個，再逐期往前比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.710S">01:50.710</time></a> <span class="until">至 <time datetime="PT117.620S">01:57.620</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the actual study, replace those two branches with a risk neutral model called geometric Brownian motion.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正式研究採用風險中性的幾何布朗運動描述股價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.620S">01:57.620</time></a> <span class="until">至 <time datetime="PT124.804S">02:04.804</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The strike is a hundred. There&#x27;s one year left, with five percent interest and a two percent dividend yield.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">履約價 100，尚餘一年，利率 5%，股息率 2%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT124.804S">02:04.804</time></a> <span class="until">至 <time datetime="PT132.526S">02:12.526</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Volatility is twenty five percent. The moving curve shows how the calculated value changes with time remaining.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">波動率 25%。曲線顯示模型價值怎樣隨剩餘時間改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT132.526S">02:12.526</time></a> <span class="until">至 <time datetime="PT137.734S">02:17.734</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The right to exercise immediately keeps the entire curve on or above our floor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可以即時行使，整條價值曲線便不能低於收益地面。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT137.734S">02:17.734</time></a> <span class="until">至 <time datetime="PT145.216S">02:25.216</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where the curve lifts away, keeping the right has extra value. Where they meet, immediate exercise matches the value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">曲線離地表示保留權利有額外價值，貼地則即時行使已達模型價值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT145.216S">02:25.216</time></a> <span class="until">至 <time datetime="PT152.008S">02:32.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The edge of that contact region moves. Finding the edge is part of solving the problem.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">接觸區邊緣會移動。求出這條邊界，本身就是求解的一部分。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>看見斜率的變化</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT152.008S">02:32.008</time></a> <span class="until">至 <time datetime="PT159.265S">02:39.265</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide a short ruler along the curve. Its slope measures how much the put value changes when the stock moves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把短尺沿曲線移動。斜率量度股價變化時認沽價值怎樣變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT159.265S">02:39.265</time></a> <span class="until">至 <time datetime="PT165.938S">02:45.938</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s delta. On the sloping part of the floor, one step right costs exactly one step down.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是 Delta。沿地面斜段每向右一單位，就下降一單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT165.938S">02:45.938</time></a> <span class="until">至 <time datetime="PT173.006S">02:53.006</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Beyond contact the ruler gradually flattens. Track how quickly that slope changes, and you get gamma.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">離開接觸區後，尺逐漸變平。追蹤斜率的變化率，便得到 Gamma。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT173.006S">02:53.006</time></a> <span class="until">至 <time datetime="PT179.048S">02:59.048</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now rewind to expiry. The smooth bend collapses to a corner right at the strike.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到到期一刻。平滑彎位縮成履約價處的折角。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT179.048S">02:59.048</time></a> <span class="until">至 <time datetime="PT183.796S">03:03.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That corner can cause trouble on the first numerical step away from expiry.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從到期日反向計算時，折角可令第一個數值步出問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT183.796S">03:03.796</time></a> <span class="until">至 <time datetime="PT189.561S">03:09.561</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are two versions of that step on the same test grid. The prices look fairly close.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一測試網格上比較兩種起步方式，價值看來相近。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT189.561S">03:09.561</time></a> <span class="until">至 <time datetime="PT196.869S">03:16.869</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look instead at their curvature. The plain Crank Nicolson calculation produces a deep negative spike.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改看曲率。直接用 Crank–Nicolson 起步，出現向下的尖峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT196.869S">03:16.869</time></a> <span class="until">至 <time datetime="PT204.268S">03:24.268</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Near a hundred, gamma plunges below negative point five. A convex put shouldn&#x27;t bend that way here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在 100 附近，Gamma 跌至 −0.5 以下。這裏的凸性不容許這種彎曲。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT204.268S">03:24.268</time></a> <span class="until">至 <time datetime="PT210.962S">03:30.962</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Split the first step into two backward Euler half steps. The spike gives way to a smooth positive peak.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把第一步拆成兩個後向 Euler 半步，尖峰變成平滑正峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT210.962S">03:30.962</time></a> <span class="until">至 <time datetime="PT216.701S">03:36.701</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The main run does this for each of its first two steps before switching to Crank Nicolson.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主計算在首兩個完整步各做兩個半步，之後才用 Crank–Nicolson。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>兩個空隙不能同時張開</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.701S">03:36.701</time></a> <span class="until">至 <time datetime="PT223.323S">03:43.323</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s zoom down to one grid point. A tentative update can land below immediate payoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大一個網格點。暫定更新值可能低於即時收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT223.323S">03:43.323</time></a> <span class="until">至 <time datetime="PT230.061S">03:50.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Push it back onto the floor. That projection happens as the solver sweeps through neighboring points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把它推回地面。求解器逐點掃過相鄰位置時做這項投影。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT230.061S">03:50.061</time></a> <span class="until">至 <time datetime="PT237.942S">03:57.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The final answer has to pass two checks together. First, the height above payoff can never be negative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最終答案要同時通過兩項檢查。首先，價值與收益的差不能為負。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT237.942S">03:57.942</time></a> <span class="until">至 <time datetime="PT246.504S">04:06.504</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Second, apply the discrete pricing equation and subtract its right hand side. That remainder must also be nonnegative.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其次，把離散定價方程左邊減去右邊，所得餘量也不能為負。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT246.504S">04:06.504</time></a> <span class="until">至 <time datetime="PT253.253S">04:13.253</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where the height is positive, the equation must balance exactly. The remainder has to vanish.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">高度為正時，方程必須平衡，餘量要等於零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT253.253S">04:13.253</time></a> <span class="until">至 <time datetime="PT260.277S">04:20.277</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where the remainder is positive, the curve must touch the floor. The two quantities can also vanish together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">餘量為正時曲線必須貼地。兩個量也可以同時為零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT260.277S">04:20.277</time></a> <span class="until">至 <time datetime="PT266.856S">04:26.856</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the pair trace the two axes. Their product stays zero. That&#x27;s complementarity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看這一對數值沿兩條軸移動，乘積保持零。這就是互補性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT266.856S">04:26.856</time></a> <span class="until">至 <time datetime="PT274.555S">04:34.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study records the largest of both inequality violations and the absolute product error across the grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究逐點檢查兩項不等式的違反量和乘積絕對值，再取最大值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT274.555S">04:34.555</time></a> <span class="until">至 <time datetime="PT281.524S">04:41.524</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its peak is about one point two times ten to the negative eighth. The largest iteration count is sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">殘差峰值約 1.2 × 10⁻⁸，每個完整步記錄的最大迭代數是 60。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT281.524S">04:41.524</time></a> <span class="until">至 <time datetime="PT287.816S">04:47.816</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A tiny residual tells us about the chosen grid. What happens when we change that grid?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">小殘差只說明這個網格上的情況。改變網格又會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT287.816S">04:47.816</time></a> <span class="until">至 <time datetime="PT295.062S">04:55.062</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compare five grids against a finer calculation. The first refinement actually makes the price error larger.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把五個網格與更細計算比較。第一次加密反而令價格誤差增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT295.062S">04:55.062</time></a> <span class="until">至 <time datetime="PT303.132S">05:03.132</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s another bump before the last drop. The reference itself is numerical, so these are differences from a benchmark.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後下降前還有一次上升。參考值也是數值計算，差距以它為準。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>同一個起點，三條路</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT303.132S">05:03.132</time></a> <span class="until">至 <time datetime="PT310.779S">05:10.779</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back our two branches. A binomial tree repeats that split across many possible exercise dates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩條分支帶回來。二項樹在多個可行使日期重複分岔。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT310.779S">05:10.779</time></a> <span class="until">至 <time datetime="PT316.223S">05:16.223</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An up move followed by a down move meets a down move followed by an up move.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先升後跌與先跌後升，會在同一節點相遇。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT316.223S">05:16.223</time></a> <span class="until">至 <time datetime="PT323.329S">05:23.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Work backward through those shared nodes. At every one, keep the better of exercise and continuation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿共用節點倒推。每一點都比較即時行使與延續的價值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT323.329S">05:23.329</time></a> <span class="until">至 <time datetime="PT330.157S">05:30.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At seven hundred fifty steps, the tree gives about eight point five six four at the starting price of a hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">二項樹用 750 步，在起始股價 100 時得出約 8.564。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT330.157S">05:30.157</time></a> <span class="until">至 <time datetime="PT337.462S">05:37.462</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let a cloud of simulated paths replace the tree. Pick one decision date and slice through the cloud.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把樹換成一群模擬路徑。在其中一個決定日期切一刀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT337.462S">05:37.462</time></a> <span class="until">至 <time datetime="PT344.832S">05:44.832</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each path where immediate payoff is positive, pair today&#x27;s share price with a discounted future payment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在即時收益為正的路徑，把當時股價與折現未來款項配對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT344.832S">05:44.832</time></a> <span class="until">至 <time datetime="PT351.982S">05:51.982</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A least squares curve estimates the average future value at each price. Compare that curve with immediate payoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用最小二乘曲線估計各股價的平均未來價值，再與即時收益比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT351.982S">05:51.982</time></a> <span class="until">至 <time datetime="PT358.183S">05:58.183</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those dots illustrate the idea. The study used thirty thousand paths and eighty steps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些點只作示意。研究用了 30,000 條路徑及 80 步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT358.183S">05:58.183</time></a> <span class="until">至 <time datetime="PT366.890S">06:06.890</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its simulated estimate was about eight point five four five. The main grid gave about eight point five six five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模擬估計約為 8.545，主網格約為 8.565。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT366.890S">06:06.890</time></a> <span class="until">至 <time datetime="PT374.098S">06:14.098</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The prices cluster together. A close price alone still can&#x27;t tell us where the stopping boundary lies.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各個價格相近。單靠價格相近，仍無法確定停止邊界在哪裏。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>價格和邊界分道而行</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT374.098S">06:14.098</time></a> <span class="until">至 <time datetime="PT380.023S">06:20.023</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s change volatility on a separate grid. Hold the interest rate at four point six percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換到另一個網格改變波動率。利率固定在 4.6%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT380.023S">06:20.023</time></a> <span class="until">至 <time datetime="PT387.583S">06:27.583</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At fourteen percent volatility, the put value is about four and a half. The boundary sits near eighty five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">波動率 14% 時，認沽價值約 4.5，邊界接近 85。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT387.583S">06:27.583</time></a> <span class="until">至 <time datetime="PT395.371S">06:35.371</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn volatility up to forty four percent. The price rises to almost sixteen while the boundary drops close to fifty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把波動率調至 44%。價值升至接近 16，邊界卻降至接近 50。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT395.371S">06:35.371</time></a> <span class="until">至 <time datetime="PT401.157S">06:41.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember our widening branches. A greater spread can make the option to wait worth more.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還記得分支被拉開嗎？較大的分散程度可以令等待更有價值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT401.157S">06:41.157</time></a> <span class="until">至 <time datetime="PT407.984S">06:47.984</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the experiment you can hold volatility fixed instead. Raise the rate and follow both points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">互動實驗也可以固定波動率，調高利率並追蹤兩點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT407.984S">06:47.984</time></a> <span class="until">至 <time datetime="PT415.412S">06:55.412</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These thirty six pairs come from the study. Each setting has its own price and its own stopping threshold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這 36 對結果取自研究。每個設定都有自己的價格和停止門檻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT415.412S">06:55.412</time></a> <span class="until">至 <time datetime="PT422.108S">07:02.108</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s one more way to change the problem. Let rates, dividends, and volatility vary over the year.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有一個改動，讓利率、股息率和波動率在一年內變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT422.108S">07:02.108</time></a> <span class="until">至 <time datetime="PT429.618S">07:09.618</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace both boundaries from expiry. With a quarter year remaining, the varying case sits below the constant one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從到期時開始追蹤兩條邊界。尚餘四分之一年時，變動設定的邊界較低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT429.618S">07:09.618</time></a> <span class="until">至 <time datetime="PT436.513S">07:16.513</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With three quarters left, their order reverses. A single number would hide that crossing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">尚餘四分之三年時，兩者次序倒轉。單一數字會掩蓋這次交叉。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>金點有多精確</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT436.513S">07:16.513</time></a> <span class="until">至 <time datetime="PT444.743S">07:24.743</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to our first graph, with constant inputs and a full year left. How precisely can we place that gold dot?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到最初的圖。固定參數、尚餘一年。金點到底可以放得多準？</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT444.743S">07:24.743</time></a> <span class="until">至 <time datetime="PT450.822S">07:30.822</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are the actual grid points near contact. Look at the distance above the payoff at each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是接觸附近的實際網格點。看看每點高出即時收益多少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT450.822S">07:30.822</time></a> <span class="until">至 <time datetime="PT457.158S">07:37.158</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The code counts a point as touching if payoff is positive and the gap is at most two thousandths here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個例子，程式把收益為正、差距不超過 0.002 的點視作接觸。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT457.158S">07:37.158</time></a> <span class="until">至 <time datetime="PT463.896S">07:43.896</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At about seventy one point eight the gap is zero. At the next point it exceeds five thousandths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在約 71.8，差距為零。下一個網格點已超過 0.005。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT463.896S">07:43.896</time></a> <span class="until">至 <time datetime="PT470.398S">07:50.398</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The last qualifying point becomes the reported boundary. More decimal places wouldn&#x27;t give us a finer grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後一個合資格點就是報告的邊界。多寫小數位不會令網格更密。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT470.398S">07:50.398</time></a> <span class="until">至 <time datetime="PT478.381S">07:58.381</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study checks a synthetic pricing model. Jumps, trading costs, and market calibration are outside this example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究檢驗合成定價模型。跳躍、交易成本和市場校準都在範圍之外。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT478.381S">07:58.381</time></a> <span class="until">至 <time datetime="PT485.017S">08:05.017</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So what does that little gap tell us, under exactly these assumptions?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">那麼，在這些假設下，那道小小的縫隙告訴我們甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT485.017S">08:05.017</time></a> <span class="until">至 <time datetime="PT491.383S">08:11.383</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this model, immediate exercise gives the full option value wherever the curve rests on the floor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">曲線貼地時，即時行使達到模型的期權價值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT491.383S">08:11.383</time></a> <span class="until">至 <time datetime="PT496.808S">08:16.808</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With a year left, that last point of contact sits near seventy one point eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">尚餘一年，最後接觸點約在 71.8。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT496.808S">08:16.808</time></a> <span class="until">至 <time datetime="PT503.754S">08:23.754</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a hundred, immediate payoff is zero. Keeping the right is worth about eight point five six five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">股價 100 時，即時收益為零。保留權利的價值約為 8.565。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT503.754S">08:23.754</time></a> <span class="until">至 <time datetime="PT510.087S">08:30.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a synthetic estimate. The boundary moves with the assumptions and the time that&#x27;s left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合成模型的邊界會隨假設和剩餘時間改變。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-an-american-put-should-be-exercised/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

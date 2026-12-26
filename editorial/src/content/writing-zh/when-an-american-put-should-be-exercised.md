@@ -20,7 +20,13 @@ redirectFrom: []
 
 本研究把這條邊界視為證據的一部分：求解障礙偏微分方程、檢查互補條件、觀察接觸位置附近的 Greeks，再與重組二項樹及最小二乘蒙地卡羅比較。整個實驗是受控合成設定，目的是理解數值方法，不是交易建議。
 
+<div data-research-film="49" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/49/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 由最佳停止到自由邊界
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 貼住地面的曲線</button>
 
 在風險中性幾何布朗模型下，
 
@@ -61,6 +67,8 @@ $$
 
 ## 為甚麼只驗價格並不足夠
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 看見斜率的變化</button>
+
 在行使區內 $V=K-S$，所以 delta 約為 $-1$，gamma 約為零。跨過邊界後，延續價值平滑離開收益，而曲率集中在接觸附近。
 
 <figure class="article-figure">
@@ -76,6 +84,8 @@ $$
 </figure>
 
 ## 求解並審核障礙
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 兩個空隙不能同時張開</button>
 
 在履約價附近加密的網格上，每個時間步都是線性互補問題：
 
@@ -100,6 +110,8 @@ $$
 
 ## 三條獨立數值路線
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 同一個起點，三條路</button>
+
 障礙 PDE、Cox–Ross–Rubinstein 二項樹及最小二乘蒙地卡羅回答同一經濟問題，但誤差來源不同：樹離散行使日期、蒙地卡羅加入抽樣與回歸誤差、PDE 截斷空間及時間。
 
 <figure class="article-figure">
@@ -108,6 +120,8 @@ $$
 </figure>
 
 ## 參數同時改變價格與政策
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 價格和邊界分道而行</button>
 
 波動通常透過凸性提高期權價值，較高利率則可能令較早收取履約價更有吸引力；價格與邊界不必在整個參數空間同向移動。
 
@@ -124,6 +138,8 @@ $$
 </figure>
 
 ## 驗證範圍
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 金點有多精確</button>
 
 鎖定環境通過三項自動測試。完整重現重新生成並校驗 34 個聲明輸出，包括八組圖像；快速設定亦可由空白輸出目錄成功執行。圖中標題、分圖標記、圖例及方法名稱均經重疊檢查，所有文字為黑色。
 

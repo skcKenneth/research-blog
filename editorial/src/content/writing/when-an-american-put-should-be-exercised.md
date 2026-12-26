@@ -19,7 +19,13 @@ A European put has one decision date. An American put has a decision at every in
 
 This study treats that threshold as evidence. It solves an obstacle partial differential equation, checks complementarity, inspects the Greeks near contact, and compares the result with a recombining binomial tree and least-squares Monte Carlo. The experiment is controlled and synthetic, so it builds numerical understanding rather than giving a trading recommendation.
 
+<div data-research-film="49" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/49/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## From optimal stopping to a free boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A curve resting on a floor</button>
 
 Under a risk-neutral geometric-Brownian model,
 
@@ -62,6 +68,8 @@ For $S_0=K=100$, $T=1$, $r=0.05$, $q=0.02$, and $\sigma=0.25$, the obstacle solv
 
 ## Why price alone is incomplete
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Watching the slope change</button>
+
 Inside the exercise region, $V=K-S$, so delta is about $-1$ and gamma about zero. Across the boundary, the continuation value separates smoothly while curvature concentrates near contact.
 
 <figure class="article-figure">
@@ -77,6 +85,8 @@ The terminal payoff has a kink at the strike. A direct Crank–Nicolson start ca
 </figure>
 
 ## Solving and auditing the obstacle
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two gaps cannot both open</button>
 
 On a strike-clustered grid, each time step is a linear complementarity problem:
 
@@ -101,6 +111,8 @@ A small algebraic residual is not enough. Grid refinement compares each finite-d
 
 ## Three numerical routes
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Three paths to a value</button>
+
 The obstacle PDE, Cox–Ross–Rubinstein trees, and least-squares Monte Carlo answer the same economic question with different error structures. Trees discretise exercise dates; Monte Carlo adds sampling and regression error; the PDE truncates space and time.
 
 <figure class="article-figure">
@@ -109,6 +121,8 @@ The obstacle PDE, Cox–Ross–Rubinstein trees, and least-squares Monte Carlo a
 </figure>
 
 ## Parameters change both price and policy
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · When price and boundary diverge</button>
 
 Volatility usually raises option value through convexity, while higher interest rates can make earlier receipt of the strike more attractive. Price and boundary need not move in the same way throughout parameter space.
 
@@ -125,6 +139,8 @@ The solver also permits deterministic $r(\theta)$, $q(\theta)$, and $\sigma(\the
 </figure>
 
 ## What has been verified
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · How precise is the gold dot?</button>
 
 The pinned environment passes three automated tests. The complete reproduction regenerates and checksum-validates 34 declared outputs, including all eight figure groups; a quick configuration also succeeds from an empty output directory. Figure titles, panel labels, legends, and method names were visually checked for overlap, and all text is black.
 
