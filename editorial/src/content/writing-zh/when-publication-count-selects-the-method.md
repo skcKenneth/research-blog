@@ -24,7 +24,13 @@ redirectFrom: []
 
 研究比較只按論文數量選擇的制度，以及會抽查正面結果、並令重複驗證失敗影響未來成功機會的制度。
 
+<div data-research-film="50" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/50/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 一個可繼承特徵：方法投入
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 哪一種方法會傳下去？</button>
 
 實驗室 \(i\) 具有方法投入
 
@@ -63,6 +69,8 @@ $$
 
 ## 發表與抽查規則
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 由檢驗到得分</button>
+
 模型中正面結果一定可發表；負面結果以 \(1-\rho\) 的機率發表，預設發表偏差為 \(\rho=0.80\)。
 
 沒有抽查時，實驗室分數主要由論文數量決定。加入抽查後，
@@ -85,6 +93,8 @@ $$
 
 ## 制度可改變選擇方向
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 分數如何改寫下一代</button>
+
 預設實驗運行 180 代，每個制度有 14 個隨機族群：
 
 1. 論文數量制度：沒有抽查，亦沒有失敗後果；
@@ -102,6 +112,8 @@ $$
 
 ## 論文數量與可靠資訊是兩個目標
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 論文堆裏有甚麼？</button>
+
 模型記錄論文數、正面結果中的錯誤發現比例，以及正面主張的預期重現機率。
 
 <figure class="article-figure">
@@ -116,6 +128,8 @@ $$
 真正需要比較的不是「哪項政策產生最多論文」，而是論文服務哪一種資訊目標、抽查成本多大、錯誤分佈如何。
 
 ## 兩個政策槓桿
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 兩個可獨立改動的規則</button>
 
 抽查包含兩個可分離成分：主張被檢查的機率，以及失敗後果。實驗掃描
 
@@ -147,6 +161,8 @@ $$
 
 ## 發表偏差改變競爭環境
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 打開抽屜</button>
+
 偏差實驗改變負面結果不被發表的機率：
 
 $$
@@ -164,6 +180,8 @@ Registered reports、獎勵有資訊價值的負面結果、數據與程式審�
 
 ## 與較早可靠性模型的分別
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 一個特徵，兩個制度變數</button>
+
 網站已有一篇[科學誘因與場域可靠性模型](/zh/writing/scientific-incentives-reliability/)，研究新穎性、嚴謹度與重複驗證獎勵如何在較廣的政策 simplex 上改變場域。
 
 今次問題較窄：實驗室只有一個可繼承的方法投入特徵，模型明確加入發表偏差，並把抽查拆成「發現」與「後果」。核心結果是抽查頻率與後果形成的選擇表面，而不是再次講述新穎性與嚴謹度之爭。
@@ -172,6 +190,8 @@ Registered reports、獎勵有資訊價值的負面結果、數據與程式審�
 
 ## 已核證內容
 
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 重播能驗證甚麼？</button>
+
 三項自動測試全部通過：投入與 power、偽陽性機率的單調關係；固定 seed 下族群運行能否完全重現；以及強抽查政策是否比論文數量基線選出較高投入。
 
 輸出 manifest 有 23 個 checksum 驗證檔案。本文引用的預設值——投入 \(0.0493\) 對 \(0.8584\)、FDR \(0.9302\) 對 \(0.4187\)——均由已驗證 metadata 讀取，並與 summary table 交叉核對。
@@ -179,6 +199,8 @@ Registered reports、獎勵有資訊價值的負面結果、數據與程式審�
 這證明軟件與隨機摘要在指定 seed 下可重現，卻不構成抽查、發表偏差或職涯誘因的實證因果識別。
 
 ## 模型省略了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 模型以外的成本</button>
 
 現實研究系統還包括：
 
@@ -195,6 +217,8 @@ Registered reports、獎勵有資訊價值的負面結果、數據與程式審�
 單一投入特徵尤其嚴格。真實研究應把資源分配到樣本量、量測品質、透明度、robustness checks 與 replication 等多個維度。
 
 ## 從機制實驗走向研究計劃
+
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 把問題交還給你</button>
 
 下一階段可結合三種證據：
 

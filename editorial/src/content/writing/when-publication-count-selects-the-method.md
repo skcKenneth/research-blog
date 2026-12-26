@@ -23,7 +23,13 @@ This article examines the mechanism with an agent-based model. It does **not** c
 
 The model compares publication-count selection with institutions that audit positive findings and reduce the future success of laboratories whose claims fail independent replication.
 
+<div data-research-film="50" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/50/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## One inherited trait: methodological effort
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Which method gets copied?</button>
 
 Laboratory \(i\) has effort
 
@@ -62,6 +68,8 @@ Each cultural generation contains 200 laboratories. Successful laboratories are 
 
 ## Publication and audit rules
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · From tests to scores</button>
+
 Positive findings are always publishable. A negative result is published with probability \(1-\rho\), where the default publication-bias parameter is \(\rho=0.80\).
 
 Without auditing, laboratory score is driven by publication count. Under an audit policy,
@@ -84,6 +92,8 @@ The mechanism is deliberately simple enough to inspect. That transparency is imp
 
 ## Institutions change the direction of selection
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · How scores shape the next generation</button>
+
 The default study follows 180 generations and compares three regimes across 14 stochastic populations:
 
 1. publication count: no audits and no failed-replication consequence;
@@ -101,6 +111,8 @@ This is a conditional mechanism claim: **given these functions and institutional
 
 ## Paper volume and reliable information are different objectives
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · What's in the pile?</button>
+
 The model records publications, false-discovery fraction among positive findings, and expected probability that a positive claim will replicate.
 
 <figure class="article-figure">
@@ -115,6 +127,8 @@ The output trade-off also prevents a simplistic policy conclusion. High-effort l
 The meaningful comparison is therefore not “which policy produces the most papers?” It is “what information objective do the papers serve, at what audit cost, and with what error profile?”
 
 ## A two-lever policy surface
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two rules we can vary separately</button>
 
 Auditing has two separable components: the probability that a claim is checked and the consequence when it fails. The experiment sweeps
 
@@ -146,6 +160,8 @@ An audit system also consumes resources, creates appeal and governance problems,
 
 ## Publication bias changes the competitive environment
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Open the file drawer</button>
+
 The bias experiment varies the probability that a negative result remains unpublished:
 
 $$
@@ -163,6 +179,8 @@ Registered reports, rewards for informative negative findings, data and code rev
 
 ## How this differs from the earlier reliability model
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · One trait and two policy choices</button>
+
 The site already contains [a model of incentives and scientific-field reliability](/writing/scientific-incentives-reliability/). That project studies how rewards for novelty, rigour, and replication move a field through a broader policy simplex.
 
 The present study asks a narrower question. It gives laboratories one inherited methodological-effort trait, introduces explicit publication bias, and treats auditing as detection plus consequence. Its contribution is the selection surface over audit frequency and penalty, not another retelling of the novelty-versus-rigour model.
@@ -171,6 +189,8 @@ The distinction matters editorially. Similar themes do not require duplicate art
 
 ## What was verified
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · What can a replay check?</button>
+
 Three automated tests passed. They check the monotonic relationships between effort, power, and false-positive probability; reproduce a population run exactly under a fixed seed; and confirm that the strong configured audit policy selects greater effort than the publication-count baseline.
 
 The output manifest contains 23 checksum-validated files. The default-run values quoted here—effort \(0.0493\) versus \(0.8584\), and FDR \(0.9302\) versus \(0.4187\)—were read from the validated metadata and cross-checked against summary tables.
@@ -178,6 +198,8 @@ The output manifest contains 23 checksum-validated files. The default-run values
 This verification establishes deterministic software behaviour where expected and reproducible stochastic summaries under declared seeds. It does not empirically identify any causal effect of audits, publication bias, or career incentives.
 
 ## What the model leaves out
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Costs outside the model</button>
 
 Real research systems contain features absent here:
 
@@ -194,6 +216,8 @@ Real research systems contain features absent here:
 The scalar effort trait is especially restrictive. Higher effort simultaneously raises power and reduces false positives, although real methods have multiple dimensions and trade-offs. A richer model should allow laboratories to allocate resources among sample size, measurement quality, transparency, robustness checks, and replication.
 
 ## From mechanism experiment to research programme
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · Try the trade-off</button>
 
 A stronger next stage would combine three forms of evidence:
 
