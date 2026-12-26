@@ -20,7 +20,13 @@ The usual difference between treated and untreated outcomes becomes difficult to
 
 The [network-interference laboratory](/teaching/research-inquiry-studio/#network-interference) exposes this problem with a small synthetic graph. The lesson is not that one particular estimator is always biased. It is that the treatment effect must be defined together with the interference structure and the assignment design.
 
+<div data-research-film="53" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/53/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Potential outcomes depend on an assignment vector
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · One assignment among many</button>
 
 Without interference, a potential outcome is often written $Y_i(z_i)$: the outcome unit $i$ would show under its own treatment $z_i$. With interference, the potential outcome can depend on the full assignment vector,
 
@@ -55,6 +61,8 @@ The network view explains why the naive contrast can move even when the direct r
 
 ## One phrase, several causal questions
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Three questions and an observed gap</button>
+
 “The treatment effect” can refer to different contrasts under interference.
 
 A **direct effect** compares a unit treated and untreated while holding its surrounding exposure fixed. A **spillover effect** compares two neighbour-exposure conditions for a unit whose own treatment is fixed. A **total or policy effect** compares two assignment regimes, such as treating everyone versus treating no one.
@@ -67,6 +75,8 @@ This is why a causal paper should name the estimand in operational language. “
 
 ## The graph is part of the measurement system
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · One missing link</button>
+
 Network interference requires a defensible account of who can affect whom. Friendship nominations, geographic proximity, classroom membership, shared infrastructure, buyer–seller interactions, or communication records generate different graphs. Each captures some pathways and misses others.
 
 Measurement error in the graph can misclassify exposure even when treatment assignment is perfectly recorded. Missing edges can label an indirectly exposed unit as unexposed. Time aggregation can place an interaction before or after treatment incorrectly. A network observed after the intervention may itself have changed because of treatment.
@@ -74,6 +84,8 @@ Measurement error in the graph can misclassify exposure even when treatment assi
 The graph should therefore be treated as data with provenance, uncertainty, and temporal scope. Sensitivity analysis can repeat the estimation under plausible alternative neighbourhoods. Negative-control pathways can test whether effects appear along edges that should not transmit the intervention. When the graph is too uncertain, clustered or geographic exposure categories may be more defensible than a highly detailed but fragile network score.
 
 ## Design determines which exposures are observable
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Which exposures can the design produce?</button>
 
 Randomisation does not automatically solve interference. A design that almost never produces isolated treated units cannot estimate an effect for that exposure condition with useful precision. This is a positivity problem: the assignments required to define the contrast must occur with nonzero and sufficiently large probability.
 
@@ -90,6 +102,8 @@ In two-sided systems, the treated and measured units may not even be the same po
 
 ## A concrete research pathway
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Compare exposure rules</button>
+
 The browser model can be extended into a serious simulation study without pretending that the synthetic graph is empirical evidence.
 
 First, define two or three plausible exposure mappings for a target context: treated-neighbour fraction, distance-weighted exposure, and group saturation, for example. Second, compare individual, cluster, and graph-cluster assignment designs. Third, generate outcomes under mechanisms that deliberately violate each exposure mapping. Fourth, evaluate bias, interval coverage, and effective sample size for the direct, spillover, and policy estimands.
@@ -104,6 +118,8 @@ Another direction is adaptive policy. If interventions are rolled out sequential
 
 ## What the interaction leaves unresolved
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What one assignment cannot establish</button>
+
 The laboratory assumes a fixed undirected graph, linear additive response, no hidden confounding, known treatment assignment, immediate exposure, and no measurement error. It does not calculate an inverse-probability estimator or a randomisation-based variance. The displayed naive contrast comes from one deterministic synthetic assignment rather than repeated randomisation.
 
 The model also assumes that the treated-neighbour fraction is sufficient. Two units with the same fraction but very different neighbours receive the same exposure. Thresholds, repeated contact, direction, timing, tie strength, and higher-order groups are omitted.
@@ -111,6 +127,8 @@ The model also assumes that the treated-neighbour fraction is sufficient. Two un
 These omissions make the model teachable. They also define the boundary of the claim. The interaction shows how estimands diverge under one transparent interference mechanism; it does not identify spillovers in any real network.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Which change do we mean?</button>
 
 Interference does more than add correlation between observations. It changes which potential outcomes exist and which causal contrasts are meaningful.
 
