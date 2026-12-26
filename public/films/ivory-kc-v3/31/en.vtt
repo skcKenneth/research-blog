@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.657
+Watch the gold dot on the smaller of two neighboring peaks.
+
+00:00:10.657 --> 00:00:17.067
+Nine detected peaks. The strongest wave is mode 13.
+
+00:00:17.067 --> 00:00:22.647
+A fixed strip favors mode 5. How can all three numbers fit?
+
+00:00:22.647 --> 00:00:28.728
+Rewind to a unit interval with two quantities at every point.
+
+00:00:28.728 --> 00:00:34.438
+Two synthetic fields react locally and diffuse along the strip.
+
+00:00:34.438 --> 00:00:40.860
+The diffusivities differ by a factor of 25. Both ends have zero flux.
+
+00:00:40.860 --> 00:00:48.505
+At fixed length, small uniform disturbances decay near this equilibrium.
+
+00:00:48.505 --> 00:00:55.020
+Cosine waves have horizontal tangents at both ends.
+
+00:00:55.020 --> 00:01:00.320
+Mode 5 fits five half waves across the interval.
+
+00:01:00.320 --> 00:01:05.915
+Diffusion changes both diagonal entries of the linearized system.
+
+00:01:05.915 --> 00:01:12.799
+Mode 5 has the largest linear growth rate, about 0.315.
+
+00:01:12.799 --> 00:01:19.575
+This gives an early growth advantage, not a final peak count.
+
+00:01:19.575 --> 00:01:25.614
+Stretch the strip with five half waves. What happens to their spacing?
+
+00:01:25.614 --> 00:01:31.622
+Double the length. Wavelength doubles and physical wave number halves.
+
+00:01:31.622 --> 00:01:38.314
+A point one quarter of the way across moves as the strip grows.
+
+00:01:38.314 --> 00:01:44.556
+Divide by the current length. The material coordinate stays at ¼.
+
+00:01:44.556 --> 00:01:50.957
+Each spatial derivative contributes a factor of 1/L.
+
+00:01:50.957 --> 00:01:56.358
+Doubling L reduces the material-coordinate diffusion coefficient to ¼.
+
+00:01:56.358 --> 00:02:01.528
+Spread the same amount over twice the length. Its height halves.
+
+00:02:01.528 --> 00:02:08.284
+Dilution depends on the relative growth rate in each equation.
+
+00:02:08.284 --> 00:02:14.937
+A diffusion step sits between two reaction and dilution half steps.
+
+00:02:14.937 --> 00:02:21.593
+Implicit diffusion damps fine waves more. Recombine the modes.
+
+00:02:21.593 --> 00:02:27.046
+The gold point is higher than its neighbors. Is that enough?
+
+00:02:27.046 --> 00:02:33.276
+Lower the water level to where this peak joins the taller one.
+
+00:02:33.276 --> 00:02:37.528
+The height above that level is the smaller peak’s prominence.
+
+00:02:37.528 --> 00:02:43.628
+Use 2.5% of the current range, with a floor of 0.0005.
+
+00:02:43.628 --> 00:02:49.793
+Peaks must be at least four samples apart. Endpoints are excluded.
+
+00:02:49.793 --> 00:02:56.154
+Freeze the profile and resolve it into cosine power.
+
+00:02:56.154 --> 00:03:03.128
+Center the field, transform it, then square the coefficients.
+
+00:03:03.128 --> 00:03:09.962
+The largest share picks a mode. The whole distribution says more.
+
+00:03:09.962 --> 00:03:18.567
+Normalized entropy rises as power is shared more evenly.
+
+00:03:18.567 --> 00:03:25.039
+Replay the synthetic example from its seeded disturbance.
+
+00:03:25.039 --> 00:03:31.850
+The base growth rate is 0.01. The code adds a growth pulse.
+
+00:03:31.850 --> 00:03:39.054
+An extra smooth stretch centered at t = 45 separates the endpoints.
+
+00:03:39.054 --> 00:03:45.915
+Exponential growth alone would give L ≈ 2.46 at t = 90.
+
+00:03:45.915 --> 00:03:53.214
+With the pulse, L ends near 3.56 and starts just above 1.
+
+00:03:53.214 --> 00:03:58.929
+Rewind to two peaks. The count holds while the interval grows.
+
+00:03:58.929 --> 00:04:04.704
+The count reaches 3 at t = 30, then rises again after t = 40.
+
+00:04:04.704 --> 00:04:10.581
+The code compares counts in consecutive snapshots.
+
+00:04:10.581 --> 00:04:17.619
+The article describes peak matching. The code counts changes in the total.
+
+00:04:17.619 --> 00:04:22.926
+One peak could replace another without changing the count.
+
+00:04:22.926 --> 00:04:29.494
+Of 180 comparisons, 11 change the count. One falls and ten rise.
+
+00:04:29.494 --> 00:04:34.945
+After the last increase, the profile has nine peaks.
+
+00:04:34.945 --> 00:04:42.117
+Mode 13 holds about 58% of the final centered power.
+
+00:04:42.117 --> 00:04:48.155
+Does faster growth always produce more peaks? Check the grid.
+
+00:04:48.155 --> 00:04:54.761
+All 36 runs stop at t = 70 without the growth pulse.
+
+00:04:54.761 --> 00:05:00.695
+Move across for growth rate and up for reaction parameter b.
+
+00:05:00.695 --> 00:05:05.049
+Each stem shows the final count. Follow the lowest row.
+
+00:05:05.049 --> 00:05:11.032
+Between adjacent settings, faster growth takes the count from 6 to 5.
+
+00:05:11.032 --> 00:05:18.356
+The seed also changes. This comparison cannot isolate the effect of growth.
+
+00:05:18.356 --> 00:05:24.071
+Pick two cells ending with six peaks. How often did their counts change?
+
+00:05:24.071 --> 00:05:30.683
+Three changes here, six there. The same final count hides the difference.
+
+00:05:30.683 --> 00:05:37.624
+Check numerical resolution in a separate calculation.
+
+00:05:37.624 --> 00:05:44.753
+Same smooth start, no pulse, stop at t = 45.
+
+00:05:44.753 --> 00:05:50.625
+More grid points and shorter steps change together.
+
+00:05:50.625 --> 00:05:57.280
+All three end with three peaks. Their profiles still differ.
+
+00:05:57.280 --> 00:06:04.108
+Interpolate to the fine grid and compare relative profile errors.
+
+00:06:04.108 --> 00:06:09.683
+Relative error drops from about 2.93% to 0.61%.
+
+00:06:09.683 --> 00:06:15.136
+Add the fields. Their shared reaction term cancels.
+
+00:06:15.136 --> 00:06:21.843
+Length accounts for volume. The remaining reactions can change the total.
+
+00:06:21.843 --> 00:06:29.998
+Maximum balance residual ≈ 0.0013. All three final states stay positive.
+
+00:06:29.998 --> 00:06:36.740
+The shorter test cannot certify every peak in the longer example.
+
+00:06:36.740 --> 00:06:42.540
+An extra check on the long run keeps every final sample fixed.
+
+00:06:42.540 --> 00:06:47.831
+Raise the prominence cutoff to 5% of the range. The gold point drops out.
+
+00:06:47.831 --> 00:06:54.137
+The bump remains. A new rule changes the count from 9 to 8.
+
+00:06:54.137 --> 00:06:59.787
+A 10% cutoff gives seven peaks. The leading mode stays at 13.
+
+00:06:59.787 --> 00:07:06.794
+Choose a saved time and vary the cutoff near the last change.
+
+00:07:06.794 --> 00:07:15.001
+The one-dimensional model identifies no organism-specific mechanism.
+
+00:07:15.001 --> 00:07:20.389
+Restore the original rule and final snapshot. The small peak is marked again.
+
+00:07:20.389 --> 00:07:27.950
+Of 5, 9 and 13, which number actually counts these peaks?
+
+00:07:27.950 --> 00:07:34.570
+Nine. Each marked peak gets a spot on the ruler, including the gold one.
+
+00:07:34.570 --> 00:07:40.539
+Five half-waves give the fastest linear growth on the fixed strip.
+
+00:07:40.539 --> 00:07:48.121
+Mode 13 holds about 58% of the final mean-centered power.
+
+00:07:48.121 --> 00:07:56.299
+Same simulated profile. A 5% cutoff gives 8 peaks. At 2.5%, we get 9.
+

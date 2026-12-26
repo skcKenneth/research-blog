@@ -24,7 +24,13 @@ The control question here is deliberately generic:
 
 The study is not a medical treatment proposal. It uses a one-dimensional FitzHugh–Nagumo-type model as a controlled benchmark for sparse spatiotemporal control.
 
+<div data-research-film="33" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/33/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The model and control geometry
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A wave and three locations</button>
 
 Let $u(x,t)$ be a fast activator and $v(x,t)$ a slow recovery field:
 
@@ -50,6 +56,8 @@ This separation prevents a trivial solution. The actuator cannot act before upst
 
 ## A false success found during development
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · The quiet monitor trap</button>
+
 An early configuration reported near-perfect “blocking” even with no control. The wave either decayed before reaching the monitor or the simulation ended too early. That was not a successful controller; it was a defective evaluation geometry.
 
 The repair changed recovery parameters, monitor position, and travel-time logic so an ordinary uncontrolled wave reaches the monitor in most held-out cases. The final no-control success rate is $0.233$, not one. This episode is methodologically important. A benchmark can be easy for the wrong reason, and a high score does not diagnose that error.
@@ -61,6 +69,8 @@ Three checks should accompany any wave-blocking benchmark:
 3. the time horizon must exceed a conservative travel-time estimate.
 
 ## Training the local policy
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · The footprint of a pulse</button>
 
 The candidate policy grid varies negative-current amplitude and duration. For each pair, simulations cover uncertain diffusion, recovery rate, and sensor delay. The objective favours high blocking probability and low integrated squared current,
 
@@ -76,6 +86,8 @@ The selected local policy uses amplitude $0.325$ and duration $7.2$. On the trai
 </figure>
 
 ## Frozen held-out comparison
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The same unseen cases</button>
 
 After selection, amplitude and duration are frozen. Thirty-six unseen combinations of diffusion, recovery rate, and delay are evaluated.
 
@@ -94,6 +106,8 @@ This is a multi-objective result. If one failed passage is unacceptable and ener
 
 ## What “blocked” means
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Across the time boundary</button>
+
 Blocking is defined by the maximum downstream activator remaining below a threshold after enough travel time. This operational definition can fail in two ways:
 
 - a delayed weak pulse might cross after the observation window;
@@ -103,17 +117,23 @@ The study therefore reports the mean monitor peak beside binary success and uses
 
 ## Numerical refinement
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · How the rectangle meets the grid</button>
+
 The representative policy is rerun at grids 101, 161, and 241 with time steps $0.08$, $0.04$, and $0.025$. All three classify the case as blocked. Monitor peaks approach the fine value: the difference falls from $0.0380$ to $0.0134$ and then zero by reference definition.
 
 Energy varies from $3.65$ to $4.21$ and $3.82$ because the rectangular actuator is represented on different discrete grids. This is not hidden. For stronger convergence, the actuator footprint should be integrated with grid-independent quadrature or smoothed spatially.
 
 ## Mechanistic interpretation
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Compare the fronts</button>
+
 The negative pulse acts ahead of the incoming wave and temporarily reduces excitability. Successful timing creates a region in which the activator front cannot sustain itself while the recovery field remains inhibitory. Too weak or short an action leaves enough activator to recover. Excessively delayed action arrives after the front has crossed the actuator.
 
 The model also shows why event-triggering can outperform periodic sparse timing: the sensor aligns intervention with realized wave arrival. But sensor delay uncertainty sets a hard limit. If delay is long relative to the sensor–actuator travel time, no amplitude selected under the current safety bounds can restore causality.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Silence and extinction</button>
 
 The supported statement is:
 

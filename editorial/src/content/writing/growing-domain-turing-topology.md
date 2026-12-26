@@ -29,7 +29,13 @@ The experiment reported here is deliberately synthetic. It does not identify the
   <figcaption><strong>Figure 1.</strong> The representative growth story. Domain length, activator profile, detected peaks, and spectral information are read together; no single panel is treated as the result.</figcaption>
 </figure>
 
+<div data-research-film="31" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/31/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The fixed-domain story is only the baseline
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · What does five count?</button>
 
 Consider the Schnakenberg kinetics
 
@@ -63,6 +69,8 @@ The baseline therefore answers “what grows fastest near the homogeneous state 
 
 ## Mapping a growing interval to a fixed computational coordinate
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · A moving ruler</button>
+
 Let the physical coordinate be $x\in[0,L(t)]$. Introduce a material coordinate
 
 $$
@@ -93,6 +101,8 @@ No-flux boundaries are imposed at both endpoints. Numerically, this makes a cosi
 
 ## Pattern identity needs an operational definition
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · What counts as a peak?</button>
+
 If the research question mentions splitting and merging, a heat map is not enough. The experiment needs rules for deciding when a peak exists and when its identity changes.
 
 At each saved time, local maxima are detected only after applying a prominence rule relative to the current spatial variation. Candidate peaks are then matched between adjacent snapshots by position. A new unmatched peak is recorded as a birth; disappearance of a previous peak is recorded as a death. These events are topological in a modest, operational sense: they describe changes in the connected sequence of prominent extrema, not a formal topological invariant of the full field.
@@ -107,6 +117,8 @@ Agreement is useful, but disagreement is informative rather than automatically a
 
 ## What the representative run did
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Replaying the growing strip</button>
+
 The representative calculation starts from small seeded perturbations around the homogeneous state and grows the domain with rate $0.01$ until $t=90$. The physical length reaches approximately $3.562$ times its initial value.
 
 The final profile contains nine detected peaks. Across the saved history the tracker records eleven birth or death events, while the final dominant cosine mode is 13. The final spectral entropy is approximately $0.323$, showing that the state is structured but not a pure single harmonic. The smallest state value remains positive at about $0.153$.
@@ -116,6 +128,8 @@ These numbers should be read as a sequence, not as a contradiction with the fixe
 Figure 1 makes the timing visible. Long stretches can preserve the same peak count even while length changes. A later split can occur over a relatively short interval. This is why comparing only the first and last image loses the mechanism: two simulations with the same final count may have very different histories and sensitivities.
 
 ## A phase atlas rather than one attractive trajectory
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two readings of one map</button>
 
 A single run is useful for explanation but weak evidence for a two-parameter claim. The study therefore varies growth rate together with a kinetic-margin parameter that moves the reaction system relative to the instability boundary.
 
@@ -136,6 +150,8 @@ The meaningful object is consequently a regime map:
 These labels are descriptions of the declared simulator and detection rule. They are not developmental-biological phenotypes.
 
 ## Verification before interpretation
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · A separate three-peak check</button>
 
 Pattern-forming PDEs are particularly good at producing persuasive numerical artefacts. A coarse grid can change which modes are resolved; a large time step can damp or amplify structure; a peak threshold can manufacture events. The verification panel therefore belongs in the main evidence, not in an invisible appendix.
 
@@ -162,6 +178,8 @@ The minimum activator or inhibitor concentration remains above zero in the repor
 
 ## What changes if the peak detector changes?
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Count the same profile again</button>
+
 Peak prominence is part of the measurement model. Tightening it can reclassify small shoulders as “no event”; relaxing it can split noisy ripples into false peaks. A responsible reading therefore treats exact event count as conditional on the declared detection rule.
 
 The more stable claims are qualitative and multi-view:
@@ -175,6 +193,8 @@ The more stable claims are qualitative and multi-view:
 A stronger future analysis would report persistence diagrams of extrema across prominence thresholds, or use continuation of nonlinear patterned branches on growing domains. That would reduce dependence on one detector without pretending that “pattern identity” is observer-free.
 
 ## What the experiment does not establish
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · What the numbers describe</button>
 
 This calculation does not show that a particular tissue uses Schnakenberg kinetics. It does not estimate a biological growth rate, diffusion coefficient, or molecular concentration. It assumes one-dimensional uniform growth, no-flux endpoints, two reacting fields, and synthetic initial perturbations. Cell rearrangement, anisotropic growth, mechanical feedback, receptor binding, gene regulation, and measurement noise are absent.
 

@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.607
+Watch the gold pin, a quarter of the way along the strip.
+
+00:00:10.607 --> 00:00:16.349
+A crest sits above it. What could make the crest move?
+
+00:00:16.349 --> 00:00:21.435
+Keep both ends at zero height and the same mean compression.
+
+00:00:21.435 --> 00:00:26.687
+We can move the soft spots or the strongest compression.
+
+00:00:26.687 --> 00:00:32.643
+Try a single smooth arch in this model.
+
+00:00:32.643 --> 00:00:37.587
+An elastic foundation resists upward and downward motion.
+
+00:00:37.587 --> 00:00:42.926
+Add a second arch. Rapid changes in slope cost bending energy.
+
+00:00:42.926 --> 00:00:47.562
+Compression rewards slope through a negative energy term.
+
+00:00:47.562 --> 00:00:54.321
+Double the height. Quadratic terms scale by 4, quartic terms by 16.
+
+00:00:54.321 --> 00:01:00.890
+The fourth powers eventually dominate. Where is the energy lowest?
+
+00:01:00.890 --> 00:01:06.701
+Start with a uniform strip and a tiny sine wave.
+
+00:01:06.701 --> 00:01:11.224
+More half waves raise the bending part of the critical load.
+
+00:01:11.224 --> 00:01:16.566
+The foundation term falls. Add the two lengths at each mode.
+
+00:01:16.566 --> 00:01:22.588
+With B = 1 and K = 480, mode 2 has the lowest threshold.
+
+00:01:22.588 --> 00:01:28.899
+The critical load is about 51.64. The chosen mean is 48.
+
+00:01:28.899 --> 00:01:34.169
+At 48, each of the 22 modes raises the energy for a small disturbance.
+
+00:01:34.169 --> 00:01:40.293
+Now let the properties vary along the strip.
+
+00:01:40.293 --> 00:01:46.310
+Two stiffness waves have amplitude 12% of the mean.
+
+00:01:46.310 --> 00:01:51.892
+The softest spots lie at ¼ and ¾.
+
+00:01:51.892 --> 00:01:57.400
+Compression varies by 18% around 48, also in two waves.
+
+00:01:57.400 --> 00:02:01.250
+Start with both patterns in phase.
+
+00:02:01.250 --> 00:02:06.621
+The steepest parts meet the highest loads.
+
+00:02:06.621 --> 00:02:13.707
+The sharpest bends meet the softest spots. Both effects lower energy.
+
+00:02:13.707 --> 00:02:18.481
+Slide only the load pattern left by a quarter wavelength.
+
+00:02:18.481 --> 00:02:23.805
+That is ⅛ of the strip. The stiffness pattern stays fixed.
+
+00:02:23.805 --> 00:02:30.663
+The solver mixes 22 sine waves, all with fixed endpoint heights.
+
+00:02:30.663 --> 00:02:36.561
+Solve each case separately. Where does the first crest land?
+
+00:02:36.561 --> 00:02:42.357
+The crest moves from 0.250 to about 0.203. The trough moves left too.
+
+00:02:42.357 --> 00:02:48.209
+A crest and a trough each count as a fold. Tiny ripples are excluded.
+
+00:02:48.209 --> 00:02:53.222
+Both shapes have two folds. Now score their locations.
+
+00:02:53.222 --> 00:03:00.111
+Place targets at ⅛, ⅜, ⅝ and ⅞.
+
+00:03:00.111 --> 00:03:06.501
+Measure from each target to its nearest fold. Average the four lengths.
+
+00:03:06.501 --> 00:03:11.751
+Before the shift, each distance is ⅛.
+
+00:03:11.751 --> 00:03:16.740
+The first distance shrinks. How much does the second grow?
+
+00:03:16.740 --> 00:03:21.972
+By exactly the same amount. The crest is still between the same targets.
+
+00:03:21.972 --> 00:03:26.683
+End to end, they still span ¼ of the strip.
+
+00:03:26.683 --> 00:03:32.506
+The right pair cancels too. Two quarters divided by four give ⅛.
+
+00:03:32.506 --> 00:03:37.097
+A fold moved. The targeting score stayed at 0.125.
+
+00:03:37.097 --> 00:03:42.311
+Which do you trust, the moving crest or the unchanged score?
+
+00:03:42.311 --> 00:03:48.665
+Both. They measure different things. Now check the shapes.
+
+00:03:48.665 --> 00:03:55.641
+Return to aligned patterns. The search starts from three amplitude sets.
+
+00:03:55.641 --> 00:04:00.240
+One start is random. The others use modes 1 and 3.
+
+00:04:00.240 --> 00:04:07.114
+The lowest energy found is about −0.0313, below the flat strip.
+
+00:04:07.114 --> 00:04:12.106
+The scaled gradient norm is about 1.27 × 10⁻⁹.
+
+00:04:12.106 --> 00:04:18.272
+Recompute with 201, 401 and 801 quadrature points.
+
+00:04:18.272 --> 00:04:25.196
+Against the finest curve, the relative shape difference falls roughly fourfold.
+
+00:04:25.196 --> 00:04:31.444
+The check still uses just 22 modes and three starts.
+
+00:04:31.444 --> 00:04:37.314
+Slide a tangent along the strip. How fast does its slope change?
+
+00:04:37.314 --> 00:04:43.990
+Our bending measure is the largest absolute second derivative.
+
+00:04:43.990 --> 00:04:49.085
+With the patterns aligned, the peak is about 1.86.
+
+00:04:49.085 --> 00:04:54.724
+After a quarter-wave shift, it is about 0.87, less than half as large.
+
+00:04:54.724 --> 00:05:00.218
+Same count and same four-target score, with a different sharpness.
+
+00:05:00.218 --> 00:05:06.399
+These values are dimensionless. No real material was measured.
+
+00:05:06.399 --> 00:05:11.577
+Could mode 2 alone predict the shifted shape?
+
+00:05:11.577 --> 00:05:16.663
+Keep the quarter-wave shift. Vary just one sine amplitude.
+
+00:05:16.663 --> 00:05:22.031
+In that one direction, the energy minimum is zero at the flat shape.
+
+00:05:22.031 --> 00:05:26.810
+Mix in other modes and one lobe can grow as the other shrinks.
+
+00:05:26.810 --> 00:05:32.857
+The computed mixture has negative energy. A single sine missed it.
+
+00:05:32.857 --> 00:05:38.224
+Three starts cannot certify a global minimum.
+
+00:05:38.224 --> 00:05:44.882
+Test 5 load amplitudes and 8 phases at fixed stiffness variation.
+
+00:05:44.882 --> 00:05:50.010
+Even at uniform load, stiffness still varies by 12%.
+
+00:05:50.010 --> 00:05:56.199
+14 settings give two folds. The other 26 have no detected folds.
+
+00:05:56.199 --> 00:06:02.632
+With no fold, 1 is a placeholder. No distance can be measured.
+
+00:06:02.632 --> 00:06:07.228
+All 14 two-fold cases score 0.125 on this grid.
+
+00:06:07.228 --> 00:06:12.766
+These are separate solutions. We have not tracked a continuous branch.
+
+00:06:12.766 --> 00:06:19.136
+Reverse the phase in the experiment. The folds move the other way.
+
+00:06:19.136 --> 00:06:25.020
+Restore the phase. Keep the shape and move only target 2.
+
+00:06:25.020 --> 00:06:30.844
+Slide it from ⅜ past the crest to ⅕.
+
+00:06:30.844 --> 00:06:36.430
+Both targets now sit left of the crest. What happens to the distances?
+
+00:06:36.430 --> 00:06:43.125
+A small leftward shift shortens both. This is a new illustration.
+
+00:06:43.125 --> 00:06:50.567
+Reset the four targets. Can folds move and soften while their score stays fixed?
+
+00:06:50.567 --> 00:06:58.878
+Yes. Shift compression left a quarter wavelength. The crest lands left of the gold pin.
+
+00:06:58.878 --> 00:07:04.162
+The trough shifts left too. Peak bending drops by more than half.
+
+00:07:04.162 --> 00:07:10.867
+In each pair, one distance shrinks by exactly as much as the other grows.
+
+00:07:10.867 --> 00:07:17.013
+The mean stays at ⅛. That depends on the four target positions in this model.
+

@@ -25,7 +25,13 @@ redirectFrom: []
 
 研究不是醫療方案，而是以一維 FitzHugh–Nagumo 型模型作稀疏時空控制基準。
 
+<div data-research-film="33" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/33/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 模型與控制幾何
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 波前與三個位置</button>
 
 設 $u(x,t)$ 為快速活化場，$v(x,t)$ 為慢 recovery 場：
 
@@ -49,6 +55,8 @@ $$
 
 ## 開發期間找到的假成功
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 沒有作用也能成功？</button>
+
 早期設定即使沒有控制也報告接近完美「阻擋」。原因是波在到達 monitor 前自行衰減，或模擬太早結束。這不是控制器成功，而是評估幾何缺陷。
 
 修正改變 recovery 參數、monitor 位置及 travel-time logic，令一般無控制波在大部分留出案例可到達。最終 no-control success 為 $0.233$，不是一。這段失敗很重要：基準可以因錯誤理由變得容易，高分本身不會診斷問題。
@@ -60,6 +68,8 @@ $$
 3. 時間範圍要超過保守 travel-time estimate。
 
 ## 訓練局部政策
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 把脈衝畫成面積</button>
 
 候選網格改變負電流振幅與持續時間。每組在不同擴散、recovery rate 與 sensor delay 下模擬。目標偏好高阻擋概率及低 integrated squared current：
 
@@ -75,6 +85,8 @@ $$
 </figure>
 
 ## 凍結後的留出比較
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 同一組新案例</button>
 
 選擇後振幅與持續時間不再改動，在 36 組未見擴散、recovery rate 及 delay 下評估：
 
@@ -93,11 +105,15 @@ $$
 
 ## 「阻擋」如何定義
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 越線之前和之後</button>
+
 足夠 travel time 後，下游 activator 最大值低於門檻便計作阻擋。操作定義可有兩種錯誤：延遲弱波可能在觀察窗後才通過；無害 subthreshold remnant 又可因界線太低被計作失敗。
 
 研究因此同時報告 monitor peak 與二元成功，並以 travel-time forecast 設定 horizon。更強分析可連續估計 wave-front position，分開 extinction、reflection、delay 與 fragmentation。
 
 ## 數值加密
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 矩形怎樣落到網格上</button>
 
 代表政策分別在 101、161、241 點網格及 $0.08$、$0.04$、$0.025$ 步長重跑，三者均判定阻擋。Monitor peak 與細解差由 $0.0380$ 降至 $0.0134$，再按定義到零。
 
@@ -105,11 +121,15 @@ $$
 
 ## 機制解讀
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 把兩條波放在一起</button>
+
 負脈衝在來波前方暫時降低 excitability。成功 timing 令 activator front 在 recovery field 仍抑制時無法自持；太弱或太短則留下足夠 activator 回復；太遲則在波前越過 actuator 後才到。
 
 模型亦顯示 event-triggering 為何可勝過稀疏周期時序：sensor 把介入對齊實際到達時間。但 delay uncertainty 有硬限制。若 delay 相對 sensor–actuator travel time 太長，在現有振幅界線下再強控制也不能恢復因果次序。
 
 ## 聲稱界線
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 安靜不等於消失</button>
 
 可支持聲明是：
 

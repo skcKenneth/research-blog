@@ -29,7 +29,13 @@ This is a reduced continuum-mechanics study. It is not a calibrated model of a n
   <figcaption><strong>Figure 1.</strong> Equilibrium shape atlas. Each curve is an energy-minimizing configuration under a declared heterogeneity; fold identity is encoded by position and line style as well as colour.</figcaption>
 </figure>
 
+<div data-research-film="32" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/32/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Begin with an energy, not a desired picture
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Can a fold move?</button>
 
 Let $y(x)$ be the transverse deflection of a unit-length strip. The reduced energy is
 
@@ -60,6 +66,8 @@ Optimization therefore occurs over coefficients $q_m$ rather than arbitrary grid
 
 ## The homogeneous linear threshold is the audit baseline
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Which wave wins first?</button>
+
 Before solving the heterogeneous nonlinear problem, set $B(x)=B$ and $N(x)=N$, then linearise around $y=0$. A single mode $\sin(m\pi x)$ has quadratic energy proportional to
 
 $$
@@ -77,6 +85,8 @@ For the declared $B=1$ and $K=480$, mode 2 has the smallest threshold, $N_c\appr
 The representative nonlinear configuration uses a mean load of 48 with spatial modulation. Although 48 is below the homogeneous mode-2 threshold, heterogeneity and nonlinear energy selection can create locally favourable deformation. This is not paradoxical: the analytical number belongs to a homogeneous linearised model, while the optimization solves a heterogeneous nonlinear one.
 
 ## How heterogeneity enters
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Sliding the load pattern</button>
 
 The experiment uses smooth periodic modulations such as
 
@@ -96,6 +106,8 @@ Several initial coefficient vectors are optimized for each configuration. This i
 
 ## What it means to target a fold
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · What four distances miss</button>
+
 Fold count is estimated from the extrema of the equilibrium shape after excluding negligible numerical ripples. Location is measured relative to a target region. Mechanical cost is represented by quantities including total energy and peak absolute curvature.
 
 These objectives can conflict. Concentrating deformation near one location may improve targeting but increase curvature. Adding more folds may distribute compression yet create an unwanted geometry. The study therefore treats the result as a Pareto-style comparison rather than reducing everything to one hidden score.
@@ -112,6 +124,8 @@ The important interpretation is not that $0.125$ is a biologically meaningful po
 The map also resists an overly clean narrative. Some heterogeneities change fold position without changing count. Others cross a basin boundary and select a different number of folds. Phase can matter as much as amplitude because it controls whether a soft region aligns with a compression maximum.
 
 ## Numerical optimization can lie quietly
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Checking the computed shapes</button>
 
 Energy minimization is not verified merely because a library returns “success.” Three questions must be separated.
 
@@ -130,6 +144,8 @@ These checks establish a well-resolved stationary point for the finite-mode mode
 
 ## Why curvature is a useful but limited cost
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · How sharp is the bend?</button>
+
 Peak curvature is attractive because it is geometrically clear and often related to bending strain. Yet its meaning depends on thickness, constitutive law, dimensional scaling, and whether the strip theory remains valid. A large curvature in a dimensionless graph cannot be converted directly into tissue damage or manufacturing failure.
 
 The study therefore uses curvature comparatively: among configurations governed by the same model and scaling, does improved targeting demand sharper bending? That question is answerable. “Is this curvature safe?” is not.
@@ -137,6 +153,8 @@ The study therefore uses curvature comparatively: among configurations governed 
 A fuller mechanical study would report strain through thickness, stress, self-contact, substrate coupling, and possibly a three-dimensional shell model. Those extensions should be added only when they answer a specific failure of the reduced beam, not because more physics automatically makes a model more credible.
 
 ## Alternative explanations inside the model
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What one wave misses</button>
 
 Suppose one configuration produces a fold near the target. Several explanations compete:
 
@@ -152,6 +170,8 @@ An especially useful follow-up would independently vary stiffness and load heter
 
 ## What the study establishes
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Forty tested settings</button>
+
 Within the declared reduced model:
 
 - the homogeneous analytical calculation correctly identifies mode 2 and its critical load;
@@ -163,6 +183,8 @@ Within the declared reduced model:
 The evidence is computational and mechanistic. It does not establish that living tissue deliberately encodes the tested stiffness pattern, that the parameters can be inferred from images alone, or that the same relation persists in three dimensions.
 
 ## A modeling lesson: heterogeneity is not just noise
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Move a target</button>
 
 Introductory models often treat heterogeneity as an unwanted deviation from a homogeneous ideal. Here it becomes a design variable. That shift is useful well beyond folding.
 

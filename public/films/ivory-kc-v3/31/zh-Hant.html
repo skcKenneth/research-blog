@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拉長一條波，該數幾個峰？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/growing-domain-turing-topology/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 31</span>
+<h1>拉長一條波，該數幾個峰？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>五是甚麼數？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT79.575S">01:19</time><span>伸長的尺</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT141.593S">02:21</time><span>怎樣算一個峰？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT198.567S">03:18</time><span>重看生長歷程</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT282.117S">04:42</time><span>同一張相圖，兩種讀法</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT330.683S">05:30</time><span>三峰怎樣驗證？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT396.740S">06:36</time><span>同一剖面，再數一次</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT426.794S">07:06</time><span>分清波形與讀數</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>五是甚麼數？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.657S">00:10.657</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the gold dot. It&#x27;s sitting on a little bump, right next to a taller one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點標出一個小峰，旁邊還有一個較高的峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.657S">00:10.657</time></a> <span class="until">至 <time datetime="PT17.067S">00:17.067</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If I count that bump, I get nine peaks. But the strongest wave here is number thirteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把小峰也算進去，共有 9 峰。最強的波卻是第 13 模態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.067S">00:17.067</time></a> <span class="until">至 <time datetime="PT22.647S">00:22.647</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And before the strip began to stretch, a calculation picked five. How can all three answers fit?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在固定區域上，計算卻選出 5。三個數字怎能同時成立？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.647S">00:22.647</time></a> <span class="until">至 <time datetime="PT28.728S">00:28.728</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s rewind. Start on a strip of unit length, with two quantities at every point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先倒帶。在長度為 1 的區間上，每點有兩個量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.728S">00:28.728</time></a> <span class="until">至 <time datetime="PT34.438S">00:34.438</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this synthetic model the two fields react locally, and each spreads along the strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個合成模型的兩個場在局部反應，並沿區間擴散。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT34.438S">00:34.438</time></a> <span class="until">至 <time datetime="PT40.860S">00:40.860</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One field spreads twenty five times as fast as the other. Nothing flows through either end.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個擴散係數相差 25 倍，兩端都沒有通量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.860S">00:40.860</time></a> <span class="until">至 <time datetime="PT48.505S">00:48.505</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Without growth, the flat pair shown here balances the reactions. A small uniform disturbance dies away.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">不生長時，這對均勻值達到反應平衡，微小均勻擾動會衰減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT48.505S">00:48.505</time></a> <span class="until">至 <time datetime="PT55.020S">00:55.020</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now give that disturbance a shape. Cosine waves meet both ends with a horizontal tangent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把擾動變成餘弦波。兩端切線水平，便符合邊界條件。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT55.020S">00:55.020</time></a> <span class="until">至 <time datetime="PT60.320S">01:00.320</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count half waves across the strip. Five half waves give us mode five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿區間數半波。五個半波就是第 5 模態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.320S">01:00.320</time></a> <span class="until">至 <time datetime="PT65.915S">01:05.915</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each mode, diffusion changes the two diagonal entries in the local linear model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">對每個模態，擴散都會改變局部線性模型的兩個對角項。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.915S">01:05.915</time></a> <span class="until">至 <time datetime="PT72.799S">01:12.799</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The tallest mark wins. Mode five grows fastest here, at about zero point three one five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最高的標記是模態 5，線性增長率約 0.315。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT72.799S">01:12.799</time></a> <span class="until">至 <time datetime="PT79.575S">01:19.575</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That tells us which tiny wave gets an early advantage. It doesn&#x27;t count the peaks we&#x27;ll see later.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這指出哪個微小波形起初佔優，並不能預報最後的峰數。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>伸長的尺</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT79.575S">01:19.575</time></a> <span class="until">至 <time datetime="PT85.614S">01:25.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep those five half waves and pull the right end outward. What happened to their spacing?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留五個半波，把右端向外拉。波與波之間的距離如何改變？</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT85.614S">01:25.614</time></a> <span class="until">至 <time datetime="PT91.622S">01:31.622</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Twice the length gives twice the wavelength. The physical wave number drops by half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">長度加倍，波長也加倍，物理波數就減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT91.622S">01:31.622</time></a> <span class="until">至 <time datetime="PT98.314S">01:38.314</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Mark a point one quarter of the way across. Its physical position moves as the strip grows.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">標出四分之一處。區間伸長時，該點的物理位置跟着移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT98.314S">01:38.314</time></a> <span class="until">至 <time datetime="PT104.556S">01:44.556</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide that position by the current length. The point lands back at one quarter every time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把位置除以當下長度，物質坐標便一直是四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT104.556S">01:44.556</time></a> <span class="until">至 <time datetime="PT110.957S">01:50.957</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first spatial derivative picks up one factor of inverse length. The second picks up another.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每求一次空間導數，就多一個長度倒數因子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.957S">01:50.957</time></a> <span class="until">至 <time datetime="PT116.358S">01:56.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So doubling the length cuts diffusion&#x27;s coefficient on this fixed ruler to one quarter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以長度加倍後，固定坐標上的擴散項係數只剩四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT116.358S">01:56.358</time></a> <span class="until">至 <time datetime="PT121.528S">02:01.528</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now spread the same amount over twice the space. The height has to fall by half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把同一總量攤在兩倍長度上，高度便要減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT121.528S">02:01.528</time></a> <span class="until">至 <time datetime="PT128.284S">02:08.284</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s dilution. In the equations, each field loses a fraction set by the relative growth rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是稀釋。各場的稀釋項由區域的相對生長率決定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT128.284S">02:08.284</time></a> <span class="until">至 <time datetime="PT134.937S">02:14.937</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our calculation takes two short reaction and dilution updates, with a diffusion step tucked between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">計算把一個擴散步夾在兩次反應與稀釋半步之間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.937S">02:14.937</time></a> <span class="until">至 <time datetime="PT141.593S">02:21.593</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That middle step damps the finer waves more strongly. Then we put the waves back together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中間的隱式擴散步令細波衰減得更多，再把各波疊回去。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>怎樣算一個峰？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT141.593S">02:21.593</time></a> <span class="until">至 <time datetime="PT147.046S">02:27.046</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s our gold dot again. The point is higher than both neighbors. Is that enough?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點又出現了。它比兩邊的點高，這樣便算一個峰嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT147.046S">02:27.046</time></a> <span class="until">至 <time datetime="PT153.276S">02:33.276</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine lowering the water around that summit. Watch the saddle where it meets the taller hill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像水位沿小峰下降，留意它連上較高峰的鞍部。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT153.276S">02:33.276</time></a> <span class="until">至 <time datetime="PT157.528S">02:37.528</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The height above that connecting level is the smaller peak&#x27;s prominence.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">小峰高出連接水位的距離，就是它的突出度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT157.528S">02:37.528</time></a> <span class="until">至 <time datetime="PT163.628S">02:43.628</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The original cutoff takes two and a half percent of the current range, subject to a small minimum.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原門檻取當下極差的 2.5%，並設一個很小的下限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT163.628S">02:43.628</time></a> <span class="until">至 <time datetime="PT169.793S">02:49.793</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The detector also keeps peaks at least four grid samples apart and excludes the endpoints.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">峰之間至少相隔 4 個網格取樣位置，兩端點不計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT169.793S">02:49.793</time></a> <span class="until">至 <time datetime="PT176.154S">02:56.154</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now freeze the profile. A different question is how much power sits in each cosine wave.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定剖面，再問另一個問題。各餘弦波佔了多少功率？</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT176.154S">02:56.154</time></a> <span class="until">至 <time datetime="PT183.128S">03:03.128</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the average, take a cosine transform, and square each coefficient to get that power.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先減去平均值，再作餘弦變換，把係數平方得到功率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT183.128S">03:03.128</time></a> <span class="until">至 <time datetime="PT189.962S">03:09.962</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The biggest share tells us the dominant mode. The spread of those shares tells us something else.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大份額決定主導模態，份額分布還提供另一種資訊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT189.962S">03:09.962</time></a> <span class="until">至 <time datetime="PT198.567S">03:18.567</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Normalized spectral entropy is small when one wave carries nearly everything. It rises as power spreads out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">功率幾乎集中於一個波時，正規化頻譜熵較低。分布愈均勻，熵愈高。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>重看生長歷程</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT198.567S">03:18.567</time></a> <span class="until">至 <time datetime="PT205.039S">03:25.039</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s play the actual numerical example, starting with a small, fixed random perturbation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重播這個數值例子。起點是固定種子生成的小擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT205.039S">03:25.039</time></a> <span class="until">至 <time datetime="PT211.850S">03:31.850</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The base growth rate is one percent per model time unit. But the code adds a second stretch.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">基準生長率每單位模型時間為 1%。這次程式還加了一段額外伸長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT211.850S">03:31.850</time></a> <span class="until">至 <time datetime="PT219.054S">03:39.054</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It&#x27;s a smooth step centered at time forty five. Watch the gap open between the two right endpoints.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">額外伸長是以時間 45 為中心的平滑階梯。留意兩個右端逐漸分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT219.054S">03:39.054</time></a> <span class="until">至 <time datetime="PT225.915S">03:45.915</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That pulse matters. Exponential growth alone would bring a unit strip to about two point four six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單靠指數增長，單位區間在終點只會長至約 2.46。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT225.915S">03:45.915</time></a> <span class="until">至 <time datetime="PT233.214S">03:53.214</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the pulse, the final length is about three point five six. Even the starting length is slightly above one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加入額外伸長，最後長度約 3.56，初始長度也稍大於 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT233.214S">03:53.214</time></a> <span class="until">至 <time datetime="PT238.929S">03:58.929</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now rewind to the pair of peaks. For a while they hold their count as the strip stretches.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒回只有兩個峰的時段。區間繼續伸長，峰數卻暫時不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT238.929S">03:58.929</time></a> <span class="until">至 <time datetime="PT244.704S">04:04.704</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At time thirty, the count rises to three. Soon after time forty, it starts climbing again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在時間 30，峰數增加至 3。過了 40 不久，峰數再次上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT244.704S">04:04.704</time></a> <span class="until">至 <time datetime="PT250.581S">04:10.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s what the program records. It compares peak counts in consecutive snapshots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式逐對比較相鄰快照的峰數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT250.581S">04:10.581</time></a> <span class="until">至 <time datetime="PT257.619S">04:17.619</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article describes matching individual peaks. The saved statistic only asks whether the count changed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章描述逐峰配對。實際統計量只判斷峰數有沒有改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT257.619S">04:17.619</time></a> <span class="until">至 <time datetime="PT262.926S">04:22.926</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A peak could vanish while another appears. This counter would miss that exchange.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假如一個峰消失、另一個同時出現，這個計數器會漏掉交換。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT262.926S">04:22.926</time></a> <span class="until">至 <time datetime="PT269.494S">04:29.494</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across a hundred and eighty comparisons, eleven change the count. One goes down and ten go up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">180 次相鄰比較中，峰數改變 11 次，1 次減少、10 次增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT269.494S">04:29.494</time></a> <span class="until">至 <time datetime="PT274.945S">04:34.945</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The last increase brings us back to that gold dot and a total of nine peaks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後一次增加後，金點又回到眼前。最終共 9 峰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT274.945S">04:34.945</time></a> <span class="until">至 <time datetime="PT282.117S">04:42.117</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Mode thirteen carries about fifty eight percent of the final power. There&#x27;s plenty left for other waves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模態 13 約佔最後功率的 58%，其餘由其他波分擔。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>同一張相圖，兩種讀法</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT282.117S">04:42.117</time></a> <span class="until">至 <time datetime="PT288.155S">04:48.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Would faster growth always give more peaks? Let&#x27;s take that question to the entire grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">生長愈快，峰一定愈多嗎？把問題放到整個參數網格上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT288.155S">04:48.155</time></a> <span class="until">至 <time datetime="PT294.761S">04:54.761</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are thirty six separate runs. Each ends at time seventy, without that extra stretch.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這 36 次獨立運行都在時間 70 結束，沒有額外伸長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT294.761S">04:54.761</time></a> <span class="until">至 <time datetime="PT300.695S">05:00.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move across to change the growth rate. Move up to change one of the reaction parameters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">橫向改變生長率，向上改變一個反應參數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT300.695S">05:00.695</time></a> <span class="until">至 <time datetime="PT305.049S">05:05.049</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The height of each stem gives the final count. Follow the bottom row.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每根柱的高度表示最後峰數。先沿最底一行走。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT305.049S">05:05.049</time></a> <span class="until">至 <time datetime="PT311.032S">05:11.032</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at these two neighbors. Growth gets faster, but six peaks become five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看這兩個相鄰設定。生長率提高，峰數卻由 6 變成 5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT311.032S">05:11.032</time></a> <span class="until">至 <time datetime="PT318.356S">05:18.356</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The random starting perturbation changes between cells too. We can&#x27;t pin that drop on growth alone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各格的初始隨機擾動也不同，不能把跌幅單獨歸因於生長率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT318.356S">05:18.356</time></a> <span class="until">至 <time datetime="PT324.071S">05:24.071</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now follow two cells with six final peaks. Compare how often their counts changed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再選出兩格同有 6 峰的結果，比較峰數改變了多少次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT324.071S">05:24.071</time></a> <span class="until">至 <time datetime="PT330.683S">05:30.683</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three changes here, six there. The final count alone leaves out that difference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這格有 3 次變化，另一格有 6 次。只看最終峰數，便看不出差別。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>三峰怎樣驗證？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT330.683S">05:30.683</time></a> <span class="until">至 <time datetime="PT337.624S">05:37.624</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s see what happens when we change the numerical resolution instead. This takes a separate calculation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改變數值解析度又如何？這要另作一組計算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT337.624S">05:37.624</time></a> <span class="until">至 <time datetime="PT344.753S">05:44.753</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use the same smooth disturbance across three grids. Stop at time forty five, with no growth pulse.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個網格用同一平滑擾動，不加額外伸長，在時間 45 截止。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT344.753S">05:44.753</time></a> <span class="until">至 <time datetime="PT350.625S">05:50.625</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each finer grid also takes shorter time steps. So we&#x27;re checking both changes together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">網格加密時，時間步長也縮短。這裏同時檢查兩項改動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT350.625S">05:50.625</time></a> <span class="until">至 <time datetime="PT357.280S">05:57.280</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All three runs end with three peaks. But look closely. The curves don&#x27;t land exactly together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三次都以 3 峰結束。仔細看，曲線並不完全重合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT357.280S">05:57.280</time></a> <span class="until">至 <time datetime="PT364.108S">06:04.108</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Interpolate onto the finest grid. Measure the difference and divide by the size of that fine solution.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">插值到最細網格，計算差值的範數，再除以細解的範數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT364.108S">06:04.108</time></a> <span class="until">至 <time datetime="PT369.683S">06:09.683</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The relative error falls from about three percent to about six tenths of a percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相對誤差由約 3% 降到約 0.6%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT369.683S">06:09.683</time></a> <span class="until">至 <time datetime="PT375.136S">06:15.136</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can also check a balance. Add the fields and the shared reaction term cancels.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還可以核對平衡式。兩個場加起來，共用的反應項互相抵消。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT375.136S">06:15.136</time></a> <span class="until">至 <time datetime="PT381.843S">06:21.843</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiplying by length accounts for the changing volume. The total can still change through the remaining reactions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乘以長度，計入體積變化。餘下的反應仍可改變總量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT381.843S">06:21.843</time></a> <span class="until">至 <time datetime="PT389.998S">06:29.998</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The largest balance discrepancy is about thirteen ten thousandths. Final values stay positive across all three grids.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大平衡殘差約為 0.0013，三個網格最後的數值都為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT389.998S">06:29.998</time></a> <span class="until">至 <time datetime="PT396.740S">06:36.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those checks concern this shorter run. They don&#x27;t certify every peak in our longer example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些核對針對短程算例，不能保證較長算例中的每個峰都準確。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>同一剖面，再數一次</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT396.740S">06:36.740</time></a> <span class="until">至 <time datetime="PT402.540S">06:42.540</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back at the final profile, try a new check. Keep every sample exactly where it was.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到長程算例的最後剖面，另作核對。所有取樣值保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT402.540S">06:42.540</time></a> <span class="until">至 <time datetime="PT407.831S">06:47.831</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the prominence cutoff to five percent of the range. Our gold dot drops out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把突出度門檻提高至極差的 5%。金點便不再入選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT407.831S">06:47.831</time></a> <span class="until">至 <time datetime="PT414.137S">06:54.137</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The little bump is still there. We&#x27;ve changed the count from nine to eight by changing the rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">小峰仍在原處。只改檢測規則，峰數就由 9 變成 8。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT414.137S">06:54.137</time></a> <span class="until">至 <time datetime="PT419.787S">06:59.787</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At ten percent we get seven. The strongest cosine mode stays at thirteen throughout.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">提高至 10% 後只剩 7 峰。最強的餘弦模態仍然是 13。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT419.787S">06:59.787</time></a> <span class="until">至 <time datetime="PT426.794S">07:06.794</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the experiment, choose a saved time and move the cutoff. Try it near the last change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在實驗中選擇快照、調整門檻。試試最後一次變化附近。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>分清波形與讀數</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT426.794S">07:06.794</time></a> <span class="until">至 <time datetime="PT435.001S">07:15.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is a one dimensional mathematical example. Nothing here identifies a patterning mechanism in a particular organism.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是一維數學例子，不能據此辨認某種生物的圖樣機制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT435.001S">07:15.001</time></a> <span class="until">至 <time datetime="PT440.389S">07:20.389</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back the original rule and the last snapshot. There&#x27;s our little peak again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">恢復原門檻與最後快照。小峰又得到標記。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT440.389S">07:20.389</time></a> <span class="until">至 <time datetime="PT447.950S">07:27.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So when you hear five, nine, and thirteen, which number actually counts the peaks on this strip?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">那麼，5、9、13 之中，哪個數字才是這段區間上的峰數？</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT447.950S">07:27.950</time></a> <span class="until">至 <time datetime="PT454.570S">07:34.570</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Nine. Follow each marked peak down to the ruler. The little gold one gets a spot, too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">9 個。每峰在尺上留一點，金色小峰也算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT454.570S">07:34.570</time></a> <span class="until">至 <time datetime="PT460.539S">07:40.539</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five counts the half waves in the tiny disturbance that grows fastest on the fixed strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">5 個半波。固定區間上，這個微小擾動起初增長最快。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT460.539S">07:40.539</time></a> <span class="until">至 <time datetime="PT468.121S">07:48.121</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the end, cosine mode thirteen carries the most power, about fifty eight percent of the total.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">末次快照去掉均值後，第 13 模態佔總功率約 58%，份額最大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT468.121S">07:48.121</time></a> <span class="until">至 <time datetime="PT476.299S">07:56.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On this simulated strip, a five percent cutoff gives eight peaks. Restore two and a half percent, and we&#x27;re back to nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一模擬波形，5% 門檻得 8 峰，調回 2.5% 又有 9 峰。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/growing-domain-turing-topology/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
