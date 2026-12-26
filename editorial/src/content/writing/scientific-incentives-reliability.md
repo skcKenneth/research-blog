@@ -24,7 +24,13 @@ This study asks:
 
 It is an institutional thought experiment, not an estimate of a real discipline. Its role is to make feedback loops explicit and to expose trade-offs that a verbal argument can hide.
 
+<div data-research-film="51" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/51/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Laboratories as evolving strategies
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Six shares in one triangle</button>
 
 Each simulated laboratory carries three continuous traits: preference for novel questions, investment in methodological rigour, and willingness to replicate. Original hypotheses may be true or false. Higher novelty has lower prior truth in this declared world; higher rigour increases power and reduces false-positive rate. Published work earns credit, and successful laboratories are more likely to be imitated, with mutation.
 
@@ -45,17 +51,23 @@ where $w_N$ rewards novelty, $w_R$ rewards rigour, and $w_P$ rewards replication
 
 ## What “reliability” and “discovery” mean
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Two denominators for the same record</button>
+
 Reliability is the proportion of supported original claims in the model’s record that are true in the simulator. Discovery rate counts true original findings per unit activity. Publication and replication rates are also retained.
 
 These are model observables, not direct measures of scientific quality. A real claim can be partly true, a replication can differ in design, and publication can change belief without a binary verdict. The simplified metrics are useful only because their definitions remain fixed across policy comparisons.
 
 ## The novelty-only failure case
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · All six shares for novelty</button>
+
 Across 14 seeds, the novelty-only corner yields mean reliability approximately $0.463$, discovery rate $0.171$, mean rigour $0.271$, and mean novelty $0.916$. A mean-field positive predictive value calculation gives $0.440$, reasonably close to the agent-based result.
 
 That corner is not intended as a caricature of any actual journal. It tests a feedback mechanism: if credit follows surprising positive claims while costly rigour receives no direct reward, lower-rigour high-novelty strategies can reproduce institutionally even when they degrade the record.
 
 ## The highest reliability is not automatically the best policy
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · From the triangle to the frontier</button>
 
 The replication-only corner reaches reliability about $0.995$, but discovery rate falls to $0.065$. It spends most activity revisiting existing claims, so the record is dependable but new true findings arrive slowly.
 
@@ -70,6 +82,8 @@ The surprising model-specific result is that strong rigour credit can improve bo
 
 ## Evolution matters
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · How strategies change</button>
+
 The policy does not simply change one generation of publications. It changes which laboratory strategies receive credit, which changes the strategy distribution, which changes future evidence.
 
 <figure class="article-figure">
@@ -81,11 +95,15 @@ This endogenous adaptation is why a static cost–benefit table is insufficient.
 
 ## Checks against one-run storytelling
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What changes with the seed?</button>
+
 The analysis uses 28 policy points and 14 independent seeds per policy. Standard deviations are shown rather than smoothing away stochastic variation. Population-size sensitivity tests whether the result is driven by a very small laboratory population. Limiting cases verify that increasing power and lowering false-positive rate move positive predictive value in the expected direction.
 
 The mean-field calculation is especially useful. It removes evolutionary selection and claim-network history, so it cannot reproduce the whole agent model. Its agreement with the broad reliability scale indicates that the simulator’s basic truth–power–false-positive arithmetic is coherent.
 
 ## What the model omits
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Truth we don't get to see</button>
 
 Real scientific institutions include heterogeneous fields, collaboration, prestige networks, funding constraints, career stages, selective reporting, measurement error, theory development, data reuse, and disagreement about what counts as replication. Truth is not a simulator bit visible to an evaluator.
 
@@ -96,6 +114,8 @@ Accordingly, the study does not recommend a journal scorecard. It establishes a 
 > When laboratory strategies evolve in response to publication credit, directly rewarding rigour and some replication can move the simulated field to a better reliability–discovery frontier than novelty-only credit.
 
 ## Research extensions
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Try a requirement on the frontier</button>
 
 A research-facing next version would add:
 

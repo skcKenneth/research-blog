@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科學領域能否獎勵新穎性而不失去可靠性？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/scientific-incentives-reliability/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 51</span>
+<h1>科學領域能否獎勵新穎性而不失去可靠性？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>把六份獎勵放進一個三角形</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT93.688S">01:33</time><span>同一批聲稱，兩個分母</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT164.358S">02:44</time><span>全數獎勵新穎性</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT216.170S">03:36</time><span>從獎勵三角形到發現前沿</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT302.790S">05:02</time><span>規則如何改變策略</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT349.508S">05:49</time><span>換個隨機種子會怎樣？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT398.670S">06:38</time><span>現實看不到的真值</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT424.544S">07:04</time><span>在前沿上試一個要求</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>把六份獎勵放進一個三角形</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.173S">00:11.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose you get to set the rules for an entire field of research. Here&#x27;s your whole budget.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設你能為整個研究領域訂立獎勵規則。這就是全部預算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.173S">00:11.173</time></a> <span class="until">至 <time datetime="PT18.206S">00:18.206</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six equal shares of career credit. How many would you give someone for trying a surprising idea?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把事業上的獎勵分成六等份。嘗試新奇想法值得佔多少份？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.206S">00:18.206</time></a> <span class="until">至 <time datetime="PT24.718S">00:24.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Save some for doing the work carefully. And what about checking a result somebody else already published?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留一些給嚴謹的研究。那麼重複別人發表過的研究又如何？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.718S">00:24.718</time></a> <span class="until">至 <time datetime="PT32.346S">00:32.346</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put two shares at each corner. Imagine the shares are weights on a weightless triangle. Where would it balance?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每角放兩份。若三角形本身沒有重量，這些砝碼會在哪一點平衡？</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT32.346S">00:32.346</time></a> <span class="until">至 <time datetime="PT39.241S">00:39.241</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Right in the middle. Now move one share from novelty to rigor. Watch the balance point follow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">就在正中。把一份獎勵從新穎性移往嚴謹度，平衡點也跟着移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.241S">00:39.241</time></a> <span class="until">至 <time datetime="PT45.496S">00:45.496</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It travels one sixth of the way across, parallel to the side connecting those two corners.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它沿着連接兩角的邊平行移動，距離等於邊長的六分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.496S">00:45.496</time></a> <span class="until">至 <time datetime="PT51.515S">00:51.515</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The three shares of the budget have to add up to one. So one dot describes the whole rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三項獎勵的比例合計必須是 1。一個點就能表示整套規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.515S">00:51.515</time></a> <span class="until">至 <time datetime="PT58.310S">00:58.310</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try every split in sixths. Count the rows, from seven dots along the base down to one at the tip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以六分之一為單位，逐行數。底邊七點，頂端只有一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT58.310S">00:58.310</time></a> <span class="until">至 <time datetime="PT65.415S">01:05.415</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s twenty-eight rules. A separate impact bonus still favors novelty, even when no shares go there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共有 28 套規則。新穎性即使分不到獎勵份額，仍有額外的影響力加分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT65.415S">01:05.415</time></a> <span class="until">至 <time datetime="PT72.904S">01:12.904</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put ninety labs in that world. Each lab gets its own settings for novelty, care, and willingness to repeat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模擬世界裏有 90 所實驗室。各自有新穎偏好、嚴謹度和重複研究意願。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT72.904S">01:12.904</time></a> <span class="until">至 <time datetime="PT80.542S">01:20.542</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These settings can all rise together. The budget limits what the field rewards, not what a lab can attempt.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三項特徵可以同時上升。預算限制的是制度獎勵的分配。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT80.542S">01:20.542</time></a> <span class="until">至 <time datetime="PT85.726S">01:25.726</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this imagined world, a more novel idea starts with a lower chance of being true.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個假想世界規定，構想越新穎，起初為真的機率越低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT85.726S">01:25.726</time></a> <span class="until">至 <time datetime="PT93.688S">01:33.688</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Care raises power and cuts false alarms. Reward rigor, and careful studies are less likely to finish in one turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">嚴謹能提高功效、減少假陽性。獎勵嚴謹時，仔細的研究也較難當輪完成。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>同一批聲稱，兩個分母</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT93.688S">01:33.688</time></a> <span class="until">至 <time datetime="PT100.462S">01:40.462</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow one lab through a turn. It can investigate a new idea or revisit an existing claim.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跟着一所實驗室走一輪。它可以研究新構想，或重做已有的研究。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT100.462S">01:40.462</time></a> <span class="until">至 <time datetime="PT107.151S">01:47.151</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A completed original study with a positive result puts a new claim into the record. Give that claim a dot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原創研究完成並得出陽性結果，紀錄便多一項聲稱。用一個圓點標記。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT107.151S">01:47.151</time></a> <span class="until">至 <time datetime="PT115.039S">01:55.039</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s build a small example. In twenty turns, twelve original claims get in. Nine happen to be true.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看一個小例子。20 個研究機會裏有 12 項原創聲稱入冊，其中 9 項為真。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT115.039S">01:55.039</time></a> <span class="until">至 <time datetime="PT121.261S">02:01.261</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only the simulator can see which ones are true. The field keeps a separate score for support.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有模擬器看得見真值。研究紀錄另有一個支持分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT121.261S">02:01.261</time></a> <span class="until">至 <time datetime="PT129.300S">02:09.300</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After the ninth claim, repeats become possible. Influential, uncertain claims with fewer previous checks get more attention.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第九項聲稱入冊後才可重做。影響大、不確定而少受檢驗的聲稱較易被選中。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT129.300S">02:09.300</time></a> <span class="until">至 <time datetime="PT136.830S">02:16.830</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick this false claim. It started with a support score of one. A negative repeat knocks it below half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選中這項假聲稱。支持分數原為 1，陰性重複結果把它拉到 0.5 以下。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT136.830S">02:16.830</time></a> <span class="until">至 <time datetime="PT142.142S">02:22.142</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The rule counts a claim as supported only if its score stays strictly above that line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有分數嚴格高於這條線，聲稱才算仍獲支持。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT142.142S">02:22.142</time></a> <span class="until">至 <time datetime="PT149.939S">02:29.939</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the eleven still supported. Nine are true. Nine over eleven measures reliability in our example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">仍獲支持的 11 項中有 9 項為真。這個例子的可靠性是 9 除以 11。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT149.939S">02:29.939</time></a> <span class="until">至 <time datetime="PT156.609S">02:36.609</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For discovery, keep the nine but divide by all twenty turns. Even a repeat takes a turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">發現率同樣用 9 做分子，分母卻是全部 20 次機會。重複研究也佔一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT156.609S">02:36.609</time></a> <span class="until">至 <time datetime="PT164.358S">02:44.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The full model remembers up to four hundred and fifty recent originals. Discovery still counts the entire run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">完整模型最多保留最近 450 項原創聲稱。發現率仍涵蓋整次模擬。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>全數獎勵新穎性</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT164.358S">02:44.358</time></a> <span class="until">至 <time datetime="PT172.335S">02:52.335</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back our triangle. Slide all six shares to novelty and let the labs adapt for ninety generations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三角形。把六份獎勵全給新穎性，讓實驗室適應 90 代。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT172.335S">02:52.335</time></a> <span class="until">至 <time datetime="PT179.724S">02:59.724</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every six generations, the labs copy strategies with more credit more often, with a little random variation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每六代，實驗室較常仿效得分高的策略，並加入少量隨機變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT179.724S">02:59.724</time></a> <span class="until">至 <time datetime="PT188.186S">03:08.186</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across fourteen runs, the average taste for novelty ends above nine tenths. Average rigor is closer to a quarter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">14 次模擬後，平均新穎偏好超過 0.9，嚴謹度則接近四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT188.186S">03:08.186</time></a> <span class="until">至 <time datetime="PT195.252S">03:15.252</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What fraction of the claims still standing are true? Averaged across runs, a little under half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">仍獲支持的聲稱有多少是真的？各次模擬平均稍低於一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT195.252S">03:15.252</time></a> <span class="until">至 <time datetime="PT201.193S">03:21.193</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And for every hundred lab turns, we&#x27;re getting about seventeen true original findings.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每 100 個研究機會，平均有約 17 項真的原創發現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT201.193S">03:21.193</time></a> <span class="until">至 <time datetime="PT208.990S">03:28.990</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a rough check. In each run, use its average traits to estimate how many positive results should be true.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">粗略核對一下。用每次模擬的平均特徵，估計陽性結果之中為真的比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT208.990S">03:28.990</time></a> <span class="until">至 <time datetime="PT216.170S">03:36.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average those estimates and you get about forty-four percent, before accounting for the history of repeated checks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些估算平均約為 44%，尚未計入歷次重複驗證的影響。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>從獎勵三角形到發現前沿</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT216.170S">03:36.170</time></a> <span class="until">至 <time datetime="PT224.636S">03:44.636</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now put all the credit on replication. The record becomes remarkably reliable, at about ninety-nine and a half percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把全部獎勵改給重複研究。紀錄的可靠性升至約 99.5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT224.636S">03:44.636</time></a> <span class="until">至 <time datetime="PT231.700S">03:51.700</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But new discoveries slow to about six and a half per hundred turns. Rechecking uses up opportunities.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但每 100 個研究機會只剩約 6.5 項真發現。重複研究會佔去機會。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT231.700S">03:51.700</time></a> <span class="until">至 <time datetime="PT237.899S">03:57.899</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s change what position means. Move each policy to the two outcomes it produced.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換個座標系。把每項制度移到它所得的兩個結果上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT237.899S">03:57.899</time></a> <span class="until">至 <time datetime="PT244.134S">04:04.134</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Farther right means a more reliable record. Higher up means more true discoveries per turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越向右，紀錄越可靠。越向上，每次機會帶來的真發現越多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT244.134S">04:04.134</time></a> <span class="until">至 <time datetime="PT249.335S">04:09.335</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the novelty corner&#x27;s new position, draw a rectangle reaching up and to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從新穎性角落移到的新位置，向右上方畫一個矩形。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT249.335S">04:09.335</time></a> <span class="until">至 <time datetime="PT256.591S">04:16.591</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Any dot strictly inside beats it on both counts. Can we keep some credit for novelty and still get there?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">內部的點兩項都較佳。可否保留一些新穎獎勵，仍然進入矩形？</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT256.591S">04:16.591</time></a> <span class="until">至 <time datetime="PT266.404S">04:26.404</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Yes. Give each goal two shares. Reliability rises to about ninety-eight percent, with thirty-six discoveries per hundred turns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可以。三項各兩份，可靠性約 98%，百次機會約有 36 項真發現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT266.404S">04:26.404</time></a> <span class="until">至 <time datetime="PT274.087S">04:34.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now try five shares for rigor and one for replication. Both numbers rise again in these runs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再試嚴謹度五份、重複研究一份。這些模擬中兩個數值再次上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT274.087S">04:34.087</time></a> <span class="until">至 <time datetime="PT281.435S">04:41.435</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We get about forty-five discoveries per hundred turns. Zoom way in on reliability to see what&#x27;s left to trade.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每 100 次機會約有 45 項真發現。放大可靠性軸，看看還有甚麼取捨。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT281.435S">04:41.435</time></a> <span class="until">至 <time datetime="PT288.753S">04:48.753</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move another share to replication. The gain in reliability is tiny, and discovery slips a little.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再移一份給重複研究，可靠性略升，發現率稍跌。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT288.753S">04:48.753</time></a> <span class="until">至 <time datetime="PT296.283S">04:56.283</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At three shares apiece for rigor and replication, discovery falls to about thirty-four per hundred turns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">嚴謹和重複各佔三份時，每 100 次機會的真發現降至約 34 項。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT296.283S">04:56.283</time></a> <span class="until">至 <time datetime="PT302.790S">05:02.790</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four points survive. You can&#x27;t improve either mean at any of them without giving up some of the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有四點留下。從其中任何一點改進一項平均值，都要犧牲另一項。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>規則如何改變策略</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT302.790S">05:02.790</time></a> <span class="until">至 <time datetime="PT308.908S">05:08.908</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How did those dots get there? Pick one run and follow the labs as they change their approach.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些點是怎樣走到那裏的？選一次模擬，跟着實驗室改變策略。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT308.908S">05:08.908</time></a> <span class="until">至 <time datetime="PT315.815S">05:15.815</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time the horizontal axis measures a lab&#x27;s taste for novelty. The vertical axis measures its rigor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次橫軸表示新穎偏好，縱軸表示嚴謹度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT315.815S">05:15.815</time></a> <span class="until">至 <time datetime="PT322.095S">05:22.095</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start two fields with the same random seed. These dots track the average lab in each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用相同的隨機種子開始兩個模擬領域。每點代表該領域的平均策略。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT322.095S">05:22.095</time></a> <span class="until">至 <time datetime="PT328.771S">05:28.771</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look how far they separate. Reward novelty alone and the average lab moves down and to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩組逐漸分開。只獎勵新穎性，平均策略便移向右下方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT328.771S">05:28.771</time></a> <span class="until">至 <time datetime="PT335.104S">05:35.104</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Split credit evenly and the path runs uphill. Those labs end up much more rigorous.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均分配獎勵，路徑便向上移。實驗室最終嚴謹得多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT335.104S">05:35.104</time></a> <span class="until">至 <time datetime="PT342.367S">05:42.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each bend reflects a change in the labs being copied. The next wave of studies comes from that new mix.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拐彎反映仿效後策略的改變。下一輪研究會由這個新組合產生。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT342.367S">05:42.367</time></a> <span class="until">至 <time datetime="PT349.508S">05:49.508</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now read the record alongside those paths. In this run the gap in reliability widens too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在沿着兩條路徑看研究紀錄。這次模擬的可靠性差距也拉開。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>換個隨機種子會怎樣？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT349.508S">05:49.508</time></a> <span class="until">至 <time datetime="PT356.275S">05:56.275</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But one path is just one draw. Put the fourteen runs behind each policy back into the picture.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一條路徑只是一次抽樣。把每種制度背後的 14 次模擬放回圖中。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT356.275S">05:56.275</time></a> <span class="until">至 <time datetime="PT364.085S">06:04.085</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For novelty alone, reliability varies a lot. One standard deviation is nearly nineteen percentage points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只獎勵新穎性時，可靠性變化很大。一個標準差接近 19 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT364.085S">06:04.085</time></a> <span class="until">至 <time datetime="PT371.987S">06:11.987</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The equal split has much less spread. These whiskers describe variation across runs, not a guarantee.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均分配的離散程度小得多。線段表示各次模擬的變化，不能保證結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT371.987S">06:11.987</time></a> <span class="until">至 <time datetime="PT377.818S">06:17.818</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The tiny gaps along our frontier deserve caution too. We ranked sample averages.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">前沿上很小的差距也要小心看待。這次比較的是樣本平均值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT377.818S">06:17.818</time></a> <span class="until">至 <time datetime="PT384.082S">06:24.082</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A separate experiment changes the number of labs, from forty-five to ninety to a hundred and eighty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個實驗把實驗室數目從 45 增至 90，再到 180。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT384.082S">06:24.082</time></a> <span class="until">至 <time datetime="PT391.335S">06:31.335</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight runs at each size give the same ordering for these three policies, even as the values change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個規模各跑八次。數值有變，三套制度的平均可靠性排序相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT391.335S">06:31.335</time></a> <span class="until">至 <time datetime="PT398.670S">06:38.670</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That third rule gives one fifth to novelty and two fifths to each other goal. It&#x27;s outside our grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三套制度給新穎性五分之一，其餘各五分之二，不在原來格點上。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>現實看不到的真值</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT398.670S">06:38.670</time></a> <span class="until">至 <time datetime="PT405.239S">06:45.239</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember the dot we knew was false? A real editor doesn&#x27;t get to turn that dot over and look.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">記得那個已知為假的圓點嗎？現實中的編輯不能翻開圓點查看真值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT405.239S">06:45.239</time></a> <span class="until">至 <time datetime="PT411.396S">06:51.396</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And a fresh idea needn&#x27;t be less likely to work. We built that relationship into the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新構想未必較難成立。新穎越高、為真機率越低，是模型的假設。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT411.396S">06:51.396</time></a> <span class="until">至 <time datetime="PT417.647S">06:57.647</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the six shares are an assumption. They treat credit for different kinds of work as interchangeable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六份獎勵本身也是假設，代表不同研究工作的獎勵可以等量互換。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT417.647S">06:57.647</time></a> <span class="until">至 <time datetime="PT424.544S">07:04.544</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A lab might learn to collect credit for paperwork or pick easy targets. Neither response is built in.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實驗室可能靠文書工作得分，或挑容易的題目重做。模型沒有這兩種反應。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>在前沿上試一個要求</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT424.544S">07:04.544</time></a> <span class="until">至 <time datetime="PT431.723S">07:11.723</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the experiment below, start with two shares at each corner. Move one and see where the dot goes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在下方實驗先把六份獎勵平均分配，再移動一份，看看圓點走到哪裏。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT431.723S">07:11.723</time></a> <span class="until">至 <time datetime="PT438.667S">07:18.667</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try asking for at least forty true discoveries per hundred turns. Which dots clear that line?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試把要求定為每 100 次機會至少 40 項真發現。哪些點能越線？</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT438.667S">07:18.667</time></a> <span class="until">至 <time datetime="PT444.754S">07:24.754</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Among the policies that make it, the four to two split has the highest mean reliability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">達到要求的制度之中，嚴謹四份、重複兩份的平均可靠性最高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT444.754S">07:24.754</time></a> <span class="until">至 <time datetime="PT451.979S">07:31.979</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the line to forty-six and every tested point drops out. Even our best discovery rate falls short.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把要求提高至 46，所有測試點都落選。最高的發現率仍不達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT451.979S">07:31.979</time></a> <span class="until">至 <time datetime="PT459.900S">07:39.900</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So, can a field still reward novelty? And is that the same question as landing on this frontier?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究領域可以保留新穎獎勵嗎？這和站上前沿是同一個問題嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT459.900S">07:39.900</time></a> <span class="until">至 <time datetime="PT465.163S">07:45.163</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give novelty two shares again. Put two more at each of the other corners.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個角各得兩份。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT465.163S">07:45.163</time></a> <span class="until">至 <time datetime="PT471.893S">07:51.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compared with novelty alone, the equal split gives us a more reliable record and more discoveries.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">與只獎勵新穎性相比，平均分配時兩項平均值都較高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT471.893S">07:51.893</time></a> <span class="until">至 <time datetime="PT480.134S">08:00.134</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace the four frontier points back. Each gives novelty zero shares, though the impact bonus still applies.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個前沿點的新穎份數均為零，但仍有影響力加分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT480.134S">08:00.134</time></a> <span class="until">至 <time datetime="PT487.748S">08:07.748</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That edge describes the choices we tested in a model. What a real field should reward depends on its goals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是模型中受測的選擇。現實的獎勵取決於研究目標。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/scientific-incentives-reliability/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

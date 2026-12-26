@@ -25,7 +25,13 @@ redirectFrom: []
 
 這是制度思想實驗，不是任何真實學科的效果估計。它的作用是把回饋環明確化，揭露純文字論證容易隱藏的取捨。
 
+<div data-research-film="51" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/51/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 實驗室作為演化策略
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 把六份獎勵放進一個三角形</button>
 
 每個模擬實驗室有三個連續特徵：偏好新穎問題、投入方法嚴謹度、願意重複研究。原創假設可以真或假；在已聲明世界中，越新穎的假設先驗真值越低，而較高嚴謹度會提高 power 並降低 false-positive rate。已發表工作取得信用，成功實驗室較易被模仿，並有突變。
 
@@ -46,17 +52,23 @@ $w_N$ 獎勵新穎性，$w_R$ 獎勵嚴謹度，$w_P$ 獎勵重複研究。只�
 
 ## 「可靠性」與「發現」如何定義
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 同一批聲稱，兩個分母</button>
+
 可靠性是模型紀錄中獲支持原創聲稱為真的比例；發現率是每單位活動產生的真原創發現。模型亦保留發表率與重複率。
 
 它們是模擬器觀察量，不是科學質素的直接量度。真實聲稱可以部分正確，重複設計可不同，發表亦可在沒有二元裁決下改變信念。簡化指標只有在各政策比較中定義固定，才有分析價值。
 
 ## 只獎勵新穎性的失敗案例
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 全數獎勵新穎性</button>
+
 14 個種子下，新穎性角落平均可靠性約 $0.463$、發現率 $0.171$、平均嚴謹度 $0.271$、平均新穎性 $0.916$。Mean-field positive predictive value 為 $0.440$，與個體模型合理接近。
 
 這個角落不是諷刺任何實際期刊，而是測試一個回饋：若信用追隨驚奇正結果，而昂貴嚴謹度沒有直接回報，低嚴謹高新穎策略可在制度上繁衍，即使它降低紀錄可靠性。
 
 ## 最高可靠性不一定是最佳政策
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 從獎勵三角形到發現前沿</button>
 
 只獎勵重複研究的角落可靠性達約 $0.995$，但發現率降至 $0.065$。大部分活動重訪舊聲稱，紀錄可靠卻較少新真發現。
 
@@ -71,6 +83,8 @@ $w_N$ 獎勵新穎性，$w_R$ 獎勵嚴謹度，$w_P$ 獎勵重複研究。只�
 
 ## 演化路徑很重要
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 規則如何改變策略</button>
+
 政策不是只改變一代文章。它改變哪些策略取得信用，再改變實驗室策略分布，最後改變未來證據。
 
 <figure class="article-figure">
@@ -82,11 +96,15 @@ $w_N$ 獎勵新穎性，$w_R$ 獎勵嚴謹度，$w_P$ 獎勵重複研究。只�
 
 ## 防止單次運行講故事
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 換個隨機種子會怎樣？</button>
+
 分析使用 28 個政策點，每點 14 個獨立種子，並展示標準差。人口規模敏感度檢查結果是否由過小實驗室群造成；極限情況則確認提高 power、降低 false-positive rate 會按預期提高 PPV。
 
 Mean-field 檢查尤其有用。它移除演化選擇與聲稱網絡歷史，不能重現完整個體模型；但與可靠性尺度大致一致，表示基本真值—power—假陽性算術連貫。
 
 ## 模型遺漏甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 現實看不到的真值</button>
 
 真實制度包含異質學科、合作、聲望網絡、資助限制、職業階段、選擇性報告、量測誤差、理論發展、資料重用，以及對「重複」的不同理解。真值也不是評估者可直接看見的 simulator bit。
 
@@ -97,6 +115,8 @@ Mean-field 檢查尤其有用。它移除演化選擇與聲稱網絡歷史，不
 > 當實驗室策略按發表信用演化，直接獎勵嚴謹度並配合適量重複研究，可令模擬領域移到比新穎性單一獎勵更好的可靠性—發現前沿。
 
 ## 研究延伸
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 在前沿上試一個要求</button>
 
 下一版本可加入學科基率與成本異質性、publication bias、聲稱影響網絡、策略性投入與不完美審核、不同效度的重複設計、方法或儀器衝擊，以及用 empirical metascience 摘要校準並留出驗證。
 
