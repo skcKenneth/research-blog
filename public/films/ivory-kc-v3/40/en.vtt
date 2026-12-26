@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.194
+Two pens leave the same point, one solid and one dashed.
+
+00:00:12.194 --> 00:00:16.272
+At the far end, the curves almost coincide.
+
+00:00:16.272 --> 00:00:21.189
+Did the two pens reach half height at the same time?
+
+00:00:21.189 --> 00:00:27.532
+The dashed curve gets there first. How much does that matter?
+
+00:00:27.532 --> 00:00:33.024
+We'll test the Michaelis–Menten approximation on synthetic curves.
+
+00:00:33.024 --> 00:00:38.840
+Solid traces the full model. Dashed traces the reduction.
+
+00:00:38.840 --> 00:00:45.654
+At the start, the solid line's slope depends on c.
+
+00:00:45.654 --> 00:00:51.829
+In the full model, c starts at zero. The tangent is horizontal.
+
+00:00:51.829 --> 00:00:58.746
+The reduction assigns c = 2/3 immediately.
+
+00:00:58.746 --> 00:01:05.348
+The dashed curve starts with slope 1, skipping the adjustment.
+
+00:01:05.348 --> 00:01:10.766
+How long does the adjustment matter? Use one scale for both curves.
+
+00:01:10.766 --> 00:01:17.074
+Output p is a fraction. Scaled time τ runs from 0 to 6.
+
+00:01:17.074 --> 00:01:22.532
+Each pair of curves corresponds to a point in three dimensions.
+
+00:01:22.532 --> 00:01:30.591
+Nine ε values probe the separation of time scales.
+
+00:01:30.591 --> 00:01:37.315
+Nine values of σ change the bend in the reduced relation.
+
+00:01:37.315 --> 00:01:45.462
+Three ρ layers bring the total to 243 synthetic comparisons.
+
+00:01:45.462 --> 00:01:51.497
+Pull out the middle slice. Each dot represents one comparison.
+
+00:01:51.497 --> 00:01:57.440
+What colors each dot? Run a vertical ruler along the curves.
+
+00:01:57.440 --> 00:02:03.927
+At each sample, measure the absolute gap between output fractions.
+
+00:02:03.927 --> 00:02:10.087
+Keep the largest gap, even if the endpoints coincide.
+
+00:02:10.087 --> 00:02:16.175
+Deeper ink means larger error on this published middle slice.
+
+00:02:16.175 --> 00:02:21.868
+The reported range covers all three layers.
+
+00:02:21.868 --> 00:02:28.077
+Across the grid, the smallest maximum gap was about 0.054 points.
+
+00:02:28.077 --> 00:02:35.244
+The largest tested gap was 26.62 points, at high ε and low σ.
+
+00:02:35.244 --> 00:02:41.147
+Lift three rows from the middle slice and plot their errors.
+
+00:02:41.147 --> 00:02:48.556
+Both axes are logarithmic. A step left roughly halves ε.
+
+00:02:48.556 --> 00:02:54.739
+Hold ε near 0.071 on all three curves.
+
+00:02:54.739 --> 00:03:00.446
+Try a tolerance of 3 percentage points.
+
+00:03:00.446 --> 00:03:05.688
+Two points clear the test. The third reaches about 3.27 points.
+
+00:03:05.688 --> 00:03:12.338
+All three have ε < 0.1. That alone cannot decide the test.
+
+00:03:12.338 --> 00:03:19.936
+The article gives three separate examples alongside the grid.
+
+00:03:19.936 --> 00:03:26.397
+These examples have separate settings. We'll read the plotted lines.
+
+00:03:26.397 --> 00:03:31.643
+Example A stays within a quarter of a percentage point.
+
+00:03:31.643 --> 00:03:38.593
+The opening pair, B, reaches about 3.4 points before closing up.
+
+00:03:38.593 --> 00:03:43.788
+In example C the dashed line pulls far ahead.
+
+00:03:43.788 --> 00:03:50.124
+The widest gap is about 23 points. Move the ruler to τ = 6.
+
+00:03:50.124 --> 00:03:56.019
+The final gap is under 0.25 points, on those very same curves.
+
+00:03:56.019 --> 00:04:02.442
+Would the finish alone give away the early disagreement?
+
+00:04:02.442 --> 00:04:08.575
+Return to B. Hold both curves still and turn the ruler sideways.
+
+00:04:08.575 --> 00:04:15.351
+At half height, the dashed curve arrives near τ = 0.56.
+
+00:04:15.351 --> 00:04:22.080
+The solid curve arrives near τ = 0.61. The gap is horizontal.
+
+00:04:22.080 --> 00:04:27.464
+Use unrounded readings. Divide the gap by the full model's time.
+
+00:04:27.464 --> 00:04:33.587
+The reduction arrives about 7% early, relative to the full wait.
+
+00:04:33.587 --> 00:04:39.127
+On a shallow slope, a small rise can take a long time.
+
+00:04:39.127 --> 00:04:45.316
+Color the middle slice by relative half-time error. Watch the top right.
+
+00:04:45.316 --> 00:04:50.928
+Each map has its own scale. Compare patterns within each map.
+
+00:04:50.928 --> 00:04:57.253
+Why does B split? Follow it into the article's final drawing.
+
+00:04:57.253 --> 00:05:03.103
+Replace time with the two coordinates of a moving state.
+
+00:05:03.103 --> 00:05:08.339
+Read s across and c up. The full path starts at (1, 0).
+
+00:05:08.339 --> 00:05:15.698
+The reduction puts c on the curve c = 2s / (1 + 2s).
+
+00:05:15.698 --> 00:05:21.652
+At s = 1 the guide is at 2/3. The full path has to climb.
+
+00:05:21.652 --> 00:05:27.343
+The path also moves left as it climbs. The shortcut skips that motion.
+
+00:05:27.343 --> 00:05:32.611
+Follow the bend. The value of c keeps changing.
+
+00:05:32.611 --> 00:05:40.230
+In a quasi-steady approximation, a fast variable tracks a moving target.
+
+00:05:40.230 --> 00:05:46.287
+How far does the slow coordinate move during the initial adjustment?
+
+00:05:46.287 --> 00:05:53.771
+For B, the full model gives c a weight of 0.15.
+
+00:05:53.771 --> 00:06:01.653
+The three lengths s, 0.15c and p must add to 1.
+
+00:06:01.653 --> 00:06:07.138
+The study solved both models separately and aligned the samples.
+
+00:06:07.138 --> 00:06:14.105
+Each grid comparison uses 120 samples. A peak can fall between them.
+
+00:06:14.105 --> 00:06:21.467
+The published paths are simplified again. Our ruler gives estimates.
+
+00:06:21.467 --> 00:06:28.581
+Repeated deterministic comparisons cannot tell us how common a case is.
+
+00:06:28.581 --> 00:06:35.567
+The spacing comes from a logarithmic grid, not a probability law.
+
+00:06:35.567 --> 00:06:42.070
+Other ranges or starting points can change the largest error.
+
+00:06:42.070 --> 00:06:48.938
+Only one standard reduction was tested. Another needs its own comparison.
+
+00:06:48.938 --> 00:06:54.721
+Choose a pair and slide the horizontal guide.
+
+00:06:54.721 --> 00:07:00.490
+At 90%, both crossing times and their relative gap change.
+
+00:07:00.490 --> 00:07:06.026
+Move the tolerance. A verdict can change while the curves stay fixed.
+
+00:07:06.026 --> 00:07:12.747
+Reset to B at half height. Allow 5 points for the maximum vertical gap.
+
+00:07:12.747 --> 00:07:17.458
+Allow 5% of the full crossing time for the horizontal gap.
+
+00:07:17.458 --> 00:07:24.567
+Same two curves. Does this reduction pass both tests?
+
+00:07:24.567 --> 00:07:31.383
+Only one. The largest vertical gap is about 3.4 points.
+
+00:07:31.383 --> 00:07:39.069
+The gap fits. At half height, the dashed curve is about 7% early.
+
+00:07:39.069 --> 00:07:44.343
+Height passes. Timing misses the 5% limit.
+
+00:07:44.343 --> 00:07:52.739
+The verdict depends on the quantity, window and tolerance.
+

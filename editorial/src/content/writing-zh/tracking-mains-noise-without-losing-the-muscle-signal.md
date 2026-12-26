@@ -26,7 +26,13 @@ redirectFrom: []
 
 這是一項可重現的實作實驗，不是醫療器材研究。所有隨附效能數字均來自受控合成訊號，沒有參與者、臨床、義肢控制、電池或微控制器效能聲稱。
 
+<div data-research-film="39" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/39/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 先設計架構，再談演算法
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩個節奏，一條訊號</button>
 
 管線以 \(f_s=2000\) Hz 運作，並把工作分成兩條路徑。
 
@@ -43,6 +49,8 @@ redirectFrom: []
 
 ## 由共模電壓到差模干擾
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 相減後還剩甚麼？</button>
+
 理想電極前端會拒絕兩個輸入共同擁有的電壓，但有限 common-mode rejection 會把一部分轉成差模污染。若兩端增益為 \(G_1,G_2\)，簡化關係為
 
 $$
@@ -55,6 +63,8 @@ $$
 數碼消除位於這項類比限制之後。它無法恢復已令放大器飽和的資訊，也不應成為忽略電極與前端設計的理由。
 
 ## 固定 notch 為何不完整
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 凹口會移動嗎？</button>
 
 以 \(\omega_0\) 為中心的二階 notch 可寫成
 
@@ -69,6 +79,8 @@ $$
 100 Hz 等諧波即使在 50 Hz 已壓低後仍可能存在。串接多個寬 notch 會形成一列被刪除的生理頻帶。本研究改為按追蹤基頻及其諧波合成 reference，再自適應估計各分量振幅。
 
 ## 諧波 normalized LMS
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 用旋轉估算嗡聲</button>
 
 第 \(k\) 個諧波的 reference pair 為
 
@@ -102,6 +114,8 @@ $$
 
 ## 追蹤器可以回答「不確定」
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 何時保留舊估計？</button>
+
 監督追蹤器在名義市電附近搜尋，以頻譜集中程度評估信心。候選更新只有在信心高於 2.5、套用 0.5 平滑，以及每次接受變動不超過 0.25 Hz 時才生效。低信心視窗維持上一個頻率。
 
 這個閘門很重要。若每個含噪視窗都被迫輸出新值，頻率抖動會被注入消除器，令其追逐寬頻 sEMG。8192 點 FFT 亦不表示估計只能落在原始 bin；峰值內插可提供 sub-bin 值，但視窗長度仍決定歷史記憶與可追蹤速度。
@@ -109,6 +123,8 @@ $$
 合成追蹤實驗的真實干擾約在 \(49.859\) 至 \(50.516\) Hz 之間，追蹤 RMSE 為 \(0.118\) Hz。
 
 ## 合成 ablation 告訴我們甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 兩次合成比較</button>
 
 兩個受控 benchmark 回答不同問題。12-channel ablation 以已知 clean reference 比較消除模式：
 
@@ -131,6 +147,8 @@ $$
 
 ## 包絡估計本身就是延遲選擇
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 包絡記得多久？</button>
+
 指數平均平方狀態為
 
 $$
@@ -152,6 +170,8 @@ Startup correction 亦要明確處理索引。零起始樣本 \(n\) 的累積權
 
 ## 計時究竟量度了甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 快慢路徑分開計時</button>
+
 主機 Python reference benchmark 處理 30,000 個樣本：
 
 | 工作 | 中位數 | 第 99 百分位 |
@@ -169,6 +189,8 @@ Startup correction 亦要明確處理索引。零起始樣本 \(n\) 的累積權
 
 ## Ninapro 的證據邊界
 
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 乾淨參考從何而來？</button>
+
 私人來源工作區提供真正資料驗證命令，要求合法本地 Ninapro DB2 MAT 檔，找不到資料便退出；隨附效能摘要則明確是合成實驗。
 
 一個舊輸出雖名為 `ninapro_summary.json`，其 `data_source` 自己寫明是 “Ninapro-like synthetic stand-in”。本文不把它視為 Ninapro 驗證，也不引用其中數字作參與者證據。檔名不是 provenance。
@@ -177,11 +199,15 @@ Startup correction 亦要明確處理索引。零起始樣本 \(n\) 的累積權
 
 ## 十個測試能證明與不能證明的事
 
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 測試能回答甚麼？</button>
+
 來源實作十個測試全部通過，涵蓋濾波器行為、exponential RMS 定義、correction 索引與管線運作。確定性圖像生成與機器可讀 JSON 減少抄寫錯誤。
 
 測試只證明實作與聲明數值設計一致，不證明臨床效用、硬件安全、電磁兼容，亦不涵蓋汗水、電極脫落、movement artefact、飽和與對抗性頻譜重疊。
 
 ## 走向更強證據的具體路線
+
+<button type="button" class="rb-watch" data-rb-chapter="10">睇呢一段 · 把有用訊號放到諧波上</button>
 
 下一階段應在查看真實結果前凍結目前合成管線，然後：
 

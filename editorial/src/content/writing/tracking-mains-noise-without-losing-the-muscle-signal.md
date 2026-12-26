@@ -25,7 +25,13 @@ This study asks a deliberately engineering-shaped question:
 
 The result is a reproducible implementation experiment, not a medical-device study. All shipped performance numbers come from controlled synthetic signals. No participant, clinical, prosthetic-control, battery, or microcontroller claim is made.
 
+<div data-research-film="39" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/39/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Architecture before algorithm
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two rhythms on one trace</button>
 
 The pipeline runs at \(f_s=2000\) Hz and separates two workloads.
 
@@ -46,6 +52,8 @@ This separation prevents a common reporting error. Averaging an occasional expen
 
 ## From common-mode voltage to differential interference
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · What survives subtraction?</button>
+
 Electrodes are intended to reject voltage shared by both inputs, but finite common-mode rejection converts some of it into a differential contaminant. If the two input gains are \(G_1\) and \(G_2\), a simplified decomposition gives
 
 $$
@@ -63,6 +71,8 @@ Digital cancellation comes after this analogue limitation. It cannot restore inf
 
 ## Why a static notch is an incomplete answer
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Will the notch move?</button>
+
 A second-order notch centred at angular frequency \(\omega_0\) can place zeros on the unit circle:
 
 $$
@@ -77,6 +87,8 @@ where \(r<1\) controls the pole radius and bandwidth. A narrow notch preserves m
 Harmonics complicate the trade-off. Interference at 100 Hz can remain even if the fundamental is well suppressed. Cascading several wide notches creates a comb of removed physiological bands. The alternative tested here is to synthesise reference sinusoids at the tracked fundamental and its harmonics, then adapt their amplitudes.
 
 ## Harmonic normalized LMS
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Build a hum from rotations</button>
 
 For harmonic \(k\), the reference pair is
 
@@ -116,6 +128,8 @@ Normalisation makes the step less sensitive to reference magnitude, but \(\mu\) 
 
 ## The frequency tracker is allowed to say “not sure”
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · When should the estimate hold?</button>
+
 The supervisory tracker searches around nominal mains frequency and uses spectral concentration to score confidence. A candidate update is accepted only if:
 
 - confidence exceeds 2.5;
@@ -127,6 +141,8 @@ Low-confidence estimates leave the oscillator at its previous frequency. This is
 The 8192-point FFT does not imply raw-bin resolution is the final estimate. Peak interpolation can give sub-bin estimates, while window length still controls the amount of history and the ability to follow rapid drift. In the synthetic tracking run, the true interference spans approximately \(49.859\) to \(50.516\) Hz and tracker RMSE is \(0.118\) Hz.
 
 ## What the synthetic ablation shows
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Two synthetic comparisons</button>
 
 Two declared synthetic benchmarks answer different questions.
 
@@ -151,6 +167,8 @@ The gains should not be compressed into “the algorithm improves sEMG by 11.5 d
 
 ## Envelope estimation is a latency choice
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · How long does an envelope remember?</button>
+
 The exponential mean-square state is
 
 $$
@@ -173,6 +191,8 @@ The study compares EMRMS with a rectangular running RMS implemented by a rolling
 
 ## Timing: what was measured
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Separate the timing measurements</button>
+
 The reference benchmark processes 30,000 samples on host Python. Reported times are:
 
 | Workload | Median | 99th percentile |
@@ -190,6 +210,8 @@ There were 57 accepted tracker updates in that run; the maximum tracker time was
 
 ## The Ninapro boundary
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Where did the reference come from?</button>
+
 The private source workspace includes a real-data validation command that requires legitimate local Ninapro DB2 MAT files and exits when none are found. The shipped performance summaries are explicitly synthetic.
 
 One legacy output is named `ninapro_summary.json`, but its own `data_source` says “Ninapro-like synthetic stand-in.” This article does not treat it as Ninapro validation and does not quote its results as participant evidence. File names are not provenance.
@@ -198,11 +220,15 @@ A valid real-data study would need documented dataset version and license, subje
 
 ## What ten tests do—and do not—establish
 
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · What do the tests establish?</button>
+
 Ten tests passed in the source implementation. They cover filter behaviour, exponential RMS definitions, correction indexing, and pipeline operation. Deterministic figure generation and machine-readable JSON reduce transcription errors.
 
 Tests establish consistency with the declared numerical design. They do not establish clinical usefulness, hardware safety, electromagnetic compatibility, or robustness to sweat, electrode lift, movement artefact, saturation, and adversarial signal overlap.
 
 ## A concrete route to stronger evidence
+
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Put the target on a harmonic</button>
 
 The next study should freeze the current synthetic pipeline before looking at real outcomes, then proceed in layers:
 

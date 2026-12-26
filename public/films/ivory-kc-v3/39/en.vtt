@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.457
+Each new sample hides two waves.
+
+00:00:11.457 --> 00:00:16.724
+We want to keep the signal and remove a drifting hum.
+
+00:00:16.724 --> 00:00:24.975
+This study of muscle signal processing uses synthetic data throughout.
+
+00:00:24.975 --> 00:00:30.757
+At 2,000 samples per second, each output uses only data received so far.
+
+00:00:30.757 --> 00:00:38.452
+Four filter sections feed noise removal and amplitude estimation.
+
+00:00:38.452 --> 00:00:45.300
+A second path looks for a persistent tone in the latest second.
+
+00:00:45.300 --> 00:00:52.043
+The full window advances in quarter-second steps.
+
+00:00:52.043 --> 00:00:58.095
+Imagine the same sine wave at two inputs.
+
+00:00:58.095 --> 00:01:04.946
+Equal copies cancel. Make one slightly taller.
+
+00:01:04.946 --> 00:01:12.099
+The residual keeps the same frequency. Its size reflects gain mismatch.
+
+00:01:12.099 --> 00:01:20.166
+This is a mathematical illustration of residual interference.
+
+00:01:20.166 --> 00:01:26.676
+A steady 50 Hz tone concentrates at a single frequency.
+
+00:01:26.676 --> 00:01:34.129
+At the notch center, the steady response goes to zero.
+
+00:01:34.129 --> 00:01:39.904
+When the tone drifts, part of it escapes the fixed notch.
+
+00:01:39.904 --> 00:01:46.954
+A wider dip also attenuates more nearby signal.
+
+00:01:46.954 --> 00:01:53.995
+The second harmonic near 100 Hz survives.
+
+00:01:53.995 --> 00:02:00.279
+Build a reference with a pointer turning 50 times a second.
+
+00:02:00.279 --> 00:02:07.504
+The same turn gives a cosine and a sine.
+
+00:02:07.504 --> 00:02:13.310
+Two weights set the amplitude and phase.
+
+00:02:13.310 --> 00:02:19.873
+Four weights describe the fundamental and second harmonic.
+
+00:02:19.873 --> 00:02:25.795
+Subtract the estimate after the notch. The residual drives the next update.
+
+00:02:25.795 --> 00:02:32.971
+Four reference values give the direction. The error supplies its sign.
+
+00:02:32.971 --> 00:02:40.562
+Two unit pairs give a squared length of 2.
+
+00:02:40.562 --> 00:02:47.491
+Divide the step by 2 and update the weights after the current output.
+
+00:02:47.491 --> 00:02:54.262
+A larger step can also learn some of the wanted signal.
+
+00:02:54.262 --> 00:03:00.464
+A small frequency error accumulates into phase error.
+
+00:03:00.464 --> 00:03:08.661
+The slower path searches near 50 Hz with an 8,192-point transform.
+
+00:03:08.661 --> 00:03:16.079
+Closer frequency bins still represent just 1 second of data.
+
+00:03:16.079 --> 00:03:24.079
+Three bins refine the peak. Compare peak power with the local median.
+
+00:03:24.079 --> 00:03:31.609
+Below 2.5 the estimate holds. Equality passes the code's check.
+
+00:03:31.609 --> 00:03:37.671
+Move halfway toward the candidate, capped at 0.25 Hz per update.
+
+00:03:37.671 --> 00:03:44.781
+Changing speed preserves the pointer's current phase.
+
+00:03:44.781 --> 00:03:52.336
+The synthetic experiment keeps a known clean target.
+
+00:03:52.336 --> 00:03:58.913
+Compare reference energy with error energy. Higher is better.
+
+00:03:58.913 --> 00:04:07.144
+Turning off adaptive cancellation still leaves the notch on.
+
+00:04:07.144 --> 00:04:14.328
+The 12-channel test scores the last 4 seconds of each 6-second trace.
+
+00:04:14.328 --> 00:04:21.775
+The median rises from −11.19 dB to 8.80 dB with fixed harmonics.
+
+00:04:21.775 --> 00:04:30.024
+Tracking reaches 11.48 dB. The gain depends on the baseline.
+
+00:04:30.024 --> 00:04:38.902
+In the drift test, frequency RMSE is 0.118 Hz at 37 accepted updates.
+
+00:04:38.902 --> 00:04:46.407
+In active intervals the tracked score is 3.53 dB.
+
+00:04:46.407 --> 00:04:54.157
+Include quiet intervals and the same tracked output scores −1.62 dB.
+
+00:04:54.157 --> 00:05:01.543
+During rest the tracked median envelope is lowest at 74.6 μV.
+
+00:05:01.543 --> 00:05:09.300
+Square the samples so opposite signs do not cancel.
+
+00:05:09.300 --> 00:05:17.358
+Blend the new square with the previous mean, then take the square root.
+
+00:05:17.358 --> 00:05:23.826
+At 2,000 Hz, a 25 ms time constant spans 50 samples.
+
+00:05:23.826 --> 00:05:30.646
+Noise-equivalent length is about 100 samples.
+
+00:05:30.646 --> 00:05:38.246
+Optional startup correction counts sample zero as the first contribution.
+
+00:05:38.246 --> 00:05:46.139
+One channel also uses a rectangular 200-sample RMS for comparison.
+
+00:05:46.139 --> 00:05:54.653
+After a 48-sample shift, the correlation is 0.9943.
+
+00:05:54.653 --> 00:06:00.550
+A single average can hide the cost of occasional updates.
+
+00:06:00.550 --> 00:06:09.037
+On one host, the fast-path median was 12.96 μs over 30,000 samples.
+
+00:06:09.037 --> 00:06:16.344
+The full call had a slightly higher median. Only 57 updates were accepted.
+
+00:06:16.344 --> 00:06:21.774
+The accepted tracker updates had a median cost of 161.15 μs.
+
+00:06:21.774 --> 00:06:29.243
+Observed Python timings give no worst-case guarantee on another machine.
+
+00:06:29.243 --> 00:06:36.533
+The synthetic benchmark knows which waveform to keep.
+
+00:06:36.533 --> 00:06:44.769
+The file's description identifies a synthetic substitute.
+
+00:06:44.769 --> 00:06:50.583
+These scores establish no accuracy on recordings from people.
+
+00:06:50.583 --> 00:06:58.054
+Ten tests passed. One checks repeatability after reset.
+
+00:06:58.054 --> 00:07:03.685
+Another checks that low confidence holds the last accepted frequency.
+
+00:07:03.685 --> 00:07:10.472
+A numerical test cannot identify which tones belong to the target.
+
+00:07:10.472 --> 00:07:18.127
+The interactive waves are a separate teaching example.
+
+00:07:18.127 --> 00:07:24.439
+Set a steady 50 Hz hum and a wanted tone at 128 Hz.
+
+00:07:24.439 --> 00:07:31.400
+With tracking, the 128 Hz peak stays near its original height.
+
+00:07:31.400 --> 00:07:38.438
+At 100 Hz the wanted tone overlaps the second harmonic and nearly vanishes.
+
+00:07:38.438 --> 00:07:46.133
+Without a clean target, how could we detect that loss?
+
+00:07:46.133 --> 00:07:52.901
+At 100 Hz the filter sees the sum. It cannot identify the sources.
+
+00:07:52.901 --> 00:07:59.047
+Reassign part of the wave. Every mixed sample stays the same.
+
+00:07:59.047 --> 00:08:06.827
+Across 12 synthetic channels the tracked median is about 2.7 dB higher.
+
+00:08:06.827 --> 00:08:14.429
+A smoother trace alone cannot establish what survived.
+

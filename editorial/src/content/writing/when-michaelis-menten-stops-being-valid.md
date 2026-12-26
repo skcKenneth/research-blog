@@ -27,7 +27,13 @@ The approximation can be excellent, but “excellent” has no meaning without a
 
 This study therefore treats Michaelis-Menten kinetics as a model to audit. It compares the reduced equation with full mass-action dynamics over 243 synthetic parameter combinations and asks where different errors become material.
 
+<div data-research-film="40" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/40/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Full mechanism and reduced law
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two ways to read a curve</button>
 
 The reaction scheme is
 
@@ -78,6 +84,8 @@ The reduction removes a dynamic variable and the initial complex-formation layer
 
 ## Three dimensionless controls
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Three directions in parameter space</button>
+
 The atlas varies
 
 $$
@@ -106,6 +114,8 @@ full-versus-reduced comparisons.
 
 ## A validity atlas, not a validity slogan
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · How a gap becomes a map</button>
+
 For every parameter triple, both systems are integrated on a shared scaled time interval \(0\le\tau\le6\). The primary metric is maximum normalised product error:
 
 $$
@@ -126,6 +136,8 @@ The poor corner has abundant enzyme relative to available substrate and low subs
 A heat map forces a more careful statement than “Michaelis-Menten is valid when enzyme is small.” It reveals a graded surface, dependent on other ratios and on the metric used to colour it.
 
 ## Is small \(\varepsilon\) sufficient?
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · How small is small enough?</button>
 
 The classical small-parameter condition
 
@@ -151,6 +163,8 @@ The atlas records maximum and RMS product errors, substrate error, complex error
 
 ## The initial layer is where the stories diverge
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · The missing start</button>
+
 The full system begins with \(C(0)=0\). It must bind enzyme and substrate before appreciable product is formed. The QSSA trajectory begins directly on the algebraic relation
 
 $$
@@ -168,6 +182,8 @@ This has an inference consequence. If observations begin after the transient, a 
 Conversely, an early mismatch need not make the reduction useless if the decision concerns only late conversion and the resulting error remains below tolerance. Validity is task-relative, not an all-or-nothing property.
 
 ## Timing can fail before shape looks alarming
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Turn the ruler sideways</button>
 
 Suppose the model is used to set a sampling schedule, dosing interval, or residence time. Then an event-time error may matter more than a trajectory norm.
 
@@ -189,6 +205,8 @@ This is a general lesson for model reduction. Error should be measured on the qu
 
 ## The geometric reason QSSA works
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · The bend the shortcut skips</button>
+
 In scaled variables, the QSSA relation is
 
 $$
@@ -209,6 +227,8 @@ For small \(\varepsilon\), attraction to the manifold is fast relative to deplet
 
 ## What was verified
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Checking the readings</button>
+
 The full model is integrated with an implicit Radau solver because small-\(\varepsilon\) cases are stiff. The reduced equation is integrated independently, and both solutions are sampled on the same scaled time grid before metrics are calculated.
 
 Three automated tests passed in the project’s pinned Python 3.12 and SciPy 1.16 environment. They verify conservation of total substrate,
@@ -222,6 +242,8 @@ monotone substrate loss in the reduced model, and lower QSSA error at a small \(
 The atlas has no Monte Carlo uncertainty because both systems are deterministic. Its uncertainty is structural: parameter coverage, error definition, numerical tolerance, and omitted chemistry.
 
 ## What the atlas does not establish
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Where the map ends</button>
 
 The mechanism assumes one substrate, one intermediate complex, irreversible product formation, perfect mixing, and constant rate coefficients. It omits:
 
@@ -238,6 +260,8 @@ The worst tested point is not a universal worst case. It is the worst among the 
 The study also evaluates the standard QSSA only. Total QSSA and reverse QSSA can be preferable in other regimes. A model-selection workflow should compare reductions rather than force one approximation everywhere.
 
 ## Turning the atlas into a decision tool
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · Which distance would you measure?</button>
 
 A useful next implementation would accept:
 

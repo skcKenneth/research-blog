@@ -28,7 +28,13 @@ $$
 
 本研究因此把 Michaelis-Menten 當作需要審核的模型，在 243 組合成參數上與完整質量作用動力學比較，量度不同誤差何時變得重要。
 
+<div data-research-film="40" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/40/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 完整機制與降階定律
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩種讀法，一對曲線</button>
 
 反應機制為
 
@@ -79,6 +85,8 @@ $$
 
 ## 三個無因次控制量
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 三個方向的參數</button>
+
 圖譜改變
 
 $$
@@ -107,6 +115,8 @@ $$
 
 ## 有效性圖譜，而不是一句口號
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 從距離到圖譜</button>
+
 每組參數都在共同無因次時間 \(0\le\tau\le6\) 上積分。主要指標是最大標準化產物誤差：
 
 $$
@@ -127,6 +137,8 @@ $$
 熱圖迫使我們使用比「酶少時 Michaelis-Menten 有效」更精確的語句。有效性是一個漸變表面，亦會隨其他比例及上色指標改變。
 
 ## 小 \(\varepsilon\) 是否足夠
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 足夠小的尺度？</button>
 
 經典條件
 
@@ -152,6 +164,8 @@ $$
 
 ## 初始層是兩個故事分開之處
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 沿曲線找回初始層</button>
+
 完整系統由 \(C(0)=0\) 開始，先要形成酶–底物複合物才會有明顯產物。QSSA 則由代數關係
 
 $$
@@ -171,6 +185,8 @@ $$
 反過來，若決策只關心後期轉化，而且誤差低於容許值，早期 mismatch 亦不必令模型完全無用。有效性是任務相對的，不是非黑即白。
 
 ## 軌跡看似接近，時間仍可出錯
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 把尺轉一個方向</button>
 
 若模型用來安排取樣、給藥間隔或反應器停留時間，事件時間可能比整體軌跡 norm 更重要。
 
@@ -192,6 +208,8 @@ $$
 
 ## QSSA 有效的幾何原因
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 被略過的彎道</button>
+
 在縮放變數中，QSSA 關係是
 
 $$
@@ -212,6 +230,8 @@ $$
 
 ## 已核證內容
 
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 怎樣檢查讀數</button>
+
 小 \(\varepsilon\) 情況較 stiff，因此完整模型以 implicit Radau solver 積分。降階方程獨立求解，兩者再於相同無因次時間網格比較。
 
 三項自動測試在指定 Python 3.12 與 SciPy 1.16 環境通過，驗證總底物守恆
@@ -225,6 +245,8 @@ $$
 圖譜沒有 Monte Carlo 不確定性，因為兩個系統都是確定性的。它的不確定性來自結構：參數覆蓋、誤差定義、數值 tolerance 與省略化學。
 
 ## 圖譜沒有證明甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 這張圖的邊界</button>
 
 機制假設單一底物、單一中間複合物、不可逆產物形成、完全混合與固定速率係數。它省略：
 
@@ -241,6 +263,8 @@ $$
 研究只評估 standard QSSA；total QSSA 與 reverse QSSA 在其他區域可能更適合。真正模型選擇流程應比較多種降階，而不是強迫一個近似覆蓋全部參數空間。
 
 ## 把圖譜變成決策工具
+
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 你會量哪段距離？</button>
 
 下一個實現可接受：
 

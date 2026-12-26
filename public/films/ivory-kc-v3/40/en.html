@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Michaelis-Menten Stops Being Valid · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/when-michaelis-menten-stops-being-valid/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 40</span>
+<h1>When Michaelis-Menten Stops Being Valid</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>Two ways to read a curve</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT65.348S">01:05</time><span>Three directions in parameter space</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT105.462S">01:45</time><span>How a gap becomes a map</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT155.244S">02:35</time><span>How small is small enough?</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT192.338S">03:12</time><span>The missing start</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT242.442S">04:02</time><span>Turn the ruler sideways</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT290.928S">04:50</time><span>The bend the shortcut skips</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT346.287S">05:46</time><span>Checking the readings</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT381.467S">06:21</time><span>Where the map ends</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT408.938S">06:48</time><span>Which distance would you measure?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>Two ways to read a curve</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.194S">00:12.194</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch two pens leave the same point. One draws a solid curve. The other leaves dashes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two pens leave the same point, one solid and one dashed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.194S">00:12.194</time></a> <span class="until">to <time datetime="PT16.272S">00:16.272</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">By the far end, you&#x27;d have a hard time telling those two lines apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the far end, the curves almost coincide.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.272S">00:16.272</time></a> <span class="until">to <time datetime="PT21.189S">00:21.189</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now lay a ruler halfway up. Did both pens get there at the same time?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Did the two pens reach half height at the same time?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.189S">00:21.189</time></a> <span class="until">to <time datetime="PT27.532S">00:27.532</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look closely. The dashed curve gets there first. How much does that head start matter?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dashed curve gets there first. How much does that matter?</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.532S">00:27.532</time></a> <span class="until">to <time datetime="PT33.024S">00:33.024</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;re testing the Michaelis Menten approximation on a pair of synthetic curves from the article.</dd></div>
+<div><dt>English captions</dt><dd lang="en">We&#x27;ll test the Michaelis–Menten approximation on synthetic curves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.024S">00:33.024</time></a> <span class="until">to <time datetime="PT38.840S">00:38.840</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The solid line tracks the full model. The dashed line takes a mathematical shortcut.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Solid traces the full model. Dashed traces the reduction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.840S">00:38.840</time></a> <span class="until">to <time datetime="PT45.654S">00:45.654</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to the start. The slope of the solid line depends on another variable, called C.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the start, the solid line&#x27;s slope depends on c.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.654S">00:45.654</time></a> <span class="until">to <time datetime="PT51.829S">00:51.829</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the full model, C starts at zero. So the output starts with a horizontal tangent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the full model, c starts at zero. The tangent is horizontal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.829S">00:51.829</time></a> <span class="until">to <time datetime="PT58.746S">00:58.746</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The shortcut assigns C a value right away. Here, it jumps straight to two thirds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reduction assigns c = 2/3 immediately.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT58.746S">00:58.746</time></a> <span class="until">to <time datetime="PT65.348S">01:05.348</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gives the dashed curve an initial slope of one. We&#x27;ve just skipped a whole adjustment.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The dashed curve starts with slope 1, skipping the adjustment.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Three directions in parameter space</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.348S">01:05.348</time></a> <span class="until">to <time datetime="PT70.766S">01:10.766</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How long does that adjustment matter? Let&#x27;s put both lines on the same scale.</dd></div>
+<div><dt>English captions</dt><dd lang="en">How long does the adjustment matter? Use one scale for both curves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT70.766S">01:10.766</time></a> <span class="until">to <time datetime="PT77.074S">01:17.074</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Call the output fraction P. Read time in units of the slow motion, from zero to six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Output p is a fraction. Scaled time τ runs from 0 to 6.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT77.074S">01:17.074</time></a> <span class="until">to <time datetime="PT82.532S">01:22.532</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each pair of curves corresponds to a point in a space with three coordinates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each pair of curves corresponds to a point in three dimensions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT82.532S">01:22.532</time></a> <span class="until">to <time datetime="PT90.591S">01:30.591</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First, take nine values of epsilon. This ratio helps tell us how separated the two time scales are.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Nine ε values probe the separation of time scales.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.591S">01:30.591</time></a> <span class="until">to <time datetime="PT97.315S">01:37.315</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now give each point nine choices of sigma. Sigma sets the bend in the shortcut&#x27;s curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Nine values of σ change the bend in the reduced relation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT97.315S">01:37.315</time></a> <span class="until">to <time datetime="PT105.462S">01:45.462</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Stack three layers for the remaining ratio, rho. That makes two hundred forty three synthetic comparisons.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three ρ layers bring the total to 243 synthetic comparisons.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>How a gap becomes a map</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.462S">01:45.462</time></a> <span class="until">to <time datetime="PT111.497S">01:51.497</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Pull the middle layer forward. Every point on this sheet stands for a different comparison.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Pull out the middle slice. Each dot represents one comparison.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT111.497S">01:51.497</time></a> <span class="until">to <time datetime="PT117.440S">01:57.440</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How should we color a dot? Think about a vertical ruler sliding along the two curves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">What colors each dot? Run a vertical ruler along the curves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.440S">01:57.440</time></a> <span class="until">to <time datetime="PT123.927S">02:03.927</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At each sampled time, the ruler measures the absolute difference between the two output fractions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At each sample, measure the absolute gap between output fractions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT123.927S">02:03.927</time></a> <span class="until">to <time datetime="PT130.087S">02:10.087</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the largest reading. An early gap can determine the result even if the ends line up.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep the largest gap, even if the endpoints coincide.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT130.087S">02:10.087</time></a> <span class="until">to <time datetime="PT136.175S">02:16.175</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Deeper ink here means a larger error. These shades follow the article&#x27;s middle slice.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Deeper ink means larger error on this published middle slice.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT136.175S">02:16.175</time></a> <span class="until">to <time datetime="PT141.868S">02:21.868</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But the range in the caption covers all three layers. Let&#x27;s bring the other two back.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reported range covers all three layers.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT141.868S">02:21.868</time></a> <span class="until">to <time datetime="PT148.077S">02:28.077</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Across the whole grid, the smallest maximum gap was just over five hundredths of a percentage point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Across the grid, the smallest maximum gap was about 0.054 points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT148.077S">02:28.077</time></a> <span class="until">to <time datetime="PT155.244S">02:35.244</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The largest was about twenty seven points, at high epsilon and low sigma, among the cases tested.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The largest tested gap was 26.62 points, at high ε and low σ.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>How small is small enough?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT155.244S">02:35.244</time></a> <span class="until">to <time datetime="PT161.147S">02:41.147</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to the middle slice. Lift three rows off the page and plot their errors directly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Lift three rows from the middle slice and plot their errors.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT161.147S">02:41.147</time></a> <span class="until">to <time datetime="PT168.556S">02:48.556</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both axes use logarithms. One step left roughly halves epsilon, and the dots move down.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both axes are logarithmic. A step left roughly halves ε.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT168.556S">02:48.556</time></a> <span class="until">to <time datetime="PT174.739S">02:54.739</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now stop at the same column on all three curves. Epsilon is about seven hundredths.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Hold ε near 0.071 on all three curves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT174.739S">02:54.739</time></a> <span class="until">to <time datetime="PT180.446S">03:00.446</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Suppose we allow a gap of three percentage points. Watch where that line cuts the column.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Try a tolerance of 3 percentage points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT180.446S">03:00.446</time></a> <span class="until">to <time datetime="PT185.688S">03:05.688</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two dots fall below the line. The third is a little over three and a quarter points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two points clear the test. The third reaches about 3.27 points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT185.688S">03:05.688</time></a> <span class="until">to <time datetime="PT192.338S">03:12.338</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">All three share an epsilon below one tenth. That rule alone couldn&#x27;t make this decision.</dd></div>
+<div><dt>English captions</dt><dd lang="en">All three have ε &lt; 0.1. That alone cannot decide the test.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>The missing start</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT192.338S">03:12.338</time></a> <span class="until">to <time datetime="PT199.936S">03:19.936</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s see what those gaps look like. The article draws three separate examples alongside the grid study.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article gives three separate examples alongside the grid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT199.936S">03:19.936</time></a> <span class="until">to <time datetime="PT206.397S">03:26.397</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These examples use their own settings. We&#x27;ll read approximate values from the published lines.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These examples have separate settings. We&#x27;ll read the plotted lines.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT206.397S">03:26.397</time></a> <span class="until">to <time datetime="PT211.643S">03:31.643</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the first pair, even the widest gap stays below a quarter of a percentage point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Example A stays within a quarter of a percentage point.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT211.643S">03:31.643</time></a> <span class="until">to <time datetime="PT218.593S">03:38.593</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In our opening pair, the gap grows to about three point four percentage points, then shrinks away.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The opening pair, B, reaches about 3.4 points before closing up.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT218.593S">03:38.593</time></a> <span class="until">to <time datetime="PT223.788S">03:43.788</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the third pair. This time the dashed line pulls way out in front.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In example C the dashed line pulls far ahead.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT223.788S">03:43.788</time></a> <span class="until">to <time datetime="PT230.124S">03:50.124</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The widest split is about twenty three percentage points. Slide the ruler all the way to six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The widest gap is about 23 points. Move the ruler to τ = 6.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT230.124S">03:50.124</time></a> <span class="until">to <time datetime="PT236.019S">03:56.019</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At that last point the gap is under a quarter of a point. Same lines, very different answer.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The final gap is under 0.25 points, on those very same curves.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT236.019S">03:56.019</time></a> <span class="until">to <time datetime="PT242.442S">04:02.442</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">If you saw only the finish, how much of that early disagreement would you ever suspect?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Would the finish alone give away the early disagreement?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Turn the ruler sideways</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT242.442S">04:02.442</time></a> <span class="until">to <time datetime="PT248.575S">04:08.575</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring back the opening pair. Keep both curves fixed, but turn our ruler sideways.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to B. Hold both curves still and turn the ruler sideways.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT248.575S">04:08.575</time></a> <span class="until">to <time datetime="PT255.351S">04:15.351</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Set it at half height. The dashed curve reaches it around zero point five six in scaled time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At half height, the dashed curve arrives near τ = 0.56.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT255.351S">04:15.351</time></a> <span class="until">to <time datetime="PT262.080S">04:22.080</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The solid curve gets there around zero point six one. Now the gap runs horizontally.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The solid curve arrives near τ = 0.61. The gap is horizontal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT262.080S">04:22.080</time></a> <span class="until">to <time datetime="PT267.464S">04:27.464</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take the difference before rounding. Divide by the time the full model needed to get there.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use unrounded readings. Divide the gap by the full model&#x27;s time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT267.464S">04:27.464</time></a> <span class="until">to <time datetime="PT273.587S">04:33.587</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That puts the shortcut roughly seven percent early. We&#x27;re measuring a fraction of a waiting time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reduction arrives about 7% early, relative to the full wait.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT273.587S">04:33.587</time></a> <span class="until">to <time datetime="PT279.127S">04:39.127</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Where the curve flattens out, even a small change in height can mean a long trip sideways.</dd></div>
+<div><dt>English captions</dt><dd lang="en">On a shallow slope, a small rise can take a long time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT279.127S">04:39.127</time></a> <span class="until">to <time datetime="PT285.316S">04:45.316</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Recolor the middle slice by the relative error in reaching half height. Watch the upper right corner.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Color the middle slice by relative half-time error. Watch the top right.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT285.316S">04:45.316</time></a> <span class="until">to <time datetime="PT290.928S">04:50.928</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each map has its own scale. Compare the patterns within each one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each map has its own scale. Compare patterns within each map.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>The bend the shortcut skips</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT290.928S">04:50.928</time></a> <span class="until">to <time datetime="PT297.253S">04:57.253</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Why did our second pair separate? Follow that same example into the article&#x27;s last drawing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Why does B split? Follow it into the article&#x27;s final drawing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT297.253S">04:57.253</time></a> <span class="until">to <time datetime="PT303.103S">05:03.103</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Time drops off the axis. Each point now tells us two coordinates of a moving state.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Replace time with the two coordinates of a moving state.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT303.103S">05:03.103</time></a> <span class="until">to <time datetime="PT308.339S">05:08.339</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Read S across and C up. The full path starts at one on the floor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Read s across and c up. The full path starts at (1, 0).</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT308.339S">05:08.339</time></a> <span class="until">to <time datetime="PT315.698S">05:15.698</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The shortcut places C on this curve. Divide twice S by the sum of one and twice S.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The reduction puts c on the curve c = 2s / (1 + 2s).</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT315.698S">05:15.698</time></a> <span class="until">to <time datetime="PT321.652S">05:21.652</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the right edge that&#x27;s two thirds. The full path has to climb toward the curve first.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At s = 1 the guide is at 2/3. The full path has to climb.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT321.652S">05:21.652</time></a> <span class="until">to <time datetime="PT327.343S">05:27.343</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And it moves left as it climbs. That sideways motion is part of what the shortcut misses.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The path also moves left as it climbs. The shortcut skips that motion.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT327.343S">05:27.343</time></a> <span class="until">to <time datetime="PT332.611S">05:32.611</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Once the paths come close, follow them down the bend. C keeps changing the whole way.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow the bend. The value of c keeps changing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT332.611S">05:32.611</time></a> <span class="until">to <time datetime="PT340.230S">05:40.230</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s the idea behind a quasi steady approximation. A fast variable keeps adjusting to a moving target.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In a quasi-steady approximation, a fast variable tracks a moving target.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT340.230S">05:40.230</time></a> <span class="until">to <time datetime="PT346.287S">05:46.287</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What matters is how much the slower coordinate shifts while that first adjustment takes place.</dd></div>
+<div><dt>English captions</dt><dd lang="en">How far does the slow coordinate move during the initial adjustment?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>Checking the readings</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-8">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT346.287S">05:46.287</time></a> <span class="until">to <time datetime="PT353.771S">05:53.771</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We can check this drawing with a balance. In this example, C carries a weight of fifteen hundredths.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For B, the full model gives c a weight of 0.15.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT353.771S">05:53.771</time></a> <span class="until">to <time datetime="PT361.653S">06:01.653</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add S, that weighted share, and the output P. The three pieces must fill exactly one unit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The three lengths s, 0.15c and p must add to 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT361.653S">06:01.653</time></a> <span class="until">to <time datetime="PT367.138S">06:07.138</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The study solved the two models separately and compared their outputs at matching times.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The study solved both models separately and aligned the samples.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT367.138S">06:07.138</time></a> <span class="until">to <time datetime="PT374.105S">06:14.105</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each grid comparison uses a hundred twenty samples. A peak between samples can escape that ruler.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each grid comparison uses 120 samples. A peak can fall between them.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT374.105S">06:14.105</time></a> <span class="until">to <time datetime="PT381.467S">06:21.467</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And the lines printed in the article simplify those paths again. Treat our ruler readings as estimates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The published paths are simplified again. Our ruler gives estimates.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>Where the map ends</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-9">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT381.467S">06:21.467</time></a> <span class="until">to <time datetime="PT388.581S">06:28.581</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are deterministic examples. Repeating the same comparison doesn&#x27;t tell us how common that case is.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Repeated deterministic comparisons cannot tell us how common a case is.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT388.581S">06:28.581</time></a> <span class="until">to <time datetime="PT395.567S">06:35.567</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those evenly spaced dots mark choices on a logarithmic grid. They don&#x27;t represent probabilities.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The spacing comes from a logarithmic grid, not a probability law.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT395.567S">06:35.567</time></a> <span class="until">to <time datetime="PT402.070S">06:42.070</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move outside that grid and the largest error could change. Even the starting point matters.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Other ranges or starting points can change the largest error.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT402.070S">06:42.070</time></a> <span class="until">to <time datetime="PT408.938S">06:48.938</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And this test covers one standard reduction. A different shortcut would need its own comparison.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Only one standard reduction was tested. Another needs its own comparison.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>Which distance would you measure?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-10">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT408.938S">06:48.938</time></a> <span class="until">to <time datetime="PT414.721S">06:54.721</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try the ruler yourself. Pick one of the three pairs and slide the horizontal line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Choose a pair and slide the horizontal guide.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT414.721S">06:54.721</time></a> <span class="until">to <time datetime="PT420.490S">07:00.490</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move it up to nine tenths. Both crossing times change, along with their relative difference.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 90%, both crossing times and their relative gap change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT420.490S">07:00.490</time></a> <span class="until">to <time datetime="PT426.026S">07:06.026</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now change the tolerance. The curves stay put, but a reading can cross your limit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move the tolerance. A verdict can change while the curves stay fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT426.026S">07:06.026</time></a> <span class="until">to <time datetime="PT432.747S">07:12.747</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Reset to our opening pair, halfway up. Allow five percentage points for the biggest vertical gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reset to B at half height. Allow 5 points for the maximum vertical gap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT432.747S">07:12.747</time></a> <span class="until">to <time datetime="PT437.458S">07:17.458</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the horizontal gap, allow five percent of the full model&#x27;s crossing time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Allow 5% of the full crossing time for the horizontal gap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT437.458S">07:17.458</time></a> <span class="until">to <time datetime="PT444.567S">07:24.567</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Same two lines, two different questions. Does this shortcut pass both tests?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Same two curves. Does this reduction pass both tests?</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT444.567S">07:24.567</time></a> <span class="until">to <time datetime="PT451.383S">07:31.383</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Just one. The biggest vertical gap between these curves is about three point four percentage points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Only one. The largest vertical gap is about 3.4 points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT451.383S">07:31.383</time></a> <span class="until">to <time datetime="PT459.069S">07:39.069</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That fits our allowance. But measure along the halfway line, and the dashed curve gets there about seven percent early.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gap fits. At half height, the dashed curve is about 7% early.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT459.069S">07:39.069</time></a> <span class="until">to <time datetime="PT464.343S">07:44.343</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So this pair passes the height test and misses the five percent limit on timing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Height passes. Timing misses the 5% limit.</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT464.343S">07:44.343</time></a> <span class="until">to <time datetime="PT472.739S">07:52.739</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are estimates from synthetic curves. Change the quantity, the time window, or the tolerance, and the answer can change.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The verdict depends on the quantity, window and tolerance.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/when-michaelis-menten-stops-being-valid/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
