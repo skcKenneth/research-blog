@@ -25,7 +25,13 @@ Delta hedging 看似給出簡單指令：只要期權 delta 改變，便更新�
 
 這是合成定價與對沖實驗，不是投資建議。粗糙過程是受控模擬器，不是市場校準模型。
 
+<div data-research-film="52" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/52/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 模擬器與刻意錯設的基準
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 金點何時要動</button>
 
 相關 Gaussian convolution 驅動 log variance，粗糙度 $H<1/2$；資產再以該隨機變異遵從幾何擴散。關鍵是每步變異驅動只使用過去及當時可用噪聲。較早實作意外讓同一步資訊洩漏到對沖；移除 look-ahead 後，結果才可解讀。
 
@@ -38,6 +44,8 @@ Delta hedging 看似給出簡單指令：只要期權 delta 改變，便更新�
 
 ## 只選一次，然後凍結
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 先選擇再凍結</button>
+
 候選半寬為 $0$、$0.02$、$0.05$、$0.08$、$0.12$、$0.18$。每個 band 在粗糙度、vol-of-vol 與交易成本訓練網格評估，目標最小化跨訓練情境的最壞 95% CVaR。
 
 $0.12$ 的最壞訓練 CVaR 最低，約 $8.738$。目標不是單調：$0.18$ 交易更少，但最壞 CVaR 升至 $9.256$，因為追蹤誤差開始主導。
@@ -45,6 +53,8 @@ $0.12$ 的最壞訓練 CVaR 最低，約 $8.738$。目標不是單調：$0.18$ �
 選擇後，band 被凍結，再在未見中間與壓力情境評估。若每個測試情境都重新選最佳 band，那是 oracle 比較，不是可部署規則。
 
 ## 留出結果
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 五組未見過的情境</button>
 
 跨留出情境，所選 band 平均 CVaR 約 $8.847$，full delta 為 $9.517$；平均換手下降 $42.33\%$。
 
@@ -57,6 +67,8 @@ $0.12$ 的最壞訓練 CVaR 最低，約 $8.738$。目標不是單調：$0.18$ �
 
 ## 為何同時需要 CVaR 與換手
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 兩把量尺</button>
+
 平均對沖誤差可隱藏不對稱尾部損失。CVaR 平均高分位以外的損失，令目標集中在嚴重結果；但若成本表示不完整，CVaR 單獨亦可偏好日常交易過多的策略。換手因此提供第二個操作指標。
 
 <figure class="article-figure">
@@ -68,11 +80,15 @@ $0.12$ 的最壞訓練 CVaR 最低，約 $8.738$。目標不是單調：$0.18$ �
 
 ## 「穩健」在此代表甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 改變穩健的定義</button>
+
 訓練目標把粗糙度、vol-of-vol 與成本視為情境維度，沒有估計它們的後驗概率。「穩健」只表示 band 依最壞訓練 CVaR 選擇，之後不重新調參測試。
 
 其他定義會產生不同選擇：按情境權重最小化平均 CVaR；限制換手後最小化最壞損失；distributionally robust 鄰域；相對情境 oracle 最小化 regret；或按 filtered state uncertainty 在線調整 band。本文選擇的優點是透明、可反駁。
 
 ## 聲稱界線
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 那兩個反例</button>
 
 可支持的句子是：
 

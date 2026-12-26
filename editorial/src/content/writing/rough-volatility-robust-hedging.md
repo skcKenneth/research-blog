@@ -24,7 +24,13 @@ This study asks:
 
 It is a synthetic pricing-and-hedging experiment, not investment advice. The rough process is a controlled simulator rather than a calibrated market model.
 
+<div data-research-film="52" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/52/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Simulator and deliberately misspecified baseline
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · When does the gold dot move?</button>
 
 A correlated Gaussian convolution drives log variance with roughness parameter $H<1/2$. The asset follows a geometric diffusion using the resulting stochastic variance. Importantly, the variance driver at each step uses only past and current available noise. An earlier implementation accidentally allowed same-step information to leak into the hedge; removing that look-ahead was necessary before interpreting any result.
 
@@ -37,6 +43,8 @@ The target hedge is Black–Scholes delta computed from a simple volatility esti
 
 ## Select once, then freeze
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Choose once, then freeze</button>
+
 Candidate bands are $0$, $0.02$, $0.05$, $0.08$, $0.12$, and $0.18$. Each is evaluated over a training grid of roughness, volatility-of-volatility, and transaction-cost scenarios. The objective minimizes the worst 95% conditional value at risk (CVaR) across training scenarios.
 
 Band $0.12$ has the smallest training worst-case CVaR, approximately $8.738$. The objective is non-monotone: $0.18$ trades less but worst-case CVaR rises to $9.256$ because tracking error dominates.
@@ -44,6 +52,8 @@ Band $0.12$ has the smallest training worst-case CVaR, approximately $8.738$. Th
 After selection, the band is frozen and evaluated on unseen intermediate and stress regimes. This separation is central. Choosing the best band independently in every test scenario would be an oracle comparison, not a deployable rule.
 
 ## Held-out result
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Five new scenarios</button>
 
 Across held-out regimes, selected-band mean CVaR is approximately $8.847$, compared with $9.517$ for full delta. Mean turnover falls by $42.33\%$.
 
@@ -56,6 +66,8 @@ The claim is about the mean across declared held-out regimes. It does not imply 
 
 ## Why CVaR and turnover are both needed
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Two different measures</button>
+
 Mean hedging error can hide asymmetric tail loss. CVaR averages losses beyond a high quantile, focusing the objective on severe outcomes. Yet CVaR alone can favour a policy with excessive ordinary trading if costs are represented incompletely. Turnover supplies a second operational metric.
 
 <figure class="article-figure">
@@ -66,6 +78,8 @@ Mean hedging error can hide asymmetric tail loss. CVaR averages losses beyond a 
 The initial stock simulator also undergoes a martingale sanity check. Maximum absolute discounted-price error is approximately $0.00735$ over the tested configuration. This does not prove the discretized rough model is exact, but it would expose major drift or look-ahead errors.
 
 ## What uncertainty robustness means
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What counts as robust?</button>
 
 The training objective treats roughness, volatility-of-volatility, and cost as scenario dimensions. It does not estimate a posterior probability over them. “Robust” means the band is chosen to control the worst training CVaR and then tested without retuning.
 
@@ -80,6 +94,8 @@ Alternative robust formulations could produce different choices:
 The current formulation is useful because it is transparent and falsifiable.
 
 ## Claim boundary
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Keep the two exceptions</button>
 
 The supported statement is:
 

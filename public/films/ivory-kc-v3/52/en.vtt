@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.096
+The burgundy dot moves. Why does gold stay put?
+
+00:00:11.096 --> 00:00:18.138
+Gold is the holding. Burgundy is the model target.
+
+00:00:18.138 --> 00:00:24.003
+Draw a band of half-width 0.12 around the holding.
+
+00:00:24.003 --> 00:00:29.400
+Start at 0.50. A target of 0.58 stays inside.
+
+00:00:29.400 --> 00:00:36.198
+At 0.62 the target touches the edge. The rule requires a strict crossing.
+
+00:00:36.198 --> 00:00:42.364
+One more hundredth triggers a jump to the target and recenters the band.
+
+00:00:42.364 --> 00:00:48.831
+Reverse direction. The last actual holding sets the next decision.
+
+00:00:48.831 --> 00:00:54.581
+A narrower no-trade band follows more of these fluctuations.
+
+00:00:54.581 --> 00:01:00.122
+Consider a synthetic European call with strike 100.
+
+00:01:00.122 --> 00:01:07.372
+At expiry the call pays zero below 100 and gains one for each extra unit above.
+
+00:01:07.372 --> 00:01:14.666
+Before expiry, delta is the slope of the model value curve.
+
+00:01:14.666 --> 00:01:21.280
+At delta 0.5 a small move changes the call value by roughly half as much.
+
+00:01:21.280 --> 00:01:28.293
+A half-share offsets the local change of a written call at delta 0.5.
+
+00:01:28.293 --> 00:01:36.224
+Black–Scholes supplies the target in a world with changing volatility.
+
+00:01:36.224 --> 00:01:42.238
+With a smaller roughness exponent, recent shocks carry greater relative weight.
+
+00:01:42.238 --> 00:01:48.716
+Normalize the weighted sum to drive log variance.
+
+00:01:48.716 --> 00:01:54.979
+A future shock cannot enter the current sum.
+
+00:01:54.979 --> 00:02:02.187
+Correlated shocks make a look-ahead error especially important.
+
+00:02:02.187 --> 00:02:10.850
+The hedge uses the current stock price and the previous interval's volatility.
+
+00:02:10.850 --> 00:02:16.848
+How closely should the synthetic hedge track a costly moving target?
+
+00:02:16.848 --> 00:02:22.731
+With zero half-width the holding follows every delta change.
+
+00:02:22.731 --> 00:02:29.546
+Opening the band skips trades but allows tracking error.
+
+00:02:29.546 --> 00:02:36.557
+Dollar turnover sums absolute trade size times the current stock price.
+
+00:02:36.557 --> 00:02:42.248
+The initial position counts too. Costs are proportional to turnover.
+
+00:02:42.248 --> 00:02:50.257
+Terminal loss is call payoff minus cash and remaining stock value.
+
+00:02:50.257 --> 00:02:56.445
+Sort 40 illustrative losses to see the comparison.
+
+00:02:56.445 --> 00:03:03.680
+With distinct values the two largest exceed the 95th percentile.
+
+00:03:03.680 --> 00:03:11.405
+Conditional value at risk, or CVaR, measures average loss in the tail.
+
+00:03:11.405 --> 00:03:17.791
+The study includes all losses at or above the cutoff, even ties.
+
+00:03:17.791 --> 00:03:25.958
+Each training scenario uses 2,200 paths shared across six widths.
+
+00:03:25.958 --> 00:03:33.656
+Three roughness levels, two volatility scales and three cost rates give 18 scenarios.
+
+00:03:33.656 --> 00:03:40.380
+Keep the largest scenario CVaR for each width.
+
+00:03:40.380 --> 00:03:47.405
+Among six worst cases, find the lowest.
+
+00:03:47.405 --> 00:03:53.448
+Half-width 0.12 minimizes worst training CVaR at about 8.738.
+
+00:03:53.448 --> 00:04:00.987
+At 0.18 mean turnover drops further but worst CVaR rises above nine.
+
+00:04:00.987 --> 00:04:07.753
+Freeze the half-width at 0.12 before viewing five new scenarios.
+
+00:04:07.753 --> 00:04:14.915
+Each pair compares the frozen band with full delta in a new scenario.
+
+00:04:14.915 --> 00:04:20.474
+In the lowest-cost test scenario the band has higher tail loss.
+
+00:04:20.474 --> 00:04:26.069
+The second test also goes against the frozen band.
+
+00:04:26.069 --> 00:04:32.935
+In the third test the band lowers CVaR by almost one unit.
+
+00:04:32.935 --> 00:04:38.786
+The last two reductions are larger. Other inputs change alongside cost.
+
+00:04:38.786 --> 00:04:43.506
+These five paired comparisons do not isolate the effect of fees.
+
+00:04:43.506 --> 00:04:50.689
+Equal scenario weights give full delta a mean CVaR of 9.517.
+
+00:04:50.689 --> 00:04:58.580
+The band averages 8.847. Three larger drops outweigh two small increases.
+
+00:04:58.580 --> 00:05:05.530
+Average the five separate CVaRs. Pooling the paths would change the question.
+
+00:05:05.530 --> 00:05:11.916
+Keep the pairs and switch from CVaR to dollar turnover.
+
+00:05:11.916 --> 00:05:18.061
+The band reduces turnover in all five cases, even where tail loss rose.
+
+00:05:18.061 --> 00:05:23.661
+Mean turnover falls from about 343 to 198.
+
+00:05:23.661 --> 00:05:30.410
+Relative to mean full-delta turnover the reduction is 42.33%.
+
+00:05:30.410 --> 00:05:36.814
+A quiet holding can drift far from its target.
+
+00:05:36.814 --> 00:05:43.318
+Change the half-width while holding the illustrative targets fixed.
+
+00:05:43.318 --> 00:05:49.928
+At a fixed price of 100 these invented targets illustrate turnover only.
+
+00:05:49.928 --> 00:05:57.413
+Step back. The holding remembers its last adjustment when the target reverses.
+
+00:05:57.413 --> 00:06:04.581
+Does the simulated mean terminal price stay near the starting price?
+
+00:06:04.581 --> 00:06:12.276
+The largest absolute relative discrepancy was about 0.735% across these scenarios.
+
+00:06:12.276 --> 00:06:19.167
+This diagnostic can flag gross problems but cannot certify the model.
+
+00:06:19.167 --> 00:06:25.422
+Return to training and compare each average with each maximum.
+
+00:06:25.422 --> 00:06:31.119
+Half-width 0.08 has the lowest mean training CVaR.
+
+00:06:31.119 --> 00:06:38.976
+Plot mean training turnover horizontally and mean training CVaR vertically.
+
+00:06:38.976 --> 00:06:46.974
+Beyond 0.08 turnover falls further as mean training CVaR rises.
+
+00:06:46.974 --> 00:06:52.732
+The choice depends on the objective and the scenarios.
+
+00:06:52.732 --> 00:06:59.367
+The original rule minimizes the worst training CVaR without estimating scenario odds.
+
+00:06:59.367 --> 00:07:06.253
+Picking a new winner after each test would change the comparison.
+
+00:07:06.253 --> 00:07:13.001
+A wider band gives the target more room before a trade.
+
+00:07:13.001 --> 00:07:19.700
+Sometimes the saved fees are smaller than the additional loss.
+
+00:07:19.700 --> 00:07:26.481
+The model excludes order-book impact, jumps and changing bid–ask spreads.
+
+00:07:26.481 --> 00:07:32.274
+Smaller average tail loss does not establish profit in a market.
+
+00:07:32.274 --> 00:07:38.400
+What changed under the frozen rule in this experiment?
+
+00:07:38.400 --> 00:07:45.125
+Gold waits for a crossing. The test half-width stays at 0.12.
+
+00:07:45.125 --> 00:07:53.359
+Across five synthetic scenarios mean CVaR fell from 9.517 to 8.847.
+
+00:07:53.359 --> 00:07:57.778
+Mean turnover fell by 42.33%.
+
+00:07:57.778 --> 00:08:06.688
+Keep both exceptions. The mean improved, but tail loss rose in two of five cases.
+

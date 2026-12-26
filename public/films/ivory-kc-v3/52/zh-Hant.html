@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面對粗糙波動與交易成本的無交易帶 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/rough-volatility-robust-hedging/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 52</span>
+<h1>面對粗糙波動與交易成本的無交易帶</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>金點何時要動</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT136.848S">02:16</time><span>先選擇再凍結</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT247.753S">04:07</time><span>五組未見過的情境</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT305.530S">05:05</time><span>兩把量尺</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT379.167S">06:19</time><span>改變穩健的定義</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT426.253S">07:06</time><span>那兩個反例</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>金點何時要動</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.096S">00:11.096</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the gold dot. The burgundy one just moved quite a bit, and gold stayed put.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意金點。酒紅點移了一大段，金點卻留在原處。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.096S">00:11.096</time></a> <span class="until">至 <time datetime="PT18.138S">00:18.138</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Gold is a position in a mathematical experiment. Burgundy is where a model says that position should be.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點是數學實驗中的持倉，酒紅點是模型給出的目標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.138S">00:18.138</time></a> <span class="until">至 <time datetime="PT24.003S">00:24.003</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Place a fence twelve hundredths away on either side of the holding. Let&#x27;s test the rule by hand.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在持倉兩旁各取 0.12 作界線。先用手算例子試規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.003S">00:24.003</time></a> <span class="until">至 <time datetime="PT29.400S">00:29.400</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start at one half. Moving the target up to fifty eight hundredths leaves it inside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從 0.50 開始。目標升至 0.58，仍在帶內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.400S">00:29.400</time></a> <span class="until">至 <time datetime="PT36.198S">00:36.198</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even at sixty two hundredths, right on the fence, nothing happens. The inequality is strict.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使到了 0.62，剛好碰到界線，也不移動。條件是嚴格大於。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.198S">00:36.198</time></a> <span class="until">至 <time datetime="PT42.364S">00:42.364</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One hundredth farther and the position jumps all the way to the target. Both edges move with it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再多 0.01，持倉直接跳到目標，兩條界線跟着移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT42.364S">00:42.364</time></a> <span class="until">至 <time datetime="PT48.831S">00:48.831</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now reverse direction. The next decision depends on the last position we actually took.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在反向移動。下一個決定取決於上次實際採取的持倉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT48.831S">00:48.831</time></a> <span class="until">至 <time datetime="PT54.581S">00:54.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a no trade band. A narrower band follows more of the wiggles in this example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是無交易帶。在這個例子，較窄的帶會跟隨更多細小波動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.581S">00:54.581</time></a> <span class="until">至 <time datetime="PT60.122S">01:00.122</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What&#x27;s being tracked in the study? Imagine a European call with a strike of a hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究追蹤甚麼？想像一份履約價為 100 的歐式認購期權。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.122S">01:00.122</time></a> <span class="until">至 <time datetime="PT67.372S">01:07.372</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At expiry its payoff is zero below the strike. Above the strike each extra dollar adds a dollar.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到期時，低於履約價收益為零。高於履約價後，股價每多一元，收益多一元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.372S">01:07.372</time></a> <span class="until">至 <time datetime="PT74.666S">01:14.666</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before expiry a pricing model rounds that corner. The slope of the rounded curve is called delta.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到期前，定價模型把折角變得圓滑。曲線斜率稱為 Delta。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT74.666S">01:14.666</time></a> <span class="until">至 <time datetime="PT81.280S">01:21.280</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If that slope is one half, a small price move changes the call value by about half as much.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若斜率為 0.5，股價小幅移動時，認購價值的變化約為其一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT81.280S">01:21.280</time></a> <span class="until">至 <time datetime="PT88.293S">01:28.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s why a model might pair one written call with half a share. The two local changes offset each other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以模型可用半股對沖一份沽出的認購期權，抵消局部變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT88.293S">01:28.293</time></a> <span class="until">至 <time datetime="PT96.224S">01:36.224</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study gets its target from Black Scholes. The simulated world has volatility that changes from step to step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究用 Black–Scholes 計算目標。模擬世界的波動率逐步改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.224S">01:36.224</time></a> <span class="until">至 <time datetime="PT102.238S">01:42.238</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture a row of past shocks. The latest ones carry more weight when the roughness exponent is small.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像一列過去的衝擊。粗糙度指數較小時，近期衝擊的相對權重較高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.238S">01:42.238</time></a> <span class="until">至 <time datetime="PT108.716S">01:48.716</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add those weighted shocks and normalize their scale. The result drives the logarithm of variance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把加權衝擊相加並標準化，得到驅動對數變異數的量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT108.716S">01:48.716</time></a> <span class="until">至 <time datetime="PT114.979S">01:54.979</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a small but important timing detail. The next shock cannot enter the sum before it happens.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">時序有個關鍵細節。下一次衝擊未發生前不能放入總和。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT114.979S">01:54.979</time></a> <span class="until">至 <time datetime="PT122.187S">02:02.187</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The stock and volatility shocks are correlated. Looking ahead would give the calculation information it shouldn&#x27;t have.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">股價與波動衝擊有相關性。偷看下一步會讓計算得到當時未知的資訊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT122.187S">02:02.187</time></a> <span class="until">至 <time datetime="PT130.850S">02:10.850</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The corrected simulator uses earlier shocks. The hedge also uses the previous interval&#x27;s volatility with the current stock price.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">修正後只用較早的衝擊。對沖則用上個區間的波動率和當前股價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT130.850S">02:10.850</time></a> <span class="until">至 <time datetime="PT136.848S">02:16.848</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The question is how much of that moving target to follow when every adjustment has a cost.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次調整都有成本。面對移動的目標，究竟要跟得多貼？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>先選擇再凍結</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT136.848S">02:16.848</time></a> <span class="until">至 <time datetime="PT142.731S">02:22.731</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Set the half width to zero. On each date the holding follows any change in delta.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把半寬設為零。每個決定日期，持倉都跟隨 Delta 的變動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT142.731S">02:22.731</time></a> <span class="until">至 <time datetime="PT149.546S">02:29.546</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the band again. Some adjustments disappear. The distance from the target grows in their place.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重新張開無交易帶。有些調整消失了，持倉便會偏離目標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT149.546S">02:29.546</time></a> <span class="until">至 <time datetime="PT156.557S">02:36.557</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add up the size of each trade times the stock price at that step. That&#x27;s dollar turnover.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次交易的數量取絕對值，乘當時股價，再累加，就是金額換手。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT156.557S">02:36.557</time></a> <span class="until">至 <time datetime="PT162.248S">02:42.248</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study counts the initial position too. Fees are proportional to the amount traded.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究把初始持倉也計入。費用與交易金額成正比。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT162.248S">02:42.248</time></a> <span class="until">至 <time datetime="PT170.257S">02:50.257</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At expiry, subtract the call payoff from cash and the remaining stock value. A shortfall is a positive loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到期時，現金加剩餘股票價值，再減認購收益。缺口以正損失表示。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT170.257S">02:50.257</time></a> <span class="until">至 <time datetime="PT176.445S">02:56.445</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How do we compare thousands of losses? Let&#x27;s start with forty imaginary ones and line them up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎樣比較數千筆損失？先把 40 個虛構例子排好。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT176.445S">02:56.445</time></a> <span class="until">至 <time datetime="PT183.680S">03:03.680</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Mark the ninety fifth percentile. With these distinct values, the two largest losses lie above it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">標出第 95 百分位。這組數值沒有重複，最大的兩個在界線之上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT183.680S">03:03.680</time></a> <span class="until">至 <time datetime="PT191.405S">03:11.405</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average those two. That&#x27;s the idea behind conditional value at risk, our measure of tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩者平均。這就是條件風險價值的概念，用來量度尾部損失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT191.405S">03:11.405</time></a> <span class="until">至 <time datetime="PT197.791S">03:17.791</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The actual calculation averages every loss at or above its cutoff, including any ties.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際計算平均所有達到或超過門檻的損失，包括相同數值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT197.791S">03:17.791</time></a> <span class="until">至 <time datetime="PT205.958S">03:25.958</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each training scenario has twenty two hundred paths. All six widths face the same paths within that scenario.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個訓練情境有 2,200 條路徑。六種半寬在同一情境共用路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT205.958S">03:25.958</time></a> <span class="until">至 <time datetime="PT213.656S">03:33.656</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three roughness choices, two levels of volatility variation, and three cost rates give eighteen scenarios.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三種粗糙度、兩種波動率變化強度和三種成本率，共 18 個情境。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.656S">03:33.656</time></a> <span class="until">至 <time datetime="PT220.380S">03:40.380</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each width, keep just the largest tail loss among those eighteen. Watch which point survives.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每種半寬只保留 18 個情境中最高的尾損。留意哪一點留下來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT220.380S">03:40.380</time></a> <span class="until">至 <time datetime="PT227.405S">03:47.405</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now lower a horizontal ruler onto the six survivors. We&#x27;re looking for the smallest of those worst cases.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把水平尺降到六個點上，找出最壞情況中數值最小的一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT227.405S">03:47.405</time></a> <span class="until">至 <time datetime="PT233.448S">03:53.448</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At twelve hundredths the worst training loss is about eight point seven three eight. That&#x27;s the minimum.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">半寬 0.12 的最壞訓練尾損約為 8.738，是六者中最低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT233.448S">03:53.448</time></a> <span class="until">至 <time datetime="PT240.987S">04:00.987</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go wider still. Eighteen hundredths trades less on average, but the worst tail loss climbs above nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再加寬至 0.18，平均換手更少，但最壞尾損回升至九以上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT240.987S">04:00.987</time></a> <span class="until">至 <time datetime="PT247.753S">04:07.753</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lock the choice at twelve hundredths. We won&#x27;t adjust it after seeing the next five scenarios.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">鎖定半寬 0.12。看到接下來五個情境後也不再調整。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>五組未見過的情境</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT247.753S">04:07.753</time></a> <span class="until">至 <time datetime="PT254.915S">04:14.915</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each pair here represents a new scenario. Compare the frozen rule with tracking every delta change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這五對點各代表一個新情境。把凍結規則和全程跟隨 Delta 比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT254.915S">04:14.915</time></a> <span class="until">至 <time datetime="PT260.474S">04:20.474</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the lowest cost in this set. The band has slightly higher tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看這組中成本最低的情境。無交易帶的尾損稍高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT260.474S">04:20.474</time></a> <span class="until">至 <time datetime="PT266.069S">04:26.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The second pair goes the same way. Both of these count against the frozen rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二對方向也一樣。這兩個結果都對凍結規則不利。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT266.069S">04:26.069</time></a> <span class="until">至 <time datetime="PT272.935S">04:32.935</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the third pair the direction reverses. The band now reduces tail loss by almost a full unit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三對方向逆轉。無交易帶把尾損降低接近一個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT272.935S">04:32.935</time></a> <span class="until">至 <time datetime="PT278.786S">04:38.786</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The last two reductions are larger still. But the scenarios differ in more than just cost.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後兩組降幅更大。但情境之間改變的不只成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT278.786S">04:38.786</time></a> <span class="until">至 <time datetime="PT283.506S">04:43.506</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can&#x27;t isolate a fee effect by reading across these five pairs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只看這五對結果，不能分離出費用本身的作用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT283.506S">04:43.506</time></a> <span class="until">至 <time datetime="PT290.689S">04:50.689</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each scenario equal weight. Full delta averages about nine point five one seven in tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五個情境權重相同。全程跟隨 Delta 的平均尾損約為 9.517。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT290.689S">04:50.689</time></a> <span class="until">至 <time datetime="PT298.580S">04:58.580</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The frozen band averages about eight point eight four seven. Three larger improvements outweigh two small increases.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">凍結帶的平均值約為 8.847。三次較大改善抵消兩次小幅增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT298.580S">04:58.580</time></a> <span class="until">至 <time datetime="PT305.530S">05:05.530</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are averages of five separate tail measurements. Pooling all the paths would ask a different question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是五個獨立計算的尾損再取平均。混合所有路徑會回答另一個問題。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>兩把量尺</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT305.530S">05:05.530</time></a> <span class="until">至 <time datetime="PT311.916S">05:11.916</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the same pairs. Change the vertical scale from tail loss to the amount traded.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留同樣五對點，把縱軸由尾損換成交易金額。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT311.916S">05:11.916</time></a> <span class="until">至 <time datetime="PT318.061S">05:18.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The frozen band now comes in lower in all five cases, including both where tail loss rose.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五個情境的凍結帶換手都較低，包括尾損上升的兩組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT318.061S">05:18.061</time></a> <span class="until">至 <time datetime="PT323.661S">05:23.661</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average turnover falls from about three hundred forty three to about a hundred ninety eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均換手由約 343 降至約 198。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT323.661S">05:23.661</time></a> <span class="until">至 <time datetime="PT330.410S">05:30.410</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the difference by the full delta average. The reduction is forty two point three three percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">差額除以全程跟隨 Delta 的平均值，減幅為 42.33%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT330.410S">05:30.410</time></a> <span class="until">至 <time datetime="PT336.814S">05:36.814</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See why turnover alone can mislead? A quiet position can drift a long way from its target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為甚麼只看換手會誤導？持倉不動時，目標可能已走遠。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT336.814S">05:36.814</time></a> <span class="until">至 <time datetime="PT343.318S">05:43.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try changing the band in this little experiment. The target sequence stays exactly the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試試調整小實驗的半寬。目標序列保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT343.318S">05:43.318</time></a> <span class="until">至 <time datetime="PT349.928S">05:49.928</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We use a constant price of a hundred to isolate turnover arithmetic. These targets are drawn by hand.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用固定價格 100 單獨示範換手計算。目標序列由人設定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT349.928S">05:49.928</time></a> <span class="until">至 <time datetime="PT357.413S">05:57.413</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide back one observation. The position remembers its most recent adjustment, even when the target doubles back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回看上一個觀察點。即使目標掉頭，持倉仍記住最近一次調整。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT357.413S">05:57.413</time></a> <span class="until">至 <time datetime="PT364.581S">06:04.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The researchers also checked the simulator itself. Does the average final stock price stay near its starting value?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究也檢查模擬器。平均終值是否接近股價起點？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT364.581S">06:04.581</time></a> <span class="until">至 <time datetime="PT372.276S">06:12.276</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across training and test scenarios, the largest absolute relative discrepancy was about seven tenths of one percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在訓練及留出情境中，最大絕對相對偏差約為 0.735%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT372.276S">06:12.276</time></a> <span class="until">至 <time datetime="PT379.167S">06:19.167</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a check for gross problems. A small sample discrepancy can&#x27;t certify the entire model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這可幫忙發現重大問題。樣本偏差小，仍無法保證整個模型正確。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>改變穩健的定義</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT379.167S">06:19.167</time></a> <span class="until">至 <time datetime="PT385.422S">06:25.422</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the eighteen training scenarios. What if we kept their average instead of their maximum?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 18 個訓練情境。改取平均而非最大值，會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT385.422S">06:25.422</time></a> <span class="until">至 <time datetime="PT391.119S">06:31.119</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The six markers shift. Eight hundredths now has the lowest average tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六個記號重新排列。現在半寬 0.08 的平均尾損最低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT391.119S">06:31.119</time></a> <span class="until">至 <time datetime="PT398.976S">06:38.976</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn the same marks into a map. Horizontal position measures average turnover, and height measures average tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把同一組點移到平面。橫向是平均換手，縱向是平均尾損。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT398.976S">06:38.976</time></a> <span class="until">至 <time datetime="PT406.974S">06:46.974</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Beyond eight hundredths, moving farther left still buys less turnover. It also raises average tail loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">半寬超過 0.08 後，點繼續左移，平均換手更少，平均尾損卻增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT406.974S">06:46.974</time></a> <span class="until">至 <time datetime="PT412.732S">06:52.732</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the choice depends on which question we ask and which scenarios we put on the table.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">因此，選擇取決於所問的問題和納入哪些情境。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT412.732S">06:52.732</time></a> <span class="until">至 <time datetime="PT419.367S">06:59.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The original rule minimizes the worst training result. It assigns no probabilities to the scenarios.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原規則令最壞訓練結果最小，並沒有估計各情境的發生機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT419.367S">06:59.367</time></a> <span class="until">至 <time datetime="PT426.253S">07:06.253</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Choosing a fresh winner after seeing each test result would quietly change the rules of the comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看過每個測試結果才各自選出贏家，會悄悄改變比較規則。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>那兩個反例</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT426.253S">07:06.253</time></a> <span class="until">至 <time datetime="PT433.001S">07:13.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back our opening dots. A wider band buys room for the target to move without a trade.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到開場兩點。較寬的帶讓目標有更多移動空間而毋須交易。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT433.001S">07:13.001</time></a> <span class="until">至 <time datetime="PT439.700S">07:19.700</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That room leaves part of the move uncovered. Sometimes the saved fees are worth less than the extra loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這空間也留下追蹤差距。有時節省的費用比額外損失還少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT439.700S">07:19.700</time></a> <span class="until">至 <time datetime="PT446.481S">07:26.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We haven&#x27;t modeled order book impact, jumps, or the changing spread between buying and selling prices.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型沒有涵蓋買賣盤衝擊、價格跳躍或變動的買賣差價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT446.481S">07:26.481</time></a> <span class="until">至 <time datetime="PT452.274S">07:32.274</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And a smaller average tail loss doesn&#x27;t establish a profit. These are synthetic comparisons.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均尾損較少，不能證明可以獲利。這些都是合成比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT452.274S">07:32.274</time></a> <span class="until">至 <time datetime="PT458.400S">07:38.400</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With those limits in mind, what did the frozen band actually change?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這些限制下，凍結的無交易帶到底改變了甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT458.400S">07:38.400</time></a> <span class="until">至 <time datetime="PT465.125S">07:45.125</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The gold dot still waits for a crossing. The half width stays at twelve hundredths throughout the test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點等到目標越界才移動。測試半寬固定為 0.12。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT465.125S">07:45.125</time></a> <span class="until">至 <time datetime="PT473.359S">07:53.359</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across five synthetic scenarios, average tail loss fell from nine point five one seven to eight point eight four seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五個合成情境的平均尾損由 9.517 降至 8.847。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT473.359S">07:53.359</time></a> <span class="until">至 <time datetime="PT477.778S">07:57.778</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The average amount traded fell by forty two point three three percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均換手下降 42.33%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT477.778S">07:57.778</time></a> <span class="until">至 <time datetime="PT486.688S">08:06.688</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep those two exceptions in view. The average improved, even though tail loss went up in two of the five scenarios.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留這兩個反例。平均尾損下降，但五個情境中有兩個上升。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/rough-volatility-robust-hedging/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
