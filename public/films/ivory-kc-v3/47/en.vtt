@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.407
+A link just arrived. Should we discard it before the next one forms?
+
+00:00:11.407 --> 00:00:18.141
+Five stations leave four gaps in a model quantum repeater chain.
+
+00:00:18.141 --> 00:00:24.008
+Each uncovered segment gets a chance every slot. The wait is random.
+
+00:00:24.008 --> 00:00:31.370
+An arch represents a shared pair. It occupies memory and loses quality as it waits.
+
+00:00:31.370 --> 00:00:39.422
+A swap joins neighboring links. Failure also consumes both inputs.
+
+00:00:39.422 --> 00:00:45.548
+On this illustrative trace, only the leftmost link succeeds in slot 1.
+
+00:00:45.548 --> 00:00:50.735
+Three slots pass without a new link. The first link is now three slots old.
+
+00:00:50.735 --> 00:00:57.103
+Keep it. In slot 5 the remaining links arrive and two swaps succeed in parallel.
+
+00:00:57.103 --> 00:01:03.869
+The middle swap waits one slot. Delivery in slot 6 misses the quality target.
+
+00:01:03.869 --> 00:01:10.374
+Rewind and discard links older than 2 slots. The first is gone after slot 4.
+
+00:01:10.374 --> 00:01:17.322
+The right side grows as the left rebuilds. Slot 7 delivers above target.
+
+00:01:17.322 --> 00:01:25.429
+Replay both choices on the same trace, then try different arrivals.
+
+00:01:25.429 --> 00:01:31.667
+How can a later delivery be better? Track the visibility inside the arch.
+
+00:01:31.667 --> 00:01:39.404
+Fresh visibility is 0.98. Each stored slot preserves a fixed fraction.
+
+00:01:39.404 --> 00:01:46.221
+A longer link uses the shortest lifetime of the segments it spans.
+
+00:01:46.221 --> 00:01:54.018
+A successful swap multiplies both visibilities and a factor of 0.99.
+
+00:01:54.018 --> 00:02:00.286
+The new arch starts at age zero and inherits every previous loss.
+
+00:02:00.286 --> 00:02:08.187
+Fidelity is 0.25 plus 0.75 times visibility. The target is 0.80.
+
+00:02:08.187 --> 00:02:16.531
+First age existing links, then generate fresh ones on uncovered segments.
+
+00:02:16.531 --> 00:02:22.468
+Select swaps from one snapshot. No two may share an input.
+
+00:02:22.468 --> 00:02:28.874
+Check the outer junctions first. Newly joined links cannot swap again this slot.
+
+00:02:28.874 --> 00:02:36.726
+Resolve swaps, apply cutoffs, then check for delivery.
+
+00:02:36.726 --> 00:02:44.052
+One policy keeps every link until a swap. Another sets every cutoff to 8.
+
+00:02:44.052 --> 00:02:53.101
+After swaps, each remaining link older than zero has a 1-in-8 discard chance.
+
+00:02:53.101 --> 00:03:01.156
+Give spans 1, 2 and 3 separate cutoffs, increasing or staying equal.
+
+00:03:01.156 --> 00:03:08.227
+Six levels including infinity give 56 nondecreasing triples with repetition.
+
+00:03:08.227 --> 00:03:16.730
+Compare tuning for one setting's mean with requiring reliability across many.
+
+00:03:16.730 --> 00:03:23.730
+Sort 100 illustrative waits from shortest to longest.
+
+00:03:23.730 --> 00:03:31.486
+The mean uses all 100. The average of the slowest 5 measures tail severity.
+
+00:03:31.486 --> 00:03:37.309
+An unfinished run contributes the full cap to restricted waiting times.
+
+00:03:37.309 --> 00:03:44.160
+Quality is conditional on delivery. A delivery below 0.80 counts as a miss.
+
+00:03:44.160 --> 00:03:51.001
+Even 95% in the sample leaves uncertainty about the underlying rate.
+
+00:03:51.001 --> 00:03:58.448
+Each scenario needs a one-sided 95% Wilson lower bound of at least 0.95.
+
+00:03:58.448 --> 00:04:05.959
+Then minimize worst tail latency. Break ties by worst qualifying rate per slot.
+
+00:04:05.959 --> 00:04:12.072
+Earlier work studied swap timing in uniform chains with cutoffs.
+
+00:04:12.072 --> 00:04:19.654
+Can one fixed choice still clear the reliability requirement as conditions change?
+
+00:04:19.654 --> 00:04:27.951
+Three generation probabilities and three swap probabilities give 9 combinations.
+
+00:04:27.951 --> 00:04:36.535
+Repeat for lifetimes of 8, 20 and 50 slots. Each training chain is uniform.
+
+00:04:36.535 --> 00:04:43.759
+10,000 runs per triple per setting give 15,120,000 runs.
+
+00:04:43.759 --> 00:04:50.288
+First give every operation perfect luck. All four links arrive together.
+
+00:04:50.288 --> 00:04:55.857
+Two swaps make two arches. Both age once before the middle swap.
+
+00:04:55.857 --> 00:05:03.407
+Three swaps are required. Each of the first two outputs waits at least one slot.
+
+00:05:03.407 --> 00:05:11.271
+At lifetime 8 even the ceiling is 0.773, below 0.80 in 9 settings.
+
+00:05:11.271 --> 00:05:20.194
+No triple passes even the other 18 together. There is no global selection.
+
+00:05:20.194 --> 00:05:28.017
+With success probability 0.2 each slot, one link takes 5 slots on average.
+
+00:05:28.017 --> 00:05:35.725
+Two independent links wait for the slower one. Adding both double-counts the overlap.
+
+00:05:35.725 --> 00:05:42.720
+Subtract the time to the first arrival for an exact benchmark without swaps.
+
+00:05:42.720 --> 00:05:50.503
+The study checked these kinds of averages and replayed three fixed event traces.
+
+00:05:50.503 --> 00:05:57.294
+The separate sensitivity study requires every segment lifetime to reach 50 slots.
+
+00:05:57.294 --> 00:06:04.869
+Only the triple (2, 2, 2) passes those 9 training cases.
+
+00:06:04.869 --> 00:06:13.607
+The minimum lower bound was 0.98855. Freeze both the triple and its scope.
+
+00:06:13.607 --> 00:06:21.823
+Plot 40 unseen chains by shortest lifetime and reliability lower bound.
+
+00:06:21.823 --> 00:06:30.558
+Only H31 clears the statistical line. Its shortest lifetime is 38.43 slots.
+
+00:06:30.558 --> 00:06:38.395
+None enter the declared region. All 40 decisions are abstentions.
+
+00:06:38.395 --> 00:06:46.161
+In the weak-center stress test, compare no cutoff with the frozen cutoff of 2.
+
+00:06:46.161 --> 00:06:53.696
+The restricted mean more than doubles. The slowest 5% average grows even more.
+
+00:06:53.696 --> 00:07:01.349
+Neither policy produced a qualifying delivery in this stress test.
+
+00:07:01.349 --> 00:07:08.867
+Two candidate runs were censored at 4,000 slots. Both count toward restricted latency.
+
+00:07:08.867 --> 00:07:16.465
+Across the 40 unseen cases, the short cutoff raises average fidelity attainment.
+
+00:07:16.465 --> 00:07:22.800
+Mean restricted waits are 41.96 slots with the cutoff and 20.37 without.
+
+00:07:22.800 --> 00:07:29.606
+Averages across settings cannot replace the two requirements.
+
+00:07:29.606 --> 00:07:36.780
+The model gives the scheduler immediate knowledge of all events.
+
+00:07:36.780 --> 00:07:44.655
+Each link has one quality coordinate. Model slots have no calibration in seconds.
+
+00:07:44.655 --> 00:07:52.679
+The result covers five stations and specific policies in a synthetic model.
+
+00:07:52.679 --> 00:07:59.402
+If the swap result arrived a slot later, which link would have to wait?
+
+00:07:59.402 --> 00:08:05.823
+The ages and decisions would change. This extension remains untested.
+
+00:08:05.823 --> 00:08:13.027
+Discarding the first arch helped on one particular trace.
+
+00:08:13.027 --> 00:08:19.047
+If the fastest legal route misses the target, scheduling cannot overcome that ceiling.
+
+00:08:19.047 --> 00:08:25.883
+Before choosing the fastest rule, ask which rules qualify for comparison.
+
+00:08:25.883 --> 00:08:32.644
+Even with perfect luck, both fresh arches wait one slot.
+
+00:08:32.644 --> 00:08:40.007
+At lifetime 8, the ceiling is below 0.80. No candidate qualifies globally.
+
+00:08:40.007 --> 00:08:46.072
+The cutoff (2, 2, 2) qualified only in the separate long-lifetime group.
+
+00:08:46.072 --> 00:08:53.366
+All 40 unseen cases fall outside that group. The rule abstains on all 40.
+

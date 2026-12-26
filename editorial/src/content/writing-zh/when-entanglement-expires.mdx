@@ -34,7 +34,13 @@ import QuantumRepeaterLab from "../../components/QuantumRepeaterLab.astro";
 
 另有一項範圍較窄的敏感度分析：只在預先聲明的高記憶壽命訓練層 $T\ge50$ 內，cutoff $(2,2,2)$ 通過九個訓練情境。它的最小 Wilson 下界為 $0.98855$，平均 cap-restricted latency 為 $91.4606$ 個時槽，最差 CVaR95 為 $1512.056$ 個時槽，而且 censoring 為零。這只是一個 sensitivity-stratum certificate，絕不是全域 robust success。凍結後的 40 個 held-out 情境沒有任何一個符合原先聲明的 $T\ge50$ stratum rule，所以程序在 40 個情境全部棄權。當中 H31 雖在層外通過 empirical reliability diagnostic，也不能在看過結果後被改稱為正式認證。
 
+<div data-research-film="47" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/47/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 量子中繼器究竟在做甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 先到的連結</button>
 
 光子傳得愈遠，一般便要承受愈多損耗。經典通訊可以沿途放大或再生訊號，但未知量子狀態不能以相同方式任意複製。量子中繼架構於是把長距離路徑分割成較短的基本鏈段：相鄰節點先在短鏈段上建立糾纏，之後由中間節點對兩個記憶體進行 Bell-state measurement，消耗兩段短連結；若操作成功，外側兩個記憶體便共享一段更長的糾纏。重複這個連接過程，理論上便可逐步建立跨越整條鏈的端到端糾纏。
 
@@ -60,6 +66,8 @@ import QuantumRepeaterLab from "../../components/QuantumRepeaterLab.astro";
 
 ## 親手操作一個小型中繼鏈
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 同一串結果，兩種決定</button>
+
 以下實驗室以教學規模運行相同概念模型。提高 generation probability，elementary links 通常會更快出現；縮短 memory lifetime，已儲存連結的 visibility 會更快下降；較短 cutoff 可以保護新鮮度，卻會觸發更多重建；較長 cutoff 節省已完成的工作，但亦容許更舊的連結繼續佔用記憶體。更換 random seed，便可看到為何一條看來很順利的軌跡不是效能估計。
 
 <QuantumRepeaterLab locale="zh-Hant" mode="compact" seed={20260809} />
@@ -77,6 +85,8 @@ import QuantumRepeaterLab from "../../components/QuantumRepeaterLab.astro";
 這個例子亦顯示為何「交換愈早愈好」與「連結愈新愈好」都不是完整規則。前者忽略交換失敗會摧毀工作，後者忽略重建本身需要時間。數學模型的功能不是替其中一句口號辯護，而是說清楚在甚麼條件下哪種成本主導。
 
 ## 狀態、品質與老化的數學
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 等候的代價</button>
 
 把五個節點標記為 $0,1,2,3,4$。一段已儲存連結 $e=(i,j)$ 的跨度定義為
 
@@ -117,6 +127,8 @@ $$
 
 ## 可行行動與記憶體限制
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 同一槽可以做甚麼</button>
+
 每個中間節點為左、右鄰居各設一個 memory qubit；兩個端點各有一個。這項容量限制代表兩段重疊連結不能同時使用同一量子位元。在決策時刻，系統可能進行以下行動：
 
 - 在空置的相鄰記憶體對上嘗試生成 elementary link；
@@ -129,6 +141,8 @@ $$
 模型假設生成與交換結果均會被 herald，而排程器在時槽邊界立即知道整條鏈的狀態。classical communication delay 不會額外增加 latency，也不會令等待中的記憶體老化。這是一項樂觀的協調假設。Haldar 等人對 quasi-local policies 的研究說明：在更真實的網絡中，資訊本身也有成本。本研究刻意把該成本暫時移除，以分離 memory management 與 tail latency；因此，即時全局資訊下的結果只能視為排程 benchmark，不能當作可直接部署的時間保證。
 
 ## 五類策略，公平地放在同一條鏈上
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 三個期限</button>
 
 本研究比較五個 policy families，而不是只展示所提出的策略。
 
@@ -165,6 +179,8 @@ $$
 這個限制既提供可解釋性，也提出一個可被否證的研究問題。如果 unrestricted oracle 經常選擇違反單調性的行動，那麼「完成愈多工作便愈值得等」可能是一個錯誤 inductive bias。小型 exact Markov decision process 的作用之一，正是檢查這種可能性。
 
 ## 為甚麼平均值並不足夠
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 先過品質關，再看慢尾</button>
 
 令 $L$ 表示形成端到端連結所需的時槽數。最常見的比較會最小化 $\mathbb E[L]$。這個統計量重要，卻不完整。量子中繼 latency 可以具有很長的右尾，因為幾個機制會互相放大：一段罕有成功的 elementary link 拖延所有鄰居；一次很遲才發生的 swap failure 摧毀累積工作；重建開始時，其他記憶體仍繼續老化。
 
@@ -235,6 +251,8 @@ dimensionless formulation 亦令模型可以跨平台討論，但「可比較」
 
 ## 這項研究在文獻中的位置
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 先前的排程問題</button>
+
 最早的量子中繼研究說明，nested entanglement connection 與 purification 有可能把 direct transmission 的指數損耗轉化為較可控制的資源 scaling。Briegel、Dür、Cirac 與 Zoller 在 1998 年提出的方案，已把不完美 local operations 放入核心問題，而不是事後補充。Sangouard 等人對 atomic-ensemble repeater 的綜述，則把需求整理為 heralded entanglement generation、quantum storage 與 swapping，並比較不同方案能否超越直接傳輸。
 
 第二條文獻線把等待時間當作精確的隨機問題。Shchukin、Schmidt 與 van Loock 使用 Markov-chain 方法計算任意 probabilistic swap success 下的 waiting time，說明 dynamic connection scheme 會影響結果，也指出當交換成功率較低時，平均值不足以描述延遲分布。Brand、Coopmans 與 Elkouss 其後提出更有效率的算法，用於較長 probabilistic chain 的 waiting-time 與 fidelity distribution。Shchukin 與 van Loock 再把交換次序寫成 Markov decision process，顯示常見 doubling scheme 未必令 raw waiting time 最小。
@@ -246,6 +264,8 @@ dimensionless formulation 亦令模型可以跨平台討論，但「可比較」
 本研究採取的是一個較窄的組合：可解釋的 span-aware cutoff family、跨異質情境選擇、對 quality-qualified delivery 使用統計下界約束，以及以 worst-scenario CVaR latency 作選擇目標。這不是「首次提出」的宣言，而是一個透明實驗：在 operating condition 不確定時，加上一層適度 robust optimization，能否比只對單一 nominal case 調校的 cutoff 更穩定地轉移？
 
 ## 訓練時不偷看測試答案
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 二十七個情境</button>
 
 訓練設計交叉組合三個 elementary-link success probabilities：
 
@@ -281,6 +301,8 @@ $$
 選擇程序採 lexicographic ordering。首先移除任何在至少一個訓練情境未通過 reliability gate 的候選；在餘下策略中，才最小化最差情境的 $\operatorname{CVaR}_{0.95}(L)$；如果在預先聲明的 numerical tolerance 內仍然並列，才選擇 worst-scenario $R_{\mathrm{useful}}$ 較高者。全域執行沒有任何 survivor，因此後兩步不能憑漂亮 latency 人工製造勝者。另行聲明的九情境 $T\ge50$ 訓練層中，$(2,2,2)$ 的最小 Wilson 下界為 $0.98855$，平均 cap-restricted latency 為 $91.4606$，最差 CVaR95 為 $1512.056$，censoring 為零；這些數字只認證該訓練層。
 
 ## 先驗證模擬器，後比較策略
+
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 等待時間的核對</button>
 
 模擬器不會因為輸出漂亮圖表便自動可信。本 pipeline 先檢查存在已知答案的簡單案例。
 
@@ -327,6 +349,8 @@ Monte Carlo mean 與 empirical distribution 必須與這些解析式相符。三
 
 ## 如何閱讀 held-out 棄權
 
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 一個過關數字，四十次棄權</button>
+
 held-out 視圖不是單一排行榜，而是一幅 abstention map。全域 selector 早已回傳空值；進入診斷的唯一凍結規則，是次要 $T\ge50$ 敏感度層的 cutoff $(2,2,2)$。每一列代表未見過的 heterogeneous scenario，analytic ceiling、預先聲明的 stratum eligibility 與 empirical Wilson bound 必須分開閱讀。這樣才不會把物理上不可能、範圍外的診斷，以及策略本身未過 reliability gate 混為一談。
 
 <figure class="article-figure">
@@ -351,6 +375,8 @@ distribution plot 仍然重要，因為平均值會隱藏反覆重建，但此�
 
 ## 失敗記帳與 ablation
 
+<button type="button" class="rb-watch" data-rb-chapter="10">睇呢一段 · 把失敗計回去</button>
+
 每一段成功交付的糾纏都有一段工作歷史。研究會記錄生成過多少 elementary links、嘗試及失敗過多少 swaps、因 deterministic 或 probabilistic cutoff 丟棄多少連結、出現多少 sub-threshold deliveries，以及有多少 capped episodes。這些 counter 令「策略為何有效或無效」成為可檢驗問題。
 
 完成的證據不支持「risk-sensitive policy 已經改善 tail latency」這個機制故事。discard 與 swap-failure counters 仍可解釋 cutoffs 改變時工作如何損失，ablation 亦可顯示 reliability 與 latency 如何移動；但它們的角色是解釋棄權及揭示 trade-off，而不是在全域 feasible set 為空後再拼湊一個優勝敘事。
@@ -363,6 +389,8 @@ distribution plot 仍然重要，因為平均值會隱藏反覆重建，但此�
 決定性候選搜尋、baseline、held-out 與 stress evaluation 在記錄環境的 vectorized evidence kernel 中合共少於九秒。4,000-slot safety cap 沒有 censor 任何 episode。高速計算令負面結果更容易審核，卻不會把它變成正面結果：全域 constraint 不可行，而高記憶壽命 sensitivity certificate 在這組 held-out design 中沒有任何同層案例可供認證轉移。
 
 ## 即使未看排行榜，模型仍告訴我們甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="11">睇呢一段 · 重新讀取速度與品質</button>
 
 第一，品質是一個具有歷史的預算。因為 swap visibility 乘上兩個 input visibilities，一個對單段 elementary pair 看似無害的年齡，在經歷幾層連接後可以成為決定性損失。只根據最新 component 年齡的 cutoff 會遺失資訊；根據 effective visibility 決策較完整，卻要求更多狀態紀錄與 calibration。
 
@@ -396,6 +424,8 @@ distribution plot 仍然重要，因為平均值會隱藏反覆重建，但此�
 
 ## 本研究不能證明甚麼
 
+<button type="button" class="rb-watch" data-rb-chapter="12">睇呢一段 · 時槽背後的假設</button>
+
 中繼鏈只有五個節點，每個鄰居亦只有一個 memory。模型排除 multiplexing、purification、error-corrected repeaters、alternative-path routing、多用戶 contention、continuous entanglement service，以及 application queueing。這些不是微小工程細節：multiplexing 會改變 action space 與 inventory value；purification 會消耗多個 pairs 去提升品質；routing 則令 local scheduling 與 network-level demand 互相影響。
 
 Werner-coordinate model 假設特定的對稱噪聲。真實量子記憶體會受到平台相關 dephasing、relaxation、leakage、control error、spectral diffusion 與 correlated noise；swap quality 亦可能取決於 input state 與硬件狀態。一個指數 link-visibility lifetime 無法辨識這些機制。
@@ -410,6 +440,8 @@ training 與 held-out designs 只取樣自明確聲明的 synthetic box。box �
 
 ## 下一步可以怎樣把問題做深
 
+<button type="button" class="rb-watch" data-rb-chapter="13">睇呢一段 · 如果消息來遲了</button>
+
 第一個延伸應為 classical information 定價。加入依距離而定的 heralding 與 swap acknowledgement，然後比較同一 cutoff family 的 global、quasi-local 與 fully local variants。需要回應的指標不只有 latency，亦包括每一個 quality-qualified pair 所需控制訊息的數量和傳播範圍。
 
 第二個延伸應以 partially observed environment 取代 stationary probabilities。讓 link quality 在多個 regime 間切換或隨時間漂移，控制器便同時面對 scheduling 與 learning：現在丟棄，是因為連結太舊，還是因為鄰居只是短暫失靈，值得多等？distributionally robust 或 Bayesian policies 可以表達對 regime 的不確定，而不用假裝知道真實 transition law。
@@ -423,6 +455,8 @@ training 與 held-out designs 只取樣自明確聲明的 synthetic box。box �
 第六個延伸是把單一目標改成多目標與 constraint sensitivity。不同應用可能要求 $F_{\min}=0.70$、$0.80$ 或 $0.90$，亦可能對 99th percentile 比 CVaR95 更敏感。與其為每個門檻重新講一個故事，不如畫出 policy stability region：哪些參數範圍內同一策略仍然可行，在哪些位置策略選擇會突變？
 
 ## 實際可帶走的建模觀念
+
+<button type="button" class="rb-watch" data-rb-chapter="14">睇呢一段 · 回到第一道弧</button>
 
 量子中繼器並非單純等待四枚硬幣同時出現正面。它管理的是由不確定事件生成、會隨時間變質、又會被不確定轉換消耗的庫存。mean delivery time 只能描述其中一部分；fidelity reliability 告訴我們交付是否仍有用途；CVaR 描述最慢 episodes 有多嚴重；work-loss counter 則解釋為何會出現該結果。
 

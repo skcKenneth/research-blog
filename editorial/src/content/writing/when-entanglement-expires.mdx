@@ -33,7 +33,13 @@ The frozen global result is **abstention**. None of the 56 monotone cutoff candi
 
 A secondary sensitivity analysis asks a different and narrower question. Restricted to the declared high-memory stratum $T\ge50$, the selector certified cutoffs $(2,2,2)$ on its nine training scenarios. Its minimum Wilson lower bound was $0.98855$, its mean cap-restricted latency was $91.4606$ slots, and its worst CVaR95 was $1512.056$ slots. This is **not** a globally robust success. None of the 40 heterogeneous held-out scenarios met that declared stratum rule, so the frozen procedure abstained in all 40. One scenario passed the empirical reliability test as an out-of-stratum diagnostic, but it cannot be counted as a certification under a rule declared before evaluation.
 
+<div data-research-film="47" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/47/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The repeater idea, without the hardware mythology
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · The first link to arrive</button>
 
 Sending a photon farther usually means exposing it to more loss. Classical communication compensates with amplification and regeneration. An unknown quantum state cannot simply be copied and amplified in that way. A repeater architecture instead divides a long route into shorter elementary segments. Neighboring nodes first create entangled pairs over those segments. An intermediate node then performs a Bell-state measurement on two memories, consuming their short links and—if the operation succeeds—leaving the outer memories entangled. Repeating this connection operation can extend entanglement across the chain.
 
@@ -59,6 +65,8 @@ No newly swapped link participates in another swap during that slot. This “no 
 
 ## A small experiment you can operate
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Replay the same arrivals</button>
+
 The controls below run the same conceptual chain at teaching scale. Increase the generation probability and links appear sooner. Reduce the memory lifetime and stored visibility falls more quickly. A short cutoff protects freshness but triggers more rebuilding. A long cutoff saves work but tolerates older links. Change the random seed to see why one trajectory is not a performance estimate.
 
 <QuantumRepeaterLab locale="en" mode="compact" seed={20260809} />
@@ -66,6 +74,8 @@ The controls below run the same conceptual chain at teaching scale. Increase the
 Use the lab to compare two runs with the same seed and different cutoffs. Common randomness makes the comparison easier to interpret: both policies face the same underlying success stream until their different actions change which random events are requested. Then change the seed. A setting that looks excellent in one trace may have merely avoided an unlucky run. The study below therefore evaluates distributions over thousands of episodes rather than selecting an appealing animation.
 
 ## State, quality, and the mathematics of aging
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · What an arch remembers</button>
 
 Label the nodes $0,1,2,3,4$. A stored link $e=(i,j)$ connects two nodes with span
 
@@ -106,6 +116,8 @@ This state representation intentionally omits amplitudes and density matrices be
 
 ## Feasible actions and memory constraints
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Which swaps fit together?</button>
+
 Each intermediate node has one memory associated with each neighbor; each end node has one. That capacity prevents overlapping links from using the same qubit. At a decision point the controller may:
 
 - attempt generation on any empty elementary memory pair;
@@ -118,6 +130,8 @@ The generation rule is automatic whenever an elementary pair is empty. The sched
 We assume that successful generation and swapping are heralded and that the scheduler immediately knows the chain state at the slot boundary. Classical communication delay is not added to latency or link age. This is an optimistic coordination assumption. Haldar and colleagues’ later work on quasi-local policies shows why information itself has a cost in more realistic networks. Here we remove that cost deliberately so the experiment can isolate memory management and tail latency. A result under instantaneous knowledge should be interpreted as a scheduling benchmark, not an implementable timing guarantee.
 
 ## Five policies, one honest comparison
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Three limits on waiting</button>
 
 The study compares five policy families rather than presenting the proposed rule in isolation.
 
@@ -155,6 +169,8 @@ The restriction creates interpretability, but it also exposes a research questio
 
 ## Why the average is not enough
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Quality before the slow tail</button>
+
 Let $L$ denote the number of slots until an end-to-end link is delivered. A conventional comparison might minimize $\mathbb E[L]$. That statistic is necessary but incomplete. Repeater latency can have a long right tail because several mechanisms multiply: a rare elementary link delays all neighbors, a late swap failure destroys accumulated work, and rebuilding starts while other memories continue to age.
 
 Two policies can share almost the same mean and still behave differently in the episodes that matter operationally. A policy may be faster most of the time yet occasionally become trapped in repeated rebuilds. A user requesting entanglement for a synchronized task experiences that delayed episode, not an ensemble average.
@@ -187,6 +203,8 @@ This is a study-specific rate measured per slot. It is not a secret-key rate and
 
 ## Where this model sits in the literature
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Earlier scheduling work</button>
+
 The original quantum-repeater programme established that nested entanglement connection and purification could replace the exponential direct-transmission penalty with polynomial resource scaling under an idealized architecture. Briegel, Dür, Cirac, and Zoller’s 1998 proposal made imperfect local operations part of the question rather than an afterthought. The atomic-ensemble review by Sangouard and colleagues later organized the requirements around heralded entanglement generation, quantum storage, and swapping, while comparing routes toward beating direct transmission.
 
 A second strand turned repeater timing into an exact stochastic problem. Shchukin, Schmidt, and van Loock used Markov-chain methods to calculate waiting times with arbitrary probabilistic swap success, showing both that dynamic connection schemes matter and that the mean alone can be inadequate when swaps are unlikely. Brand, Coopmans, and Elkouss developed efficient algorithms for waiting-time and fidelity distributions in longer probabilistic chains. Shchukin and van Loock then formulated swap ordering as a Markov decision process, demonstrating that the familiar doubling architecture need not minimize raw waiting time.
@@ -198,6 +216,8 @@ Recent work widens the performance lens. Goodenough, Coopmans, and Towsley deriv
 The present study makes a narrower combination of choices: an interpretable span-aware cutoff family; heterogeneous scenario selection; a statistical lower-bound constraint on quality-qualified delivery; and worst-scenario CVaR latency as the selection objective. This is not a priority claim. It is a transparent experiment about whether a modest robust-optimization layer can choose a policy that travels better across uncertain operating conditions than a cutoff tuned to one nominal case.
 
 ## Training without peeking at the test
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Twenty-seven training scenarios</button>
 
 The training design crosses three elementary-link success probabilities,
 
@@ -234,6 +254,8 @@ Selection is lexicographic. First remove every candidate that fails the reliabil
 
 ## Validation before comparison
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Checking the timing</button>
+
 Simulation should not become trustworthy merely because it produces polished plots. This pipeline checks simple cases for which the answer is known.
 
 For one elementary link with success probability $p$, the waiting time $G$ is geometric:
@@ -267,6 +289,8 @@ Finally, the simulation uses a finite safety cap only to catch nontermination or
 
 ## Reading the held-out abstention
 
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · One passing number and forty abstentions</button>
+
 The held-out view is an abstention map rather than a leaderboard. The global selector had already returned no policy. The only frozen rule entering this diagnostic is the secondary $T\ge50$ sensitivity cutoff $(2,2,2)$. Each column is an unseen heterogeneous scenario; its analytic ceiling and empirical Wilson bound distinguish physical impossibility, failure to enter the declared sensitivity stratum, and empirical reliability failure.
 
 <figure class="article-figure">
@@ -289,6 +313,8 @@ The distribution plot matters because an average would hide repeated rebuilding,
 
 ## Failure accounting and ablation
 
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Counting the losses</button>
+
 Every delivered pair has a history of attempted work. We count generated elementary links, attempted and failed swaps, deterministic or probabilistic discards, sub-threshold deliveries, and capped episodes. These counters make the mechanism testable.
 
 The completed evidence does not justify a mechanism story about superior tail control. Discard and swap-failure counters remain useful diagnostics, while the ablation shows how reliability and latency move as cutoffs change. Their role is to explain abstention and expose trade-offs, not to retrofit a victory narrative after the global feasible set proved empty.
@@ -301,6 +327,8 @@ The completed evidence does not justify a mechanism story about superior tail co
 The decisive candidate search plus baseline, held-out, and stress evaluations ran through the vectorized evidence kernel in under nine seconds on the recorded environment. No episode was censored at the 4,000-slot safety cap. Computational speed makes the negative result easier to audit; it does not soften it. The global constraint was infeasible, and the high-memory sensitivity certificate had no in-stratum held-out case on which transfer could be certified.
 
 ## What the model teaches even before the final ranking
+
+<button type="button" class="rb-watch" data-rb-chapter="11">Watch this chapter · Reading speed and quality together</button>
 
 Several deductions follow from the model structure without relying on a Monte Carlo leaderboard.
 
@@ -316,6 +344,8 @@ Fifth, reliability constraints can make a nominal optimum discontinuous. A one-s
 
 ## Boundaries: what this study does not establish
 
+<button type="button" class="rb-watch" data-rb-chapter="12">Watch this chapter · What a slot assumes</button>
+
 The chain has only five nodes and one memory per neighbor. It excludes multiplexing, purification, error-corrected repeaters, routing over alternative paths, contention among users, continuous entanglement service, and queueing at applications. These are not minor engineering details. Multiplexing changes both action space and inventory value; purification consumes several pairs to improve quality; routing makes local scheduling interact with network-level demand.
 
 The Werner-coordinate model assumes a particular symmetric noise structure. Real memories exhibit platform-dependent dephasing, relaxation, leakage, control errors, spectral diffusion, and correlations. Swap quality can depend on the input state and hardware context. A single exponential link-visibility lifetime cannot identify those mechanisms.
@@ -330,6 +360,8 @@ Finally, fidelity above $0.80$ is not a universal usefulness certificate. Applic
 
 ## A next research programme
 
+<button type="button" class="rb-watch" data-rb-chapter="13">Watch this chapter · What if the news arrives late?</button>
+
 The first extension should price classical information. Add distance-dependent heralding and swap acknowledgement, then compare global, quasi-local, and fully local variants of the same cutoff family. The key response is not only latency; it is the amount and reach of control traffic required per quality-qualified pair.
 
 The second extension should replace stationary probabilities with a partially observed environment. Let link quality switch between regimes or drift over time. A controller then faces both scheduling and learning: discard a link because it is stale, or wait because the neighbor is temporarily recovering? Distributionally robust or Bayesian policies could express uncertainty about those regimes without pretending to know the true transition law.
@@ -341,6 +373,8 @@ The fourth extension should connect the policy abstraction to hardware-specific 
 The fifth extension should enlarge the exact oracle and learn a compact policy from it. Decision trees, monotone rules, or symbolic regression could expose which state features control the optimal action. The aim would not be to advertise artificial intelligence, but to measure how much performance is lost when a globally optimized policy is compressed into a rule that nodes can actually explain and implement.
 
 ## The practical lesson
+
+<button type="button" class="rb-watch" data-rb-chapter="14">Watch this chapter · Back to the first arch</button>
 
 A quantum repeater does not merely wait for four coins to land heads. It manages perishable, stateful inventory created by uncertain events and consumed by uncertain transformations. Mean delivery time captures only one part of that problem. Fidelity reliability tells us whether the delivery remains useful. CVaR tells us how severe the slow episodes become. Work-loss counters tell us why.
 

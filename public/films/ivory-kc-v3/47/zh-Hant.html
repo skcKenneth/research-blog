@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>當糾纏會過期 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-entanglement-expires/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 47</span>
+<h1>當糾纏會過期</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>先到的連結</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT39.422S">00:39</time><span>同一串結果，兩種決定</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT85.429S">01:25</time><span>等候的代價</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT128.187S">02:08</time><span>同一槽可以做甚麼</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT156.726S">02:36</time><span>三個期限</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT196.730S">03:16</time><span>先過品質關，再看慢尾</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT245.959S">04:05</time><span>先前的排程問題</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT259.654S">04:19</time><span>二十七個情境</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT320.194S">05:20</time><span>等待時間的核對</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT350.503S">05:50</time><span>一個過關數字，四十次棄權</span></a></li>
+<li><a href="#chapter-11"><time datetime="PT398.395S">06:38</time><span>把失敗計回去</span></a></li>
+<li><a href="#chapter-12"><time datetime="PT428.867S">07:08</time><span>重新讀取速度與品質</span></a></li>
+<li><a href="#chapter-13"><time datetime="PT449.606S">07:29</time><span>時槽背後的假設</span></a></li>
+<li><a href="#chapter-14"><time datetime="PT472.679S">07:52</time><span>如果消息來遲了</span></a></li>
+<li><a href="#chapter-15"><time datetime="PT485.823S">08:05</time><span>回到第一道弧</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>先到的連結</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.407S">00:11.407</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This little arch just connected two neighbors. Should we throw it away before the next one arrives?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這道弧剛連上兩個鄰點。下一段出現前，要把它丟掉嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.407S">00:11.407</time></a> <span class="until">至 <time datetime="PT18.141S">00:18.141</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re looking at a model of a quantum repeater chain. Five stations leave four gaps to fill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是量子中繼鏈模型。五個節點之間有四段空隙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.141S">00:18.141</time></a> <span class="until">至 <time datetime="PT24.008S">00:24.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each empty stretch gets a chance every slot. A pair of neighbors might have to wait quite a while.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個未覆蓋的區段每時槽都能嘗試一次，等候時間卻不固定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.008S">00:24.008</time></a> <span class="until">至 <time datetime="PT31.370S">00:31.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An arch represents a shared pair. Its ends occupy memory, and its quality slips as it waits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每道弧代表一對糾纏資源，佔用兩端記憶體，品質隨等候下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.370S">00:31.370</time></a> <span class="until">至 <time datetime="PT39.422S">00:39.422</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two arches meeting at one station can be joined by a swap. Even a failed swap spends both inputs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相鄰兩段可在交界處交換。即使交換失敗，也會消耗兩個輸入。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>同一串結果，兩種決定</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.422S">00:39.422</time></a> <span class="until">至 <time datetime="PT45.548S">00:45.548</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s follow one scripted example. On the first slot, only the link on the far left succeeds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看一條示意軌跡。第一個時槽只有最左一段成功。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.548S">00:45.548</time></a> <span class="until">至 <time datetime="PT50.735S">00:50.735</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three empty rounds go by. The link is still there, but now it&#x27;s three slots old.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">接着三個時槽都沒有新連結。第一段仍在，年齡已達三。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.735S">00:50.735</time></a> <span class="until">至 <time datetime="PT57.103S">00:57.103</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep it. On slot five, all three missing links arrive, and two swaps succeed in parallel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把它留下。第五槽補齊另外三段，兩次交換同時成功。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.103S">00:57.103</time></a> <span class="until">至 <time datetime="PT63.869S">01:03.869</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The middle swap has to wait one more slot. We finish in six, but the quality misses our target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中央交換要再等一槽。第六槽交付，品質卻未達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.869S">01:03.869</time></a> <span class="until">至 <time datetime="PT70.374S">01:10.374</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now rewind. Discard anything older than two slots. By the end of slot four, that first link is gone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒回去。年齡超過兩槽就丟棄，第四槽結束時第一段已消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.374S">01:10.374</time></a> <span class="until">至 <time datetime="PT77.322S">01:17.322</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The right side grows while the left rebuilds. This time we finish one slot later and clear the target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右側逐步接長，左側重建。這次遲一槽交付，品質卻達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT77.322S">01:17.322</time></a> <span class="until">至 <time datetime="PT85.429S">01:25.429</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try both choices in the experiment. Replay the same arrivals first, then change the trace and see what breaks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在實驗中先用同一串結果比較兩種決定，再換一條軌跡。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>等候的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT85.429S">01:25.429</time></a> <span class="until">至 <time datetime="PT91.667S">01:31.667</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How can arriving later give us a better pair? Look inside the arch at a number called visibility.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為甚麼較遲反而較好？看弧內一個叫可見度的數值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT91.667S">01:31.667</time></a> <span class="until">至 <time datetime="PT99.404S">01:39.404</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fresh link starts at point nine eight. After each stored slot, the same fraction of what&#x27;s left survives.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新連結的可見度為 0.98。每儲存一槽，就保留固定比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT99.404S">01:39.404</time></a> <span class="until">至 <time datetime="PT106.221S">01:46.221</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That fraction depends on the lifetime. A longer link uses the shortest lifetime anywhere along its span.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留比例取決於壽命。長連結採用所跨各段中最短的壽命。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT106.221S">01:46.221</time></a> <span class="until">至 <time datetime="PT114.018S">01:54.018</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When a swap succeeds, multiply the two incoming visibilities, then multiply once more by point nine nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交換成功時，兩個輸入的可見度相乘，再乘 0.99。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.018S">01:54.018</time></a> <span class="until">至 <time datetime="PT120.286S">02:00.286</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The new arch starts at age zero. All the loss inside those two numbers comes right along with it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新弧的年齡歸零，兩個輸入已累積的損耗卻全部保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT120.286S">02:00.286</time></a> <span class="until">至 <time datetime="PT128.187S">02:08.187</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our score is fidelity. Start at one quarter and add three quarters of the visibility. We need point eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保真度等於四分之一加上可見度的四分之三。門檻是 0.80。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>同一槽可以做甚麼</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT128.187S">02:08.187</time></a> <span class="until">至 <time datetime="PT136.531S">02:16.531</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every slot begins by aging stored links. Fresh attempts come next. They skip that first aging step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每槽先讓舊連結老化，再嘗試生成。新連結不用立即老化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT136.531S">02:16.531</time></a> <span class="until">至 <time datetime="PT142.468S">02:22.468</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick swaps from one snapshot. If two moves need the same arch, only one can take it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用同一個狀態選擇交換。若兩個行動共用一段，只能選一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT142.468S">02:22.468</time></a> <span class="until">至 <time datetime="PT148.874S">02:28.874</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here we check the two outside junctions before the middle. A new swap output waits until the next slot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏先檢查兩個外側交界，再檢查中央。新輸出要到下一槽才能再交換。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT148.874S">02:28.874</time></a> <span class="until">至 <time datetime="PT156.726S">02:36.726</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Resolve those moves, discard links over their limits, then check for delivery. The order changes the answer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交換完成後才丟棄超齡連結，最後檢查交付。次序會改變結果。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>三個期限</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT156.726S">02:36.726</time></a> <span class="until">至 <time datetime="PT164.052S">02:44.052</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One comparison keeps every link until a swap. Another gives each span the same eight-slot allowance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一種對照一直保留到交換，另一種給各種跨度相同的八槽限期。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT164.052S">02:44.052</time></a> <span class="until">至 <time datetime="PT173.101S">02:53.101</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A third randomly drops older links. Each stored survivor past age zero faces a one-in-eight chance per slot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三種隨機丟棄。每槽交換後，年齡大於零的連結各有八分之一機會被丟掉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT173.101S">02:53.101</time></a> <span class="until">至 <time datetime="PT181.156S">03:01.156</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can also set three limits, one for each unfinished span. Longer spans get at least as much patience.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">也可按一至三段的跨度分別設限。跨度越長，限期不能更短。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT181.156S">03:01.156</time></a> <span class="until">至 <time datetime="PT188.227S">03:08.227</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six choices for each limit, including no limit, give fifty-six ordered triples when repetitions are allowed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個限期有六種選擇，包括無限。允許重複，共有 56 個非遞減組合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT188.227S">03:08.227</time></a> <span class="until">至 <time datetime="PT196.730S">03:16.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One rule tunes these limits for average speed in a single setting. Another asks for reliability across many settings.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一種按單一情境的平均速度選擇，另一種要求跨情境的可靠度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>先過品質關，再看慢尾</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT196.730S">03:16.730</time></a> <span class="until">至 <time datetime="PT203.730S">03:23.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine a hundred deliveries. Sort their waiting times from shortest to longest, keeping every one in view.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設有一百次交付。把等候由短至長排列，全部保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT203.730S">03:23.730</time></a> <span class="until">至 <time datetime="PT211.486S">03:31.486</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The mean uses all hundred. Pull out the slowest five and average just those. That measures the slow tail.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均用全部一百次。再取最慢五次算平均，量度慢尾。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT211.486S">03:31.486</time></a> <span class="until">至 <time datetime="PT217.309S">03:37.309</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If a run hits the time limit unfinished, it contributes the full limit to these waiting times.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若到上限仍未完成，等候時間就按整個上限計算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT217.309S">03:37.309</time></a> <span class="until">至 <time datetime="PT224.160S">03:44.160</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For quality, count only deliveries in the denominator. A pair below point eight stays there as a miss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">品質以已交付次數作分母。低於 0.80 的交付也要計作未達標。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT224.160S">03:44.160</time></a> <span class="until">至 <time datetime="PT231.001S">03:51.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even ninety-five percent in the sample isn&#x27;t enough. Sampling noise leaves room for the true rate to fall short.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使樣本達標率為 95% 也未夠，抽樣波動下真實比例可能較低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT231.001S">03:51.001</time></a> <span class="until">至 <time datetime="PT238.448S">03:58.448</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We require the one-sided Wilson lower bound at ninety-five percent confidence to reach ninety-five percent in every setting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個情境的單側 95% Wilson 信賴下界都要至少達到 95%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT238.448S">03:58.448</time></a> <span class="until">至 <time datetime="PT245.959S">04:05.959</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only then compare the worst tail averages. Break ties with qualifying deliveries per slot in the weakest setting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">過關後才比較最壞情境的慢尾平均。平手時看最差的每槽達標交付率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>先前的排程問題</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT245.959S">04:05.959</time></a> <span class="until">至 <time datetime="PT252.072S">04:12.072</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Earlier work studied how to time swaps in uniform chains where stored links have a cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先前研究已探討在有儲存限期的均勻鏈上，何時應交換。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT252.072S">04:12.072</time></a> <span class="until">至 <time datetime="PT259.654S">04:19.654</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here the extra question is whether one fixed choice can clear a reliability requirement as conditions change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏再問一個問題，固定選擇可否在條件改變時仍通過可靠度門檻？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>二十七個情境</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT259.654S">04:19.654</time></a> <span class="until">至 <time datetime="PT267.951S">04:27.951</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Choose three chances of making a link and three chances of a successful swap. That gives nine combinations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">生成機率和交換成功率各取三個值，共九種組合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT267.951S">04:27.951</time></a> <span class="until">至 <time datetime="PT276.535S">04:36.535</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Repeat that grid for lifetimes of eight, twenty and fifty slots. Each chain is uniform within a training setting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再分別試八、二十、五十槽的壽命。每個訓練情境內各段條件相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT276.535S">04:36.535</time></a> <span class="until">至 <time datetime="PT283.759S">04:43.759</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every triple got ten thousand runs per setting. Across the full grid, that&#x27;s over fifteen million runs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個組合在每個情境都跑一萬次，全網格共 1,512 萬次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT283.759S">04:43.759</time></a> <span class="until">至 <time datetime="PT290.288S">04:50.288</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before ranking any of them, give every operation the best luck possible. All four links arrive together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排名前，先假設每次操作都最順利，四段同時到達。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT290.288S">04:50.288</time></a> <span class="until">至 <time datetime="PT295.857S">04:55.857</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two swaps create two arches. Both must age once before they can meet in the middle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩次交換形成兩道弧。兩者都必須老化一次才能在中央接合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT295.857S">04:55.857</time></a> <span class="until">至 <time datetime="PT303.407S">05:03.407</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Any way of joining four links needs three swaps. Each of the first two outputs must survive at least one slot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四段接合要三次交換。前兩個輸出各自都至少要等一槽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT303.407S">05:03.407</time></a> <span class="until">至 <time datetime="PT311.271S">05:11.271</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At lifetime eight, those two unavoidable losses hold even the best fidelity below point eight. Nine settings drop out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">壽命為八時，這兩次損耗令最高保真度只有 0.773。九個情境出局。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT311.271S">05:11.271</time></a> <span class="until">至 <time datetime="PT320.194S">05:20.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remove those nine for a moment. Still, no triple clears all eighteen that remain. The full selection must abstain.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使暫時拿走這九個，也沒有組合能通過餘下十八個。全域選擇必須棄權。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>等待時間的核對</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT320.194S">05:20.194</time></a> <span class="until">至 <time datetime="PT328.017S">05:28.017</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Check the timing on a smaller chain. With a one-in-five chance each slot, one link takes five slots on average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先核對小鏈。每槽成功率為五分之一，一段平均要等五槽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT328.017S">05:28.017</time></a> <span class="until">至 <time datetime="PT335.725S">05:35.725</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For two independent links in parallel, wait for the slower one. Adding both waits counts their overlap twice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩段獨立並行時要等較慢的一段。直接相加會把重疊時間算兩次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT335.725S">05:35.725</time></a> <span class="until">至 <time datetime="PT342.720S">05:42.720</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the wait for the first arrival. That gives a benchmark we can check without simulating any swaps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">減去等到第一段成功的時間，便有一個不用模擬交換的核對基準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT342.720S">05:42.720</time></a> <span class="until">至 <time datetime="PT350.503S">05:50.503</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study checked such averages, then replayed fixed examples of a delivery, a discard and a failed swap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究核對平均數，再重播交付、丟棄、交換失敗三個固定例子。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>一個過關數字，四十次棄權</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT350.503S">05:50.503</time></a> <span class="until">至 <time datetime="PT357.294S">05:57.294</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now ask a narrower question. Suppose every segment has a lifetime of at least fifty slots.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在收窄問題，要求每段壽命都至少五十槽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT357.294S">05:57.294</time></a> <span class="until">至 <time datetime="PT364.869S">06:04.869</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One triple passed all nine training cases there. It gave every unfinished span a cutoff of two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有一個組合通過這九個訓練情境。所有未完成的跨度都以二為限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT364.869S">06:04.869</time></a> <span class="until">至 <time datetime="PT373.607S">06:13.607</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its lowest confidence bound was nearly ninety-nine percent. Freeze both the triple and its scope before looking elsewhere.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最低信賴下界接近 99%。查看新情境前，先鎖定組合和適用範圍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT373.607S">06:13.607</time></a> <span class="until">至 <time datetime="PT381.823S">06:21.823</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are forty unseen chains with uneven links. Place each one by its shortest lifetime and its reliability bound.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是四十條未見過的異質鏈。按最短壽命和可靠度下界放置每一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT381.823S">06:21.823</time></a> <span class="until">至 <time datetime="PT390.558S">06:30.558</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Only chain thirty-one clears the statistical line. Its shortest lifetime is about thirty-eight slots, well below fifty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有第三十一條越過統計門檻。它的最短壽命約為 38.43 槽，低於五十。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT390.558S">06:30.558</time></a> <span class="until">至 <time datetime="PT398.395S">06:38.395</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">None enter the required region. We abstain on all forty, even though one looks promising after the fact.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沒有一條進入指定區域。即使事後看有一條似乎可行，四十條仍全數棄權。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-11" aria-labelledby="heading-11">
+<div class="ch">
+<h2 id="heading-11"><b>11</b>把失敗計回去</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-11">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT398.395S">06:38.395</time></a> <span class="until">至 <time datetime="PT406.161S">06:46.161</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What does rebuilding cost? In the weak middle example, compare keeping links with the frozen two-slot cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重建成本有多高？在中央較弱的例子，比較不丟棄和已鎖定的兩槽限期。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT406.161S">06:46.161</time></a> <span class="until">至 <time datetime="PT413.696S">06:53.696</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The cutoff more than doubles average waiting time. The average of the slowest five percent grows even more.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">設限令平均等候增至兩倍以上，最慢 5% 的平均增幅更大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT413.696S">06:53.696</time></a> <span class="until">至 <time datetime="PT421.349S">07:01.349</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Neither policy produced a single qualifying delivery in that comparison. A shorter wait alone wouldn&#x27;t solve the problem.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次比較中兩種策略都沒有達標交付。只縮短等候仍未解決問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT421.349S">07:01.349</time></a> <span class="until">至 <time datetime="PT428.867S">07:08.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the candidate records, two runs reached the four-thousand-slot cap unfinished. Both count toward waiting time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">候選紀錄有兩次到四千槽上限仍未完成。兩次都計入等候時間。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-12" aria-labelledby="heading-12">
+<div class="ch">
+<h2 id="heading-12"><b>12</b>重新讀取速度與品質</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-12">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT428.867S">07:08.867</time></a> <span class="until">至 <time datetime="PT436.465S">07:16.465</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the forty unseen cases. On average the short cutoff does raise the fraction of deliveries meeting target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回看四十個新情境。短限期確實提高了平均交付達標比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT436.465S">07:16.465</time></a> <span class="until">至 <time datetime="PT442.800S">07:22.800</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It also takes about forty-two slots on average, compared with about twenty without a cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但設限後平均約四十二槽，不設限時約二十槽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT442.800S">07:22.800</time></a> <span class="until">至 <time datetime="PT449.606S">07:29.606</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those are averages across settings. They can&#x27;t turn an empty qualifying region into a successful decision.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些是跨情境平均數，不能令空白的合格區域產生合格決策。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-13" aria-labelledby="heading-13">
+<div class="ch">
+<h2 id="heading-13"><b>13</b>時槽背後的假設</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-13">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT449.606S">07:29.606</time></a> <span class="until">至 <time datetime="PT456.780S">07:36.780</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our scheduler sees the entire chain immediately. Nothing in the model charges for learning that a swap failed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排程器立即看見全鏈，得知交換失敗不需要額外時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT456.780S">07:36.780</time></a> <span class="until">至 <time datetime="PT464.655S">07:44.655</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each link has just one quality number. Its lifetime is measured in model slots, with no conversion to seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每段只有一個品質數值。壽命以模型時槽量度，沒有換算成秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT464.655S">07:44.655</time></a> <span class="until">至 <time datetime="PT472.679S">07:52.679</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These results cover five stations and a particular family of decisions. They don&#x27;t predict how a device will perform.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結果限於五個節點和特定決策族，不能預測實際器件的表現。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-14" aria-labelledby="heading-14">
+<div class="ch">
+<h2 id="heading-14"><b>14</b>如果消息來遲了</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-14">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT472.679S">07:52.679</time></a> <span class="until">至 <time datetime="PT479.402S">07:59.402</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine the result of a swap takes another slot to arrive. Which link would have to wait for that message?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假如交換結果遲一槽才傳到，哪一段要多等？</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT479.402S">07:59.402</time></a> <span class="until">至 <time datetime="PT485.823S">08:05.823</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That would change the ages and the choices. It&#x27;s a different experiment, still to be run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">年齡和可行選擇都會改變。那是另一個尚未進行的實驗。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-15" aria-labelledby="heading-15">
+<div class="ch">
+<h2 id="heading-15"><b>15</b>回到第一道弧</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-15">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT485.823S">08:05.823</time></a> <span class="until">至 <time datetime="PT493.027S">08:13.027</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look again at the first arch. Discarding it bought us a better delivery on one particular trace.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看第一道弧。丟棄它在那條示意軌跡上換來較高品質。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT493.027S">08:13.027</time></a> <span class="until">至 <time datetime="PT499.047S">08:19.047</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But if a fresh pair can&#x27;t survive even the shortest possible route, a better schedule won&#x27;t fix that.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假如最新鮮的資源走最短合法路徑也未達標，再改排程也無法補救。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT499.047S">08:19.047</time></a> <span class="until">至 <time datetime="PT505.883S">08:25.883</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So before choosing the fastest rule, ask which rules have earned a place in the comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選最快的規則之前，先問哪些規則有資格參與比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT505.883S">08:25.883</time></a> <span class="until">至 <time datetime="PT512.644S">08:32.644</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let every random event go our way. Both of those fresh arches still have to wait one slot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使每次都成功，兩道新弧仍各等一槽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT512.644S">08:32.644</time></a> <span class="until">至 <time datetime="PT520.007S">08:40.007</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a lifetime of eight slots, that puts us below the target. No candidate clears the full test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">壽命為八槽時，最高保真度低於 0.80。全域沒有合格候選。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT520.007S">08:40.007</time></a> <span class="until">至 <time datetime="PT526.072S">08:46.072</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A cutoff of two for every span qualified only in the separate group with long memories.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">限期 (2, 2, 2) 只通過獨立劃定的高壽命組。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT526.072S">08:46.072</time></a> <span class="until">至 <time datetime="PT533.366S">08:53.366</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All forty new cases fell outside that group. A promising result still has to meet the rule we set.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">40 個新情境全在範圍外，故全部棄權。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-entanglement-expires/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
