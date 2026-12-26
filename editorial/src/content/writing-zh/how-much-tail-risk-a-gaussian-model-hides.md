@@ -20,7 +20,13 @@ redirectFrom: []
 
 本研究建立受控壓力環境，比較高斯 EWMA、高斯 GARCH、Student-$t$ GARCH、過濾歷史模擬與超閾值極值方法。整個實驗為合成數據，只檢驗模型行為，不代表任何投資組合、證券或投資策略。
 
+<div data-research-film="48" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/48/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 壓力環境
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 畫一條會被跨過的線</button>
 
 回報由帶槓桿效應的波動過程生成：
 
@@ -51,6 +57,8 @@ $z_t$ 具有 Student-$t$ 厚尾，$J_t$ 加入罕見負跳躍。預設重現包�
 
 ## VaR 畫界線，ES 觀察界線之外
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 界線與尾部重心</button>
+
 在信心水平 $p$ 下，風險值是損失分位數：
 
 $$
@@ -73,6 +81,8 @@ VaR 問界線應被跨越多少次，ES 問跨越後平均有多嚴重。
 
 ## 覆蓋率必要，但並不足夠
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 越線的次數與次序</button>
+
 名義 99% VaR 的例外率應接近 1%。在本次設定中，過濾歷史模擬最接近，為 $0.00972$。然而，同一例外數量可以是互相獨立，也可以集中在波動衝擊之後。
 
 因此審核分開檢查無條件覆蓋、例外獨立性及聯合條件覆蓋。
@@ -91,6 +101,8 @@ VaR 問界線應被跨越多少次，ES 問跨越後平均有多嚴重。
 
 ## 高斯假設可以遮蔽多少風險？
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 跳躍如何改變差距</button>
+
 受控曲面同時改變 Student-$t$ 自由度與跳躍機率。自由度愈大愈接近高斯；自由度小則尾部更厚。
 
 <figure class="article-figure">
@@ -101,6 +113,8 @@ VaR 問界線應被跨越多少次，ES 問跨越後平均有多嚴重。
 Student-$t$ GARCH 的擬合自由度為 $\nu\approx4.2685$，與高斯極限相距甚遠，表示尾部形狀不是小數點後的修飾，而是實質結構。
 
 ## 風險估計亦有抽樣不確定性
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 重抽一段，界線移到哪裏？</button>
 
 風險數字本身也是估計量。移動區塊 bootstrap 在重抽樣時保留短期依賴，從而建立 VaR 與 ES 區間。
 
@@ -118,6 +132,8 @@ Student-$t$ GARCH 的擬合自由度為 $\nu\approx4.2685$，與高斯極限相�
 
 ## 必須同時檢查動態與尾部
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 尺度和尾形</button>
+
 最後，條件尺度與標準化殘差可顯示模型是否因正確原因適應數據。
 
 <figure class="article-figure">
@@ -127,6 +143,8 @@ Student-$t$ GARCH 的擬合自由度為 $\nu\approx4.2685$，與高斯極限相�
 
 ## 驗證範圍
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 越線後再量一次</button>
+
 鎖定環境通過三項自動測試。完整重現重新生成並校驗 37 個聲明輸出，包括九組圖像；快速設定亦可由空白目錄成功執行。長標題、分圖字母、圖例、前沿標籤及窄螢幕顯示均經重疊檢查，所有圖中文字為黑色。
 
 在這個聲明實驗中：過濾歷史模擬最接近 1% 例外率；Student-$t$ 擬合自由度約為 $4.27$；高斯低估隨尾厚度與跳躍頻率共同惡化；覆蓋、獨立性、ES 嚴重度與不確定性會給出不同排名。
@@ -134,6 +152,8 @@ Student-$t$ GARCH 的擬合自由度為 $\nu\approx4.2685$，與高斯極限相�
 這些是受控數據生成過程的性質，不估計任何真實資產風險，也不是投資建議。
 
 ## 下一個研究問題
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 換一個環境還一樣嗎？</button>
 
 自然延伸是制度轉變下的分布穩健性：不選定單一創新分布，而是建立一組經校準的合理尾部，針對最壞成員設計資本或決策規則。另一方向是多變量依賴；壓力期的相關性往往增強，因此邊際 VaR 校準良好亦可能漏掉聯合損失。
 

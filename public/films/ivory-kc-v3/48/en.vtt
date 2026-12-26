@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.324
+How many of 100 draws from this bell should fall beyond the gold line?
+
+00:00:11.324 --> 00:00:18.507
+With 1% of the area to the right, expect 1 dot in 100 on average.
+
+00:00:18.507 --> 00:00:23.636
+How far past the line might that dot travel?
+
+00:00:23.636 --> 00:00:31.233
+In this simulation, loss is minus return. Larger losses lie farther right.
+
+00:00:31.233 --> 00:00:39.250
+Stretch the scale and the same standardized shock moves farther.
+
+00:00:39.250 --> 00:00:46.726
+A large move can widen the distribution for the next draw.
+
+00:00:46.726 --> 00:00:53.778
+Equal moves, different signs. A negative return adds more to the next variance.
+
+00:00:53.778 --> 00:01:00.729
+The simulator uses heavy tails and occasional jumps with a negative mean.
+
+00:01:00.729 --> 00:01:08.927
+Of 7,600 observations, the first 3,200 fit the models. The next 3,600 test them.
+
+00:01:08.927 --> 00:01:15.138
+That leaves 800 unused. What does the gold line measure?
+
+00:01:15.138 --> 00:01:23.536
+Set jumps aside. Give both curves mean 0 and standard deviation 1.
+
+00:01:23.536 --> 00:01:30.387
+Use 5 degrees of freedom for Student t. Look where it overtakes the green curve.
+
+00:01:30.387 --> 00:01:38.252
+Zoom into the corner. Both curves use the same horizontal and vertical scales.
+
+00:01:38.252 --> 00:01:46.276
+The Gaussian cutoff is about 2.33. This quantile is called value at risk.
+
+00:01:46.276 --> 00:01:53.125
+At that same cutoff, about 1.5% of the Student t area spills past.
+
+00:01:53.125 --> 00:02:00.308
+To leave 1% beyond the second cutoff, move it right to about 2.61.
+
+00:02:00.308 --> 00:02:06.087
+Imagine cutting each tail out of paper. Where would each piece balance?
+
+00:02:06.087 --> 00:02:14.041
+Expected shortfall is the average beyond the line. Even the far tip pulls on it.
+
+00:02:14.041 --> 00:02:22.199
+The Gaussian tail balances near 2.67. The heavier tail balances near 3.45.
+
+00:02:22.199 --> 00:02:30.584
+Equal tail areas and equal overall variance still give different balance points.
+
+00:02:30.584 --> 00:02:38.401
+Lower the level to 95%, then raise it again. The cutoffs switch order.
+
+00:02:38.401 --> 00:02:46.271
+Back to 3,600 test observations. At 99% we expect about 36 crossings.
+
+00:02:46.271 --> 00:02:52.804
+The fixed Gaussian uses one scale estimated from the training data.
+
+00:02:52.804 --> 00:02:59.356
+The fixed line is crossed 68 times, 32 above the target.
+
+00:02:59.356 --> 00:03:06.265
+Updating the Gaussian scale with GARCH gives 62 crossings.
+
+00:03:06.265 --> 00:03:12.035
+With a fitted Student t tail, the GARCH model records 55 crossings.
+
+00:03:12.035 --> 00:03:20.412
+Divide by fitted scales, then read a cutoff from the standardized training losses.
+
+00:03:20.412 --> 00:03:29.332
+Filtered historical simulation multiplies that cutoff by the next forecast scale.
+
+00:03:29.332 --> 00:03:35.669
+35 crossings. Among seven forecasts, that is closest to the target of 36.
+
+00:03:35.669 --> 00:03:42.206
+A count loses the order. Spread the same marks out, then put them in pairs.
+
+00:03:42.206 --> 00:03:49.813
+The fixed Gaussian gave 14 adjacent crossing pairs. Filtered history gave 0.
+
+00:03:49.813 --> 00:03:58.379
+Zero pairs cannot prove independence. Test frequency and transitions separately.
+
+00:03:58.379 --> 00:04:07.297
+At 95%, the target is 180 crossings. Filtered history gives 149.
+
+00:04:07.297 --> 00:04:15.930
+At 99.5% it gives 20 against a target of 18. Check more than one level.
+
+00:04:15.930 --> 00:04:24.874
+Give a Gaussian the sample's spread. How close is its tail average?
+
+00:04:24.874 --> 00:04:32.172
+In a separate test, use 140,000 draws per setting and a Gaussian mean of 0.
+
+00:04:32.172 --> 00:04:39.805
+At 3.2 degrees of freedom, divide the sample tail average by the Gaussian estimate.
+
+00:04:39.805 --> 00:04:46.225
+Without jumps the ratio is about 1.49. Agreement would give 1.
+
+00:04:46.225 --> 00:04:52.329
+Both the sample tail average and its Gaussian estimate can grow with jump frequency.
+
+00:04:52.329 --> 00:04:58.244
+At a 4% jump probability the sample tail average is about twice the Gaussian estimate.
+
+00:04:58.244 --> 00:05:04.809
+At 7% the ratio slips back to about 1.96.
+
+00:05:04.809 --> 00:05:12.437
+The last two points break the rising pattern. Each point has sampling noise.
+
+00:05:12.437 --> 00:05:19.734
+How far can a cutoff move across samples? Return to standardized training losses.
+
+00:05:19.734 --> 00:05:26.354
+Lift 35 consecutive values together. Preserve their order inside the block.
+
+00:05:26.354 --> 00:05:32.596
+Draw blocks with replacement. Trim the last block to restore the sample size.
+
+00:05:32.596 --> 00:05:40.048
+Read the 99th percentile again. Collect 650 versions of that cutoff.
+
+00:05:40.048 --> 00:05:47.513
+The median cutoff is about 3.09 in standardized units.
+
+00:05:47.513 --> 00:05:53.508
+The central 95% of the resampled cutoffs span about 2.83 to 3.63.
+
+00:05:53.508 --> 00:06:01.962
+We resampled the cutoff. The tail average needs its own uncertainty check.
+
+00:06:01.962 --> 00:06:09.895
+A changing scale can move the cutoff while the standardized shape stays fixed.
+
+00:06:09.895 --> 00:06:17.805
+After removing scale, the fitted Student t shape has about 4.27 degrees of freedom.
+
+00:06:17.805 --> 00:06:25.881
+The simulator uses 5 for continuous shocks. The fitted model also sees the jumps.
+
+00:06:25.881 --> 00:06:33.677
+Several effects are mixed together. One parameter cannot identify their separate roles.
+
+00:06:33.677 --> 00:06:41.423
+Check how scale responds to shocks, then check the remaining tail shape.
+
+00:06:41.423 --> 00:06:47.849
+Return to the 68 fixed Gaussian crossings. Gather the corresponding losses.
+
+00:06:47.849 --> 00:06:55.702
+On those crossings, compare mean loss with mean forecast expected shortfall.
+
+00:06:55.702 --> 00:07:03.360
+In forecast units, the observed average reaches about 1.60.
+
+00:07:03.360 --> 00:07:11.607
+Here we use a forecast cutoff. The jump test used a sample quantile.
+
+00:07:11.607 --> 00:07:18.006
+Different forecast lines can select different losses.
+
+00:07:18.006 --> 00:07:24.524
+New shocks could change the counts. Two losses could jump together.
+
+00:07:24.524 --> 00:07:30.943
+Separate forecasts do not determine how often two losses cross together.
+
+00:07:30.943 --> 00:07:40.500
+What did the fixed Gaussian miss in the original test? Count first, then measure severity.
+
+00:07:40.500 --> 00:07:48.443
+In 3,600 synthetic observations the fixed Gaussian gave 68 crossings. Target 36.
+
+00:07:48.443 --> 00:07:56.517
+Mean loss on those crossings was about 1.60 times the forecast tail average.
+
+00:07:56.517 --> 00:08:03.295
+Filtered history came close at 35 crossings. Severity needs its own check.
+
+00:08:03.295 --> 00:08:10.300
+These gaps belong to this simulation. Change the shocks and the answer can change.
+

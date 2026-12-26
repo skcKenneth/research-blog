@@ -19,7 +19,13 @@ A Gaussian risk model can be perfectly implemented and still be dangerously calm
 
 This study creates a controlled stress environment and compares Gaussian EWMA, Gaussian GARCH, Student-$t$ GARCH, filtered historical simulation, and peaks-over-threshold extreme-value methods. The experiment is synthetic: it tests model behaviour, not a portfolio, security, or investment strategy.
 
+<div data-research-film="48" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/48/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The stress environment
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A line meant to be crossed</button>
 
 Returns are generated from a leverage-aware volatility process,
 
@@ -50,6 +56,8 @@ Tail diagnostics test the Gaussian assumption before any forecast score is calcu
 
 ## VaR draws a line; expected shortfall looks beyond it
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · The boundary and the balance point</button>
+
 At confidence level $p$, value at risk is the loss quantile
 
 $$
@@ -72,6 +80,8 @@ VaR therefore asks how often a boundary should be crossed; ES asks how severe a 
 
 ## Coverage is necessary, not sufficient
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Counting crossings and checking their order</button>
+
 For a nominal 99% VaR, a calibrated model should produce an exception rate near 1%. In the declared run, filtered historical simulation is closest at $0.00972$. Yet the same count can arise from independent exceptions or from failures clustered after volatility shocks.
 
 The audit therefore separates unconditional coverage, exception independence, and a joint conditional-coverage test.
@@ -90,6 +100,8 @@ Testing one confidence level can also reward a lucky threshold. Calibration curv
 
 ## How much risk can the Gaussian assumption conceal?
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · How jumps change the gap</button>
+
 The controlled surface varies Student-$t$ degrees of freedom and jump probability while holding the evaluation rule fixed. Large degrees of freedom approach the Gaussian case; smaller values thicken the tail.
 
 <figure class="article-figure">
@@ -100,6 +112,8 @@ The controlled surface varies Student-$t$ degrees of freedom and jump probabilit
 The fitted Student-$t$ GARCH model estimates $\nu\approx4.2685$. That is far from the Gaussian limit and implies that tail shape is doing substantive work, not merely polishing the fourth decimal place.
 
 ## Estimated risk has sampling uncertainty
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Resample a block and watch the cutoff</button>
 
 A risk number is itself an estimate. A moving-block bootstrap preserves short-run dependence while resampling the series, producing intervals for both VaR and ES.
 
@@ -117,6 +131,8 @@ This motivates a second evaluation axis: a model should be calibrated, but its e
 
 ## Dynamics and tails must be checked together
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Scale and shape</button>
+
 Finally, the fitted conditional scales and innovations reveal whether each model is adapting for the right reason.
 
 <figure class="article-figure">
@@ -125,6 +141,8 @@ Finally, the fitted conditional scales and innovations reveal whether each model
 </figure>
 
 ## What has been verified
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Measure the size of a crossing</button>
 
 The pinned environment passes three automated tests. The complete reproduction regenerates and checksum-validates 37 declared outputs, including all nine figure groups; a quick configuration also succeeds from an empty directory. Titles, panel letters, legends, frontier labels, and narrow-screen behaviour were explicitly checked for collisions. All figure text is black.
 
@@ -138,6 +156,8 @@ Within the declared experiment:
 These statements are properties of a controlled data-generating process. They are not investment advice and do not estimate the risk of any real asset.
 
 ## The research question that follows
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · What changes in a new setting?</button>
 
 A natural extension is distributional robustness under regime change. Instead of choosing one innovation family, one could form a set of plausible tails and optimise capital or decision rules against their worst calibrated member. Another extension is multivariate: dependence often becomes stronger in stress, so marginally calibrated VaR can still miss joint losses.
 
