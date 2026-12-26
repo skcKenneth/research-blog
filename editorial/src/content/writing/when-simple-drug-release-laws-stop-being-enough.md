@@ -19,7 +19,13 @@ A smooth cumulative-release curve invites a simple question: which equation fits
 
 This study places familiar empirical laws beside a spherical diffusion model with finite external volume and clearance. The models are tested on controlled synthetic observations, so the goal is not to recommend a formulation or infer a clinical dose. It is to show where convenient release laws remain informative—and where their apparent simplicity hides transport regimes or non-identifiable parameters.
 
+<div data-research-film="37" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/37/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A hierarchy, not a horse race
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · One point, two curves</button>
 
 Several common release relations can be written for the released fraction $F(t)$:
 
@@ -61,6 +67,8 @@ The bulk concentration $C_b$ evolves with finite volume and clearance, so materi
 
 ## The concentration field explains the curve
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · From centre to surface</button>
+
 A cumulative fraction compresses an entire spatial process into one number. Radial profiles reveal the moving depletion layer, the interior reservoir, and the effect of the external sink.
 
 <figure class="article-figure">
@@ -83,6 +91,8 @@ while a capacity ratio compares the matrix inventory with the receiving phase. L
 
 ## A fitted exponent can drift
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Follow the slope</button>
+
 For the power law $F=kt^n$, a local logarithmic slope is
 
 $$
@@ -97,6 +107,8 @@ If one fixed mechanism dominated, this exponent would remain nearly constant ove
 </figure>
 
 ## Fit quality is evidence, not a verdict
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Fitting and scoring</button>
 
 Twenty synthetic observations were generated with declared noise. The candidate models were fitted over a common release interval and compared using residual structure and Akaike information criterion,
 
@@ -118,6 +130,8 @@ The more mechanistic fit also exposes a common inverse-problem difficulty: $D$ a
 
 ## Particle-size variation changes the apparent kinetics
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Two sizes, two scales</button>
+
 A formulation rarely contains perfectly identical particles. Because diffusion time scales approximately as $R^2/D$, a distribution of radii becomes a distribution of release times.
 
 <figure class="article-figure">
@@ -126,6 +140,8 @@ A formulation rarely contains perfectly identical particles. Because diffusion t
 </figure>
 
 ## Numerical conservation is part of the scientific claim
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Account for every share</button>
 
 The radial PDE was refined over multiple grid sizes and audited through a closed mass balance. In the default run, the maximum balance error is $3.11\times10^{-13}$ and the final released fraction is $0.9750$.
 
@@ -143,6 +159,8 @@ The hierarchy also includes a moving-front or shrinking-core description for dis
 
 ## What has been verified
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What a total hides</button>
+
 The pinned environment passes three automated tests. The complete run regenerates and checksum-validates 41 declared outputs, including nine figure groups. The same pipeline also succeeds from an empty quick-output directory. SVGs are exported directly by the plotting system, preserving the intended visual design without a CairoSVG runtime dependency.
 
 The result supports three conclusions for this declared synthetic experiment:
@@ -154,6 +172,8 @@ The result supports three conclusions for this declared synthetic experiment:
 It does not establish bioavailability, therapeutic equivalence, manufacturing quality, or safety. Those require experimental and clinical evidence outside this model.
 
 ## Designing a more informative experiment
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Pin the curves together</button>
 
 If only cumulative release is measured, adding more closely spaced time points may yield less information than adding a different observable. A small number of internal concentration profiles, experiments at two external volumes, or independent mass-transfer measurements could rotate and narrow the identifiability ridge.
 

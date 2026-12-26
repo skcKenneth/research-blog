@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.639
+At the gold dot, just over a quarter has left the sphere.
+
+00:00:10.639 --> 00:00:15.878
+At four times the elapsed time, should twice as much have left?
+
+00:00:15.878 --> 00:00:22.665
+A square root doubles in height when the horizontal distance quadruples.
+
+00:00:22.665 --> 00:00:28.857
+We set the scale of the Higuchi square-root form with that single dot.
+
+00:00:28.857 --> 00:00:35.312
+Change the exponent and every curve still passes through the dot.
+
+00:00:35.312 --> 00:00:41.185
+Now picture a shrinking sphere. Follow the radius of its core.
+
+00:00:41.185 --> 00:00:47.833
+Half the radius leaves one eighth of the volume. Geometry gives another curve.
+
+00:00:47.833 --> 00:00:53.088
+What if the sphere keeps its shape while the material inside diffuses?
+
+00:00:53.088 --> 00:01:00.556
+Divide the sphere into shells. Darker rings mean higher concentration.
+
+00:01:00.556 --> 00:01:06.816
+Start with a uniform interior and an empty receiver.
+
+00:01:06.816 --> 00:01:12.461
+The rim fades. Material moves down the concentration gradient.
+
+00:01:12.461 --> 00:01:18.058
+Farther out, the same shell width encloses a larger flow area.
+
+00:01:18.058 --> 00:01:24.131
+At the surface, compare the surface concentration with the receiver’s.
+
+00:01:24.131 --> 00:01:30.886
+The closed receiver fills, narrowing the gap. Nothing drains away.
+
+00:01:30.886 --> 00:01:36.581
+A smaller gap slows the outward flow and bends the cumulative curve.
+
+00:01:36.581 --> 00:01:43.470
+With equal volumes, equal concentrations split the total in half.
+
+00:01:43.470 --> 00:01:50.993
+Back at the gold dot, can one fixed exponent describe that bend?
+
+00:01:50.993 --> 00:01:58.409
+Use logarithmic axes. Equal distances represent equal ratios.
+
+00:01:58.409 --> 00:02:03.853
+On log–log axes, a power law is straight. Its slope is the exponent.
+
+00:02:03.853 --> 00:02:09.875
+The tangent to the diffusion curve gives a local exponent.
+
+00:02:09.875 --> 00:02:15.425
+At the dot the local slope is about 0.58, just above 0.5.
+
+00:02:15.425 --> 00:02:22.339
+Double the time. The slope drops to about 0.40 under the same equations.
+
+00:02:22.339 --> 00:02:28.754
+Double it again. The slope is near 0.19 as the curve flattens.
+
+00:02:28.754 --> 00:02:35.798
+A fitted power summarises a window. Slide the window and the answer can change.
+
+00:02:35.798 --> 00:02:42.374
+With noisy points, each vertical miss contributes to the fit error.
+
+00:02:42.374 --> 00:02:47.995
+An extra fitted parameter can reduce misses but adds a penalty to AIC.
+
+00:02:47.995 --> 00:02:54.509
+The article scores 20 synthetic observations. Separate fitting from scoring.
+
+00:02:54.509 --> 00:02:59.319
+Five candidates were fitted on an earlier stretch of the clean reference.
+
+00:02:59.319 --> 00:03:04.434
+The finite receiver model was fitted to the noisy points used for scoring.
+
+00:03:04.434 --> 00:03:10.488
+Its reported AIC was lowest at −179.924. The fitting conditions differed.
+
+00:03:10.488 --> 00:03:15.687
+The ranking cannot establish which curve would best predict fresh data.
+
+00:03:15.687 --> 00:03:22.285
+Different combinations of diffusion and surface transfer can give similar traces.
+
+00:03:22.285 --> 00:03:28.366
+Set a small sphere beside one with twice the radius.
+
+00:03:28.366 --> 00:03:33.938
+For this comparison only, hold both surface concentrations at zero.
+
+00:03:33.938 --> 00:03:40.725
+At fixed diffusivity, the diffusion time scale grows as radius squared.
+
+00:03:40.725 --> 00:03:46.869
+The larger sphere takes four times as long to reach the same fraction.
+
+00:03:46.869 --> 00:03:52.909
+Start with equal concentrations. How much of the total belongs to the larger sphere?
+
+00:03:52.909 --> 00:03:59.877
+Twice the radius gives eight times the volume. The larger sphere holds 8 of 9 shares.
+
+00:03:59.877 --> 00:04:06.230
+Weight by those shares. The combined curve sits closer to the slower one.
+
+00:04:06.230 --> 00:04:13.641
+A range of sizes can reshape the total under one diffusion law.
+
+00:04:13.641 --> 00:04:19.592
+Back in the closed model, check the accounting before trusting a curve.
+
+00:04:19.592 --> 00:04:25.984
+Two shells share a face. Whatever leaves one across it enters the other.
+
+00:04:25.984 --> 00:04:30.418
+Sum the shells. Internal transfers cancel in pairs.
+
+00:04:30.418 --> 00:04:34.913
+Include the receiver. The total should stay at one as the colours move.
+
+00:04:34.913 --> 00:04:41.569
+Halve the shell widths and compare curves. Conservation alone cannot check shape.
+
+00:04:41.569 --> 00:04:48.920
+The article’s main run also counts material cleared from the receiver.
+
+00:04:48.920 --> 00:04:54.326
+In that simulation the final fraction released was 0.9750.
+
+00:04:54.326 --> 00:05:01.182
+The largest balance error was about 3.11 × 10⁻¹³. This checks the arithmetic.
+
+00:05:01.182 --> 00:05:07.315
+Even perfect accounting hides detail. Start with one uniform shade.
+
+00:05:07.315 --> 00:05:13.488
+Draw the surface that splits the volume equally. Notice how far out it lies.
+
+00:05:13.488 --> 00:05:17.683
+Darken the inner half and lighten the outer half by the same amount.
+
+00:05:17.683 --> 00:05:23.140
+The average stays fixed. That total cannot distinguish the two profiles.
+
+00:05:23.140 --> 00:05:29.716
+These are illustrative snapshots. Neither is assigned a particular history.
+
+00:05:29.716 --> 00:05:36.282
+A concentration profile keeps the location information and reveals the difference.
+
+00:05:36.282 --> 00:05:41.481
+A good cumulative fit can still leave room for several explanations.
+
+00:05:41.481 --> 00:05:47.882
+All the evidence here is synthetic. It describes mathematical models.
+
+00:05:47.882 --> 00:05:54.399
+Pin the square root to the closed diffusion curve at one point.
+
+00:05:54.399 --> 00:06:01.295
+Move past the pin. The vertical gap measures the extrapolation error.
+
+00:06:01.295 --> 00:06:06.953
+Shift the pin. The square root rescales to meet its new target.
+
+00:06:06.953 --> 00:06:13.076
+Vary surface transfer relative to diffusion. The rim fades at a different rate.
+
+00:06:13.076 --> 00:06:19.317
+A receiver three times the sphere’s volume holds three quarters at equilibrium.
+
+00:06:19.317 --> 00:06:24.813
+Extend the square root far enough and it can exceed the entire starting amount.
+
+00:06:24.813 --> 00:06:31.162
+Reset to equal volumes. Just over a quarter has left at the original gold dot.
+
+00:06:31.162 --> 00:06:38.600
+At four times the marked time, would doubling the fraction respect the limit?
+
+00:06:38.600 --> 00:06:45.804
+No. At four times the marked time, the square root predicts 53.7% outside.
+
+00:06:45.804 --> 00:06:51.330
+Equal volumes and no drain set the outside limit at one half.
+
+00:06:51.330 --> 00:06:58.639
+Read the solid curve. Diffusion gives about 46.4% at that instant.
+
+00:06:58.639 --> 00:07:06.695
+The synthetic curves agree at the pin. Check the receiver before extrapolating.
+

@@ -20,7 +20,13 @@ redirectFrom: []
 
 本研究把常見經驗定律與包含有限外部體積及清除的球形擴散模型放在同一層級中比較。模型只配對受控合成觀測，所以目的不是推薦配方或推斷臨床劑量，而是找出簡單定律何時仍有資訊、何時會遮蔽傳輸區域或不可辨識參數。
 
+<div data-research-film="37" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/37/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 模型層級，不只是擬合競賽
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 一點能決定整條曲線嗎？</button>
 
 以 $F(t)$ 表示已釋放比例，幾種常見關係為
 
@@ -59,6 +65,8 @@ $$
 
 ## 濃度場解釋累積曲線
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 從球心到邊界</button>
+
 累積比例把整個空間過程壓縮成一個數字。徑向剖面則顯示移動中的耗盡層、內部儲庫與外部 sink 的影響。
 
 <figure class="article-figure">
@@ -81,6 +89,8 @@ $$
 
 ## 擬合指數可以隨時間漂移
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 沿曲線走的斜率</button>
+
 對 $F=kt^n$，局部對數斜率為
 
 $$
@@ -95,6 +105,8 @@ $$
 </figure>
 
 ## 擬合質素是證據，不是裁決
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 擬合與評分</button>
 
 研究以已聲明噪音生成 20 個合成觀測，讓候選模型在共同釋放區間內擬合，再比較殘差與
 
@@ -116,6 +128,8 @@ $$
 
 ## 粒徑變異會改變表觀動力學
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 大小球的尺度</button>
+
 真實配方通常不是完全等尺寸。擴散時間約按 $R^2/D$ 增長，因此半徑分布會轉化為釋放時間分布。
 
 <figure class="article-figure">
@@ -124,6 +138,8 @@ $$
 </figure>
 
 ## 數值守恆也是科學結論的一部分
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 每一份去了哪裏？</button>
 
 徑向 PDE 經多個網格尺度細化，並以封閉質量平衡審核。預設重現的最大平衡誤差為 $3.11\times10^{-13}$，最終釋放比例為 $0.9750$。
 
@@ -141,6 +157,8 @@ $$
 
 ## 驗證範圍與限制
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 總量遮住了甚麼？</button>
+
 鎖定環境通過三項自動測試。完整流程重新生成並校驗 41 個聲明輸出，包括九組圖像；快速設定亦可由空白輸出目錄成功重建。SVG 現由繪圖系統直接輸出，保留原有設計，亦不再依賴 CairoSVG 的本機 runtime。
 
 在這個合成實驗中，證據支持三點：有限 sink PDE 是測試候選中 AIC 最佳；有限容量與質傳令表觀指數隨時間改變；良好機理擬合仍可能留下弱辨識參數。
@@ -148,6 +166,8 @@ $$
 結果不代表生體可用率、治療等效性、生產品質或安全性；這些需要模型以外的實驗與臨床證據。
 
 ## 如何設計更有資訊的實驗
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 把兩條曲線釘在一起</button>
 
 若只有累積釋放，增加密集時間點未必最有效。少量內部濃度剖面、兩種外部體積，或獨立質傳量測，可能更有效地旋轉並收窄可辨識性山脊。
 
