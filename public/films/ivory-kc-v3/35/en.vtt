@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.079
+Picture a lake with a water quality sensor on that gold float.
+
+00:00:11.079 --> 00:00:15.871
+The lake is imaginary. The readings are simulated.
+
+00:00:15.871 --> 00:00:21.711
+High readings often follow one another.
+
+00:00:21.711 --> 00:00:26.948
+Is the lake slow to recover, or does the weather keep pushing?
+
+00:00:26.948 --> 00:00:31.729
+Whose memory are we seeing? Start with one push.
+
+00:00:31.729 --> 00:00:37.388
+Lift the deviation X slightly, then let go.
+
+00:00:37.388 --> 00:00:44.331
+The pull back to zero grows with the deviation. Its rate constant is k.
+
+00:00:44.331 --> 00:00:49.432
+Mark 1/e of the initial lift, about 37%.
+
+00:00:49.432 --> 00:00:53.521
+At k = 1, we reach the line in one time unit.
+
+00:00:53.521 --> 00:00:58.493
+At k = 0.1, the same drop takes ten time units.
+
+00:00:58.493 --> 00:01:05.699
+White noise keeps adding independent kicks of fixed strength.
+
+00:01:05.699 --> 00:01:11.623
+Slower recovery allows more variation to accumulate.
+
+00:01:11.623 --> 00:01:17.949
+At fixed spacing, nearby readings also become more correlated.
+
+00:01:17.949 --> 00:01:24.975
+Shorter spacing alone raises correlation at the same recovery rate.
+
+00:01:24.975 --> 00:01:30.722
+Give the environment a memory. Its input to the lake is Z.
+
+00:01:30.722 --> 00:01:37.826
+A disturbance first enters Z. The rate a controls its decay.
+
+00:01:37.826 --> 00:01:43.438
+While Z persists, it drives X. The lake recovers at rate k.
+
+00:01:43.438 --> 00:01:48.542
+Follow one kick through both stages. In A, the input fades fast.
+
+00:01:48.542 --> 00:01:54.377
+In A, recovery takes 10 time units and environmental memory lasts 1.
+
+00:01:54.377 --> 00:02:01.057
+Swap the rates. In B, recovery is fast and the input lingers.
+
+00:02:01.057 --> 00:02:07.524
+The same kick leaves the same trace at the output.
+
+00:02:07.524 --> 00:02:13.698
+Fresh disturbances have fixed strength. The variance of Z grows tenfold.
+
+00:02:13.698 --> 00:02:19.023
+Both systems are stable. Neither contains a tipping event.
+
+00:02:19.023 --> 00:02:24.429
+Send a slow wave through the same two stages.
+
+00:02:24.429 --> 00:02:29.627
+Raise the frequency. Each stage changes the transmitted amplitude.
+
+00:02:29.627 --> 00:02:35.082
+The two stages contribute two factors to the power spectrum.
+
+00:02:35.082 --> 00:02:40.768
+Reversing the factors preserves their product at every frequency.
+
+00:02:40.768 --> 00:02:46.948
+B's open circles lie on A's curve. This is the continuous spectrum.
+
+00:02:46.948 --> 00:02:53.740
+The spectrum fixes every covariance. Move two readings farther apart.
+
+00:02:53.740 --> 00:02:59.887
+The narrow cloud spreads. A and B agree at each spacing.
+
+00:02:59.887 --> 00:03:07.579
+For these zero-mean stationary Gaussian outputs, covariance fixes the joint law.
+
+00:03:07.579 --> 00:03:12.885
+This holds for any number of readings at fixed times.
+
+00:03:12.885 --> 00:03:18.583
+Independent draws from one distribution usually look different.
+
+00:03:18.583 --> 00:03:25.446
+Each trace starts in stationarity. Exact sampling uses steps of 0.25.
+
+00:03:25.446 --> 00:03:30.398
+Each group contains 1,000 paths with 2,048 readings each.
+
+00:03:30.398 --> 00:03:37.862
+Five separate settings give ten groups. Each setting is a fresh experiment.
+
+00:03:37.862 --> 00:03:43.474
+At r = 1, even the two parameter assignments coincide.
+
+00:03:43.474 --> 00:03:49.267
+At r = 0.1, both predict variance 0.181818.
+
+00:03:49.267 --> 00:03:56.035
+At spacing 0.25, both predict correlation 0.997144.
+
+00:03:56.035 --> 00:04:01.050
+With a known zero mean, average the squared readings.
+
+00:04:01.050 --> 00:04:08.781
+These two averages straddle theory, each within one Monte Carlo standard error.
+
+00:04:08.781 --> 00:04:13.901
+If the mean is unknown, estimate it from each record.
+
+00:04:13.901 --> 00:04:17.546
+A long excursion can pull the sample mean along.
+
+00:04:17.546 --> 00:04:22.652
+Subtracting the sample mean removes some slow variation.
+
+00:04:22.652 --> 00:04:28.231
+The expected loss equals the variance of the sample mean.
+
+00:04:28.231 --> 00:04:35.224
+Covariances between readings accumulate, even over a long record.
+
+00:04:35.224 --> 00:04:41.210
+With 2,048 readings, the expected centered estimate falls to 0.174160.
+
+00:04:41.210 --> 00:04:47.834
+Both simulated means follow. The estimator explains the shift.
+
+00:04:47.834 --> 00:04:53.008
+Could a classifier spot a hidden clue in the full record?
+
+00:04:53.008 --> 00:04:58.867
+Equal likelihoods for each record leave the prior odds unchanged.
+
+00:04:58.867 --> 00:05:04.430
+With equal priors, optimal expected accuracy is 50%.
+
+00:05:04.430 --> 00:05:09.327
+This is a model result. No network was trained.
+
+00:05:09.327 --> 00:05:13.538
+A longer record can improve the two rate estimates.
+
+00:05:13.538 --> 00:05:19.245
+Which rate belongs to the lake? Both assignments still fit equally well.
+
+00:05:19.245 --> 00:05:25.777
+Forecasting X can work even when the hidden mechanism stays ambiguous.
+
+00:05:25.777 --> 00:05:31.960
+Move upstream. Measure Z before it passes through the second stage.
+
+00:05:31.960 --> 00:05:38.243
+The input correlation decays quickly in A and slowly in B.
+
+00:05:38.243 --> 00:05:43.307
+We need a known link between the sensor and the actual driver.
+
+00:05:43.307 --> 00:05:49.401
+Make two copies with exactly the same future forcing.
+
+00:05:49.401 --> 00:05:54.661
+Displace X by a known small amount in one copy. Leave Z unchanged.
+
+00:05:54.661 --> 00:05:59.855
+Subtract the two traces. Their common forcing cancels.
+
+00:05:59.855 --> 00:06:05.316
+The difference decays at the lake's own rate. Our first curve returns.
+
+00:06:05.316 --> 00:06:12.730
+A prolonged storm changes Z too. This displacement is a thought experiment.
+
+00:06:12.730 --> 00:06:18.231
+Start with X. Slide the lag to 3.
+
+00:06:18.231 --> 00:06:23.148
+The predictions coincide. Switch to Z and watch them separate.
+
+00:06:23.148 --> 00:06:28.650
+Choose the displacement. Which case retains more of the initial change?
+
+00:06:28.650 --> 00:06:34.067
+Bring the rates closer. The recovery curves become harder to distinguish.
+
+00:06:34.067 --> 00:06:39.876
+At equal rates, the mechanisms themselves are identical.
+
+00:06:39.876 --> 00:06:44.928
+Reset the experiment. The gold float still shows a long memory.
+
+00:06:44.928 --> 00:06:51.717
+Can the float alone tell us whose memory it sees? What else could we measure?
+
+00:06:51.717 --> 00:06:59.207
+No. At lag 3, the float readings have the same correlation in A and B.
+
+00:06:59.207 --> 00:07:05.061
+Measure the actual input upstream. Its memory lasts longer in B.
+
+00:07:05.061 --> 00:07:14.961
+Lift X alone. After 3 units, A retains about 74% of the lift and B about 5%.
+
+00:07:14.961 --> 00:07:20.920
+This separates the recovery rates. The lake model contains no tipping event.
+

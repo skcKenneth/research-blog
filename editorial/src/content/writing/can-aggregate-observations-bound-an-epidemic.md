@@ -23,6 +23,10 @@ The first method is an ensemble Kalman filter, or EnKF. It uses a population of 
 
 The important word is **outer**. An enclosure can retain the truth while retaining far too many other possibilities. A mathematical containment argument is not a promise that its answer will be useful. Conversely, a narrow ensemble interval can be valuable without being a deterministic bound. The [project overview](/projects/can-aggregate-observations-bound-an-epidemic/) gives the short version; here we work through the mechanisms, eight figures and limitations.
 
+<div data-research-film="34" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/34/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the comparison found
 
 The two-group, five-day-delay baseline gives the central tension. Across 50 replicates, the set enclosure spans an average **48.40%** of regional population, against **0.951%** for EnKF. The set retains every complete infected trajectory; the EnKF retains none completely, although its component inclusion averages **94.05%**. These are different measures of reliability, not a contradiction.
@@ -30,6 +34,8 @@ The two-group, five-day-delay baseline gives the central tension. Across 50 repl
 Once observations stop after the day-20 forecast, the set's baseline peak-size range becomes **0–6,000**, with candidate dates spanning **21–120**. Containment survives, but precision largely disappears. The study therefore does not crown a universal winner: it separates distributional usefulness, conditional protection and algorithmic conservatism.
 
 ## A total is a measurement, not a regional map
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · What does a total hide?</button>
 
 The observed quantity is the number currently infected, not the number of new infections during a day. This distinction determines the measurement equation. An infected stock is a state at a particular time. Daily incidence counts transitions into that state over an interval. Recovery, movement and the timing of reporting make the two quantities different even in a perfectly measured model.
 
@@ -56,6 +62,8 @@ That qualification matters. **An ambiguous snapshot is not a proof that the enti
 Notice another fairness detail. The measurement error limit is attached to each reported group, not each underlying person or region. A one-group total has one bounded error; summing six separate reports would combine six errors. Thus the reporting arrangements are different information systems, not a cost-matched sensor-placement experiment. Moving between them changes both regional resolution and the way errors enter the totals. We should not turn their ranking into an economic recommendation about purchasing sensors.
 
 ## People move, so the denominators move too
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · What stays fixed on the ring?</button>
 
 Each region has susceptible, infected and recovered compartments, denoted by $S_i$, $I_i$ and $R_i$. Its population is their sum, $N_i=S_i+I_i+R_i$. Regions form a ring: people move to either neighbouring region at the same per-person rate. The neighbours of region 1 are regions 2 and 6. The same movement rule applies to all three compartments.
 
@@ -102,6 +110,8 @@ Near a boundary, clipping also changes the realised disturbance distribution. If
 
 ## A report has two dates
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two dates on one report</button>
+
 A report is labelled by the day it measures and the day it becomes available. With a five-day delay, a report arriving on day 20 measures infection on day 15. Its error bound is about the day-15 total. It is not a five-day-old approximation that can safely be attached to the day-20 state.
 
 For a grouping matrix $C$, the observation equation is
@@ -122,6 +132,8 @@ This is more than bookkeeping. In a growing phase, applying an old, smaller tota
 Delayed updating also changes computational work. A ten-day delay requires repeated forward propagation to answer today's question after each historical update. The historical posterior and today's prediction are not the same object. Any claim that one method is faster must state whether it includes that extra propagation. Our filtering timing includes it; the separate long-range peak forecast is not included in that timing.
 
 ## What the ensemble learns from its members
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · How a total moves an estimate</button>
 
 An EnKF begins with many possible states. Here there are 500 members in the main comparison. Each starts from an independent draw within the same initial infection bounds as the truth. Each undergoes its own bounded, population-preserving daily transfers. Across members, the distribution shows how the assumed prior and process model spread uncertainty through time.
 
@@ -149,6 +161,8 @@ The displayed EnKF bands are the 2.5th and 97.5th percentiles of each infected c
 There is a second distinction between a component interval and a whole trajectory. An interval that contains region 2 on day 15 can miss region 4 on day 38. Keeping every region inside on every day is a much more demanding event. Reporting only the average fraction of covered region-days would conceal that difference. We measure both, without pretending that the 720 region-day checks in a run are independent experiments.
 
 ## What a set bound refuses to discard
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · A diagonal and its enclosing box</button>
 
 Set-membership estimation asks a different question: which states remain possible if the model and all declared error limits are correct? It does not require a probability density within those limits. A disturbance near the edge is retained just as seriously as one near the centre. The uniform distributions used to generate the benchmark are not needed for the set-containment argument.
 
@@ -188,6 +202,8 @@ The complete conditional argument therefore follows the actual computation: the 
 
 ## Measuring usefulness without counting the same experiment twice
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What counts as a complete hit?</button>
+
 The main design crosses three grouping arrangements, three delays and two measurement-error bounds: 6, 2 or 1 groups; 0, 5 or 10 days; and 1 or 5 people per report. That gives 18 settings, each with 50 independent replicates. Four additional settings change one feature of the two-group, five-day, five-person baseline: the process bound becomes 0 or 1, or the movement rate becomes 0 or 0.01. The main and sensitivity experiments therefore contain 1,100 complete 120-day replicate runs.
 
 The methods see paired data within every replicate. Separate random streams supply initial truth, process disturbances, measurements and ensemble members. Compatible settings reuse underlying random draws so that a comparison is not needlessly dominated by different initial epidemics. The statistical unit remains the independently generated replicate, not an individual day, region or ensemble member.
@@ -207,6 +223,8 @@ Timing is measured as wall-clock filtering work divided by the number of replica
 The reference simulation uses high-accuracy adaptive integration, independently compared against a tighter tolerance. Ensemble propagation uses fourth-order Runge–Kutta with a quarter-day step and is checked against a half-sized step. These convergence checks address numerical approximation; they do not convert an ensemble percentile into a guarantee or validate the synthetic model against real disease data.
 
 ## What the hidden-state intervals actually look like
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · The price of coverage</button>
 
 Direct, current regional reports keep the simple set representation relatively tight. With a five-person measurement bound, increasing delay alone produces the following widths; all entries are percentages of changing regional population, averaged over 50 replicates:
 
@@ -248,6 +266,8 @@ The width penalty is also distinct from a time penalty. The recorded baseline th
 
 ## A future peak is a different question
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Stop the reports on day twenty</button>
+
 At day 20, we freeze the information available to each estimator and issue one forecast. No later report is assimilated into it. With a ten-day delay, the latest received observation measures day 10. This makes the forecast a genuine test of what can be inferred then, not a retrospectively smoothed estimate that benefits from seeing the peak first.
 
 The forecast concerns total infected people on the daily grid from day 21 through day 120. If its lower and upper envelopes are $L_n$ and $U_n$, the peak-size enclosure and candidate peak dates follow directly:
@@ -276,6 +296,8 @@ In the two-group baseline, all 50 set forecasts retain the full 0–6,000 peak-s
 
 ## When a bound is wrong, empty, or merely unhelpful
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Missing, empty or too wide</button>
+
 Three failure modes deserve different names. First, a wrong error assumption can give a nonempty set that excludes truth. In the one-step example below, region 1 truly has eight infected people. An error of 0.5 with declared bound one leaves the interval [7.5,9.5]. An actual error of 1.5, still analysed under bound one, gives [8.5,10]: a plausible-looking, nonempty answer that misses eight. Nonemptiness does not validate the assumptions.
 
 Second, conflicting reports can make the intersection empty. Applying a second report offset by ten people to the already constrained state produces that outcome. The implementation reports the contradiction rather than changing its noise allowance. An empty set says the adopted constraints cannot all hold; it does not, by itself, identify which sensor, model term or initial assumption is wrong.
@@ -300,6 +322,8 @@ On the data-assimilation side, Wang and Lu use macroscopic observations with net
 The contribution of this article is therefore a controlled synthetic comparison and an explanation of what its outputs mean, not a new estimator, a comprehensive literature priority claim or a validation of disease forecasting. The next useful study would isolate a mechanism: preserve more cross-region dependence in the set representation, compare an independently tuned probabilistic filter, or change which information becomes available. Each would require its own fixed comparison rather than an adjustment made solely to improve the present result.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · Back to nineteen</button>
 
 An aggregate report can constrain a hidden epidemic, but the meaning of that constraint depends on the model, its timestamp and the uncertainty representation. A distribution-based algorithm can extract useful regional structure from assumed covariances. A validated outer-set algorithm can retain every admissible trajectory while retaining too many alternatives to guide a precise forecast.
 

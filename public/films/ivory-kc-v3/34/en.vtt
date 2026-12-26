@@ -1,0 +1,242 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.926
+Watch 19. Two gold dots move, but the total stays put.
+
+00:00:10.926 --> 00:00:18.001
+These simulated regions report current infections, distinct from new cases.
+
+00:00:18.001 --> 00:00:24.237
+Eight, five and six total 19. Raise the first count by two.
+
+00:00:24.237 --> 00:00:32.261
+Lower the second by two. Ten, three and six give the same total.
+
+00:00:32.261 --> 00:00:39.677
+Both starts fit the ±2 limits. Susceptible counts adjust in reverse.
+
+00:00:39.677 --> 00:00:46.457
+Along the diagonal, the first two counts always add to 13.
+
+00:00:46.457 --> 00:00:54.354
+Three more regions add 16. The six-region total is 35.
+
+00:00:54.354 --> 00:01:02.783
+A single snapshot hides this difference. Later totals could reveal it.
+
+00:01:02.783 --> 00:01:08.467
+Connect six regions in a ring and follow each population.
+
+00:01:08.467 --> 00:01:16.334
+Susceptible, infected and recovered sum to the current regional population.
+
+00:01:16.334 --> 00:01:22.893
+Local transfers cancel in the sum. Movement between neighbors remains.
+
+00:01:22.893 --> 00:01:29.042
+Follow a crossing. One region’s loss is its neighbor’s gain.
+
+00:01:29.042 --> 00:01:36.579
+The total stays at 6,000 while regional denominators change.
+
+00:01:36.579 --> 00:01:44.248
+A daily disturbance shifts the balance between two local compartments.
+
+00:01:44.248 --> 00:01:52.324
+The baseline shift is at most 0.5. Keep counts nonnegative, then measure.
+
+00:01:52.324 --> 00:01:59.294
+In the first recorded simulation, follow the total for regions 1–3.
+
+00:01:59.294 --> 00:02:07.170
+Day 15 has about 372 in the model and close to 377 in the report.
+
+00:02:07.170 --> 00:02:13.397
+The error fits the group limit of ±5. Delivery takes five days.
+
+00:02:13.397 --> 00:02:18.410
+By arrival on day 20, this group’s true count already exceeds 600.
+
+00:02:18.410 --> 00:02:23.935
+Both methods apply the report to its measurement day.
+
+00:02:23.935 --> 00:02:30.413
+Project forward five days, using only reports already received.
+
+00:02:30.413 --> 00:02:37.644
+The ensemble Kalman filter tracks 500 members per run.
+
+00:02:37.644 --> 00:02:45.008
+In this sketch, each point pairs a predicted sum with a regional count.
+
+00:02:45.008 --> 00:02:50.720
+In this cloud, a higher total tends to accompany a higher regional count.
+
+00:02:50.720 --> 00:02:57.466
+Covariance translates a discrepancy in the sum into a regional update.
+
+00:02:57.466 --> 00:03:03.917
+Each member gets a perturbed report. Measurement variance matters too.
+
+00:03:03.917 --> 00:03:11.020
+Project invalid counts to the nearest nonnegative split with the right total.
+
+00:03:11.020 --> 00:03:18.155
+For each region and day, use the 2.5th and 97.5th percentiles.
+
+00:03:18.155 --> 00:03:25.342
+The band summarizes the ensemble. The simulated truth can fall outside it.
+
+00:03:25.342 --> 00:03:32.477
+Set estimation asks what is still possible. Return to 19.
+
+00:03:32.477 --> 00:03:38.641
+Fix region 3 at six for this slice. The other two must sum to 13.
+
+00:03:38.641 --> 00:03:44.324
+Region 2 ranges from 3 to 7. Subtract its endpoints in reverse.
+
+00:03:44.324 --> 00:03:51.376
+Region 1 keeps its full starting range, 6 to 10, even with an exact sum.
+
+00:03:51.376 --> 00:03:56.909
+Allow one unit of error and the line becomes a strip.
+
+00:03:56.909 --> 00:04:03.420
+Raise the report. The strip shifts and the coordinate ranges shrink.
+
+00:04:03.420 --> 00:04:10.212
+A box remembers both ranges but can forget which pairs go together.
+
+00:04:10.212 --> 00:04:16.698
+Spare corners show lost dependence. The excess can accumulate.
+
+00:04:16.698 --> 00:04:23.233
+Following corners alone can miss what happens in between.
+
+00:04:23.233 --> 00:04:29.260
+Build a tube and enclose the possible rates of change throughout it.
+
+00:04:29.260 --> 00:04:36.749
+The whole sweep must fit strictly inside the tube. Otherwise, subdivide.
+
+00:04:36.749 --> 00:04:45.521
+Outward rounding and accepted steps preserve containment under the assumptions.
+
+00:04:45.521 --> 00:04:51.106
+Synthetic data let us check both methods against known truth.
+
+00:04:51.106 --> 00:04:57.398
+In region 1, mark each day whose ensemble interval contains truth.
+
+00:04:57.398 --> 00:05:05.120
+Six regions over 120 days give 720 checks.
+
+00:05:05.120 --> 00:05:11.950
+The first run passes 642 checks. Does the whole path pass?
+
+00:05:11.950 --> 00:05:18.287
+One miss breaks whole-path coverage. Each run gets one vote.
+
+00:05:18.287 --> 00:05:25.081
+Compare 50 paired runs. Both methods get the same reports in each pair.
+
+00:05:25.081 --> 00:05:31.805
+Baseline ensemble inclusion averages 94.05% across individual checks.
+
+00:05:31.805 --> 00:05:39.022
+Every ensemble path has a miss. The outer bounds retain all 50 paths.
+
+00:05:39.022 --> 00:05:47.144
+Fifty successes describe this sample. The conditional guarantee needs an argument.
+
+00:05:47.144 --> 00:05:53.885
+Divide each width by the region’s population on that day.
+
+00:05:53.885 --> 00:06:00.490
+Average these fractions for two groups, five days of delay and errors up to 5.
+
+00:06:00.490 --> 00:06:07.269
+Mean widths are 0.951% for the ensemble and 48.40% for the box.
+
+00:06:07.269 --> 00:06:12.582
+Switch to six regional reports with the same error limit per report.
+
+00:06:12.582 --> 00:06:19.328
+With six reports, mean box width rises from 0.717% to 26.527% as delay grows.
+
+00:06:19.328 --> 00:06:27.224
+Each step can lose dependence. The representation itself contributes to width.
+
+00:06:27.224 --> 00:06:33.938
+With grouped reports and no daily disturbance, mean box width is still 47.64%.
+
+00:06:33.938 --> 00:06:41.213
+Freeze information on day 20. The latest baseline report measures day 15.
+
+00:06:41.213 --> 00:06:47.725
+With no further updates, which day from 21 to 120 has the largest total?
+
+00:06:47.725 --> 00:06:53.870
+The peak lies between the maximum daily lower and upper bounds.
+
+00:06:53.870 --> 00:06:59.037
+Exclude a day if its upper bound falls below the peak floor.
+
+00:06:59.037 --> 00:07:07.112
+All 50 box forecasts retain the full 0–6,000 range and all 100 dates.
+
+00:07:07.112 --> 00:07:14.835
+The first run’s daily peak is 1,424.32 on day 26.
+
+00:07:14.835 --> 00:07:22.449
+Find each member’s peak first. Then take percentiles across peak sizes.
+
+00:07:22.449 --> 00:07:29.073
+Subtract each run’s true peak. Just one interval misses zero.
+
+00:07:29.073 --> 00:07:35.499
+Peak size passes in 49 of 50 runs. This is a different test from path coverage.
+
+00:07:35.499 --> 00:07:42.292
+Separate check in one region. Truth is 8 and the error limit is 1.
+
+00:07:42.292 --> 00:07:47.586
+A report of 8.5 retains truth. Raise the report by one.
+
+00:07:47.586 --> 00:07:53.769
+The interval still exists but misses 8. The assumed error limit failed.
+
+00:07:53.769 --> 00:07:59.481
+Keep the valid report and add a conflicting one. The intersection is empty.
+
+00:07:59.481 --> 00:08:07.201
+In a separate control with no daily disturbance, truth stays exactly zero.
+
+00:08:07.201 --> 00:08:16.152
+Without reports, the largest regional upper bound passes 1,000 despite zero truth.
+
+00:08:16.152 --> 00:08:22.298
+In the experiment, fix region 3 at six and move the gold point.
+
+00:08:22.298 --> 00:08:28.978
+Change the sum and error limit. Could the box keep alternatives but miss our point?
+
+00:08:28.978 --> 00:08:35.536
+Reset to 19. A whole line of answers survives an exact measurement.
+
+00:08:35.536 --> 00:08:42.783
+Can a total bound the hidden state? How much does that bound tell us?
+
+00:08:42.783 --> 00:08:50.085
+Yes. Fix region 3 at 6. An exact total of 19 leaves this diagonal.
+
+00:08:50.085 --> 00:08:56.232
+Move two gold dots from stack 2 to stack 1. The total stays put.
+
+00:08:56.232 --> 00:09:01.824
+Every value from 6 to 10 still works for region 1.
+
+00:09:01.824 --> 00:09:09.003
+Even within the model and error limits, the full range survives.
+

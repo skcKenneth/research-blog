@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>總數 19，藏了多少種分布？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/can-aggregate-observations-bound-an-epidemic/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 34</span>
+<h1>總數 19，藏了多少種分布？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>總數裏少了甚麼？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT62.783S">01:02</time><span>環上的守恆量</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT112.324S">01:52</time><span>兩個日期</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT150.413S">02:30</time><span>總數怎樣拉動估計？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT205.342S">03:25</time><span>斜線與外框</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT285.521S">04:45</time><span>一條路徑要通過幾關？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT347.144S">05:47</time><span>包含真值的代價</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT393.938S">06:33</time><span>把報告停在第 20 日</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT455.499S">07:35</time><span>漏失、空集與過闊</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT496.152S">08:16</time><span>回到 19</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>總數裏少了甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.926S">00:10.926</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep an eye on nineteen. I&#x27;m going to move two gold dots, and that number won&#x27;t budge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意 19。移動兩個金點，總數卻不會動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.926S">00:10.926</time></a> <span class="until">至 <time datetime="PT18.001S">00:18.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are three regions in a simulated epidemic. We&#x27;re counting who&#x27;s infected now, not new cases today.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個模擬地區量度當時的感染存量，並非當日新增個案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.001S">00:18.001</time></a> <span class="until">至 <time datetime="PT24.237S">00:24.237</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight, five, and six add up to nineteen. Now let the first count rise by two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">8、5、6 相加是 19。把第一區的數目增加 2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.237S">00:24.237</time></a> <span class="until">至 <time datetime="PT32.261S">00:32.261</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Drop the second count by two. Ten, three, and six give us exactly the same report.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二區減少 2。10、3、6 得到相同的總數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT32.261S">00:32.261</time></a> <span class="until">至 <time datetime="PT39.677S">00:39.677</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each starting count can vary by two. Both arrangements fit, with the susceptible counts adjusted in reverse.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各區初值可上下變動 2。易感人數反向調整，兩種分布都可行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.677S">00:39.677</time></a> <span class="until">至 <time datetime="PT46.457S">00:46.457</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Plot the first two counts against each other. Every point along this diagonal keeps their sum at thirteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個數目畫成一點。沿這條斜線，兩者的和始終是 13。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT46.457S">00:46.457</time></a> <span class="until">至 <time datetime="PT54.354S">00:54.354</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three more regions bring us to six. Their group contributes sixteen, so the combined total is thirty five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另外三區合共 16，六區總數是 35。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT54.354S">00:54.354</time></a> <span class="until">至 <time datetime="PT62.783S">01:02.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One snapshot hides that diagonal. Different regional dynamics could still reveal the difference in later reports.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一張快照看不出沿斜線的差異，後續的地區動態卻可能揭示它。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>環上的守恆量</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT62.783S">01:02.783</time></a> <span class="until">至 <time datetime="PT68.467S">01:08.467</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Join the six regions in a ring. Now look at the whole population in each one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把六區連成環，改看各區總人口。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT68.467S">01:08.467</time></a> <span class="until">至 <time datetime="PT76.334S">01:16.334</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each region has three compartments. Susceptible, infected, and recovered add up to its current population.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">易感、感染及康復三個分艙相加，得到當時的地區人口。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT76.334S">01:16.334</time></a> <span class="until">至 <time datetime="PT82.893S">01:22.893</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Transfers between compartments cancel when we add. Movement between neighboring regions still matters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">區內轉移在加總後抵消，鄰區間的流動仍然改變地區人口。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT82.893S">01:22.893</time></a> <span class="until">至 <time datetime="PT89.042S">01:29.042</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace one arrow across a boundary. Whatever one region loses, its neighbor gains.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跟着箭嘴越過分界。一區減去多少，鄰區就加回多少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT89.042S">01:29.042</time></a> <span class="until">至 <time datetime="PT96.579S">01:36.579</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The six populations still add to six thousand, even as the regional denominators in our equations change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六區總人口維持 6,000，方程分母中的地區人口則會變動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT96.579S">01:36.579</time></a> <span class="until">至 <time datetime="PT104.248S">01:44.248</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At each day&#x27;s end, a small disturbance shifts the balance between susceptible and infected, within each region.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每日結束時，區內一次小擾動調整易感與感染兩個分艙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT104.248S">01:44.248</time></a> <span class="until">至 <time datetime="PT112.324S">01:52.324</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The baseline allows half a unit either way, clipped at zero. Take the measurement after that transfer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">基準每次最多轉移半個單位，分艙不能變負。轉移後才量度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>兩個日期</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT112.324S">01:52.324</time></a> <span class="until">至 <time datetime="PT119.294S">01:59.294</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now switch to the first recorded simulation. Track the combined count in regions one through three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉到首個已記錄模擬，跟着第一至第三區的總數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT119.294S">01:59.294</time></a> <span class="until">至 <time datetime="PT127.170S">02:07.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On day fifteen the hidden total is about three hundred seventy two. The report reads almost three hundred seventy seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 15 日，隱藏總數約 372，報告接近 377。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT127.170S">02:07.170</time></a> <span class="until">至 <time datetime="PT133.397S">02:13.397</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That difference fits the allowed error of five for this group. But the report takes five days to arrive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個差距在每組 ±5 的容許誤差內。報告要五天才到。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT133.397S">02:13.397</time></a> <span class="until">至 <time datetime="PT138.410S">02:18.410</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By day twenty, the actual group count in this run is already above six hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">報告在第 20 日到達，這次模擬的同組真值已超過 600。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT138.410S">02:18.410</time></a> <span class="until">至 <time datetime="PT143.935S">02:23.935</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the report back on the day it measured. That&#x27;s where both methods update their estimates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把報告放回量度當天。兩種方法都在那一天更新估計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT143.935S">02:23.935</time></a> <span class="until">至 <time datetime="PT150.413S">02:30.413</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Then carry that information forward five days. We can&#x27;t borrow any reports still on their way.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再向前推進五天。途中尚未送到的報告不能借用。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>總數怎樣拉動估計？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT150.413S">02:30.413</time></a> <span class="until">至 <time datetime="PT157.644S">02:37.644</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first method, the ensemble Kalman filter, follows five hundred possible states in each run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一種方法是集合卡爾曼濾波。每次模擬追蹤 500 個成員。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT157.644S">02:37.644</time></a> <span class="until">至 <time datetime="PT165.008S">02:45.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a smaller illustration, put each member&#x27;s predicted total across the page and its regional count up the page.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">縮小示例中，每個成員的橫坐標是預測總數，縱坐標是地區數目。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT165.008S">02:45.008</time></a> <span class="until">至 <time datetime="PT170.720S">02:50.720</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here the cloud tilts upward. Members with larger totals tend to put more in that region.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這團點向上傾斜。預測總數較大的成員，該區的數目通常也較大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT170.720S">02:50.720</time></a> <span class="until">至 <time datetime="PT177.466S">02:57.466</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The filter uses that shared variation to turn a surprise in the total into a regional correction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">濾波器利用共同變動，將總數的預測誤差轉成地區修正量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT177.466S">02:57.466</time></a> <span class="until">至 <time datetime="PT183.917S">03:03.917</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each member gets a perturbed report. The update also accounts for the assumed measurement variance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各成員使用受擾動的報告，更新時也計入假設的量測變異數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT183.917S">03:03.917</time></a> <span class="until">至 <time datetime="PT191.020S">03:11.020</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If a correction gives impossible counts, the code projects them back onto the nearest allowed population split.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若修正後的數目不可行，程式便投影至最近的可行人口分配。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT191.020S">03:11.020</time></a> <span class="until">至 <time datetime="PT198.155S">03:18.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sort the members for one region and day. Keep the middle ninety five percent between two percentiles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按同一區同一天的數值排序，以兩個百分位圍出中央 95%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT198.155S">03:18.155</time></a> <span class="until">至 <time datetime="PT205.342S">03:25.342</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a statement about the ensemble. Watch how a known simulated value can slip outside its band.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是成員分布的摘要。模擬真值也可能落在帶外。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>斜線與外框</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT205.342S">03:25.342</time></a> <span class="until">至 <time datetime="PT212.477S">03:32.477</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The second method asks which states the assumptions still allow. Come back to our total of nineteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二種方法問哪些狀態仍符合假設。回到總數 19。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT212.477S">03:32.477</time></a> <span class="until">至 <time datetime="PT218.641S">03:38.641</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this slice, hold the third count at six. The other two must contribute thirteen together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個截面固定第三區為 6，另外兩區合共要有 13。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT218.641S">03:38.641</time></a> <span class="until">至 <time datetime="PT224.324S">03:44.324</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The second count can range from three to seven. Subtract those endpoints in reverse order.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二區可在 3 至 7 之間。把兩個端點倒序相減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT224.324S">03:44.324</time></a> <span class="until">至 <time datetime="PT231.376S">03:51.376</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves six through ten for the first region. Its entire starting interval survives an exact report.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一區仍可在 6 至 10 之間。精確總數保留了整個初始區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT231.376S">03:51.376</time></a> <span class="until">至 <time datetime="PT236.909S">03:56.909</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now allow one unit of error. Our thin diagonal opens into a strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容許一個單位的誤差，斜線就展開成帶狀區域。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT236.909S">03:56.909</time></a> <span class="until">至 <time datetime="PT243.420S">04:03.420</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the reported value upward. The strip cuts away one corner, and the allowed ranges shrink.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">提高報告值。斜帶移走一角，兩個容許範圍隨之收窄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT243.420S">04:03.420</time></a> <span class="until">至 <time datetime="PT250.212S">04:10.212</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a box around what remains. The box remembers each range but can forget which pairs belong together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把餘下部分框起來。外框記住各自範圍，卻可能丟失配對關係。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT250.212S">04:10.212</time></a> <span class="until">至 <time datetime="PT256.698S">04:16.698</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those spare corners are the price of a simple outer bound. Repeating that loss can get expensive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">多出的角落就是簡單外包絡的代價。反覆丟失相依關係會放大代價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.698S">04:16.698</time></a> <span class="until">至 <time datetime="PT263.233S">04:23.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How do we move a bound through time? Simply following its corners would miss what happens in between.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎樣推進界限？只追蹤角點，可能漏掉中間的可能性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT263.233S">04:23.233</time></a> <span class="until">至 <time datetime="PT269.260S">04:29.260</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Instead, surround the starting box with a tube. Bound the possible rates of change throughout it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在起始外框四周建一條管，包住管內所有可能的變化率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT269.260S">04:29.260</time></a> <span class="until">至 <time datetime="PT276.749S">04:36.749</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Accept a step only when the entire predicted sweep stays strictly inside that tube. Otherwise, try a shorter step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有整段推進範圍嚴格位於管內才接受，否則縮短步長再試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT276.749S">04:36.749</time></a> <span class="until">至 <time datetime="PT285.521S">04:45.521</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rounding outward protects the endpoints. With valid inputs and accepted steps, this construction preserves containment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向外捨入保護端點。輸入符合假設且步驟驗證通過，才能保持包含性。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>一條路徑要通過幾關？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT285.521S">04:45.521</time></a> <span class="until">至 <time datetime="PT291.106S">04:51.106</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can check both methods against the hidden truth because these data are simulated.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">因為數據來自模擬，我們知道隱藏真值，可以檢查兩種方法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT291.106S">04:51.106</time></a> <span class="until">至 <time datetime="PT297.398S">04:57.398</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with region one. Mark each day where the ensemble interval includes the true count.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由第一區開始，標出成員區間包含真值的日子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT297.398S">04:57.398</time></a> <span class="until">至 <time datetime="PT305.120S">05:05.120</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now unfold the other five regions. Six regions over a hundred twenty days give seven hundred twenty checks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">展開其餘五區。六區乘 120 天，共 720 次檢查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT305.120S">05:05.120</time></a> <span class="until">至 <time datetime="PT311.950S">05:11.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the hits in this first run. Six hundred forty two pass. Does the entire path pass?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一次模擬有 642 次命中。整條路徑算通過嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT311.950S">05:11.950</time></a> <span class="until">至 <time datetime="PT318.287S">05:18.287</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One miss is enough to break that stronger promise. Each run gets one vote on complete coverage.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">任何一次漏失都會打破完整包含。每次模擬對完整覆蓋只算一票。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT318.287S">05:18.287</time></a> <span class="until">至 <time datetime="PT325.081S">05:25.081</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Repeat the comparison on fifty paired runs. Both methods see exactly the same reports in each pair.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較 50 次配對模擬。每對中的兩種方法看到完全相同的報告。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT325.081S">05:25.081</time></a> <span class="until">至 <time datetime="PT331.805S">05:31.805</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the baseline, the ensemble includes just over ninety four percent of the individual values, on average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">基準下，成員區間平均包含略多於 94% 的個別真值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT331.805S">05:31.805</time></a> <span class="until">至 <time datetime="PT339.022S">05:39.022</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Yet it misses somewhere in every run. The outer bounds contain all fifty complete paths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">但每次都有漏失。外包絡則保留了全部 50 條完整路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT339.022S">05:39.022</time></a> <span class="until">至 <time datetime="PT347.144S">05:47.144</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fifty successes describe this sample. The separate mathematical argument is what gives the conditional guarantee.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">50 次成功描述這組樣本。有條件的保證來自另外的數學論證。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>包含真值的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT347.144S">05:47.144</time></a> <span class="until">至 <time datetime="PT353.885S">05:53.885</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How much room did those bounds take? Divide each interval&#x27;s width by that region&#x27;s population on that day.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">那些界限有多闊？把區間寬度除以該區當天人口。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT353.885S">05:53.885</time></a> <span class="until">至 <time datetime="PT360.490S">06:00.490</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With two groups, a five day delay, and errors bounded by five, average the resulting fractions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩組報告、延遲五天、每組誤差最多 5，再取比例的平均。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT360.490S">06:00.490</time></a> <span class="until">至 <time datetime="PT367.269S">06:07.269</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The ensemble spans just under one percent. The box spans almost half a region&#x27;s population.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">成員區間平均不足 1%，外框卻接近地區人口的一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT367.269S">06:07.269</time></a> <span class="until">至 <time datetime="PT372.582S">06:12.582</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change to six separate reports and keep the same error limit per report.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改成六份地區報告，保留每份相同的誤差上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT372.582S">06:12.582</time></a> <span class="until">至 <time datetime="PT379.328S">06:19.328</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With no delay, the mean box width falls below one percent. Wait ten days and it exceeds a quarter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沒有延遲時，平均外框寬度低於 1%。延遲十天就超過四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT379.328S">06:19.328</time></a> <span class="until">至 <time datetime="PT387.224S">06:27.224</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each extra step can lose more dependence. The width reflects the representation as well as the uncertainty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每多一步都可能丟失更多相依關係。寬度也反映表示方法的限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT387.224S">06:27.224</time></a> <span class="until">至 <time datetime="PT393.938S">06:33.938</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back in the grouped case, even removing the daily disturbance leaves the box almost as wide.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到分組算例。即使取消每日擾動，平均外框仍然很闊。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>把報告停在第 20 日</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT393.938S">06:33.938</time></a> <span class="until">至 <time datetime="PT401.213S">06:41.213</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now freeze the information on day twenty. In the baseline, the last report measures day fifteen.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在把資訊停在第 20 日。基準下最後收到的報告量度第 15 日。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT401.213S">06:41.213</time></a> <span class="until">至 <time datetime="PT407.725S">06:47.725</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No more reports come in. Which day from twenty one through a hundred twenty has the largest total?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">不再收取新報告。第 21 至 120 日中，哪天的總數最高？</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT407.725S">06:47.725</time></a> <span class="until">至 <time datetime="PT413.870S">06:53.870</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The largest daily lower bound sets a floor for the peak. The largest upper bound sets its ceiling.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每日下界的最大值給出峰值下限，每日上界的最大值給出峰值上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT413.870S">06:53.870</time></a> <span class="until">至 <time datetime="PT419.037S">06:59.037</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A day drops out if its upper bound falls below that floor. Watch what happens here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">某天的上界低於這條下限，那天便可排除。看看這個算例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT419.037S">06:59.037</time></a> <span class="until">至 <time datetime="PT427.112S">07:07.112</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No day drops out. Every baseline box forecast spans zero through six thousand and keeps all one hundred dates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沒有一天被排除。每次基準外框都保留 0 至 6,000 和全部 100 個日期。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT427.112S">07:07.112</time></a> <span class="until">至 <time datetime="PT434.835S">07:14.835</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first run actually peaks on day twenty six, at about fourteen hundred twenty four on this daily grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一次模擬在每日網格上的峰值約為 1,424，出現在第 26 日。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT434.835S">07:14.835</time></a> <span class="until">至 <time datetime="PT442.449S">07:22.449</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the ensemble, find each member&#x27;s peak first. Then take percentiles across those peak sizes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">成員方法先求各自的峰值，再跨成員取百分位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT442.449S">07:22.449</time></a> <span class="until">至 <time datetime="PT449.073S">07:29.073</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract each run&#x27;s true peak. An interval crossing zero contains that peak. Just one misses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">減去每次的真實峰值。區間跨過零便是命中，只有一次漏失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT449.073S">07:29.073</time></a> <span class="until">至 <time datetime="PT455.499S">07:35.499</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s forty nine hits out of fifty for peak size, a different test from keeping the whole path.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">峰值大小命中 49 次，與整條路徑都包含真值是不同的檢驗。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>漏失、空集與過闊</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT455.499S">07:35.499</time></a> <span class="until">至 <time datetime="PT462.292S">07:42.292</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try a separate check on one region. The truth is eight, and we allow one unit of error.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另做一個單區核對。真值是 8，容許誤差是 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT462.292S">07:42.292</time></a> <span class="until">至 <time datetime="PT467.586S">07:47.586</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A report of eight and a half keeps the truth. Now move the report up by one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">報告 8.5 時保留真值。把報告提高 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT467.586S">07:47.586</time></a> <span class="until">至 <time datetime="PT473.769S">07:53.769</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The interval still exists, but it misses eight. The actual error broke our assumption.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">區間仍有值，卻漏掉 8。實際誤差超出了假設。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT473.769S">07:53.769</time></a> <span class="until">至 <time datetime="PT479.481S">07:59.481</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the valid report and add a conflicting one. This time the intersection is empty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到有效報告，再加一項相矛盾的報告。這次交集是空集。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT479.481S">07:59.481</time></a> <span class="until">至 <time datetime="PT487.201S">08:07.201</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a quieter failure. In a separate control, the true count stays exactly zero, with no daily disturbance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一項對照沒有每日擾動，真值一直是零，卻出現較隱蔽的問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT487.201S">08:07.201</time></a> <span class="until">至 <time datetime="PT496.152S">08:16.152</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even then, without reports, a regional upper bound rises above a thousand. The box loses too much structure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使如此，沒有報告時，地區上界仍曾超過 1,000。外框丟失過多結構。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>回到 19</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT496.152S">08:16.152</time></a> <span class="until">至 <time datetime="PT502.298S">08:22.298</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to the three counts. In the experiment, keep the third at six and move the gold point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到三個數目。實驗中固定第三區為 6，移動金點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT502.298S">08:22.298</time></a> <span class="until">至 <time datetime="PT508.978S">08:28.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change the reported sum and its error limit. Can the box keep some possibilities while losing our point?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改動報告總數與誤差上限。外框會否保留其他可能，卻漏掉金點？</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT508.978S">08:28.978</time></a> <span class="until">至 <time datetime="PT515.536S">08:35.536</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Reset to nineteen. A line of possible answers survives, even with a perfect measurement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重設為 19。即使量度完全準確，仍有整條線的可能答案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT515.536S">08:35.536</time></a> <span class="until">至 <time datetime="PT522.783S">08:42.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So can a total really bound what&#x27;s hidden? And how much does that bound actually tell us?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總數到底能否框住隱藏狀態？這個框又讓我們知道多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-77">
+<p class="range"><a href="#cue-77"><time datetime="PT522.783S">08:42.783</time></a> <span class="until">至 <time datetime="PT530.085S">08:50.085</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Yes. Fix the third count at six, and an exact total of nineteen leaves this diagonal.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可以。第三區固定為 6，總數恰好是 19，便剩下這條斜線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-78">
+<p class="range"><a href="#cue-78"><time datetime="PT530.085S">08:50.085</time></a> <span class="until">至 <time datetime="PT536.232S">08:56.232</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide two gold dots from the second stack to the first. The report stays exactly the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個金點從第二列撥到第一列，報告的數值不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-79">
+<p class="range"><a href="#cue-79"><time datetime="PT536.232S">08:56.232</time></a> <span class="until">至 <time datetime="PT541.824S">09:01.824</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the diagonal. The first count can still land anywhere from six to ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿著斜線，第一區仍可取 6 到 10 之間的任何值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-80">
+<p class="range"><a href="#cue-80"><time datetime="PT541.824S">09:01.824</time></a> <span class="until">至 <time datetime="PT549.003S">09:09.003</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The model and error limits have to hold. Even then, this measurement leaves the entire starting range intact.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使模型與誤差限制成立，這次量測仍沒縮窄第一區的範圍。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/can-aggregate-observations-bound-an-epidemic/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

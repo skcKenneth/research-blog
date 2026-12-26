@@ -23,7 +23,13 @@ The distinction matters for what happens next. If recovery has weakened, investi
 
 This article builds a small mathematical experiment in which the two explanations cannot be separated using the observed indicator alone. The ambiguity survives longer records, extra summary statistics, and any classifier given only the same kind of observations. It disappears when the experiment supplies the right additional information.
 
+<div data-research-film="35" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/35/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Whose memory?</button>
 
 The result is an exact property of a stationary linear Gaussian model, illustrated by ten independently simulated ensembles. Each ensemble contains 1,000 paths, with 2,048 observations per path.
 
@@ -34,6 +40,8 @@ For one pair of mechanisms, the recovery rates differ by a factor of ten, yet th
 This is a mechanism explanation and synthetic experiment, not a claim of a newly discovered theorem. It does not estimate a real lake's resilience or forecast a tipping date. Its useful contribution is to make one particular inferential limitation visible enough that we can design a better measurement.
 
 ## Why slower recovery looks like a warning
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · After one push</button>
 
 Begin with a deterministic system near a stable equilibrium. Let $X$ be a small deviation from that equilibrium, so zero denotes the reference state. A first-order approximation is
 
@@ -84,6 +92,8 @@ Variance has its own ambiguity. Increasing $\sigma$ raises variance even when $k
 
 ## The environment also has a memory
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Two layers of memory</button>
+
 Real disturbances often persist. A wet period can last several days; a nutrient input can remain elevated; a temperature anomaly can influence successive observations. Instead of putting independent innovations directly into $X$, give the environment a state of its own:
 
 $$
@@ -118,6 +128,8 @@ The model contains only a stable local response and a stochastic driver. For eve
 Calling A “slow recovery” is therefore exact; calling it “an imminent ecosystem collapse” would add information the model does not contain. The first claim concerns a local slope. The second would require a nonlinear mechanism, a changing control parameter, and an event definition.
 
 ## Two mechanisms, the same observed process
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Swap the rates</button>
 
 Frequency space makes the ambiguity unusually clear. A linear relaxation equation acts as a filter: slowly varying inputs pass through differently from rapidly varying inputs. At angular frequency $\omega$, the environment contributes a factor $1/(a+i\omega)$ and the system contributes $1/(k+i\omega)$.
 
@@ -205,6 +217,8 @@ The output covariance can also be understood as the result of two exponential fi
 
 ## What the finite-record experiment shows
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Independent records</button>
+
 The parameter grid uses five separate stationary conditions,
 
 $$
@@ -259,6 +273,8 @@ Across all ten ensembles, the largest absolute standardized discrepancy of this 
 
 ### Why the sample variance sits below theory
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What centering removes</button>
+
 A real analyst rarely knows the population mean exactly. For each path, the plotted estimator subtracts its own sample mean:
 
 $$
@@ -298,6 +314,8 @@ For the spectrum, an additional distinction matters. The continuous-time analyti
 
 ## Why a stronger AI cannot manufacture the missing label
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Predict or identify?</button>
+
 Suppose a classifier receives a full record of $X$ and must decide between these two fixed mechanisms. Under equal prior probabilities and the stationary design, the likelihoods are identical:
 
 $$
@@ -331,6 +349,8 @@ An optimizer may select one mode because of its initial values or parameter boun
 Ordering the rates, for example imposing $k\le a$, is a legitimate parameterization of an unordered pair. Calling the smaller rate “ecosystem recovery” then requires an additional assumption that the environment relaxes faster. That assumption should come from external knowledge, not from the output record that cannot distinguish the order.
 
 ## Which additional observations change the answer?
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Between the filters</button>
 
 There are two especially direct ways to break the symmetry: observe the driver, or perturb the system at a known point in the causal chain.
 
@@ -389,6 +409,8 @@ A future forecasting experiment would need both transition and non-transition ca
 That future experiment should also contain alternative drivers, not merely multiple random seeds of the same tipping mechanism. Otherwise it tests robustness to noise within a preferred explanation while leaving the more consequential ambiguity untouched.
 
 ## What to ask of the next monitoring campaign
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Choose a measurement</button>
 
 Return to the hypothetical lake. The team should first establish what changed in the measured record and over which physical time scales. A stable sampling schedule, documented sensor changes, and a transparent treatment of seasonality are prerequisites for comparing those records meaningfully.
 
