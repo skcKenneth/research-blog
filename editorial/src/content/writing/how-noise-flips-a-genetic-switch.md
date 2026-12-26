@@ -23,7 +23,13 @@ This study places those two descriptions side by side. An ODE reveals the geomet
 
 The model is synthetic. It is inspired by the mutually repressing toggle architecture, not calibrated to a particular organism or plasmid.
 
+<div data-research-film="38" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/38/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## Deterministic memory
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Two ways to stay</button>
 
 Let \(u\) and \(v\) be concentrations of two proteins that repress each other:
 
@@ -63,6 +69,8 @@ Mutual repression creates effective positive feedback: more \(U\) suppresses \(V
 This phase portrait explains the *possibility* of memory. It does not tell us its stochastic lifetime.
 
 ## From concentrations to reaction events
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · When does a crossing count?</button>
 
 Introduce a system-size parameter \(\Omega\) and molecular counts
 
@@ -112,6 +120,8 @@ The state classifier uses a finite threshold beyond the separatrix. This prevent
 
 ## Memory is a first-passage problem
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Three arrivals still missing</button>
+
 Start every trajectory near the \(U\)-high equilibrium and record the first time it reaches the \(V\)-high region. The first-passage distribution captures both whether switching occurs within the observation window and how long it takes.
 
 The default experiment uses 20 independent trajectories for each
@@ -140,6 +150,8 @@ The final row is right-censored: three of twenty trajectories had not switched b
 The robust result is the trend, not a precise scaling law. Increasing molecular system size lengthens memory even though the deterministic equilibria are unchanged.
 
 ## A stochastic equilibrium is a distribution
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Where paths spend time</button>
 
 An ODE equilibrium is a point. A stationary stochastic state is a probability distribution over counts.
 
@@ -184,6 +196,8 @@ A practical design would include energy, toxicity, timing uncertainty, and a req
 
 ## What was verified
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What the checks establish</button>
+
 The pipeline combines grid-based root finding, Jacobian stability classification, deterministic ODE integration, exact-event stochastic simulation, first-passage experiments, stationary sampling, and pulse-control Monte Carlo.
 
 Three automated tests passed. They verify the number and stability of deterministic equilibria, conservation of nonnegative integer molecule counts, and reproducibility of fixed-seed stochastic paths. The output manifest contains 24 checksum-validated files.
@@ -193,6 +207,8 @@ The quoted values—three equilibria, two stable, switching probability \(1.0\) 
 These checks establish internal consistency, not biological validation. The Hill propensities are phenomenological; they do not explicitly model promoter binding states, transcription, or translation.
 
 ## What the abstraction omits
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What the line leaves out</button>
 
 The model assumes instantaneous regulation, equal degradation rates, and no explicit mRNA. It omits:
 
@@ -207,6 +223,8 @@ The model assumes instantaneous regulation, equal degradation rates, and no expl
 Each omission can change switching statistics. Cell division, for example, periodically halves and randomly partitions molecules; transcriptional bursting creates non-Poisson noise; delay can create oscillations or alter basin geometry.
 
 ## A research path beyond brute-force Monte Carlo
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Move the ruler</button>
 
 The next study should separate three scales:
 

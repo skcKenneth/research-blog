@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.535
+The gold dot reaches zero. Has the switch lost its memory?
+
+00:00:10.535 --> 00:00:15.981
+It dips below zero and comes back. Which crossing counts?
+
+00:00:15.981 --> 00:00:22.577
+We track u and v in an abstract model of a genetic switch.
+
+00:00:22.577 --> 00:00:29.704
+Equal values form the diagonal between the two sides.
+
+00:00:29.704 --> 00:00:36.098
+Without noise, horizontal motion vanishes on the burgundy curve.
+
+00:00:36.098 --> 00:00:42.611
+Its reflection marks zero vertical motion.
+
+00:00:42.611 --> 00:00:48.481
+Both motions vanish at the three intersections.
+
+00:00:48.481 --> 00:00:56.672
+At (1, 1), both derivatives are still +0.5.
+
+00:00:56.672 --> 00:01:02.671
+Equal coordinates x must satisfy x³ + x = 3.
+
+00:01:02.671 --> 00:01:08.922
+The saddle is near (1.213, 1.213).
+
+00:01:08.922 --> 00:01:16.763
+Flow approaches along the diagonal and separates across it.
+
+00:01:16.763 --> 00:01:24.659
+Both outer points attract. Smooth paths cannot cross the diagonal.
+
+00:01:24.659 --> 00:01:32.049
+A grid replaces smooth motion with random jumps.
+
+00:01:32.049 --> 00:01:38.967
+Each jump moves one coordinate by a grid spacing. The waits vary.
+
+00:01:38.967 --> 00:01:44.882
+The study uses Gillespie's method. The sketch illustrates the geometry.
+
+00:01:44.882 --> 00:01:50.991
+At Ω = 3, one grid step spans a third of a unit.
+
+00:01:50.991 --> 00:01:56.963
+Double Ω and the spacing halves. The smooth curves stay put.
+
+00:01:56.963 --> 00:02:05.042
+Relative fluctuations scale roughly as 1/√Ω. Crossings remain possible.
+
+00:02:05.042 --> 00:02:11.418
+Plot the difference divided by the sum to get one trace.
+
+00:02:11.418 --> 00:02:17.872
+Positive m favors u. Negative m favors v.
+
+00:02:17.872 --> 00:02:23.722
+The label changes only when the opposite lead exceeds 0.5.
+
+00:02:23.722 --> 00:02:29.950
+The rule tests the difference. These two points have the same ratio.
+
+00:02:29.950 --> 00:02:36.391
+Both ratios are 1/3. Only the farther point clears the upper gate.
+
+00:02:36.391 --> 00:02:43.574
+Zero on the opening trace means a tie. It cannot certify a switch.
+
+00:02:43.574 --> 00:02:49.658
+Track the full event sequence from near the stable point where u leads.
+
+00:02:49.658 --> 00:02:53.785
+Record the first jump that puts v ahead by more than 0.5.
+
+00:02:53.785 --> 00:02:59.769
+Later returns cannot change that first passage time.
+
+00:02:59.769 --> 00:03:05.399
+Observe each run for 240 units of model time.
+
+00:03:05.399 --> 00:03:12.284
+Five sizes, 20 runs each. These runs are separate from the opening trace.
+
+00:03:12.284 --> 00:03:18.519
+At Ω = 3, all 20 arrive. The average wait is 11.99.
+
+00:03:18.519 --> 00:03:23.945
+At Ω = 5 and 8, the means rise to 16.77 and 25.30.
+
+00:03:23.945 --> 00:03:30.021
+At Ω = 12, the mean is 44.41. All 20 still arrive.
+
+00:03:30.021 --> 00:03:35.312
+At Ω = 18, only 17 of the 20 dots are filled.
+
+00:03:35.312 --> 00:03:40.746
+Three runs are still waiting at the cutoff. They are right-censored.
+
+00:03:40.746 --> 00:03:45.665
+What does the last average of 99.64 measure?
+
+00:03:45.665 --> 00:03:52.081
+The calculation includes 240 for each unfinished run.
+
+00:03:52.081 --> 00:03:59.216
+Every wait beyond the cutoff is recorded as 240.
+
+00:03:59.216 --> 00:04:05.211
+The reported mean includes all 20 capped waits.
+
+00:04:05.211 --> 00:04:10.794
+To isolate the 17 arrivals, multiply the reported mean by 20.
+
+00:04:10.794 --> 00:04:16.589
+Remove three full windows, a total of 720 units.
+
+00:04:16.589 --> 00:04:22.086
+Divide the remainder by 17 to get about 74.87.
+
+00:04:22.086 --> 00:04:27.587
+Neither calculation recovers the three unfinished waits.
+
+00:04:27.587 --> 00:04:35.799
+The capped means rise in this sample. Five sizes establish no exact law.
+
+00:04:35.799 --> 00:04:40.479
+Return to the two stable points for another view of memory.
+
+00:04:40.479 --> 00:04:46.364
+Keep going after a crossing. Mark the path at each sample.
+
+00:04:46.364 --> 00:04:54.178
+At Ω = 8, twelve long paths are sampled after discarding a warmup.
+
+00:04:54.178 --> 00:05:01.065
+Group marks into bins. Watch the published density map fill in.
+
+00:05:01.065 --> 00:05:07.449
+Darker means denser. Two clouds gather near the stable points.
+
+00:05:07.449 --> 00:05:13.845
+The saddle lies in the valley between the two clouds.
+
+00:05:13.845 --> 00:05:20.006
+A stationary distribution allows individual paths to keep moving.
+
+00:05:20.006 --> 00:05:27.007
+The finite sample suggests two modes. It does not determine a crossing rate.
+
+00:05:27.007 --> 00:05:32.131
+Check the two intersections off the diagonal another way.
+
+00:05:32.131 --> 00:05:38.960
+Clear both denominators. Each expression must equal 3.
+
+00:05:38.960 --> 00:05:43.878
+Subtract the equations and factor the result.
+
+00:05:43.878 --> 00:05:49.933
+Off the diagonal, u and v differ. Their product must equal 1.
+
+00:05:49.933 --> 00:05:54.599
+Substitution gives u + v = 3.
+
+00:05:54.599 --> 00:06:00.631
+The coordinates are about 2.62 and 0.38, in either order.
+
+00:06:00.631 --> 00:06:08.038
+The locations agree with the archive. We still need to check the timing.
+
+00:06:08.038 --> 00:06:13.820
+Zoom in on the vertices of the published trace.
+
+00:06:13.820 --> 00:06:19.323
+A line between plotted values leaves out individual jumps.
+
+00:06:19.323 --> 00:06:24.724
+The sampler fills crossed time slots with the post-event state.
+
+00:06:24.724 --> 00:06:31.858
+A change can appear early. Exact timing requires the event record.
+
+00:06:31.858 --> 00:06:39.098
+The study uses event times. The interactive ruler reads only the drawing.
+
+00:06:39.098 --> 00:06:46.915
+The synthetic examples give no lifetime for a particular living system.
+
+00:06:46.915 --> 00:06:53.383
+Select a published trace and move the gold point along it.
+
+00:06:53.383 --> 00:06:59.708
+At Ω = 3, the first plotted tie occurs at 4.
+
+00:06:59.708 --> 00:07:06.564
+At −0.5, the first vertex on or below the guide is at 8.5.
+
+00:07:06.564 --> 00:07:12.531
+Same trace, different question. Reset to see the first tie again.
+
+00:07:12.531 --> 00:07:18.608
+One trace cannot give the average. We used 20 separate runs.
+
+00:07:18.608 --> 00:07:25.767
+What gives this switch memory? How long did the largest one remember?
+
+00:07:25.767 --> 00:07:31.434
+Two stable points give the model memory. A tie cannot confirm a switch.
+
+00:07:31.434 --> 00:07:38.376
+Random jumps can cross. At Ω = 18, 17 of 20 runs arrived.
+
+00:07:38.376 --> 00:07:45.776
+The 17 arrivals averaged 74.87. All 20 capped waits averaged 99.64.
+
+00:07:45.776 --> 00:07:51.643
+Three runs were unfinished at 240. The uncapped mean is unknown.
+

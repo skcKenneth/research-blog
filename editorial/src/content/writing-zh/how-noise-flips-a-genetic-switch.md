@@ -24,7 +24,13 @@ redirectFrom: []
 
 模型是合成抽象，以互相抑制的 toggle 架構為靈感，並未校準至任何指定生物或 plasmid。
 
+<div data-research-film="38" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/38/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 確定性記憶
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩種「留下來」</button>
 
 以 \(u\) 與 \(v\) 表示兩種互相抑制蛋白的濃度：
 
@@ -64,6 +70,8 @@ Jacobian 特徵值把兩個不對稱平衡分類為穩定，中央對稱平衡�
 相圖解釋了記憶為何可能存在，卻沒有告訴我們它在隨機世界可以維持多久。
 
 ## 由濃度變成反應事件
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 金點怎樣過界？</button>
 
 加入系統大小 \(\Omega\)，分子數為
 
@@ -113,6 +121,8 @@ $$
 
 ## 記憶是一個首達時間問題
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 三個還沒到達的點</button>
+
 每條軌跡由 \(U\)-high 平衡附近開始，記錄首次到達 \(V\)-high 區域的時間。首達時間分佈同時包含是否在觀察窗內切換，以及切換需要多久。
 
 預設實驗對
@@ -141,6 +151,8 @@ $$
 可靠結論是趨勢，而非某條精確 scaling law：分子系統變大會延長記憶，雖然確定性平衡完全相同。
 
 ## 隨機穩態是一個分佈
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 讓路徑留下足印</button>
 
 ODE 平衡是一個點；隨機穩態則是分子數上的機率分佈。
 
@@ -185,6 +197,8 @@ $$
 
 ## 已核證內容
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 檢查要配對問題</button>
+
 整條 pipeline 包括網格初值求根、Jacobian 穩定性分類、確定性 ODE 積分、精確事件模擬、首達時間、穩態抽樣與脈衝控制 Monte Carlo。
 
 三項自動測試通過，檢查平衡點數目及穩定性、分子數保持非負整數，以及固定 seed 路徑可重現。輸出 manifest 有 24 個 checksum 驗證檔案。
@@ -194,6 +208,8 @@ $$
 這證明內部一致性，不等於生物驗證。Hill propensity 是 phenomenological，沒有顯式描述 promoter binding、transcription 與 translation。
 
 ## 抽象模型省略了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 一條線漏掉了甚麼？</button>
 
 模型假設調控即時發生、兩種蛋白降解率相同，亦沒有顯式 mRNA。它省略：
 
@@ -208,6 +224,8 @@ $$
 每項省略都可能改變切換統計。細胞分裂會週期性減半並隨機分配分子；轉錄爆發產生非 Poisson 噪聲；延遲則可能引入振盪或改變吸引域。
 
 ## 超越 brute-force Monte Carlo
+
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 移動一把尺</button>
 
 下一研究可分三個尺度：
 
