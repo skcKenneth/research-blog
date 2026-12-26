@@ -25,7 +25,13 @@ redirectFrom: []
 
 以上就是本階段全部正面結論。本文沒有 adaptive multilevel splitting 或 FFPilot 結果，沒有 rare-event speedup，沒有生物驗證，也沒有最終 rarity ladder。目前 smoke 設定的事件機率大約是四分之一；把這次計算包裝成「已經解決極罕見切換」尤其會誤導讀者。
 
+<div data-research-film="46" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/46/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 第一階段建立了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 兩個點差多遠</button>
 
 | 問題 | 結果 | 為何重要 |
 |---|---:|---|
@@ -53,6 +59,8 @@ Allen、Warren 與 ten Wolde 在 [2005 年](https://doi.org/10.1103/PhysRevLett.
 因此剩下的研究空間是診斷，而不是宣告勝利。一個有用 benchmark 可以事前固定幾個進度座標，以受控方式逐級惡化，然後在 matched total compute 下比較 empirical interval coverage、誤差與失敗率，找出方法何時不再可靠。第一階段沒有執行這項 benchmark；它只先問模型、事件、直接 simulator、不確定性公式與有限狀態參考能否在 tractable regime 對上。
 
 ## 合成 exclusive toggle 的狀態與反應
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 小點在哪一層</button>
 
 連續時間狀態寫成
 
@@ -99,6 +107,8 @@ $$
 
 ## 甚麼才算完成一次 flip？
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 三道條件</button>
+
 把觀察時域固定為 $T=12$，target set 定義為
 
 $$
@@ -127,6 +137,8 @@ $$
 在 rare-event 研究中，事前固定事件尤其重要。若看到哪些軌跡成功後才改 target threshold、time horizon 或 basin definition，估計器已不再回答原本申明的問題。這個第一階段 run 把 model parameter、initial state、event definition、truncation tolerance、seed 與 budget 固定在 smoke configuration 中。
 
 ## 直接 Gillespie simulation 提供甚麼 baseline？
+
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 把路徑變成一次投票</button>
 
 對具有 state-dependent reaction propensity $a_j(x)$ 的連續時間馬可夫鏈，direct stochastic simulation algorithm 先以總率
 
@@ -191,6 +203,8 @@ $$
 
 ## 不把 Monte Carlo 自稱為真值
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 走出方格後</button>
+
 要核對直接模擬，第一階段另行組裝 finite-state projection。選擇 molecule cap $C$，列舉所有滿足
 
 $$
@@ -218,6 +232,8 @@ $$
 正因如此，第一次嘗試失敗後不能放寬 overflow tolerance。有限狀態計算若要成為 reference，其申明的 error control 必須在實際 state space 下通過，而不是看到結果後再改合格線。
 
 ## 為何 cap 18 被否決
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 沒有移動的標線</button>
 
 當 $C=18$ 時，計算得到
 
@@ -268,6 +284,8 @@ FSP bracket 與 SSA interval 的寬度不能互相取代。前者控制有限狀
 
 ## 將帶界參考與固定種子 SSA 放在一起
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 兩種寬度</button>
+
 FSP midpoint 約為 $0.2575946387$。固定種子的直接估計是 $0.26333$，比 midpoint 高約 $0.00574$。若不考慮抽樣不確定性，只列這個 absolute difference，便會誇大它的意義。6000 次 Bernoulli trial 的估計沒有理由必須落在一個寬度約 $10^{-9}$ 的 reference bracket 內。
 
 對 smoke baseline 更合理的問題是：直接估計的 interval 是否與 reference 相容？答案是相交：
@@ -289,6 +307,8 @@ $$
 不過，一次吻合仍不足以校準 interval procedure。Aggregate interval 可能偶然碰到 reference，而單一 seed 亦會掩蓋 run-to-run variation。因此第一階段加入一項規模很小的 batch diagnostic。
 
 ## 三十二個區間中的三十個相交
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 兩個錯過標線的區間</button>
 
 這項 diagnostic 使用 32 個彼此獨立 seed 的 batch，每個 batch 含 300 條 direct SSA trajectory。每批各自產生 hit fraction 與 95% Wilson interval。預先固定的判定是：只要某批 interval 與嚴格 FSP bracket 有非空交集，便記作一次 intersection。
 
@@ -312,6 +332,8 @@ $$
 同樣地，30/32 不可外推到最終 rarity ladder。當 event probability 下降很多、trajectory 變長、batch 中 hit 數可能接近零時，Wilson interval 的寬度與 estimator 行為都會改變。現時 diagnostic 只證明 smoke configuration 沒有出現明顯 baseline/reference 衝突。
 
 ## 為何數值核對可信
+
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 換一個可手算的問題</button>
 
 所有 emitted reaction channel rate 都是正值，destination state 保持非負且合法；occupancy-dependent repression 與 free-protein degradation 亦按模型定義組裝。Finite generator 是 conservative、off-diagonal rate 非負、diagonal entry 非正。這些 structural invariants 可在 probability calculation 前揭示 state 或 rate 組裝問題。
 
@@ -340,6 +362,8 @@ $$
 如果不作這三層分隔，很容易出現推理錯置：一個方法在 literature 中已有驗證，不代表第一階段已測試該方法；另一方面，本地 baseline 內部一致，也不代表它新穎或 biologically realistic。若把兩者揉成「我們證明 rare-event sampling 對 genetic switch 有效」，便會把別人的研究成果錯誤歸到這次 smoke calculation。
 
 ## 目前事件為何還不是承諾中的 rare event
+
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 罕見的代價</button>
 
 文章標題問 flip 有多罕見，而第一階段答案刻意平凡：在這個 configuration 與 horizon 下，已申明 target 的 hit probability 約為 $0.258$，即大約四條 trajectory 有一條命中，並非百萬分之一。
 
@@ -382,6 +406,8 @@ $$
 圖的視覺編碼以可讀性為先：相交 interval 與 miss 不只靠顏色區分，亦以空心圓與叉號區分；cap failure 與 pass 使用不同 marker 與文字 label；reference 與 estimate 使用不同形狀。即使讀者以灰階或色覺差異閱讀，仍可辨認主要關係。這些呈現選擇不會增加 scientific evidence。
 
 ## 對標題的最短回答
+
+<button type="button" class="rb-watch" data-rb-chapter="10">睇呢一段 · 回到開場的兩點</button>
 
 對已申明 synthetic low-copy model、initial state、target 與 horizon，第一階段最精確答案是 FSP bracket：
 

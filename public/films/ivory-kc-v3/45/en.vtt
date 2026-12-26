@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.556
+The gold point gives an event an 80% chance.
+
+00:00:10.556 --> 00:00:17.741
+Suppose only half of many such cases have the event. The gap matters.
+
+00:00:17.741 --> 00:00:25.271
+The synthetic study uses human presence as a proxy. It tells us nothing about intent.
+
+00:00:25.271 --> 00:00:32.058
+In our own small example, circles belong to cell A and diamonds to cell B.
+
+00:00:32.058 --> 00:00:38.936
+The circles sit at 80% and 20%. Both diamonds sit between them at 55%.
+
+00:00:38.936 --> 00:00:45.517
+If the scores keep their order, can the larger budget share change hands?
+
+00:00:45.517 --> 00:00:51.892
+Before moving the marks, decide which labels each step can see.
+
+00:00:51.892 --> 00:00:59.692
+The authors draw four separate batches from one simulated landscape of 400 cells.
+
+00:00:59.692 --> 00:01:06.124
+One batch fits the correction. A second checks scores against frequencies.
+
+00:01:06.124 --> 00:01:13.244
+A third sets interval widths. A fourth checks counts and decisions afterward.
+
+00:01:13.244 --> 00:01:20.790
+The final check stays separate. All four batches share the landscape assumptions.
+
+00:01:20.790 --> 00:01:28.391
+One observation has four class probabilities. Our score is one slice.
+
+00:01:28.391 --> 00:01:35.698
+Here the largest slice takes four fifths. All four probabilities sum to 1.
+
+00:01:35.698 --> 00:01:42.996
+Raise the temperature. Apply a smaller positive power and normalize the result.
+
+00:01:42.996 --> 00:01:50.309
+At temperature 2 the power is ½. The leading class still leads.
+
+00:01:50.309 --> 00:01:57.879
+The decision uses one named class, even when a different class wins.
+
+00:01:57.879 --> 00:02:04.843
+The study fits an increasing curve. Pick a simple example from that family.
+
+00:02:04.843 --> 00:02:12.137
+Divide the odds by 4. Odds of 4 to 1 become even, so 80% becomes 50%.
+
+00:02:12.137 --> 00:02:19.886
+Our example preserves every individual comparison. Watch the gaps change.
+
+00:02:19.886 --> 00:02:27.005
+The two original circles give 0.8 + 0.2 = 1 expected event.
+
+00:02:27.005 --> 00:02:34.323
+The diamonds total 1.10. An expected count can exceed 1.
+
+00:02:34.323 --> 00:02:41.504
+Use the same curve on the four scores. The circles now total about 0.56.
+
+00:02:41.504 --> 00:02:47.817
+The diamonds fall further, to about 0.47. Which pair now extends farther?
+
+00:02:47.817 --> 00:02:54.510
+No diamond passed a circle. The two sums traded places.
+
+00:02:54.510 --> 00:03:01.714
+What can we count? Give each circle an independent yes or no outcome.
+
+00:03:01.714 --> 00:03:09.664
+Split the square vertically, then horizontally. Each area is a probability.
+
+00:03:09.664 --> 00:03:16.066
+The two ways of getting exactly one event cover half the square.
+
+00:03:16.066 --> 00:03:23.655
+A separate batch can widen the paper’s count intervals. Coverage depends on the model.
+
+00:03:23.655 --> 00:03:31.631
+Our two cells share 2 abstract units. Each can take at most 1.5.
+
+00:03:31.631 --> 00:03:37.832
+Move the divider right. Whatever A gains comes from B.
+
+00:03:37.832 --> 00:03:45.596
+The gain levels off. With rate 1 here, each next increment is worth less.
+
+00:03:45.596 --> 00:03:52.824
+Read the slopes in opposite directions. At equality a tiny transfer has no first-order gain.
+
+00:03:52.824 --> 00:03:59.806
+The original sums give A about 0.95 units. B gets more.
+
+00:03:59.806 --> 00:04:07.434
+Adjusted sums move the crossing past halfway. A now gets about 1.09.
+
+00:04:07.434 --> 00:04:15.052
+Regret compares a plan with the best achievable gain on the same reference field.
+
+00:04:15.052 --> 00:04:22.681
+The paper reports 20 synthetic networks with 400 cells each.
+
+00:04:22.681 --> 00:04:31.280
+Group similar scores and compare each average with its observed frequency.
+
+00:04:31.280 --> 00:04:37.772
+Weight each absolute gap by group size. The choice of groups matters.
+
+00:04:37.772 --> 00:04:45.405
+Top-label error falls from 0.341 to 0.048 after temperature scaling.
+
+00:04:45.405 --> 00:04:52.116
+For the named class, error goes from 0.111 to 0.057.
+
+00:04:52.116 --> 00:04:58.586
+Direct task calibration takes the reported error to 0.017.
+
+00:04:58.586 --> 00:05:07.107
+Relative to the simulator’s best plan, reported regret starts at 2.64%.
+
+00:05:07.107 --> 00:05:14.367
+The reported figures are 0.54% with temperature scaling and 0.33% with task calibration.
+
+00:05:14.367 --> 00:05:21.895
+Whiskers show reported dispersion across runs. They cannot be read as confidence intervals.
+
+00:05:21.895 --> 00:05:29.375
+For a 90% target, measured coverage goes from 87.7% to 93.2%.
+
+00:05:29.375 --> 00:05:36.409
+Why not always use the high end? Test it on our two cells.
+
+00:05:36.409 --> 00:05:42.409
+Find the smallest count whose cumulative probability reaches at least 95%.
+
+00:05:42.409 --> 00:05:48.916
+One is enough for A. For B, the probability of two is just above 5%.
+
+00:05:48.916 --> 00:05:55.575
+The upper counts are 1 and 2. Using them shifts more of the budget to B.
+
+00:05:55.575 --> 00:06:02.856
+The upper plan wins on the upper counts and loses on the adjusted means.
+
+00:06:02.856 --> 00:06:10.702
+The paper highlights the tradeoff. The preferred plan depends on the loss.
+
+00:06:10.702 --> 00:06:17.657
+The score concerns a single class, human presence.
+
+00:06:17.657 --> 00:06:24.108
+The same score could apply to visitors or staff. It cannot identify wrongdoing.
+
+00:06:24.108 --> 00:06:32.100
+No field images or patrol logs were used. Simulated gains cannot establish field outcomes.
+
+00:06:32.100 --> 00:06:38.242
+Coverage can change when the observation distribution shifts.
+
+00:06:38.242 --> 00:06:44.393
+How much of the original regret gap was closed?
+
+00:06:44.393 --> 00:06:52.390
+With the displayed values, 0.33 divided by 2.64 is exactly one eighth.
+
+00:06:52.390 --> 00:07:00.197
+That gives 87.50% closed. The paper reports 87.46%.
+
+00:07:00.197 --> 00:07:07.374
+Rounding and averaging can matter. The run summaries are needed to settle this.
+
+00:07:07.374 --> 00:07:13.931
+Checking the study requires matching code and run records. We have no independent rerun.
+
+00:07:13.931 --> 00:07:19.794
+We can check every step of the four-score example. Restore the original marks.
+
+00:07:19.794 --> 00:07:27.883
+No diamond crosses a circle. Where exactly does the larger share change hands?
+
+00:07:27.883 --> 00:07:35.144
+Look at the sums. The diamonds start 0.10 ahead, with a total of 1.10.
+
+00:07:35.144 --> 00:07:43.331
+Individual ranks stay fixed. Circles now total about 0.56 and diamonds 0.47.
+
+00:07:43.331 --> 00:07:51.846
+With the same budget, A moves from about 0.95 to 1.09, past halfway.
+
+00:07:51.846 --> 00:08:00.278
+Our two cells and the paper’s separate simulation cannot measure field outcomes.
+

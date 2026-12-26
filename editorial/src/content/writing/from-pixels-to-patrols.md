@@ -26,7 +26,13 @@ Suppose a camera-trap model assigns a probability to a human-presence class. A d
 
 The manuscript asks how that probability-to-decision chain behaves in a controlled setting. It does **not** ask whether an operational anti-poaching programme is effective. The human-presence class is a risk proxy, not a direct poacher label; authorised staff, tourists, researchers, vehicles, routes, seasonality, travel time, safety, and local conservation knowledge are outside the synthetic experiment.
 
+<div data-research-film="45" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/45/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## One chain, several separate questions
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Can the plan change without reordering the scores?</button>
 
 The pipeline has five conceptual stages:
 
@@ -47,6 +53,8 @@ Combining all four into one headline such as “better calibration improves cons
 
 ## Why the data roles are separated
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Four separate batches</button>
+
 Calibration can look successful when the same labels influence both the fitted transformation and its evaluation. The manuscript avoids this direct leakage by generating four conditionally independent batches from one latent synthetic landscape:
 
 - the **fit batch** estimates calibration parameters;
@@ -57,6 +65,8 @@ Calibration can look successful when the same labels influence both the fitted t
 This separation is a methodological strength. It prevents the deployment check from doubling as a tuning set. It does not make the synthetic cells independent in every scientific sense: they still share the same landscape-generating assumptions, spatial correlation model, class biases, and observation model. The result is a clean test of internal behaviour, not evidence that the same transformations will survive a new reserve, season, camera, or classifier.
 
 ## Two calibration jobs
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · One temperature and one named class</button>
 
 Let $\boldsymbol{\pi}_j$ be the four-class probability vector for image $j$, and let $\ell_j=\log \boldsymbol{\pi}_j$. Temperature scaling fits one positive scalar $T$:
 
@@ -85,6 +95,8 @@ The paper reports expected calibration error, but ECE depends on binning and imp
 
 ## From image probabilities to uncertain cell counts
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Join the probability lengths</button>
+
 For cell $i$, the task-calibrated point estimate is the sum
 
 $$
@@ -104,6 +116,8 @@ The manuscript explicitly declines a distribution-free conformal guarantee. Cove
 
 ## The allocation model
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Where to split a fixed budget</button>
+
 The fixed-budget experiment uses a diminishing-return utility
 
 $$
@@ -118,6 +132,8 @@ Policies based on raw, temperature-scaled, task-calibrated, and predictive-upper
 This construction makes the decision consequence measurable. It is also highly stylised. It does not include travel routes, ranger starting locations, terrain, access restrictions, uncertain detection after patrol, adversarial adaptation, staff safety, or the harm of treating ordinary human presence as suspicious. Those omissions prevent the utility score from being read as an operational recommendation.
 
 ## What the manuscript reports
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Gaps reported in the study</button>
 
 The following values come from the author-provided camera-ready manuscript and have not been independently reproduced here.
 
@@ -142,11 +158,15 @@ It does not demonstrate that a real camera-trap classifier will exhibit the same
 
 ## Why an upper bound is not automatically safer
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · The cost of using upper endpoints</button>
+
 The manuscript also compares a task-calibrated point plan with a plan based on predictive upper endpoints. Under the selected upper-risk stress field, the upper-bound plan is protective by construction. Under the nominal field, it can over-concentrate resources and incur additional cost.
 
 This is a useful negative result. “Use the upper confidence bound” is not a free robustness principle. Its value depends on the loss assigned to missed events, patrol hours, and false concentration of effort. A real decision would need stakeholder-defined costs and operational constraints rather than a generic preference for conservative numbers.
 
 ## What this study does not establish
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · What can a score tell us?</button>
 
 The manuscript itself identifies synthetic evaluation as the main limitation. The following statements would go beyond the available evidence:
 
@@ -161,11 +181,15 @@ Real deployment would require lawful and ethical governance of imagery involving
 
 ## Reproducibility and publication status
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · A clue in the rounding</button>
+
 The publication record is available on [IEEE Xplore](https://ieeexplore.ieee.org/document/11814944). The two diagrams were drawn for this article. The [project overview](/research-portfolio/projects/from-pixels-to-patrols/) summarises the methods and limitations, and the [student research studio](/teaching/student-research-studio/) describes the mentoring process.
 
 The six-page manuscript I consulted mentions a code repository without giving its URL. I could not verify a public code revision, dependency environment, complete seed list, machine-readable result table, or output manifest. The numerical discussion therefore relies on the values reported in the manuscript.
 
 ## What can be updated next
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · Which step changes the answer?</button>
 
 To check the figures independently, the next step is to fix a code revision, reconstruct the environment and rerun the declared seeds. If only a subset is available, the checks should identify those seeds. A comparison of the regenerated tables against the paper should record both matches and discrepancies.
 

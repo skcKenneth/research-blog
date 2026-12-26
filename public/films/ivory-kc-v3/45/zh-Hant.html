@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分數不換位，資源會換位嗎？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/from-pixels-to-patrols/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 45</span>
+<h1>分數不換位，資源會換位嗎？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>分數不換位，資源會換位嗎？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT45.517S">00:45</time><span>四批資料，各有用途</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT80.790S">01:20</time><span>一個溫度，一個指定類別</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT139.886S">02:19</time><span>把機率接起來</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT203.655S">03:23</time><span>有限預算下的分界</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT255.052S">04:15</time><span>論文量度的差距</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT329.375S">05:29</time><span>取上端點的代價</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT370.702S">06:10</time><span>分數能告訴我們甚麼？</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT398.242S">06:38</time><span>四捨五入留下的線索</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT427.374S">07:07</time><span>變的是哪一步？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>分數不換位，資源會換位嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.556S">00:10.556</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep an eye on the gold point. It puts the chance of an event at eighty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意金點。它預測事件發生的機率是 80%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.556S">00:10.556</time></a> <span class="until">至 <time datetime="PT17.741S">00:17.741</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose that among many cases with that score, the event happens only half the time. That gap matters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設大量同分個案中，只有一半真的發生。這個差距很重要。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.741S">00:17.741</time></a> <span class="until">至 <time datetime="PT25.271S">00:25.271</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this synthetic patrol study, a score stands for human presence. It says nothing about anyone&#x27;s intentions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合成巡邏研究以「有人出現」作指標。這不能判斷任何人的意圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT25.271S">00:25.271</time></a> <span class="until">至 <time datetime="PT32.058S">00:32.058</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s make a tiny example of our own. The two round marks belong to one cell, the two diamonds to another.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另作一個小例子。兩個圓點屬於甲格，兩個菱形屬於乙格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT32.058S">00:32.058</time></a> <span class="until">至 <time datetime="PT38.936S">00:38.936</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The circles sit at eighty and twenty percent. Both diamonds sit in between, at fifty five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個圓點是 80% 和 20%。兩個菱形都在中間，數值是 55%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT38.936S">00:38.936</time></a> <span class="until">至 <time datetime="PT45.517S">00:45.517</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If all four marks keep their order, could the bigger share of a fixed budget still change hands?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個分數的次序不變，固定預算中較大的一份會改給另一格嗎？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>四批資料，各有用途</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.517S">00:45.517</time></a> <span class="until">至 <time datetime="PT51.892S">00:51.892</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we move those marks, we need a way to judge the change. Who gets to see the answers?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移動這些點之前，要先決定怎樣評估。哪些步驟可以看到答案？</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.892S">00:51.892</time></a> <span class="until">至 <time datetime="PT59.692S">00:59.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture one simulated landscape with four hundred cells. The authors draw four separate batches from it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像一片有 400 格的合成景觀。作者在其中抽取四批不同資料。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT59.692S">00:59.692</time></a> <span class="until">至 <time datetime="PT66.124S">01:06.124</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One batch fits the correction. A second measures how well the corrected scores match frequencies.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一批擬合校正，第二批量度校正分數與實際頻率是否相符。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT66.124S">01:06.124</time></a> <span class="until">至 <time datetime="PT73.244S">01:13.244</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A third adjusts interval widths. The fourth checks counts and decisions after those choices are fixed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三批調整區間闊度。設定完成後，第四批才檢查數量與決策。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT73.244S">01:13.244</time></a> <span class="until">至 <time datetime="PT80.790S">01:20.790</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That keeps the final check out of training. All four batches still share the assumptions of one landscape.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後檢查的資料沒有用來擬合。但四批都沿用同一景觀的假設。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>一個溫度，一個指定類別</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT80.790S">01:20.790</time></a> <span class="until">至 <time datetime="PT88.391S">01:28.391</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take one simulated observation. Its score is really one slice of a distribution across four classes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拿一項合成觀測來看。它的分數其實是四類機率分佈中的一份。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT88.391S">01:28.391</time></a> <span class="until">至 <time datetime="PT95.698S">01:35.698</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this illustration the largest slice takes up four fifths of the whole. All four slices add to one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">示例中最大的一份佔五分之四，四份機率相加為 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT95.698S">01:35.698</time></a> <span class="until">至 <time datetime="PT102.996S">01:42.996</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the temperature. Take each probability to the same smaller positive power, then divide by the new total.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">提高溫度，將各機率取相同而較小的正次方，再除以新的總和。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT102.996S">01:42.996</time></a> <span class="until">至 <time datetime="PT110.309S">01:50.309</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a temperature of two, that means square roots. The largest slice shrinks, but it&#x27;s still the largest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">溫度為 2，就是取平方根。最大的一份縮小，仍然排在第一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT110.309S">01:50.309</time></a> <span class="until">至 <time datetime="PT117.879S">01:57.879</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The next question concerns a particular class. Its probability matters even when a different class wins.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下一個問題只關乎指定類別。即使另一類排第一，這個機率仍有用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT117.879S">01:57.879</time></a> <span class="until">至 <time datetime="PT124.843S">02:04.843</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For that job the study fits a rising curve. Let&#x27;s draw a simple member of that family for our four marks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究為這項任務擬合遞增曲線。用其中一個簡單例子移動四個點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT124.843S">02:04.843</time></a> <span class="until">至 <time datetime="PT132.137S">02:12.137</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide each set of odds by four. Four to one becomes one to one, so eighty percent comes down to fifty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把每個勝算除以 4。四比一變成一比一，80% 就降至 50%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT132.137S">02:12.137</time></a> <span class="until">至 <time datetime="PT139.886S">02:19.886</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This curve is ours. It preserves every comparison between individual scores. Watch the distances between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是教學曲線。每個分數的先後次序都保留，彼此的距離卻在改變。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把機率接起來</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT139.886S">02:19.886</time></a> <span class="until">至 <time datetime="PT147.005S">02:27.005</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay the original circle lengths end to end. Eight tenths plus two tenths gives one expected event.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把原本兩個圓點的長度相接。0.8 加 0.2，預期數量就是 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT147.005S">02:27.005</time></a> <span class="until">至 <time datetime="PT154.323S">02:34.323</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The diamonds add up to one point one. An expected count can exceed one, even though a probability can&#x27;t.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個菱形加起來是 1.1。預期數量可以大於 1，機率卻不可以。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT154.323S">02:34.323</time></a> <span class="until">至 <time datetime="PT161.504S">02:41.504</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now pass those same four marks through our curve. The circular pair falls to about fifty six hundredths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把同樣四個分數送過曲線。兩個圓點的總和降到約 0.56。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT161.504S">02:41.504</time></a> <span class="until">至 <time datetime="PT167.817S">02:47.817</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The diamonds fall further, to about forty seven hundredths. Look at which end sticks out now.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">菱形的總和跌得更多，降到約 0.47。現在是哪一端伸得更遠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT167.817S">02:47.817</time></a> <span class="until">至 <time datetime="PT174.510S">02:54.510</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Neither diamond passed a circle. Adding the transformed values reversed the order of the two sums.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沒有一個菱形越過圓點，但轉換後相加，兩組總和就反了過來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT174.510S">02:54.510</time></a> <span class="until">至 <time datetime="PT181.714S">03:01.714</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What could we actually count? For the circular pair, imagine two independent yes or no outcomes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際數量可以是多少？假設兩個圓點各有一次互相獨立的二元結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT181.714S">03:01.714</time></a> <span class="until">至 <time datetime="PT189.664S">03:09.664</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Split the square one way for the first outcome, then across for the second. Each area is a probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一個結果把正方形直切，第二個再橫切。每塊面積代表一個機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT189.664S">03:09.664</time></a> <span class="until">至 <time datetime="PT196.066S">03:16.066</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Gather the two ways of getting just one event. Together they cover exactly half the square.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把恰好發生一次的兩種情況合起來，面積正好是正方形的一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT196.066S">03:16.066</time></a> <span class="until">至 <time datetime="PT203.655S">03:23.655</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The paper builds count intervals and allows a separate batch to widen them. Coverage still depends on the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">論文建立數量區間，再用獨立一批資料調闊。覆蓋率仍取決於模型。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>有限預算下的分界</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT203.655S">03:23.655</time></a> <span class="until">至 <time datetime="PT211.631S">03:31.631</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back to our example. Give the two cells a total of two abstract units. Each can take at most one and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到小例子。兩格共有 2 個抽象單位，每格上限是 1.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT211.631S">03:31.631</time></a> <span class="until">至 <time datetime="PT217.832S">03:37.832</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the divider to the right. Every bit the circles gain comes straight out of the diamonds&#x27; share.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把分界向右移。圓點那邊每多一點，菱形那邊便少一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT217.832S">03:37.832</time></a> <span class="until">至 <time datetime="PT225.596S">03:45.596</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study uses a gain that levels off. We&#x27;ll set the rate to one. The next bit is worth less than the last.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究採用漸趨平緩的效益函數。教學例子的速率設為 1，邊際效益遞減。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT225.596S">03:45.596</time></a> <span class="until">至 <time datetime="PT232.824S">03:52.824</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read the two slopes in opposite directions. Where they match, a small transfer gives no first order advantage.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反向讀兩條斜率曲線。當斜率相同，微調分配就沒有一階優勢。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT232.824S">03:52.824</time></a> <span class="until">至 <time datetime="PT239.806S">03:59.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Using the original sums, that crossing gives the circles about point nine five units. The diamonds get more.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用原來的總和，交點給圓點約 0.95 個單位，菱形較多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT239.806S">03:59.806</time></a> <span class="until">至 <time datetime="PT247.434S">04:07.434</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Using our adjusted sums moves the crossing past the middle. Now the circles take about one point zero nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用調整後的總和，交點越過中線。現在圓點約有 1.09 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT247.434S">04:07.434</time></a> <span class="until">至 <time datetime="PT255.052S">04:15.052</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a change in the plan. To measure regret, compare its gain with the best gain on the same reference field.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分配改變了。要量度遺憾值，就在同一參考場比較方案與最佳方案的效益。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>論文量度的差距</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT255.052S">04:15.052</time></a> <span class="until">至 <time datetime="PT262.681S">04:22.681</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s leave our two cells and turn to the paper. It reports twenty synthetic networks with four hundred cells apiece.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先放下兩格示例。論文報告有 20 個合成網絡，每個 400 格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT262.681S">04:22.681</time></a> <span class="until">至 <time datetime="PT271.280S">04:31.280</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s one way to read calibration error. Group similar scores and compare each group&#x27;s average with its observed frequency.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">理解校準誤差，可以把相近的分數分組，再將組內平均與觀察頻率比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT271.280S">04:31.280</time></a> <span class="until">至 <time datetime="PT277.772S">04:37.772</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Average the absolute gaps with more weight on larger groups. The grouping matters for this statistic.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用各組樣本數加權平均絕對差距。分組方式會影響這個統計量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT277.772S">04:37.772</time></a> <span class="until">至 <time datetime="PT285.405S">04:45.405</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the leading class, the reported error drops from point three four one to point zero four eight with temperature scaling.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最高分類信心的校準誤差由 0.341 降至溫度校準後的 0.048。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT285.405S">04:45.405</time></a> <span class="until">至 <time datetime="PT292.116S">04:52.116</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the named class, it starts at point one one one. Temperature scaling brings it to point zero five seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">指定類別的校準誤差起初為 0.111，溫度校準後為 0.057。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT292.116S">04:52.116</time></a> <span class="until">至 <time datetime="PT298.586S">04:58.586</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Calibrating that class directly brings the reported error down further, to point zero one seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直接校準指定類別，論文報告的誤差再降至 0.017。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT298.586S">04:58.586</time></a> <span class="until">至 <time datetime="PT307.107S">05:07.107</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What about the decision? Relative to the simulator&#x27;s best plan, the original regret was two point six four percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">決策表現又如何？相對模擬器的最佳方案，原始遺憾率為 2.64%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT307.107S">05:07.107</time></a> <span class="until">至 <time datetime="PT314.367S">05:14.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With temperature scaling it was point five four percent. With task calibration it was point three three percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">溫度校準後為 0.54%，任務校準後則為 0.33%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT314.367S">05:14.367</time></a> <span class="until">至 <time datetime="PT321.895S">05:21.895</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The small whiskers show the reported spread across runs. We don&#x27;t have a basis for calling them confidence intervals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">細線表示論文所報告的跨次離散程度，沒有依據把它們稱為信賴區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT321.895S">05:21.895</time></a> <span class="until">至 <time datetime="PT329.375S">05:29.375</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a ninety percent target, reported coverage moved from eighty seven point seven to ninety three point two percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目標覆蓋率是 90%。論文報告的覆蓋率由 87.7% 變成 93.2%。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>取上端點的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT329.375S">05:29.375</time></a> <span class="until">至 <time datetime="PT336.409S">05:36.409</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Why not always plan around the high end? Our two cells let us test that idea with exact arithmetic.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">何不一律用區間上端點？回到兩格例子，可以直接算清楚。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT336.409S">05:36.409</time></a> <span class="until">至 <time datetime="PT342.409S">05:42.409</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick the smallest count that covers at least ninety five percent of each distribution from below.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由零開始累加，找出累積機率至少 95% 的最小整數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT342.409S">05:42.409</time></a> <span class="until">至 <time datetime="PT348.916S">05:48.916</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the circles, one is enough. For the diamonds, the chance of two is just over five percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圓點去到 1 已經足夠。菱形恰好有 2 次的機率略高於 5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT348.916S">05:48.916</time></a> <span class="until">至 <time datetime="PT355.575S">05:55.575</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes the upper counts one and two. Using them shifts more of our fixed budget to the diamonds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個上端點就是 1 和 2。按它們分配，菱形會分得更多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT355.575S">05:55.575</time></a> <span class="until">至 <time datetime="PT362.856S">06:02.856</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Score that plan against those upper counts and it wins. Score it against our adjusted means and it loses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用上端點評分，該方案勝出。改按調整後的平均數評分，它便落敗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT362.856S">06:02.856</time></a> <span class="until">至 <time datetime="PT370.702S">06:10.702</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s the tradeoff the paper highlights. Which plan looks protective depends on what you&#x27;re trying to protect against.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">論文強調這個取捨。哪個方案較有保障，取決於要防範哪種損失。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>分數能告訴我們甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT370.702S">06:10.702</time></a> <span class="until">至 <time datetime="PT377.657S">06:17.657</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our entire picture began with a number attached to a class. The class was simply human presence.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整幅圖源於一個類別的分數。這個類別只表示有人出現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT377.657S">06:17.657</time></a> <span class="until">至 <time datetime="PT384.108S">06:24.108</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The same score could apply to an authorized visitor or a staff member. It cannot identify wrongdoing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一分數可以來自獲准訪客或職員。它不能識別違規行為。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT384.108S">06:24.108</time></a> <span class="until">至 <time datetime="PT392.100S">06:32.100</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study used no real images or patrol logs. A gain in this simulator tells us nothing directly about field outcomes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究沒有使用真實影像或巡邏紀錄。模擬效益不能直接推論實地成效。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT392.100S">06:32.100</time></a> <span class="until">至 <time datetime="PT398.242S">06:38.242</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the coverage we saw can change when the distribution behind the observations changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使剛才的覆蓋率，也會隨背後的觀測分佈轉變而改變。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>四捨五入留下的線索</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT398.242S">06:38.242</time></a> <span class="until">至 <time datetime="PT404.393S">06:44.393</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a small numerical puzzle in the report. How much of that original regret gap was closed?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">論文裏有個數字小謎題。原本的遺憾差距縮小了多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT404.393S">06:44.393</time></a> <span class="until">至 <time datetime="PT412.390S">06:52.390</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use the two rounded numbers on the page. Point three three divided by two point six four is exactly one eighth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用頁上四捨五入的數字，0.33 除以 2.64，剛好等於八分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT412.390S">06:52.390</time></a> <span class="until">至 <time datetime="PT420.197S">07:00.197</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves seven eighths closed, or eighty seven and a half percent. The paper reports eighty seven point four six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以差距縮小了八分之七，即 87.50%。論文報告為 87.46%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT420.197S">07:00.197</time></a> <span class="until">至 <time datetime="PT427.374S">07:07.374</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rounding and the order of averaging can matter. We can&#x27;t resolve the difference without the underlying run summaries.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四捨五入和平均的次序都會影響結果。欠缺逐次摘要，未能斷定原因。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>變的是哪一步？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT427.374S">07:07.374</time></a> <span class="until">至 <time datetime="PT433.931S">07:13.931</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Checking those published numbers would require the matching code and run records. We haven&#x27;t reproduced the study.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">核對論文數值需要相符的程式和運算記錄。這裏沒有重跑研究。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT433.931S">07:13.931</time></a> <span class="until">至 <time datetime="PT439.794S">07:19.794</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What we can check here is every step of our little four score example. Put the original marks back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">可以逐步核對的是這個四分數小例子。先把原本的點放回去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT439.794S">07:19.794</time></a> <span class="until">至 <time datetime="PT447.883S">07:27.883</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No diamond ever crosses a circle. So where, exactly, does the larger share change hands?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">菱形始終沒有越過圓點。究竟在哪一步，較大的一份才換了手？</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT447.883S">07:27.883</time></a> <span class="until">至 <time datetime="PT455.144S">07:35.144</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It happens when we add. At first the diamonds total one point one, a tenth more than the circles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看總和。菱形原本合計 1.10，比圓點多 0.10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT455.144S">07:35.144</time></a> <span class="until">至 <time datetime="PT463.331S">07:43.331</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After the change, each circle keeps its rank. But the circles now total about point five six, against point four seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">個別排名沒有改變。圓點合計約 0.56，菱形約 0.47。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT463.331S">07:43.331</time></a> <span class="until">至 <time datetime="PT471.846S">07:51.846</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the same budget, the circles move from about point nine five units to one point zero nine, past halfway.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預算不變。甲格由約 0.95 增至 1.09，越過中線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT471.846S">07:51.846</time></a> <span class="until">至 <time datetime="PT480.278S">08:00.278</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That switch belongs to our two cell example. The paper reports a separate simulation. Neither measures results in the field.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是兩格例子。論文另有模擬，兩者都沒有量度實地成效。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/from-pixels-to-patrols/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

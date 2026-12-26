@@ -27,7 +27,13 @@ redirectFrom: []
 
 手稿在受控設定中研究這條由機率走到決策的鏈。它**沒有**研究真實反偷獵計劃是否有效。「有人出現」只是 risk proxy，並非直接的 poacher label；獲授權職員、遊客、研究人員、車輛、路線、季節、行程時間、安全與在地保育知識均不在合成實驗內。
 
+<div data-research-film="45" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/45/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 同一條鏈上的不同問題
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 分數不換位，資源會換位嗎？</button>
 
 整個 pipeline 有五個概念階段：
 
@@ -48,6 +54,8 @@ redirectFrom: []
 
 ## 為甚麼資料角色必須分開
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 四批資料，各有用途</button>
+
 若同一批 labels 同時影響校準轉換及其評估，校準效果很容易看來過度理想。手稿由同一個 latent synthetic landscape 生成四批條件獨立資料，以避免直接 leakage：
 
 - **fit batch** 估計校準參數；
@@ -58,6 +66,8 @@ redirectFrom: []
 這個分工是方法上的優點，避免 deployment check 同時充當 tuning set。不過，它不代表合成網格在所有科學意義上互相獨立：它們仍共享景觀生成假設、空間相關模型、class bias 與 observation model。研究可以乾淨地測試內部行為，卻不能證明同一轉換能跨保護區、季節、相機或分類器維持有效。
 
 ## 兩種不同的校準工作
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 一個溫度，一個指定類別</button>
 
 令 $\boldsymbol{\pi}_j$ 為影像 $j$ 的四類機率向量，並令 $\ell_j=\log \boldsymbol{\pi}_j$。Temperature scaling 擬合一個正純量 $T$：
 
@@ -86,6 +96,8 @@ $$
 
 ## 由影像機率走到不確定網格數量
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 把機率接起來</button>
+
 網格 $i$ 的 task-calibrated point estimate 是
 
 $$
@@ -105,6 +117,8 @@ $$
 
 ## 配置模型
 
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 有限預算下的分界</button>
+
 Fixed-budget experiment 使用 diminishing-return utility：
 
 $$
@@ -119,6 +133,8 @@ $$
 這個設定令 decision consequence 可以量度，亦非常 stylised。它沒有 travel route、ranger 出發點、地形、進入限制、巡邏後 detection uncertainty、對手適應、職員安全，亦沒有把一般人類活動當成可疑事件的傷害。這些省略意味著 utility score 不能被當作 operational recommendation。
 
 ## 手稿報告了甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 論文量度的差距</button>
 
 以下數字來自 author-provided camera-ready manuscript，並未在本篇獨立重現。
 
@@ -143,11 +159,15 @@ $$
 
 ## Upper bound 不會自動變得更安全
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 取上端點的代價</button>
+
 手稿亦比較 task-calibrated point plan 與 predictive upper endpoint plan。在指定 upper-risk stress field 下，upper-bound plan 按構造會有保護作用；在 nominal field 下，它卻可能令資源過度集中並增加成本。
 
 這是一個有價值的負面結果。「使用 upper confidence bound」並不是免費 robustness principle。它是否有用，取決於 missed event、patrol hour 與錯誤集中資源各自的 loss。真實決策需要 stakeholder-defined costs 與 operational constraints，不能只偏好看似保守的數字。
 
 ## 研究沒有證明甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 分數能告訴我們甚麼？</button>
 
 手稿把 synthetic evaluation 列為主要限制。以下說法均超出現有證據：
 
@@ -162,11 +182,15 @@ $$
 
 ## 可重現性與出版狀態
 
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 四捨五入留下的線索</button>
+
 論文的正式出版資料見 [IEEE Xplore](https://ieeexplore.ieee.org/document/11814944)。本文的兩幅解說圖根據研究內容另行繪製。讀者可從[專案簡介](/research-portfolio/zh/projects/from-pixels-to-patrols/)查閱研究方法與限制，或在[學生研究工作室](/zh/teaching/student-research-studio/)了解指導過程。
 
 撰寫本文時查閱的六頁手稿提到程式庫，卻沒有列出網址。我未能核對公開程式版本、相依套件、完整隨機種子、機器可讀的數據表及輸出清單。因此，本文的數值分析仍以手稿所載結果為依據。
 
 ## 下一次可以更新甚麼
+
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 變的是哪一步？</button>
 
 如要核對這些數值，下一步是固定程式版本、重建運算環境，按論文所列的隨機種子重跑實驗。如果只能核對其中一部分，便要列出所選的種子。重建的表格要與論文逐項比較，記錄相符之處和差異。
 

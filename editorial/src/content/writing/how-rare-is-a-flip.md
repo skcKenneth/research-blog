@@ -24,7 +24,13 @@ This article reports only that foundation. It is a **synthetic, low-copy Phase-1
 
 Those are the complete positive claims. No adaptive multilevel splitting or FFPilot result appears here. There is no rare-event speedup, no biological validation, and no final rarity ladder. The event probability is roughly one quarter in this smoke configuration, so it would be especially misleading to present the calculation as evidence that a difficult rare-event regime has already been solved.
 
+<div data-research-film="46" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/46/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What Phase 1 established
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · How far apart?</button>
 
 | Question | Finding | Why it matters |
 |---|---:|---|
@@ -52,6 +58,8 @@ Together, these ten primary works make three broad points established literature
 The remaining opening is therefore diagnostic, not triumphant. A useful benchmark could freeze several progress coordinates in advance, degrade them in a controlled way, compare empirical interval coverage and error at matched total compute, and record the boundary where the method becomes unreliable. Phase 1 does not execute that benchmark. It only asks whether the model, event, direct simulator, uncertainty calculation, and finite-state reference can agree in a tractable regime.
 
 ## The synthetic exclusive toggle
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Which layer?</button>
 
 The state is
 
@@ -98,6 +106,8 @@ That purpose is different from the earlier site study on qualitative noise-induc
 
 ## What exactly counts as a flip?
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Three conditions</button>
+
 Let the observation horizon be $T=12$. The target set is
 
 $$
@@ -126,6 +136,8 @@ It is not the same object as a stationary transition rate. It is not automatical
 Fixing the event before simulation is especially important in rare-event work. If a target threshold, time horizon, or basin definition is adjusted after seeing which trajectories succeed, the estimator is no longer answering the preregistered question. In this Phase-1 run, model parameters, initial state, event definition, truncation tolerance, seeds, and budgets were fixed in the smoke configuration.
 
 ## Direct Gillespie simulation as a baseline
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One vote per path</button>
 
 For a continuous-time Markov chain with state-dependent reaction propensities $a_j(x)$, the direct stochastic simulation algorithm draws an exponential waiting time with total rate
 
@@ -190,6 +202,8 @@ This is sampling uncertainty for the direct estimator. It does not include model
 
 ## Building a reference without declaring Monte Carlo to be truth
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Beyond the square</button>
+
 To check the direct simulation, Phase 1 uses an independently assembled finite-state projection. Choose a cap $C$ and enumerate legal non-target states satisfying
 
 $$
@@ -217,6 +231,8 @@ The width of this bracket is exactly the overflow probability, apart from numeri
 That distinction is why the overflow tolerance was not relaxed after a failed attempt. A finite-state calculation is only useful as a reference if its declared error control survives contact with the chosen state space.
 
 ## Why cap 18 was rejected
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · A fixed tolerance</button>
 
 With $C=18$, the calculation produced the bracket
 
@@ -261,6 +277,8 @@ Cap 20 is not being treated as the unbounded state space. Its value comes from t
 
 ## Comparing the bounded reference with seeded SSA
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Two kinds of width</button>
+
 The FSP midpoint is approximately $0.2575946387$. The seeded direct estimate is $0.26333$, about $0.00574$ above that midpoint. Reporting that absolute difference without sampling uncertainty would exaggerate its meaning. With only 6000 Bernoulli trials, an estimate need not land inside a reference bracket whose width is on the order of $10^{-9}$.
 
 The appropriate smoke question is whether the direct interval is compatible with the reference. It is:
@@ -283,6 +301,8 @@ Still, one agreement is not enough to calibrate an interval procedure. The aggre
 
 ## Thirty intersections out of thirty-two
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Two intervals miss</button>
+
 The diagnostic used 32 independent seeded batches, each containing 300 direct SSA trajectories. Every batch produced its own hit fraction and 95% Wilson interval. The predefined diagnostic called a batch an intersection when its interval overlapped the rigorous FSP bracket.
 
 Thirty of the 32 intervals intersected. Two did not. In the figure, open circles distinguish intersections and cross markers retain the misses.
@@ -303,6 +323,8 @@ but the word “coverage” carries a repeated-sampling meaning. Thirty-two batc
 The two misses are informative rather than embarrassing. At 300 trajectories per batch, binomial variation is large enough that some intervals need not include a fixed probability. Removing those seeds would convert a calibration check into selection on the outcome. Preserving them makes the diagnostic fully visible and keeps the article from implying perfect behavior.
 
 ## Why the numerical verification is credible
+
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · A check by hand</button>
 
 The emitted reaction channels have positive rates and preserve valid nonnegative states, including occupancy-dependent repression and free-protein degradation. The finite generator is conservative, with nonnegative off-diagonal rates and nonpositive diagonal entries. A separate calculation compares the FSP result with the analytic single-birth first-hit probability
 
@@ -327,6 +349,8 @@ This separation is the central scientific distinction for the project.
 The distinction prevents a subtle but common reasoning error. A method can be well established in literature without having been tested in this Phase-1 study. Conversely, a local baseline can be internally consistent without being novel or biologically realistic. Combining the two into “we proved rare-event sampling works for genetic switches” would attribute other researchers’ results to a small smoke calculation.
 
 ## Why this event is not yet the promised rare event
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · The cost of rarity</button>
 
 The title asks how rare a flip is, but the Phase-1 answer is intentionally mundane: under this configuration and horizon, the declared target is reached with probability about $0.258$. That is roughly one hit in four trajectories, not one in a million.
 
@@ -367,6 +391,8 @@ The four figures form a logical sequence rather than decoration. Figure 1 declar
 None is a biological diagram in the experimental sense. The network schematic represents the mathematical CTMC. None shows AMS particles, forward-flux interfaces, a rarity ladder, or a speedup curve because those experiments were not run in Phase 1. The captions say this directly so that an isolated image does not inherit a stronger claim than the article.
 
 ## A compact answer to the title
+
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Back to the two marks</button>
 
 For the declared synthetic low-copy model, start, target, and horizon, the best Phase-1 answer is the FSP bracket
 

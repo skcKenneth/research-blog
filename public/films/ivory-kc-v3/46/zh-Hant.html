@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次翻轉究竟有多罕見？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/how-rare-is-a-flip/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 46</span>
+<h1>一次翻轉究竟有多罕見？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩個點差多遠</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT41.626S">00:41</time><span>小點在哪一層</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT78.293S">01:18</time><span>三道條件</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT122.502S">02:02</time><span>把路徑變成一次投票</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT192.402S">03:12</time><span>走出方格後</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT246.830S">04:06</time><span>沒有移動的標線</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT285.844S">04:45</time><span>兩種寬度</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT318.355S">05:18</time><span>兩個錯過標線的區間</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT367.563S">06:07</time><span>換一個可手算的問題</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT400.956S">06:40</time><span>罕見的代價</span></a></li>
+<li><a href="#chapter-11"><time datetime="PT435.598S">07:15</time><span>回到開場的兩點</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩個點差多遠</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.260S">00:10.260</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look closely at these two marks. From here, they almost seem to touch.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意這兩個記號。乍看之下，它們幾乎重疊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.260S">00:10.260</time></a> <span class="until">至 <time datetime="PT15.043S">00:15.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stretch that little piece of the line. Now there&#x27;s daylight between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把那一小段線拉開。中間竟然有空隙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT15.043S">00:15.043</time></a> <span class="until">至 <time datetime="PT21.968S">00:21.968</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both marks answer the same question. How likely is a noisy switch to flip by a deadline?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一個問題有兩個答案。開關在限期內翻轉的機率是多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT21.968S">00:21.968</time></a> <span class="until">至 <time datetime="PT27.377S">00:27.377</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One comes from counting flips. The other comes from tracking probability itself.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個答案來自數翻轉次數，另一個來自追蹤機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.377S">00:27.377</time></a> <span class="until">至 <time datetime="PT34.525S">00:34.525</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Allen and his colleagues studied ways to sample rare switches. Here we&#x27;ll ask something more basic.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">Allen 等人研究過罕見切換的抽樣方法。我們先問一個基礎問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT34.525S">00:34.525</time></a> <span class="until">至 <time datetime="PT41.626S">00:41.626</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How wide a gap should surprise us? Keep that question in mind as we follow a single dot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">差多少才值得驚訝？先跟隨一顆小點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>小點在哪一層</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.626S">00:41.626</time></a> <span class="until">至 <time datetime="PT48.441S">00:48.441</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is a synthetic model of a genetic switch. Both counts start small enough to draw by hand.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是合成基因開關模型。兩個起始數量都小得可以逐一畫出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT48.441S">00:48.441</time></a> <span class="until">至 <time datetime="PT54.322S">00:54.322</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move right to increase the count of A. Move up to increase the count of B.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向右增加 A，向上增加 B。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.322S">00:54.322</time></a> <span class="until">至 <time datetime="PT60.737S">01:00.737</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start six steps to the right and none up. Those two numbers leave something out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起點向右六格，向上零格。這兩個數還漏掉了甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.737S">01:00.737</time></a> <span class="until">至 <time datetime="PT68.432S">01:08.432</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Separate the layers. There&#x27;s a single place that can be empty, occupied by A, or occupied by B.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把三層分開。一個位置可以空着，或由 A 或 B 佔用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT68.432S">01:08.432</time></a> <span class="until">至 <time datetime="PT72.686S">01:12.686</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It starts with A. That one is already in the count of six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起初由 A 佔用。它已經算在六個 A 之內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT72.686S">01:12.686</time></a> <span class="until">至 <time datetime="PT78.293S">01:18.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One jump can change the layer and leave both totals exactly where they were.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一次跳躍可以只換層，兩個總數都保持不變。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>三道條件</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.293S">01:18.293</time></a> <span class="until">至 <time datetime="PT85.329S">01:25.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Which dots count as a flip? First, draw a line through the row where B reaches four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">哪些點算翻轉？先在 B 等於四的一行畫線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT85.329S">01:25.329</time></a> <span class="until">至 <time datetime="PT90.867S">01:30.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep that row and everything above it. Next, give B a lead of at least two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留這一行和上方各行。再要求 B 至少領先兩個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT90.867S">01:30.867</time></a> <span class="until">至 <time datetime="PT98.729S">01:38.729</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the diagonal up. At four of each, the counts tie. At two and four, the margin works.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">推高斜線。四對四是平手，二對四才達到所需差距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT98.729S">01:38.729</time></a> <span class="until">至 <time datetime="PT103.740S">01:43.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even that point only qualifies on the layer where B holds the site.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使是二對四，也要在 B 佔用的那一層才算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT103.740S">01:43.740</time></a> <span class="until">至 <time datetime="PT109.799S">01:49.799</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace one example by eye. These jumps illustrate the rule. They aren&#x27;t a recorded run.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿示意路徑走一次。跳躍用來說明規則，並非實際模擬紀錄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT109.799S">01:49.799</time></a> <span class="until">至 <time datetime="PT115.799S">01:55.799</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There. The first visit wins a mark. Coming back out later won&#x27;t erase it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一次進入就留下記號。之後離開也不會抹去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT115.799S">01:55.799</time></a> <span class="until">至 <time datetime="PT122.502S">02:02.502</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We count that visit only if it happens by twelve model time units, including the endpoint.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首次進入必須不遲於模型時間 12，包括端點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把路徑變成一次投票</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT122.502S">02:02.502</time></a> <span class="until">至 <time datetime="PT128.558S">02:08.558</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the direct simulation, the current state determines the possible jumps and their rates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">直接模擬中，當前狀態決定可選的跳躍及速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT128.558S">02:08.558</time></a> <span class="until">至 <time datetime="PT134.318S">02:14.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The combined rate sets the scale for a random wait. Each jump gets a share of the draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總速率決定隨機等候的尺度。各跳躍按速率佔比分配機會。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.318S">02:14.318</time></a> <span class="until">至 <time datetime="PT142.839S">02:22.839</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every path gets one vote, no matter how many jumps it took. A hit earns one. Otherwise, zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條路徑只投一票。命中得一，否則得零，與跳躍次數無關。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT142.839S">02:22.839</time></a> <span class="until">至 <time datetime="PT148.942S">02:28.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay out six thousand votes. We&#x27;ve sorted them by outcome so we can count the colored ones.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 6,000 票按結果排列，方便點算有色部分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT148.942S">02:28.942</time></a> <span class="until">至 <time datetime="PT154.143S">02:34.143</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There were fifteen hundred and eighty hits. That&#x27;s a little over twenty six percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共有 1,580 次命中，稍高於 26%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT154.143S">02:34.143</time></a> <span class="until">至 <time datetime="PT159.187S">02:39.187</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Compress that fraction onto our original line. There&#x27;s the first mark again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把這個比例壓回原來的線。第一個記號回來了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT159.187S">02:39.187</time></a> <span class="until">至 <time datetime="PT165.069S">02:45.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But another six thousand paths could land somewhere else. How much room should we leave?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再抽 6,000 條路徑，結果可能不同。應該預留多少空間？</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT165.069S">02:45.069</time></a> <span class="until">至 <time datetime="PT171.304S">02:51.304</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a possible probability and ask how much a fraction from six thousand draws would typically wobble.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">選一個候選機率，看看抽 6,000 次所得比例的典型波動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT171.304S">02:51.304</time></a> <span class="until">至 <time datetime="PT178.342S">02:58.342</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That spread depends on the candidate. Allow about one point nine six standard errors on either side.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">波動因候選機率而異。向兩邊各伸延約 1.96 個標準誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT178.342S">02:58.342</time></a> <span class="until">至 <time datetime="PT184.530S">03:04.530</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sweep the candidate along the line. Keep it whenever its band reaches our observed fraction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移動候選機率。只要它的區間碰到觀察比例，就保留下來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT184.530S">03:04.530</time></a> <span class="until">至 <time datetime="PT192.402S">03:12.402</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The surviving stretch is the ninety five percent Wilson interval, from about twenty five to twenty seven and a half percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留下的範圍是 95% Wilson 區間，約 25.23% 至 27.46%。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>走出方格後</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT192.402S">03:12.402</time></a> <span class="until">至 <time datetime="PT198.230S">03:18.230</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where does our second mark come from? Take that one vote and put it back at the starting point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個記號從哪裏來？把一票放回起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT198.230S">03:18.230</time></a> <span class="until">至 <time datetime="PT205.006S">03:25.006</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time, start with one unit of probability. Let it flow among all the possible states.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次從一單位機率開始，讓它在可能狀態之間流動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT205.006S">03:25.006</time></a> <span class="until">至 <time datetime="PT211.245S">03:31.245</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These trails show where probability can go. Their brightness doesn&#x27;t stand for measured amounts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">軌跡只示意機率的可能去向，亮度不表示實際份量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT211.245S">03:31.245</time></a> <span class="until">至 <time datetime="PT217.039S">03:37.039</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Collect everything that reaches our target. Once collected, it stays there, just like the first visit mark.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">收集到達目標的機率。跟首次命中的記號一樣，收集後便保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT217.039S">03:37.039</time></a> <span class="until">至 <time datetime="PT223.451S">03:43.451</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The trouble is, the lattice keeps going. A finite calculation needs somewhere to cut it off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">格點向外無限延伸，有限計算需要截斷。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT223.451S">03:43.451</time></a> <span class="until">至 <time datetime="PT229.460S">03:49.460</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a square. Collect probability leaving that square separately. We&#x27;ll call it overflow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">畫一個方框。另行收集離開方框的機率，稱為溢出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT229.460S">03:49.460</time></a> <span class="until">至 <time datetime="PT234.508S">03:54.508</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Some of it might have reached the target later. Some might never have made it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當中有些可能稍後命中，有些可能永遠不命中。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT234.508S">03:54.508</time></a> <span class="until">至 <time datetime="PT240.133S">04:00.133</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives us two extremes. Count none of the overflow, or count all of it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先假設溢出全不命中，再假設全數命中，得到兩個極端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT240.133S">04:00.133</time></a> <span class="until">至 <time datetime="PT246.830S">04:06.830</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The distance between those bounds is the overflow. Now we can measure what the cutoff costs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩界的距離就是溢出機率。現在可以量度截斷的代價。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>沒有移動的標線</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT246.830S">04:06.830</time></a> <span class="until">至 <time datetime="PT253.780S">04:13.780</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Mark one part in a hundred million as the largest width we&#x27;ll accept. Leave that mark right where it is.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大容許寬度是億分之一。固定這條標線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT253.780S">04:13.780</time></a> <span class="until">至 <time datetime="PT260.160S">04:20.160</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With a cap of eighteen on each count, the bracket looks almost invisible at ordinary scale.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個數量的上限各為 18 時，用一般尺度幾乎看不見區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT260.160S">04:20.160</time></a> <span class="until">至 <time datetime="PT267.296S">04:27.296</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Enlarge the width. It reaches more than seven times the limit. That first calculation failed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大後，寬度超過上限七倍。第一次計算不合格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT267.296S">04:27.296</time></a> <span class="until">至 <time datetime="PT272.558S">04:32.558</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move each wall out by two places. We&#x27;re changing how much of the lattice we keep.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩道邊界各向外移兩格，保留更多格點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT272.558S">04:32.558</time></a> <span class="until">至 <time datetime="PT277.661S">04:37.661</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At twenty, the width comes down to about sixteen percent of the same limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上限為 20 時，寬度降至原容許值約 16%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT277.661S">04:37.661</time></a> <span class="until">至 <time datetime="PT285.844S">04:45.844</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s our second mark. Look closely and it&#x27;s really two endpoints, about one point six billionths apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二個記號其實有兩個端點，只相差約十億分之 1.6。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>兩種寬度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT285.844S">04:45.844</time></a> <span class="until">至 <time datetime="PT292.704S">04:52.704</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pull back until the sample estimate comes into view. It&#x27;s higher by a little over half a percentage point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拉遠至看見抽樣估計。它比參考中點高約 0.57 個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT292.704S">04:52.704</time></a> <span class="until">至 <time datetime="PT299.740S">04:59.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s an enormous gap in units of the truncation width. But which mark came from random draws?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若用截斷寬度衡量，差距極大。可是，哪個記號來自隨機抽樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT299.740S">04:59.740</time></a> <span class="until">至 <time datetime="PT305.766S">05:05.766</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the Wilson interval around the sample result. It reaches all the way across the reference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">展開抽樣結果的 Wilson 區間，足以覆蓋整段參考界。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT305.766S">05:05.766</time></a> <span class="until">至 <time datetime="PT311.861S">05:11.861</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two calculations are compatible here. They earned their widths in completely different ways.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種計算在此相容。兩種寬度來自不同原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT311.861S">05:11.861</time></a> <span class="until">至 <time datetime="PT318.355S">05:18.355</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A bigger square controls the overflow. More independent draws help with sampling noise.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">擴大方框可控制溢出。增加獨立抽樣可減少抽樣波動。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>兩個錯過標線的區間</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT318.355S">05:18.355</time></a> <span class="until">至 <time datetime="PT325.349S">05:25.349</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the reference still. Turn the line upright and try a new batch of just three hundred paths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定參考值，把機率軸豎起來。改看另一批 300 條路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT325.349S">05:25.349</time></a> <span class="until">至 <time datetime="PT331.366S">05:31.366</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eighty hits put the first point here. Its interval reaches the reference with room to spare.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一批有 80 次命中。區間跨過參考值，還有餘地。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT331.366S">05:31.366</time></a> <span class="until">至 <time datetime="PT338.484S">05:38.484</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide that interval to the left. Make space for thirty one more, each with its own random seed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把區間移到左邊，讓出位置給另外 31 批。每批用不同種子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT338.484S">05:38.484</time></a> <span class="until">至 <time datetime="PT342.840S">05:42.840</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch for the two that miss. Both stop short on the low side.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意兩個未能相交的區間。兩者都在參考值下方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT342.840S">05:42.840</time></a> <span class="until">至 <time datetime="PT348.861S">05:48.861</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One batch caught sixty flips. The other caught fifty four. Keep both in the picture.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一批命中 60 次，另一批 54 次。兩批都保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT348.861S">05:48.861</time></a> <span class="until">至 <time datetime="PT355.370S">05:55.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty of the thirty two intervals intersect the bracket. That&#x27;s just under ninety four percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">32 個區間中有 30 個與參考界相交，佔 93.75%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT355.370S">05:55.370</time></a> <span class="until">至 <time datetime="PT360.806S">06:00.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even one more intersection would change that fraction by more than three percentage points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只要多一個區間相交，比例就會相差超過三個百分點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT360.806S">06:00.806</time></a> <span class="until">至 <time datetime="PT367.563S">06:07.563</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty two batches give a useful check. They can&#x27;t pin down long run coverage precisely.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">32 批足以作初步檢查，未能精確判定長期覆蓋率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>換一個可手算的問題</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT367.563S">06:07.563</time></a> <span class="until">至 <time datetime="PT373.559S">06:13.559</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What else can we check? First, follow every bit of probability, including the overflow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還能檢查甚麼？先點算所有機率，包括溢出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT373.559S">06:13.559</time></a> <span class="until">至 <time datetime="PT380.164S">06:20.164</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The totals should come back to one. Here, the error is smaller than ten to the negative fourteenth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計應為一。這次數值偏差小於十的負十四次方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT380.164S">06:20.164</time></a> <span class="until">至 <time datetime="PT384.495S">06:24.495</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now strip the model down to one possible jump with a constant rate.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換成只有一種跳躍、速率固定的簡化例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT384.495S">06:24.495</time></a> <span class="until">至 <time datetime="PT389.377S">06:29.377</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every equal stretch removes the same fraction of whatever still hasn&#x27;t jumped.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相同長度的每一段，都扣去尚未跳躍部分的相同比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT389.377S">06:29.377</time></a> <span class="until">至 <time datetime="PT394.998S">06:34.998</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives an exponential curve. Subtract its height from one to get the hit probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留下的機率呈指數衰減。從一扣除曲線高度，便是命中機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT394.998S">06:34.998</time></a> <span class="until">至 <time datetime="PT400.956S">06:40.956</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study reports agreement on that simple case. It&#x27;s a separate check on the calculation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究報告簡例與手算吻合，提供另一項數值核對。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>罕見的代價</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT400.956S">06:40.956</time></a> <span class="until">至 <time datetime="PT408.098S">06:48.098</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Round our probability to one quarter for a moment. In six thousand draws, we&#x27;d expect fifteen hundred hits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到原來的量級。若機率為四分之一，6,000 次就預期命中 1,500 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT408.098S">06:48.098</time></a> <span class="until">至 <time datetime="PT416.045S">06:56.045</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For contrast, imagine one hit in a million. The same budget would buy far less than one expected hit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另想像機率是百萬分之一。同樣的抽樣次數預期只命中 0.006 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT416.045S">06:56.045</time></a> <span class="until">至 <time datetime="PT421.994S">07:01.994</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even at that tiny probability, zero hits would tell us very little about the exact odds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">就算機率確實大於零，也很可能一次都碰不到。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT421.994S">07:01.994</time></a> <span class="until">至 <time datetime="PT428.993S">07:08.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try changing the sample size in the experiment. Keep the fraction fixed and watch the interval shrink.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在實驗中保持命中比例，增加抽樣次數，觀察區間收窄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT428.993S">07:08.993</time></a> <span class="until">至 <time datetime="PT435.598S">07:15.598</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now hold the sample size fixed. Change the count until the interval just misses our reference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再固定抽樣次數，改變命中數，直到區間剛好錯過參考界。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-11" aria-labelledby="heading-11">
+<div class="ch">
+<h2 id="heading-11"><b>11</b>回到開場的兩點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-11">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT435.598S">07:15.598</time></a> <span class="until">至 <time datetime="PT442.831S">07:22.831</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Testing a faster sampler would mean paying for setup too, then comparing errors at the same total cost.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要比較抽樣效率，還要計入準備成本，再以相同總成本比較誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT442.831S">07:22.831</time></a> <span class="until">至 <time datetime="PT449.339S">07:29.339</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That comparison is still open. This study tested the baseline in just one synthetic setting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這項比較尚未進行。研究只在一個合成設定檢查基準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT449.339S">07:29.339</time></a> <span class="until">至 <time datetime="PT454.782S">07:34.782</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring the two marks together on the original scale. Remember what their widths were measuring.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個記號放回原有尺度。還記得兩個寬度各自量度甚麼嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT454.782S">07:34.782</time></a> <span class="until">至 <time datetime="PT461.617S">07:41.617</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So how rare is this particular flip, with our starting point and our deadline?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">那麼，從這個起點出發，在限期內翻轉究竟有多罕見？</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT461.617S">07:41.617</time></a> <span class="until">至 <time datetime="PT468.750S">07:48.750</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">About one chance in four. That narrow gold bracket puts it near twenty five point seven six percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">約四分之一。金色窄界給出的機率約為 25.76%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT468.750S">07:48.750</time></a> <span class="until">至 <time datetime="PT474.405S">07:54.405</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The count came in a little higher. Its interval still covers both ends of the gold mark.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">抽樣估計略高，區間仍覆蓋金色記號的兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT474.405S">07:54.405</time></a> <span class="until">至 <time datetime="PT480.849S">08:00.849</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re asking about reaching the target at least once by twelve. That doesn&#x27;t give us a steady rate of flipping.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型時間 12 或之前至少命中一次，無法由此推定固定的翻轉速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-77">
+<p class="range"><a href="#cue-77"><time datetime="PT480.849S">08:00.849</time></a> <span class="until">至 <time datetime="PT488.636S">08:08.636</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change the deadline, and the odds can change. The answer belongs to this particular synthetic model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">限期改變，機率也可能改變。答案只適用於此合成設定。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/how-rare-is-a-flip/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
