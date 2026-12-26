@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>為何錯樹也有百分百支持？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-more-dna-makes-the-wrong-tree-more-certain/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 42</span>
+<h1>為何錯樹也有百分百支持？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>切斷哪一枝？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT51.415S">00:51</time><span>把路徑攤直</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT113.978S">01:53</time><span>一百二十次比較</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT167.193S">02:47</time><span>抽一次，再重抽</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT205.631S">03:25</time><span>散布收窄，位置未變</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT239.978S">03:59</time><span>長枝如何相吸</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT283.931S">04:43</time><span>百分比的分母</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT312.577S">05:12</time><span>跟着前綴走</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT349.943S">05:49</time><span>哪些數字可以相乘？</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT378.419S">06:18</time><span>已知的答案</span></a></li>
+<li><a href="#chapter-11"><time datetime="PT400.874S">06:40</time><span>有限結果和極限</span></a></li>
+<li><a href="#chapter-12"><time datetime="PT427.429S">07:07</time><span>同一條短枝</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>切斷哪一枝？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.198S">00:10.198</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut this little gold bridge. Which two letters stay on the same side as each other?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">切斷這條金色短枝。哪些字母還會連在一起？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.198S">00:10.198</time></a> <span class="until">至 <time datetime="PT19.004S">00:19.004</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On the left, A stays with B. On the right, C stays with D. Remember those pairs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊 A 與 B 相連，右邊 C 與 D 相連。記住這兩對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT19.004S">00:19.004</time></a> <span class="until">至 <time datetime="PT25.750S">00:25.750</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is a synthetic tree with four tips. We know the answer because the study chose that split in advance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這棵合成樹有四個端點。研究一開始就指定了真正的分割。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT25.750S">00:25.750</time></a> <span class="until">至 <time datetime="PT31.649S">00:31.649</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now watch the two long branches at the top. Their tips can come to look alike, independently.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意上面兩條長枝。兩端各自變化，卻可以愈來愈相似。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.649S">00:31.649</time></a> <span class="until">至 <time datetime="PT38.827S">00:38.827</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The colors stand for composition. In the control, every branch follows the same rule for how that mix changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">顏色代表組成。對照情境下，各枝的組成都按同一規則轉變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT38.827S">00:38.827</time></a> <span class="until">至 <time datetime="PT45.980S">00:45.980</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change the rule along those two branches, and A and C come to resemble each other across the divide.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改變這兩枝的規則，分隔兩邊的 A 和 C 便會趨同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.980S">00:45.980</time></a> <span class="until">至 <time datetime="PT51.415S">00:51.415</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we had more and more data, could we get more certain of the wrong pairing?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">資料愈來愈多，我們會不會反而更肯定錯誤的配對？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>把路徑攤直</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.415S">00:51.415</time></a> <span class="until">至 <time datetime="PT59.231S">00:59.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with distances you can see. Trace the path from A to B, then the path from C to D.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看圖上的距離。沿着 A 到 B，再沿着 C 到 D 走一遍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT59.231S">00:59.231</time></a> <span class="until">至 <time datetime="PT65.601S">01:05.601</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Straighten both paths and lay them end to end. You used each outer branch once, and skipped the bridge.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩條路徑攤直相接。每條外枝用一次，金色短枝一次也沒用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT65.601S">01:05.601</time></a> <span class="until">至 <time datetime="PT71.041S">01:11.041</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the other pairing across the top and bottom. Those same four pieces are still there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用上下配對。原本那四段仍然全部用得着。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT71.041S">01:11.041</time></a> <span class="until">至 <time datetime="PT76.122S">01:16.122</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But each path now crosses the bridge. That&#x27;s two extra lengths of gold.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條路徑都要經過金色短枝，總長多了兩段金色。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.122S">01:16.122</time></a> <span class="until">至 <time datetime="PT84.130S">01:24.130</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the diagonal pairing pays that same extra distance. With additive distances, the shortest total gives away the split.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">斜角配對也要多走兩段。若距離可沿樹相加，最短總長便揭示分割。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.130S">01:24.130</time></a> <span class="until">至 <time datetime="PT90.123S">01:30.123</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For four tips, neighbor joining also picks the smallest pair sum when there&#x27;s a clear winner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有四個端點時，若最小配對總和唯一，鄰接法也選它。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.123S">01:30.123</time></a> <span class="until">至 <time datetime="PT97.747S">01:37.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the study, those six distances have to be estimated. The simplest rule just counts how often two observations differ.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究要估計六個距離。最簡單的 p 距離只看兩者不相同的比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT97.747S">01:37.747</time></a> <span class="until">至 <time datetime="PT105.623S">01:45.623</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two corrections allow for hidden changes. J C sixty nine treats changes alike. K eighty distinguishes two kinds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩種校正都考慮未顯現的變化。JC69 一視同仁，K80 則分兩類。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT105.623S">01:45.623</time></a> <span class="until">至 <time datetime="PT113.978S">01:53.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Regularized log det uses a whole table of joint frequencies. All four rules see the very same sample.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正則化 log-det 使用整張聯合頻率表。四個方法收到同一份樣本。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>一百二十次比較</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT113.978S">01:53.978</time></a> <span class="until">至 <time datetime="PT121.872S">02:01.872</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s give each method a hundred and twenty independent chances at each sample size. One dot stands for one trial.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個樣本量有 120 次獨立試驗，供各方法比較。每點代表一次試驗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT121.872S">02:01.872</time></a> <span class="until">至 <time datetime="PT128.548S">02:08.548</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fill a dot if the original left and right pairing comes back. Start with a hundred sites in the control.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若找回左右分割，就填滿一點。先看對照組的 100 個位點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT128.548S">02:08.548</time></a> <span class="until">至 <time datetime="PT135.665S">02:15.665</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now step through all six lengths. At five thousand sites, every rule gets every trial right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐一查看六個長度。到 5,000 個位點，四個方法都全數答對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT135.665S">02:15.665</time></a> <span class="until">至 <time datetime="PT142.570S">02:22.570</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch on convergence and return to a hundred sites. The simplest rule gets just nineteen right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換成組成趨同，回到 100 個位點。p 距離只答對 19 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT142.570S">02:22.570</time></a> <span class="until">至 <time datetime="PT148.212S">02:28.212</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two corrections get thirty five and thirty two. Log det gets seventy two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">JC69 和 K80 分別答對 35、32 次，log-det 則有 72 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT148.212S">02:28.212</time></a> <span class="until">至 <time datetime="PT155.017S">02:35.017</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look what happens as we move right. Those first three counts drain away, while the fourth rises.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再向右走。頭三行的正確次數逐漸減少，第四行卻上升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT155.017S">02:35.017</time></a> <span class="until">至 <time datetime="PT161.339S">02:41.339</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At five thousand sites, all three pick the top and bottom pairing every time. That&#x27;s the wrong split.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到 5,000 個位點，頭三個方法每次都選了錯誤的上下分割。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT161.339S">02:41.339</time></a> <span class="until">至 <time datetime="PT167.193S">02:47.193</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On those very same trials, log det gets all one hundred and twenty right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一批試驗裏，log-det 全部 120 次都找回真正分割。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>抽一次，再重抽</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT167.193S">02:47.193</time></a> <span class="until">至 <time datetime="PT174.299S">02:54.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now set those independent trials aside. Take just one five thousand site example from the article.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先放下獨立試驗。另看原文選定的一份 5,000 位點示例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT174.299S">02:54.299</time></a> <span class="until">至 <time datetime="PT180.582S">03:00.582</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine every observation has a ticket. Draw a ticket, put it back, and draw again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像每項觀測都有一張票。抽一張，放回去，再抽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT180.582S">03:00.582</time></a> <span class="until">至 <time datetime="PT185.663S">03:05.663</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That lets the same ticket show up twice. Some tickets won&#x27;t show up at all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一張票可以重複出現，有些票則一次也抽不到。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT185.663S">03:05.663</time></a> <span class="until">至 <time datetime="PT192.510S">03:12.510</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the sample size fixed. Ask which split comes back. That&#x27;s the idea of bootstrap support.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保持樣本量不變，再看哪個分割重現。這就是自助法支持度的概念。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT192.510S">03:12.510</time></a> <span class="until">至 <time datetime="PT199.448S">03:19.448</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For J C sixty nine, all two hundred and fifty resamples give the wrong split. K eighty does too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">JC69 的 250 次重抽全都選錯分割，K80 也一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT199.448S">03:19.448</time></a> <span class="until">至 <time datetime="PT205.631S">03:25.631</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Log det is just as repeatable. All two hundred and fifty point the other way.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">log-det 也同樣穩定，250 次全都指向另一個分割。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>散布收窄，位置未變</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT205.631S">03:25.631</time></a> <span class="until">至 <time datetime="PT212.219S">03:32.219</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a way to see how that&#x27;s possible. Put the two rival totals on opposite sides of a balance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎會這樣？把兩個競爭總長分放在一條差值軸的兩側來看。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT212.219S">03:32.219</time></a> <span class="until">至 <time datetime="PT219.232S">03:39.232</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the original pair sum from its best rival. A positive gap means the original split wins.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用最佳對手的總和減去真正分割的總和。差值為正，真正分割勝出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT219.232S">03:39.232</time></a> <span class="until">至 <time datetime="PT226.286S">03:46.286</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture a cloud of estimates. Its width stands for sampling noise. This sketch has no measured scale.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像一團估計值。寬度代表抽樣波動，示意圖沒有量度刻度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT226.286S">03:46.286</time></a> <span class="until">至 <time datetime="PT233.387S">03:53.387</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">More observations can squeeze that cloud. If its center sits on the wrong side, watch what disappears.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">更多觀測能令這團點收窄。若中心在錯的一側，看看哪部分會消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT233.387S">03:53.387</time></a> <span class="until">至 <time datetime="PT239.978S">03:59.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The lucky estimates across the line are gone. The error in the center is still there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">越過界線、碰巧答對的點消失了，中心的偏差仍在。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>長枝如何相吸</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT239.978S">03:59.978</time></a> <span class="until">至 <time datetime="PT246.734S">04:06.734</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the long branches. Their ends can look close for a reason the simple corrections miss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩條長枝。末端之所以相似，可能源於簡單校正沒有涵蓋的原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT246.734S">04:06.734</time></a> <span class="until">至 <time datetime="PT253.862S">04:13.862</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here they move toward a similar mix independently. That resemblance can pull them together in the estimated tree.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏兩端各自走向相似組成。這份相似足以在估計樹上拉近兩者。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT253.862S">04:13.862</time></a> <span class="until">至 <time datetime="PT261.091S">04:21.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s the attraction in this example. The original bridge never moved. Our estimate of it did.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是例子中的長枝吸引。真正的短枝一直沒變，改變的是估計。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT261.091S">04:21.091</time></a> <span class="until">至 <time datetime="PT269.014S">04:29.014</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Log det uses a determinant to account for more of the joint pattern. Small samples can make that quantity unstable.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">log-det 用行列式保留更多聯合資訊。樣本少時，這個量可以不穩。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT269.014S">04:29.014</time></a> <span class="until">至 <time datetime="PT274.942S">04:34.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at a separate test of twenty five settings. Follow the point all the way to the far corner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另看 25 種設定的測試。跟着金點走到最遠的角落。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT274.942S">04:34.942</time></a> <span class="until">至 <time datetime="PT283.931S">04:43.931</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There, even regularized log det gets only fourteen out of forty right. That&#x27;s thirty five percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">該處連正則化 log-det 也只答對 40 次中的 14 次，即 35%。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>百分比的分母</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT283.931S">04:43.931</time></a> <span class="until">至 <time datetime="PT290.422S">04:50.422</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now compare that percentage with the perfect support we saw earlier. What changed in the denominator?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拿這百分比跟剛才的滿分支持度比較。分母有甚麼不同？</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT290.422S">04:50.422</time></a> <span class="until">至 <time datetime="PT297.483S">04:57.483</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Forty meant forty separate samples at one corner. Two hundred and fifty meant redraws from a single example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">40 是角落設定下的獨立樣本。250 是從同一份示例重抽的次數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT297.483S">04:57.483</time></a> <span class="until">至 <time datetime="PT304.795S">05:04.795</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every redraw can carry the same distortion. Repeating the calculation keeps asking the same conditional question.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次重抽都可能保留相同的扭曲。重算仍是在同一條件下提問。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT304.795S">05:04.795</time></a> <span class="until">至 <time datetime="PT312.577S">05:12.577</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So a hundred percent support tells us how often a split came back. It gives no probability that the split is true.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">100% 支持度記錄分割重現的頻率，不能據此讀出分割為真的機率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>跟着前綴走</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT312.577S">05:12.577</time></a> <span class="until">至 <time datetime="PT319.446S">05:19.446</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Instead of redrawing, reveal the same example gradually from the left. Revisit the signed gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為從左逐段揭開同一示例，再看剛才的正負差值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT319.446S">05:19.446</time></a> <span class="until">至 <time datetime="PT327.439S">05:27.439</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each mark records just the sign at one length checked in the article&#x27;s diagnostic. Start with the short prefixes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個標記只表示原研究檢查某個前綴長度時的正負號。先看短前綴。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT327.439S">05:27.439</time></a> <span class="until">至 <time datetime="PT335.878S">05:35.878</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For J C sixty nine, the sign starts positive. Later it turns negative and stays there at every remaining check.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">JC69 的差值起初為正，後來轉負，往後所有受檢長度都維持負值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT335.878S">05:35.878</time></a> <span class="until">至 <time datetime="PT343.059S">05:43.059</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We haven&#x27;t found an exact crossing. These prefixes overlap, so we can&#x27;t count them as independent trials either.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這不能定出準確轉折點。各段前綴重疊，也不能當作獨立試驗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT343.059S">05:43.059</time></a> <span class="until">至 <time datetime="PT349.943S">05:49.943</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A useful question is whether the assumed model can reproduce the feature that pulled those tips together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">關鍵是模型能否重現拉近兩個端點的特徵。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>哪些數字可以相乘？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT349.943S">05:49.943</time></a> <span class="until">至 <time datetime="PT358.806S">05:58.806</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count the main comparison carefully. Two scenarios, six lengths, and a hundred and twenty samples at each combination.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主比較有兩個情境、六個長度，每個組合各有 120 份樣本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT358.806S">05:58.806</time></a> <span class="until">至 <time datetime="PT364.321S">06:04.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes fourteen hundred and forty synthetic samples. Each one was read four different ways.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共 1,440 份合成樣本，每份都交給四種方法判讀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT364.321S">06:04.321</time></a> <span class="until">至 <time datetime="PT371.565S">06:11.565</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So there were fifty seven hundred and sixty reconstructions. The number of independent samples didn&#x27;t quadruple.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">共有 5,760 次重建，獨立樣本數量仍是原來的 1,440。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT371.565S">06:11.565</time></a> <span class="until">至 <time datetime="PT378.419S">06:18.419</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the separate grid and the seven hundred and fifty bootstrap reconstructions in their own counts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另外的網格試驗和 750 次自助重建要分開計算。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>已知的答案</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT378.419S">06:18.419</time></a> <span class="until">至 <time datetime="PT385.429S">06:25.429</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s something unusual about this tree. We could check every answer against the very edge we started with.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這棵樹很特別。每次的結果都可以跟最初那條枝核對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT385.429S">06:25.429</time></a> <span class="until">至 <time datetime="PT393.150S">06:33.150</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cover that edge up. With no known answer, two perfectly stable methods can leave you with a real disagreement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">遮住那條枝。若真相未知，兩個完全穩定的方法仍可以互相矛盾。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT393.150S">06:33.150</time></a> <span class="until">至 <time datetime="PT400.874S">06:40.874</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The four tips here are labels in a mathematical example. They tell us nothing about any particular species.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這四個端點只是數學例子的標記，不能推論任何特定物種。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-11" aria-labelledby="heading-11">
+<div class="ch">
+<h2 id="heading-11"><b>11</b>有限結果和極限</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-11">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT400.874S">06:40.874</time></a> <span class="until">至 <time datetime="PT407.730S">06:47.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this example we can uncover the answer again. We can even count exactly how often each rule missed it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個例子可以再揭開答案，也能逐一點算各方法答錯的次數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT407.730S">06:47.730</time></a> <span class="until">至 <time datetime="PT413.668S">06:53.668</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But a perfect run of a hundred and twenty trials still leaves a question about what happens in the limit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使 120 次試驗結果完全相同，極限會怎樣仍有待解答。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT413.668S">06:53.668</time></a> <span class="until">至 <time datetime="PT419.581S">06:59.581</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To settle that, we&#x27;d need to know which pair sum wins as the amount of data grows without bound.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要確定極限，便得知道資料量無限增加時，哪個配對總和最小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT419.581S">06:59.581</time></a> <span class="until">至 <time datetime="PT427.429S">07:07.429</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The finite counts show a striking pattern. They don&#x27;t prove where the limiting inequality changes direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有限次數揭示鮮明規律，卻不能證明極限不等式何處轉向。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-12" aria-labelledby="heading-12">
+<div class="ch">
+<h2 id="heading-12"><b>12</b>同一條短枝</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-12">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT427.429S">07:07.429</time></a> <span class="until">至 <time datetime="PT434.743S">07:14.743</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s bring back the control. With five thousand sites, all four methods recover the bridge every time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到對照組。在 5,000 個位點下，四個方法每次都找回真正短枝。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT434.743S">07:14.743</time></a> <span class="until">至 <time datetime="PT441.712S">07:21.712</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let those two long tips converge again. Keep the true split and the sample size fixed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再讓兩個長枝末端趨同。真正分割和樣本量保持不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT441.712S">07:21.712</time></a> <span class="until">至 <time datetime="PT448.817S">07:28.817</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the resamples all agree, what have we really learned about that gold bridge?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當所有重抽結果一致，我們對這條金色短枝究竟知道多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT448.817S">07:28.817</time></a> <span class="until">至 <time datetime="PT456.066S">07:36.066</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We know how repeatable the answer is for that sample and that method. Watch the two upper tips.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只知道這份樣本在指定方法下的重現程度。看上面兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT456.066S">07:36.066</time></a> <span class="until">至 <time datetime="PT463.875S">07:43.875</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both corrections group those tips together. Each returns the wrong split on all two hundred and fifty redraws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">JC69 和 K80 都把上面兩端配在一起，各自重抽 250 次全錯。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT463.875S">07:43.875</time></a> <span class="until">至 <time datetime="PT470.857S">07:50.857</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Regularized log det brings back our original left and right pairs every time. Same perfect support.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正則化 log-det 全部找回左右分割，同樣有 100% 支持度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT470.857S">07:50.857</time></a> <span class="until">至 <time datetime="PT478.567S">07:58.567</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can tell which answer is right because we know this synthetic tree. Change the setting and the results can change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這棵合成樹已知真正分割，才可判別對錯。其他設定可以不同。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-more-dna-makes-the-wrong-tree-more-certain/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

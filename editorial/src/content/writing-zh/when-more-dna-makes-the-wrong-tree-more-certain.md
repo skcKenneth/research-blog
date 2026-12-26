@@ -28,7 +28,13 @@ $$
 
 物種 \(A\) 與 \(C\) 並非姊妹群，但異質情境使它們在長分支上的核苷酸組成朝相近目標趨同。研究比較 p-distance、JC69、K80 與正則化 log-det 距離，檢查序列長度增加時能否恢復真實分割。
 
+<div data-research-film="42" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/42/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 資料生成過程
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 切斷哪一枝？</button>
 
 序列演化以連續時間馬可夫鏈模擬。對長度為 \(t\)、速率矩陣為 \(Q\) 的分支，轉移矩陣為
 
@@ -46,6 +52,8 @@ $$
 同一條模擬比對會交給四種距離估計器，因此方法間差異並非來自不同的隨機序列。
 
 ## 四種把位點轉成距離的方法
+
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 把路徑攤直</button>
 
 未校正 p-distance 就是觀察到的不匹配比例。JC69 在鹼基頻率和替換率相等的假設下校正多重替換：
 
@@ -84,6 +92,8 @@ $$
 
 ## 較長比對收斂到不同答案
 
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 一百二十次比較</button>
+
 主要實驗在六個序列長度下各模擬 120 條獨立比對，長度由 100 至 5,000 個位點。同質情境中，四種方法都會隨資料增加而改善；在 5,000 個位點時，所有方法在 120 次模擬中都恢復真實分割。
 
 異質情境卻令三種方法出現相反趨勢。
@@ -99,6 +109,8 @@ $$
 
 ## 百分之百 bootstrap 支持亦可能是錯的
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 抽一次，再重抽</button>
+
 Bootstrap 會重抽序列比對的欄位、重建演化樹，再計算每個分割重現的頻率。它衡量的是整條分析流程在位點重抽下是否穩定。
 
 示範比對有 5,000 個位點，隨機種子為 1729。JC69 與 K80 推斷 \(AC\mid BD\)；log-det 則推斷真實的 \(AB\mid CD\)。每種方法再進行 250 次 bootstrap。
@@ -113,6 +125,8 @@ JC69 與 K80 對錯誤分割的支持度都是 \(1.000\)，log-det 對真實分�
 所以，高支持度不能取代模型檢查。模型選擇問的是候選者之中誰最好；模型適足性問的則是，即使是獲選模型，能否重現資料的重要特徵。
 
 ## 抽樣誤差與模型誤差會指向不同方向
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 散布收窄，位置未變</button>
 
 設 \(D^\star\) 為真實生成過程下的期望距離矩陣，\(\widehat D_L\) 為長度 \(L\) 比對所估計的矩陣。大數定律只保證
 
@@ -139,6 +153,8 @@ $$
 
 ## 為何組成趨同會扭曲距離
 
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 長枝如何相吸</button>
+
 真實分割為 \(AB\mid CD\)。異質生成器令非姊妹物種 \(A\) 與 \(C\) 的末端組成分別走向富 GC 平衡；兩者相似的一部分來自平行方向改變，而不是較近期共同祖先。
 
 JC69 假設相同平衡鹼基頻率與交換傾向。K80 區分 transition 與 transversion，但仍具有平穩、組成對稱結構。假設被破壞時，修正公式無法分辨共同 GC 來自共同祖先還是組成趨同。
@@ -162,6 +178,8 @@ $$
 
 ## Bootstrap 支持度究竟以甚麼為條件
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 百分比的分母</button>
+
 位點 bootstrap 從原比對有放回抽取欄位，每次重建演化樹，再計算分割重現比例。若原比對很長，每次重抽樣都會繼承近乎相同的組成模式，所以一個穩定但錯置的訊號可以幾乎每次重現。
 
 選定的 5,000 位點比對在 250 次重抽樣中得到：
@@ -176,6 +194,8 @@ $$
 
 ## 更有用的適足性工作流程
 
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 跟着前綴走</button>
+
 解讀支持度之前，可以先問模型能否重現與拓撲相關的資料特徵：
 
 1. 按物種與 partition 檢查組成；
@@ -188,17 +208,23 @@ $$
 
 ## 實驗規模與可重現性
 
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 哪些數字可以相乘？</button>
+
 主實驗包括兩個情境、六個序列長度、每格 120 條比對，共 1,440 條比對與 5,760 次重建。嚴重度研究再加入 1,000 條比對與 \(5\times5\) 網格中的 2,000 次重建；示例另有 750 次 bootstrap 重建。
 
 六個單元測試檢查轉移矩陣、相同序列的零距離、可加四物種樹的精確 Neighbor Joining、分割抽取、固定種子重現，以及有限對稱距離矩陣。另有 19 項必要輸出與 44 個 manifest 項目通過。這些檢查令計算可審核，卻不會把設計四物種例子變成任何具名類群的證據。
 
 ## 由示範走向實證
 
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 已知的答案</button>
+
 實證延伸不是把 FASTA 換掉便完成。物種抽樣、比對不確定性、重組、gene-tree discordance、partition 選擇與位點相依都可能改變問題。較嚴謹做法是預先定義所關注的模型違反，使用與實證組成和枝長區域相配的 simulation-based calibration，再檢查觀察到的方法分歧能否被重現。
 
 核心教訓是：不確定性量度永遠以產生該量的模型為條件。當假設決定極限答案時，收集更多觀測並增加重抽樣，只可能帶來沒有準確度的精密度。
 
 ## 已驗證的部分與仍未解決的問題
+
+<button type="button" class="rb-watch" data-rb-chapter="10">睇呢一段 · 有限結果和極限</button>
 
 完整運算產生 1,440 條主要實驗比對和 5,760 次樹重建，另有 1,000 條嚴重度網格比對及 750 次 bootstrap 重建。輸出驗證、19 項必要產物檢查、44 項清單雜湊檢查與六項單元測試均通過。
 
@@ -209,6 +235,8 @@ $$
 下一步可在擬合候選模型後，以鹼基組成離散度和位點模式計數進行參數式適足性檢查；亦應在較大演化樹上把距離法與最大似然及貝葉斯方法比較。最有解釋力的延伸是解析推導無限序列下的聯合頻率矩陣，指出四點不等式究竟在哪裡改變符號。
 
 ## 結語
+
+<button type="button" class="rb-watch" data-rb-chapter="11">睇呢一段 · 同一條短枝</button>
 
 較長序列會更精確地回答分析流程所提出的問題，卻不保證流程提出的是正確的演化問題。
 

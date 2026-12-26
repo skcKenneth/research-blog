@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.198
+Cut the gold bridge. Which letters stay together?
+
+00:00:10.198 --> 00:00:19.004
+A stays with B on the left, C with D on the right.
+
+00:00:19.004 --> 00:00:25.750
+In this synthetic tree, the study sets the true split in advance.
+
+00:00:25.750 --> 00:00:31.649
+The two long upper branches can acquire similar tips independently.
+
+00:00:31.649 --> 00:00:38.827
+Color represents composition. The control uses one rule on every branch.
+
+00:00:38.827 --> 00:00:45.980
+Change the rule on the long branches. A and C converge across the divide.
+
+00:00:45.980 --> 00:00:51.415
+Can more data make us more certain of the wrong pairing?
+
+00:00:51.415 --> 00:00:59.231
+Trace the paths from A to B and C to D.
+
+00:00:59.231 --> 00:01:05.601
+End to end, they use each outer edge once and skip the bridge.
+
+00:01:05.601 --> 00:01:11.041
+Pair the top tips and the bottom tips. All four pieces remain.
+
+00:01:11.041 --> 00:01:16.122
+Both paths cross the bridge. That adds two gold lengths.
+
+00:01:16.122 --> 00:01:24.130
+The diagonals add the same two lengths. The shortest total identifies the split.
+
+00:01:24.130 --> 00:01:30.123
+For four tips, neighbor joining selects the unique smallest pair sum.
+
+00:01:30.123 --> 00:01:37.747
+The study estimates six distances. The p-distance is a mismatch fraction.
+
+00:01:37.747 --> 00:01:45.623
+JC69 treats changes alike. K80 distinguishes two kinds of change.
+
+00:01:45.623 --> 00:01:53.978
+Regularized log-det uses a joint frequency table. All four see one sample.
+
+00:01:53.978 --> 00:02:01.872
+At each sample size there are 120 independent trials, one per dot.
+
+00:02:01.872 --> 00:02:08.548
+Fill a dot for the original split. Start with 100 sites in the control.
+
+00:02:08.548 --> 00:02:15.665
+Across six lengths, every method reaches 120 correct at 5,000 sites.
+
+00:02:15.665 --> 00:02:22.570
+With convergence at 100 sites, p-distance gets just 19 right.
+
+00:02:22.570 --> 00:02:28.212
+JC69 and K80 get 35 and 32 right. Log-det gets 72.
+
+00:02:28.212 --> 00:02:35.017
+Move right. The first three counts fall away as the fourth rises.
+
+00:02:35.017 --> 00:02:41.339
+At 5,000 sites the first three always choose the wrong top and bottom split.
+
+00:02:41.339 --> 00:02:47.193
+Log-det recovers the original split in all 120 of those same trials.
+
+00:02:47.193 --> 00:02:54.299
+Set those trials aside. Take one selected example of 5,000 sites.
+
+00:02:54.299 --> 00:03:00.582
+Picture a ticket for each observation. Draw, replace and draw again.
+
+00:03:00.582 --> 00:03:05.663
+A ticket can turn up twice. Others may never appear.
+
+00:03:05.663 --> 00:03:12.510
+Keep the sample size fixed. Bootstrap support counts how often a split returns.
+
+00:03:12.510 --> 00:03:19.448
+JC69 returns the wrong split in all 250 resamples. So does K80.
+
+00:03:19.448 --> 00:03:25.631
+Log-det is just as repeatable. All 250 point the other way.
+
+00:03:25.631 --> 00:03:32.219
+Compare the two rival totals on a single axis.
+
+00:03:32.219 --> 00:03:39.232
+Best rival minus original. A positive margin favors the original split.
+
+00:03:39.232 --> 00:03:46.286
+In this sketch the width represents sampling noise. There is no measured scale.
+
+00:03:46.286 --> 00:03:53.387
+More observations can narrow the cloud. What vanishes if its center is wrong?
+
+00:03:53.387 --> 00:03:59.978
+The lucky estimates across the line disappear. The bias remains.
+
+00:03:59.978 --> 00:04:06.734
+The long tips can look close for a reason the simple corrections miss.
+
+00:04:06.734 --> 00:04:13.862
+The two tips converge independently. Their resemblance can pull them together.
+
+00:04:13.862 --> 00:04:21.091
+Here the long branches attract. The original bridge stays put as the estimate turns.
+
+00:04:21.091 --> 00:04:29.014
+Log-det uses a determinant. With few observations it can be unstable.
+
+00:04:29.014 --> 00:04:34.942
+In a separate test of 25 settings, follow the point to the far corner.
+
+00:04:34.942 --> 00:04:43.931
+There, even regularized log-det gets 14 out of 40 right, or 35%.
+
+00:04:43.931 --> 00:04:50.422
+Compare that with perfect support. What changed in the denominator?
+
+00:04:50.422 --> 00:04:57.483
+40 counts separate samples at one corner. 250 counts redraws from one example.
+
+00:04:57.483 --> 00:05:04.795
+Redraws can preserve the same distortion. The question stays conditional.
+
+00:05:04.795 --> 00:05:12.577
+100% support records repeatability. It gives no probability of truth.
+
+00:05:12.577 --> 00:05:19.446
+Now reveal prefixes of the same example and revisit the signed margin.
+
+00:05:19.446 --> 00:05:27.439
+Each mark gives only the sign at a checked prefix length. Start short.
+
+00:05:27.439 --> 00:05:35.878
+The JC69 margin starts positive, then stays negative at all later checks.
+
+00:05:35.878 --> 00:05:43.059
+The crossing is unresolved. Overlapping prefixes are dependent.
+
+00:05:43.059 --> 00:05:49.943
+Can the assumed model reproduce the feature pulling the two tips together?
+
+00:05:49.943 --> 00:05:58.806
+The main comparison uses 2 scenarios, 6 lengths and 120 samples per combination.
+
+00:05:58.806 --> 00:06:04.321
+That makes 1,440 synthetic samples. Each was read four ways.
+
+00:06:04.321 --> 00:06:11.565
+There were 5,760 reconstructions from those same 1,440 samples.
+
+00:06:11.565 --> 00:06:18.419
+Count the separate grid and the 750 bootstrap reconstructions separately.
+
+00:06:18.419 --> 00:06:25.429
+We can check every answer against the edge we started with.
+
+00:06:25.429 --> 00:06:33.150
+Hide the true edge. Two stable methods can still disagree.
+
+00:06:33.150 --> 00:06:40.874
+These four labels belong to a mathematical example. No species is being judged.
+
+00:06:40.874 --> 00:06:47.730
+Here we can uncover the answer and count each method's misses.
+
+00:06:47.730 --> 00:06:53.668
+Even 120 identical outcomes leave a question about the limit.
+
+00:06:53.668 --> 00:06:59.581
+Which pair sum is smallest as the sample size grows without bound?
+
+00:06:59.581 --> 00:07:07.429
+Finite counts alone cannot prove where the limiting inequality reverses.
+
+00:07:07.429 --> 00:07:14.743
+At 5,000 sites in the control, all four recover the bridge every time.
+
+00:07:14.743 --> 00:07:21.712
+Let the long tips converge again. Hold the true split and sample size fixed.
+
+00:07:21.712 --> 00:07:28.817
+When the resamples all agree, what have we learned about that gold bridge?
+
+00:07:28.817 --> 00:07:36.066
+We know repeatability for this sample and method. Watch the upper tips.
+
+00:07:36.066 --> 00:07:43.875
+JC69 and K80 pair the upper tips. Both are wrong on all 250 redraws.
+
+00:07:43.875 --> 00:07:50.857
+Regularized log-det always recovers the original pairs. Same perfect support.
+
+00:07:50.857 --> 00:07:58.567
+We can check against this known synthetic tree. Other settings may differ.
+

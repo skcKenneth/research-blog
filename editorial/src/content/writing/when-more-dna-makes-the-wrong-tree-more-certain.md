@@ -27,7 +27,13 @@ $$
 
 Taxa \(A\) and \(C\) are not sisters, but the heterogeneous scenario drives their nucleotide compositions toward similar targets on long branches. The study asks whether p-distance, JC69, K80, and a regularized log-det distance recover the true split as sequence length increases.
 
+<div data-research-film="42" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/42/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## The data-generating process
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Which edge separates the pairs?</button>
 
 Sequence evolution is simulated as a continuous-time Markov chain. For a branch of length \(t\) with rate matrix \(Q\), the transition matrix is
 
@@ -45,6 +51,8 @@ This design separates two error sources:
 The same simulated alignment is passed to all four distance estimators. Differences between methods therefore do not come from different random sequences.
 
 ## Four ways to turn sites into distances
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Unfold the paths</button>
 
 The uncorrected p-distance is the observed mismatch fraction. JC69 corrects multiple substitutions under equal base frequencies and equal rates:
 
@@ -83,6 +91,8 @@ and the pair minimizing \(Q_{ij}\) is joined. For a quartet, recovery reduces to
 
 ## When longer alignments converge to different answers
 
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · One hundred and twenty trials</button>
+
 The main experiment uses 120 independently simulated alignments at each of six sequence lengths, from 100 to 5,000 sites. In the homogeneous scenario, all four methods improve with more data. At 5,000 sites, every method recovered the true split in all 120 replicates.
 
 The heterogeneous scenario reverses the pattern for three methods.
@@ -98,6 +108,8 @@ This result is stronger than “a simple method performs badly.” The wrong ans
 
 ## Complete bootstrap support can still be wrong
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · One sample, many resamples</button>
+
 Bootstrap analysis resamples alignment columns, rebuilds the tree, and counts how often each split reappears. It measures the stability of the fitted pipeline under site resampling.
 
 The demonstration alignment contains 5,000 sites and uses seed 1729. JC69 and K80 infer \(AC\mid BD\); log-det infers the true \(AB\mid CD\). Each method then receives 250 bootstrap replicates.
@@ -112,6 +124,8 @@ JC69 and K80 gave support \(1.000\) to the wrong split. Log-det gave support \(1
 This is why high support cannot substitute for model checking. Model selection asks which candidate fits best among those considered. Model adequacy asks whether even the selected candidate reproduces important features of the observed data.
 
 ## Sampling error and model error point in different directions
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · Spread and position</button>
 
 Let \(D^\star\) denote the expected pairwise distance matrix under the true sequence-generating process, and let \(\widehat D_L\) be the matrix estimated from an alignment of length \(L\). A law-of-large-numbers argument suggests
 
@@ -138,6 +152,8 @@ The design makes this distinction visible with a control. Under the homogeneous 
 
 ## Why compositional convergence distorts distance
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Why the long branches attract</button>
+
 The true internal split is \(AB\mid CD\). The heterogeneous process independently shifts non-sisters \(A\) and \(C\) toward a GC-rich terminal composition. Their observed similarity is therefore partly caused by convergent composition rather than recent common ancestry.
 
 JC69 assumes equal equilibrium base frequencies and equal exchange tendencies. K80 distinguishes transitions from transversions but retains a stationary, compositionally symmetric structure. When those assumptions are violated, their corrections cannot know whether shared GC content came from common descent or parallel directional change.
@@ -162,6 +178,8 @@ The severity grid confirms that boundary. Across many combinations of terminal c
 
 ## What bootstrap support conditions on
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What does the percentage count?</button>
+
 A site bootstrap samples alignment columns with replacement, rebuilds a tree for each resample, and reports how often a split reappears. If the original alignment is long, every resample inherits approximately the same composition pattern. A stable misspecified signal can recur almost every time.
 
 For the selected 5,000-site alignment, 250 resamples give:
@@ -176,6 +194,8 @@ The values mean that each pipeline is internally stable under its own transforma
 
 ## A more useful adequacy workflow
 
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Follow the prefixes</button>
+
 Before interpreting support, an analysis can ask whether the model reproduces features that matter for topology:
 
 1. inspect composition by taxon and partition;
@@ -188,17 +208,23 @@ The prefix diagnostic follows this logic. As the synthetic alignment grows, the 
 
 ## Scale and reproducibility
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Which counts multiply?</button>
+
 The main study contains two scenarios, six sequence lengths, and 120 alignments per scenario-length cell: 1,440 alignments and 5,760 reconstructions. The severity study adds 1,000 alignments and 2,000 reconstructions over a \(5\times5\) grid. The example contributes 750 bootstrap reconstructions.
 
 Six unit tests check transition matrices, zero distance for identical sequences, exact Neighbor Joining recovery on an additive quartet, split extraction, seed reproducibility, and finite symmetric distance matrices. Nineteen required-output checks and 44 manifest entries also passed. These checks make computation auditable; they do not turn a designed quartet into evidence about a clade.
 
 ## From demonstration to empirical study
 
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · A known answer</button>
+
 An empirical extension requires more than replacing the FASTA file. Taxon sampling, alignment uncertainty, recombination, gene-tree discordance, partition choice, and site dependence can all change the question. A careful study would preregister the focal violation, use simulation-based calibration matched to the empirical composition and branch-length regime, and test whether observed method disagreement is reproduced.
 
 The enduring lesson is methodological: uncertainty quantification is conditional on the model that generates the quantity being resampled. When assumptions shape the limiting answer, collecting more observations and resampling them more often can produce precision without accuracy.
 
 ## What is verified—and what remains open
+
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · What remains open?</button>
 
 The supplied computation generated 1,440 main-experiment alignments and 5,760 tree reconstructions, plus 1,000 severity-grid alignments and 750 bootstrap reconstructions. Output validation, 19 required-artifact checks, 44 manifest checksum checks, and six unit tests passed.
 
@@ -209,6 +235,8 @@ They do not show that log-det is always best, that JC69 or K80 are generally use
 A stronger next study would fit candidate models and perform parametric adequacy checks on base-composition dispersion and site-pattern counts. It would also compare distance methods with likelihood and Bayesian approaches under larger trees. The most useful extension is analytic: derive the infinite-sequence joint-frequency matrices and show exactly where the four-point inequality changes sign.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="11">Watch this chapter · The same bridge</button>
 
 Longer sequences answer the question posed by an analysis pipeline more precisely. They do not guarantee that the pipeline poses the right evolutionary question.
 
