@@ -23,7 +23,13 @@ The answer depends on what “sooner” means. An intervention can improve avera
 
 We will follow those distinctions through an analytically tractable model and an exact simulation. The useful result is not an instruction to restart more often. It is a way to ask what is being lost, what is being renewed, and which part of the waiting-time distribution matters for the decision.
 
+<div data-research-film="44" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/44/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## What the search experiment found
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Giving up a long detour</button>
 
 Without directional drift, a search that is never restarted reaches the target with probability one, but its expected completion time is infinite. These statements are compatible. Almost every run ends; sufficiently rare, sufficiently long runs prevent the average from being finite.
 
@@ -34,6 +40,8 @@ The experiment also preserves the cases where restarting is less attractive. A f
 This is a literature-guided explanation with synthetic experiments, not a new theorem or a claim about a real search system. The classical diffusion result originates in work by Evans and Majumdar. Our focus is the practical interpretation of a controlled comparison: which mechanism changes the result, and which performance measure changes the decision? [Evans and Majumdar, 2011](https://doi.org/10.1103/PhysRevLett.106.160601).
 
 ## A search that can wander away
+
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · One open half-line</button>
 
 Let the target be the absorbing point at zero and let the search start at a positive distance $x_0$. Before any restart, its position follows
 
@@ -60,6 +68,8 @@ During active searching, a separate exponential clock triggers restarts at rate 
 The numerical experiment uses dimensionless units with $x_0=D=1$. This is not a statement that every physical search has those values. The natural diffusive time scale is $x_0^2/D$, so a dimensional application would first require its own distance and diffusion estimates. Rescaling the axes can translate units; it cannot establish that Brownian motion is an adequate description of the application.
 
 ## Almost certain success is not a finite average
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · The area under a waiting curve</button>
 
 Begin with $v=r=0$. Write $T_0$ for the first time the uninterrupted search reaches zero:
 
@@ -117,6 +127,8 @@ Every unfinished search contributes the full observation horizon, rather than di
 There is an especially tempting mistake here. If a study stops after a fixed time and averages only the searches that finished, the slowest searches are systematically removed. The resulting number can look reassuring precisely because the troublesome observations are missing. Recording the unfinished fraction alongside the restricted mean keeps the deadline visible instead of disguising it as a successful-completion sample.
 
 ## How a new attempt changes the calculation
+
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · The same question after a restart</button>
 
 Let $R$ be the exponential restart time during an attempt. Its survival probability is
 
@@ -189,6 +201,8 @@ The formula exposes two competing effects of increasing the restart rate. Indivi
 
 ## What the simulations actually compare
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What the experiment sampled</button>
+
 We test drifts $v=0,1,4$ and restart rates $r=0,0.1,0.5,1,2.5,5,10$. Each of the 21 parameter combinations has 50,000 independent complete searches, giving 1,050,000 searches in total. All long waits are retained. The experiment does not stop a run at a plotting deadline or discard it for taking too long.
 
 Instead of approximating Brownian paths on a time grid, the simulation samples an uninterrupted first-passage time from its exact distribution. Without drift this is a Lévy–Smirnov distribution; with positive drift it is an inverse Gaussian distribution. That sampled time competes with an independent exponential clock. The earlier event determines whether the search ends or starts another attempt.
@@ -209,6 +223,8 @@ At rate 2.5, the observed unfinished proportion at time 5 is 0.04018. At time 10
 Notice also what the graph cannot establish: it does not pair a particular restarted run with an uninterrupted run that has the same future. Independent ensembles describe policy distributions. They do not demonstrate that every searcher would personally benefit from restarting. Even a distributional improvement in a chosen statistic is different from a pathwise guarantee.
 
 ## Why both rare and frequent restarts can be slow
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Finding the lowest mean</button>
 
 Set $v=c=0$. The mean simplifies to
 
@@ -239,6 +255,8 @@ The optimization also has a defined policy class. We vary constant-rate, positio
 
 ## The average search and the unfortunate search
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · The longest waits</button>
+
 An average is one way to summarize a distribution, not a universal definition of performance. The median is the time by which half the searches finish. The 90th percentile leaves one tenth unfinished; the 99th percentile leaves one hundredth unfinished. A deadline-sensitive application may care about one of those tail probabilities more than about the mean.
 
 The zero-drift, zero-cost ensembles give the following empirical summaries. Each row represents 50,000 complete searches; “infinite” in the first row refers to the theoretical mean rather than a simulated arithmetic value.
@@ -267,6 +285,8 @@ Tail estimation needs particular care. In 50,000 observations, a 99th percentile
 The correct question therefore comes before the optimizer. Are we trying to reduce average resource use, ensure that most searches finish quickly, or reduce the probability of violating a deadline? These objectives can agree over much of the parameter space and still disagree near their optima. Reporting several relevant summaries makes that disagreement visible instead of concealing it behind a single score.
 
 ## Starting over is not free
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Putting setup time back</button>
 
 Consider a reset that requires restoring a device, rebuilding a state, or waiting for another attempt to become possible. Our $c$ represents elapsed time, not monetary expenditure or energy. Converting it into either of those would require additional assumptions about resource consumption.
 
@@ -304,6 +324,8 @@ The reset convention itself must be stated. Charging before every attempt, inclu
 
 ## Where the waiting time goes
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Where the time goes</button>
+
 Figure 7 unpacks the cost rather than adding another overall performance score. At $c=0.5$, it separates the sample mean of active searching from half the sample mean restart count. The two pieces sum exactly because they come from the same completed histories.
 
 <figure>
@@ -316,6 +338,8 @@ This distinction is useful when diagnosing a poor policy. A large total might co
 The paired construction also avoids an unnecessary source of noise. Comparing costs using different random histories would mix a deterministic accounting change with differences between simulated searches. Holding the active histories fixed isolates the cost effect. However, the same construction would become invalid if cost changed the search dynamics. Pairing is justified by a model assumption, not by an automatic preference for cleaner-looking curves.
 
 ## When continuing is the better decision
+
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · When motion has direction</button>
 
 Now add directional progress. For $v>0$, an uninterrupted drift-diffusion search has
 
@@ -352,6 +376,8 @@ This expansion does not apply to the zero-drift infinite-mean case. It also prov
 
 ## What to measure before recommending a restart
 
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Choose the waiting time that matters</button>
+
 The opening question sounded like a choice about persistence. The model turns it into a choice about information and time allocation. Before transferring its conclusion to another setting, we need to know whether the assumptions that create a renewal are plausible.
 
 First, does restarting actually restore the same starting distribution? A solver that retains learned information, a device whose battery drains, or an environment that changes during setup does not begin an independent copy of the original attempt. Such memory may improve or worsen the value of restarting. It must enter the model explicitly rather than being silently discarded.
@@ -365,6 +391,8 @@ Fourth, which cost is binding? Time spent resetting is only one possibility. Ene
 Finally, what evidence would distinguish useful restarts from selection effects? Keep unsuccessful and unfinished attempts in the records. State observation horizons. Compare policies on compatible starting conditions. Separate uncertainty in the observed sample from uncertainty in the model itself. A very precise simulation of an inappropriate renewal model can still recommend the wrong action.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="11">Watch this chapter · What a fresh start requires</button>
 
 Starting over can make a random search finish sooner because accumulated motion is not necessarily accumulated progress. In the driftless model, restarting prevents rare wandering excursions from dominating the mean. An intermediate rate balances that benefit against the chance of interrupting an attempt that might soon succeed.
 

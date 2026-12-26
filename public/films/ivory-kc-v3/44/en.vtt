@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.670
+The target is on the left. Why is the gold dot heading right?
+
+00:00:10.670 --> 00:00:17.474
+The dot can wander arbitrarily far. Motion takes time even without progress.
+
+00:00:17.474 --> 00:00:22.347
+What if we occasionally give it a fresh start?
+
+00:00:22.347 --> 00:00:28.830
+A restart can cut short a long detour or interrupt a near success.
+
+00:00:28.830 --> 00:00:34.579
+Start one unit from zero. The right side has no wall.
+
+00:00:34.579 --> 00:00:39.329
+Time runs downward. Distance from the target runs across the page.
+
+00:00:39.329 --> 00:00:45.801
+The zigzag illustrates Brownian motion. The calculation uses continuous time.
+
+00:00:45.801 --> 00:00:54.043
+For free diffusion, quadrupling the time doubles the standard deviation.
+
+00:00:54.043 --> 00:00:59.357
+Drift moves the center toward the target. We will add it later.
+
+00:00:59.357 --> 00:01:06.245
+Stop each search the first time it touches zero.
+
+00:01:06.245 --> 00:01:12.145
+At each time, count the fraction still searching.
+
+00:01:12.145 --> 00:01:18.611
+The height tends to zero. Eventual success has probability one.
+
+00:01:18.611 --> 00:01:24.465
+Each strip is as long as one search.
+
+00:01:24.465 --> 00:01:30.480
+Give each strip equal height. Their normalized area is the average wait.
+
+00:01:30.480 --> 00:01:37.568
+Far out, multiplying time by four roughly halves the height. Area keeps growing.
+
+00:01:37.568 --> 00:01:46.016
+The mean diverges. A restricted mean counts unfinished waits up to the deadline.
+
+00:01:46.016 --> 00:01:51.811
+An independent restart can occur at a constant rate during active search.
+
+00:01:51.811 --> 00:01:57.753
+Rate one gives an exponential wait of mean one. The intervals vary.
+
+00:01:57.753 --> 00:02:05.217
+A hit and a restart compete. The earlier event ends the attempt.
+
+00:02:05.217 --> 00:02:10.973
+A hit finishes the search. A restart adds a setup delay.
+
+00:02:10.973 --> 00:02:18.370
+The same problem starts afresh with an independent attempt.
+
+00:02:18.370 --> 00:02:24.718
+Let p be the hit probability per attempt. Failures return to the loop.
+
+00:02:24.718 --> 00:02:32.524
+Expected restarts equal the failure probability divided by the hit probability.
+
+00:02:32.524 --> 00:02:38.832
+Mean search time and mean setup time share the same ratio.
+
+00:02:38.832 --> 00:02:45.857
+The study sampled event times directly. It needed no time grid for a path.
+
+00:02:45.857 --> 00:02:53.347
+Three drifts and seven rates gave 21 groups of 50,000 complete searches.
+
+00:02:53.347 --> 00:02:59.506
+All 1,050,000 searches were retained, including the longest waits.
+
+00:02:59.506 --> 00:03:07.327
+At zero drift and cost with rate 2.5, 4.018% were unfinished at time 5.
+
+00:03:07.327 --> 00:03:15.955
+At time 10, 83 remained. Every sampled search finished by time 30.
+
+00:03:15.955 --> 00:03:21.716
+Zero unfinished searches in this sample gives no guaranteed deadline.
+
+00:03:21.716 --> 00:03:29.148
+Use unit distance and diffusion, zero drift and no setup delay.
+
+00:03:29.148 --> 00:03:35.570
+The hit probability per attempt is exp(−√r).
+
+00:03:35.570 --> 00:03:42.243
+Rare restarts leave long detours almost unchecked.
+
+00:03:42.243 --> 00:03:49.034
+Frequent restarts interrupt promising attempts. The mean rises again.
+
+00:03:49.034 --> 00:03:55.348
+Using the square root of the rate turns the slope test into a crossing.
+
+00:03:55.348 --> 00:04:02.283
+Take the positive crossing. At zero the mean is infinite.
+
+00:04:02.283 --> 00:04:09.436
+The optimal rate is about 2.54 and the minimum mean is about 1.54.
+
+00:04:09.436 --> 00:04:16.280
+Does restarting change the middle and the tail equally?
+
+00:04:16.280 --> 00:04:23.345
+Equal steps now multiply time by ten. Mark the median.
+
+00:04:23.345 --> 00:04:30.904
+Both sample medians are near one. Now locate the 99th percentile.
+
+00:04:30.904 --> 00:04:38.307
+The sample 99th percentile falls from 2,611.378 to 7.247.
+
+00:04:38.307 --> 00:04:46.398
+The grid favors rate 1 for the sample median and 2.5 for the finite mean.
+
+00:04:46.398 --> 00:04:52.544
+Add a half-unit delay only after a failed attempt.
+
+00:04:52.544 --> 00:04:59.952
+Both processes pause during setup. There is no initial delay.
+
+00:04:59.952 --> 00:05:07.001
+The same histories support paired comparisons at four delays.
+
+00:05:07.001 --> 00:05:13.597
+Longer setup shifts the best rate downward at zero drift.
+
+00:05:13.597 --> 00:05:20.496
+At rate 2.5 the sample averaged 3.864 restarts before success.
+
+00:05:20.496 --> 00:05:26.296
+A delay of 0.5 adds about 1.932 units to the mean.
+
+00:05:26.296 --> 00:05:32.972
+At rate 10, over 22 restarts on average make setup dominate.
+
+00:05:32.972 --> 00:05:42.025
+Total time equals active time plus delay times the number of restarts.
+
+00:05:42.025 --> 00:05:48.234
+With positive drift the mean is finite even without restarts.
+
+00:05:48.234 --> 00:05:54.860
+At drift 1, the best free-restart mean is about 0.851 instead of 1.
+
+00:05:54.860 --> 00:06:02.096
+At drift 4 the unbroken mean is 0.25. Rate 2.5 raises it to 0.293.
+
+00:06:02.096 --> 00:06:08.850
+At drift 4, the best constant rate was zero at all four delays tested.
+
+00:06:08.850 --> 00:06:15.650
+With finite first and second moments, a local test compares variation and setup cost.
+
+00:06:15.650 --> 00:06:23.423
+Above the threshold a small rate helps. Equality leaves the first-order test undecided.
+
+00:06:23.423 --> 00:06:31.300
+Change the drift and rate. Each curve connects measured unfinished fractions.
+
+00:06:31.300 --> 00:06:37.317
+Move the deadline to count the searches still unfinished.
+
+00:06:37.317 --> 00:06:45.099
+Changing only the delay preserves attempts but can move their finishing times.
+
+00:06:45.099 --> 00:06:51.959
+Compare the mean, the median and late searches separately.
+
+00:06:51.959 --> 00:06:58.361
+What does a new attempt inherit from the last one?
+
+00:06:58.361 --> 00:07:04.158
+The dot starts independently. Retaining information changes the model.
+
+00:07:04.158 --> 00:07:10.418
+This comparison covers constant random rates. A fixed schedule is a separate policy.
+
+00:07:10.418 --> 00:07:18.117
+Is the dot accumulating progress, or just accumulating time?
+
+00:07:18.117 --> 00:07:24.854
+A restart can shorten a detour without making the dot move faster.
+
+00:07:24.854 --> 00:07:32.345
+With zero drift and no delay, a rate near 2.54 minimizes the finite mean.
+
+00:07:32.345 --> 00:07:39.556
+With the stronger drift tested here, continuing was faster on average.
+
+00:07:39.556 --> 00:07:45.524
+Which wait matters? What does a restart cost, and what survives it?
+
