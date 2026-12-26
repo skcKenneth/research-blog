@@ -19,7 +19,13 @@ Cells can separate into domains even when no cell is given a map. One possible e
 
 This study treats cell sorting as a model-discrimination problem. A two-dimensional cellular Potts model generates controlled experiments; nine approved figures expose the trajectory, energy budget, parameter regimes, robustness, and competing interpretations. The system is synthetic and represents no named tissue.
 
+<div data-research-film="36" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/36/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A mechanical hypothesis in lattice form
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · Follow one edge</button>
 
 Each cell occupies a connected set of lattice sites with identity $\sigma_i$ and type $\tau(\sigma_i)$. The configured Hamiltonian is
 
@@ -56,6 +62,8 @@ Positive $\gamma_{AB}$ makes heterotypic contacts expensive. The hypothesis is t
 
 ## Measure sorting, do not merely recognise it
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · Unroll the boundaries</button>
+
 The analysis follows heterotypic boundary length, a neighbour-based sorting index, energy, and the fraction of type A cells at the exterior. In the declared run the final sorting index is $0.5022$. This is substantial reorganisation, not perfect segregation.
 
 <figure class="article-figure">
@@ -66,6 +74,8 @@ The analysis follows heterotypic boundary length, a neighbour-based sorting inde
 The distinction is important. An image-based conclusion can be dominated by colour choice or cluster size; a scalar index can also hide topology. Keeping several diagnostics prevents either representation from becoming the entire argument.
 
 ## Adhesion competes with activity
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · Interior and rim</button>
 
 Differential adhesion predicts regimes rather than a universal outcome. The phase scan varies $\gamma_{AB}$ and active motility. Stronger interfacial tension encourages separation; activity can accelerate exploration at moderate levels but can also continually disrupt interfaces.
 
@@ -90,6 +100,8 @@ This is where “sorting” and “engulfment” diverge. Sorting measures wheth
 
 ## Coarsening carries dynamical information
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · A length from edges</button>
+
 If a characteristic domain size obeys
 
 $$
@@ -104,6 +116,8 @@ then $\alpha$ summarises how quickly small domains disappear and larger ones gro
 </figure>
 
 ## Initial conditions test whether the endpoint is inevitable
+
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What the start leaves behind</button>
 
 Four starts—random, A-core, B-core, and striped—probe path dependence. If all routes converge, the energy landscape is strongly organising on the simulated timescale. If they do not, metastability is scientifically informative rather than an inconvenience.
 
@@ -126,6 +140,8 @@ The Hamiltonian can also be decomposed. A fall in contact energy may be offset b
 
 ## What the computation supports
 
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · What counts as alone?</button>
+
 The pinned environment passes three automated tests. The complete reproduction regenerates and checksum-validates 35 declared outputs, including all nine figure groups. A second quick run was rebuilt from an empty output directory. Panel labels, legends, long titles, and axis annotations were visually audited; text is black and the palette remains distinguishable without relying on red–green contrast.
 
 The evidence supports a bounded conclusion: differential adhesion can produce sorting in this controlled two-dimensional model, while motility, medium affinity, initial state, and finite simulation time materially affect the observed morphology.
@@ -133,6 +149,8 @@ The evidence supports a bounded conclusion: differential adhesion can produce so
 It does **not** show that adhesion is sufficient in every tissue. Real morphogenesis may involve chemotaxis, polarity, proliferation, extracellular matrix, active stresses, three-dimensional geometry, and time-varying adhesion.
 
 ## A useful next experiment
+
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · Two pictures, one score</button>
 
 The next research step is not simply a larger grid. It is an identifiability test: generate several mechanisms that match the same endpoint, then ask which time-resolved measurements distinguish them. Interface fluctuations, neighbour-exchange rates, radial composition, and shape statistics are promising candidates.
 
