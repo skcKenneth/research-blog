@@ -24,7 +24,13 @@ redirectFrom: []
 
 這不是任何物種的資源評估，亦沒有用實際漁業資料校準。模型刻意保持精簡，讓作用機制和限制都清楚可見。
 
+<div data-research-film="41" lang="zh" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/41/zh-Hant.html" hreflang="zh-Hant">完整文字稿（英語旁白及繁體中文字幕）</a></p>
+
 ## 一個具有兩種密度門檻的族群
+
+<button type="button" class="rb-watch" data-rb-chapter="0">睇呢一段 · 從同一點出發</button>
 
 設 \(P_t\) 為第 \(t\) 期採收後的族群數量，更新式為
 
@@ -64,6 +70,8 @@ $$
 
 ## 三套政策代表三種回應
 
+<button type="button" class="rb-watch" data-rb-chapter="1">睇呢一段 · 把數量變成請求</button>
+
 固定配額每期要求相同絕對數量：
 
 $$
@@ -96,6 +104,8 @@ $$
 這個分法很重要，因為政策不只是一個參數，而是把觀察狀態映射成行動的規則。保護線只有在數量觀察準確、行動沒有過度延遲時，才真正能緩衝 Allee 門檻。
 
 ## 風險懸崖
+
+<button type="button" class="rb-watch" data-rb-chapter="2">睇呢一段 · 一百五十條路</button>
 
 實驗記錄兩項輸出：
 
@@ -131,6 +141,8 @@ $$
 
 ## 把模擬讀成一項決策研究
 
+<button type="button" class="rb-watch" data-rb-chapter="3">睇呢一段 · 風險與產量</button>
+
 這個參數網格不只是在比較三條曲線，而是在依次回答幾個問題。第一，未採收模型在 Allee 門檻上下是否呈現預期動力？第二，每套控制器是否真的執行其聲稱的「狀態到行動」規則？第三，政策比較是否使用相同的環境擾動？本研究以 common random numbers 讓政策面對同一批 150 條環境序列，減少無關的 Monte Carlo 差異。
 
 通過機制檢查後，34 列風險—產量摘要才有決策意義。每列雖然聚合 150 條軌跡，原始崩潰次數、實現產量與代表性時間序列仍分開保留，因為相同平均採收可以來自完全不同的歷史。
@@ -147,6 +159,8 @@ $$
 最後一列只表示有限樣本內沒有觀察到崩潰，不表示未知的真實機率等於零。
 
 ## 零次事件仍有不確定性
+
+<button type="button" class="rb-watch" data-rb-chapter="4">睇呢一段 · 零次意味着甚麼？</button>
 
 若 \(X\sim\mathrm{Binomial}(n,p)\)，\(\hat p=X/n\) 只是估計的一部分。當 \(X=0\) 時，95% 上界的簡單近似是
 
@@ -166,6 +180,8 @@ $$
 額外模擬應優先放在決策邊界，而不是已經每次崩潰的設定。序列式模擬亦可在某控制明顯不安全時提早停止，把運算資源轉到信賴區間仍跨越風險容許值的點。
 
 ## 為何回饋會改寫前沿
+
+<button type="button" class="rb-watch" data-rb-chapter="5">睇呢一段 · 兩條線之間</button>
 
 自適應規則改變的不是生物參數，而是抽取時機：
 
@@ -191,6 +207,8 @@ $$
 
 ## 從完美狀態變數到可用政策
 
+<button type="button" class="rb-watch" data-rb-chapter="6">睇呢一段 · 規則看到的是甚麼？</button>
+
 現實政策看到的是估計而非 \(P_t\)。若有對數尺度觀察誤差與一個時間步延遲，
 
 $$
@@ -203,6 +221,8 @@ $$
 所以至少有三個設計變數：生物保護線、監測與觀察模型、保護線以上的控制強度。只最佳化第三項並不完整。後續可從不確定集合抽取 \((r,L,\sigma)\)，加入延遲與觀察噪聲，在產量限制下最小化最壞情境或上尾崩潰風險；若把族群當作隱藏狀態，亦可依保守的 posterior quantile 而不是單一點估計作決策。
 
 ## 甚麼才算更強證據？
+
+<button type="button" class="rb-watch" data-rb-chapter="7">睇呢一段 · 同路重播</button>
 
 這項研究回答的是機制問題。若要接近實際管理分析，至少要：
 
@@ -217,6 +237,8 @@ $$
 
 ## 保護線不是免費保證
 
+<button type="button" class="rb-watch" data-rb-chapter="8">睇呢一段 · 移動探針</button>
+
 自適應規則使用沒有延遲的真實 \(P_t\)，但管理者實際觀察的可能是帶誤差代理：
 
 $$
@@ -229,11 +251,15 @@ $$
 
 ## 驗證與下一個研究問題
 
+<button type="button" class="rb-watch" data-rb-chapter="9">睇呢一段 · 把路徑與證據分開</button>
+
 完整設定產生 34 行風險—產量摘要、代表軌跡、四組圖與動畫。六項單元測試、輸出驗證和 SHA-256 清單檢查均通過。這些證據支持程式及所報告的合成摘要。
 
 更強的研究可把族群數量視為隱藏狀態，在濾波不確定性下比較政策；亦可加入自相關環境、延遲控制、其他 Allee 機制，以及對 \(r\)、\(L\) 和 \(\sigma\) 不確定性的穩健最佳化。政策排名應在多個時間尺度上作樣本外評估，而不只依賴一個固定參數網格。
 
 ## 結語
+
+<button type="button" class="rb-watch" data-rb-chapter="10">睇呢一段 · 回到金點</button>
 
 環境變化不只是圍繞永續平均值的雜訊。在 Allee 門檻附近，它可以揭露恢復與崩潰之間的非線性邊界。
 

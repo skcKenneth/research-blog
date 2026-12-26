@@ -23,7 +23,13 @@ This synthetic study compares a fixed quota, proportional harvesting, and a thre
 
 It is not a stock assessment and is not calibrated to a named species. The model is deliberately compact so that the mechanism and the limitations remain visible.
 
+<div data-research-film="41" lang="en" id="research-film"></div>
+
+<p class="rb-transcript"><a href="/research-blog/films/ivory-kc-v3/41/en.html" hreflang="en">Full transcript with English narration and captions</a></p>
+
 ## A population with two density thresholds
+
+<button type="button" class="rb-watch" data-rb-chapter="0">Watch this chapter · A shared starting point</button>
 
 Let \(P_t\) denote population abundance after harvesting at time \(t\). The update is
 
@@ -63,6 +69,8 @@ Each policy-intensity setting is evaluated with 150 stochastic replicates over 2
 
 ## Three policies encode three responses
 
+<button type="button" class="rb-watch" data-rb-chapter="1">Watch this chapter · From abundance to a request</button>
+
 A fixed quota requests the same absolute amount:
 
 $$
@@ -95,6 +103,8 @@ with \(P_s=60\) in the default experiment. Harvest stops at or below the refuge.
 This framing matters because a policy is not just a parameter. It is a mapping from observed state to action. The refuge rule can buffer the Allee threshold only if abundance is observed accurately and action is timely.
 
 ## The risk cliff
+
+<button type="button" class="rb-watch" data-rb-chapter="2">Watch this chapter · A hundred and fifty paths</button>
 
 Two outputs are recorded:
 
@@ -130,6 +140,8 @@ where \(\theta\) includes the policy family and its control, \(N\) is the planni
 
 ## Reading the experiment as a decision study
 
+<button type="button" class="rb-watch" data-rb-chapter="3">Watch this chapter · Risk and yield</button>
+
 The simulation grid is easiest to interpret as a sequence of increasingly demanding questions.
 
 First, **does the unharvested model behave as intended?** Above the Allee threshold, the population should be capable of returning toward the seasonally varying capacity; below it, per-capita growth should be negative. Second, **does each controller implement the declared state-to-action rule?** A fixed quota should not quietly become proportional when abundance is low, and the adaptive rule should not harvest below its refuge. Third, **does a comparison use the same environmental evidence?** Common random numbers make the policies experience the same 150 shock sequences at a given control level, reducing irrelevant Monte Carlo variation in pairwise comparisons.
@@ -149,6 +161,8 @@ The last row says that this finite experiment observed no collapse, not that the
 
 ## Zero events still have uncertainty
 
+<button type="button" class="rb-watch" data-rb-chapter="4">Watch this chapter · What does zero mean?</button>
+
 For a binomial event count \(X\sim\mathrm{Binomial}(n,p)\), the plug-in estimate \(\hat p=X/n\) is only one part of the result. When \(X=0\), a simple 95% upper rule of thumb is
 
 $$
@@ -167,6 +181,8 @@ The change from 3/150 collapses at proportional control \(0.14\) to 150/150 at \
 More replicates are most valuable near the decision boundary, not at settings that already collapse in every run. Sequential simulation could stop early when a control is clearly unsafe and redirect computation toward points whose confidence interval overlaps the tolerated risk.
 
 ## Why feedback changes the frontier
+
+<button type="button" class="rb-watch" data-rb-chapter="5">Watch this chapter · Between the thresholds</button>
 
 The adaptive controller changes the timing of extraction. Its derivative with respect to abundance is
 
@@ -192,6 +208,8 @@ The experiment supports a conditional mechanism: when a strong Allee threshold e
 
 ## From a perfect state variable to a usable policy
 
+<button type="button" class="rb-watch" data-rb-chapter="6">Watch this chapter · What does the rule see?</button>
+
 A real rule acts on an estimate rather than on \(P_t\). Suppose log-scale observation error and a one-step delay give
 
 $$
@@ -204,6 +222,8 @@ Now the safety margin must cover the distance between refuge and Allee threshold
 This suggests three design variables: the biological refuge, the monitoring schedule and observation model, and the control intensity above the refuge. Optimising only the third is incomplete. A stronger formulation would draw \((r,L,\sigma)\) from an uncertainty set, simulate delayed noisy observations, and minimise worst-case or upper-tail collapse risk subject to a yield requirement. A hidden-state version could use a particle filter and make harvest depend on a conservative posterior quantile rather than a point estimate.
 
 ## What would count as stronger evidence?
+
+<button type="button" class="rb-watch" data-rb-chapter="7">Watch this chapter · Replay the same path</button>
 
 The present results answer a mechanism question with a controlled synthetic experiment. Several additions would move it toward a management analysis:
 
@@ -218,6 +238,8 @@ These additions may change the ranking. That is why the current result remains a
 
 ## Why the refuge is not a free guarantee
 
+<button type="button" class="rb-watch" data-rb-chapter="8">Watch this chapter · Move the probe</button>
+
 The adaptive rule uses true \(P_t\) without delay. A real manager observes a noisy proxy, perhaps
 
 $$
@@ -230,11 +252,15 @@ The experiment also treats environmental shocks as independent, contains no age 
 
 ## Verification and the next research question
 
+<button type="button" class="rb-watch" data-rb-chapter="9">Watch this chapter · A path and the evidence</button>
+
 The full configuration produced 34 risk–yield summary rows, representative trajectories, four figure families, and an animation. Six unit tests, output validation, and the SHA-256 manifest check passed. These checks support the code and the reported synthetic summaries.
 
 A stronger study would treat abundance as a hidden state and compare policies under filtering uncertainty. It could introduce autocorrelated environments, delayed control, alternative Allee mechanisms, and robust optimization over uncertain \(r\), \(L\), and \(\sigma\). Policy ranking should then be evaluated out of sample over several horizons rather than on one fixed parameter grid.
 
 ## Conclusion
+
+<button type="button" class="rb-watch" data-rb-chapter="10">Watch this chapter · Back to the gold point</button>
 
 Environmental variation does not merely add noise around a sustainable mean. Near an Allee threshold, it can expose a nonlinear boundary between recovery and collapse.
 

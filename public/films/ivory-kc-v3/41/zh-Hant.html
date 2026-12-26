@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同樣採收八個單位，結局一樣嗎？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/when-sustainable-harvesting-becomes-a-trap/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 41</span>
+<h1>同樣採收八個單位，結局一樣嗎？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>從同一點出發</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT53.118S">00:53</time><span>把數量變成請求</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT100.433S">01:40</time><span>一百五十條路</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT160.493S">02:40</time><span>風險與產量</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT194.091S">03:14</time><span>零次意味着甚麼？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT237.598S">03:57</time><span>兩條線之間</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT270.219S">04:30</time><span>規則看到的是甚麼？</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT301.832S">05:01</time><span>同路重播</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT329.403S">05:29</time><span>移動探針</span></a></li>
+<li><a href="#chapter-10"><time datetime="PT362.950S">06:02</time><span>把路徑與證據分開</span></a></li>
+<li><a href="#chapter-11"><time datetime="PT395.611S">06:35</time><span>回到金點</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>從同一點出發</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT13.209S">00:13.209</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with seventy units of a population. Two rules both ask for eight. That&#x27;s this gold point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">族群起初有 70 個單位。兩條規則都要求採收 8，正是這個金點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT13.209S">00:13.209</time></a> <span class="until">至 <time datetime="PT18.942S">00:18.942</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the environment follows the same path, could those two rules have radically different endings?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環境走過同一條路，這兩條規則的結局會相差很遠嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.942S">00:18.942</time></a> <span class="until">至 <time datetime="PT24.607S">00:24.607</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we take anything away, watch how much this imaginary population adds on its own.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先不採收，看看這個假想族群本身會增加多少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.607S">00:24.607</time></a> <span class="until">至 <time datetime="PT31.184S">00:31.184</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Hold capacity at a hundred. Between twenty and a hundred the growth curve sits above zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定承載量為 100。數量在 20 與 100 之間時，增長為正。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT31.184S">00:31.184</time></a> <span class="until">至 <time datetime="PT38.489S">00:38.489</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slip just below twenty, and growth turns negative. Even without removals, the next step takes us lower.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一旦跌至 20 以下，增長轉負。即使不採收，下一步還會下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT38.489S">00:38.489</time></a> <span class="until">至 <time datetime="PT44.921S">00:44.921</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s the strong Allee effect in this model. The direction of motion flips at the lower crossing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是模型中的強 Allee 效應。運動方向在較低的交點反轉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT44.921S">00:44.921</time></a> <span class="until">至 <time datetime="PT53.118S">00:53.118</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let capacity rise and fall with the seasons. The upper crossing moves. The lower one stays put.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓承載量隨季節起伏。上方交點移動，下方交點留在原處。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>把數量變成請求</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT53.118S">00:53.118</time></a> <span class="until">至 <time datetime="PT59.722S">00:59.722</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the requests back on the graph. A fixed quota of eight draws a horizontal line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把採收要求放回圖中。固定配額 8 畫出一條水平線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT59.722S">00:59.722</time></a> <span class="until">至 <time datetime="PT67.518S">01:07.518</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At eighty, that&#x27;s a tenth of the population. At forty, the same request takes a fifth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數量為 80 時，要求佔十分之一。降至 40 時，便佔五分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT67.518S">01:07.518</time></a> <span class="until">至 <time datetime="PT73.693S">01:13.693</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A proportional rule draws a sloping line through zero. Here it asks for fourteen percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比例規則畫出通過原點的斜線。這裏要求採收 14%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT73.693S">01:13.693</time></a> <span class="until">至 <time datetime="PT79.147S">01:19.147</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now bend a third line at sixty. To the left it runs flat along zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三條線在 60 處轉折，左邊一直貼着零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT79.147S">01:19.147</time></a> <span class="until">至 <time datetime="PT84.235S">01:24.235</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To the right it takes eighty percent of the excess. At seventy that excess is ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右邊只取超出部分的 80%。數量為 70，超出部分就是 10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.235S">01:24.235</time></a> <span class="until">至 <time datetime="PT92.288S">01:32.288</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight units again. With capacity a hundred, both rules leave seventy two and a half after growth and removal.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">又是 8。承載量為 100 時，兩條規則在增長和採收後都留下 72.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT92.288S">01:32.288</time></a> <span class="until">至 <time datetime="PT100.433S">01:40.433</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One step later the horizontal line still asks for eight. The bent line now asks for ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下一步，水平線仍要求 8，轉折線卻要求 10。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>一百五十條路</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT100.433S">01:40.433</time></a> <span class="until">至 <time datetime="PT107.622S">01:47.622</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article pairs the rules across a hundred and fifty synthetic environments. Each path lasts two hundred steps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章用 150 條合成環境序列配對比較，每條長 200 步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT107.622S">01:47.622</time></a> <span class="until">至 <time datetime="PT114.993S">01:54.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Seasons repeat every twelve steps. Independent random shocks change the height of each rise and fall.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">季節每 12 步重複一次。獨立隨機擾動改變每次起伏的高度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.993S">01:54.993</time></a> <span class="until">至 <time datetime="PT120.676S">02:00.676</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each dot stands for one run. Fill it if the population ever drops below one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每一點代表一次模擬。族群數量曾低於 1，便把點填滿。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT120.676S">02:00.676</time></a> <span class="until">至 <time datetime="PT126.573S">02:06.573</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Twenty marks a change in growth. One is the separate cutoff used to count collapses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">20 是增長轉向的門檻。統計崩潰用的是另一條界線 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT126.573S">02:06.573</time></a> <span class="until">至 <time datetime="PT133.417S">02:13.417</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a quota of seven, just one dot fills. The mean yield is about seven per step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">配額為 7，只有一點填滿。每步平均實現產量約為 7。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT133.417S">02:13.417</time></a> <span class="until">至 <time datetime="PT140.950S">02:20.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise the quota to eight. Twenty eight dots fill, while mean yield edges up to seven point two three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">配額升至 8，填滿的點增至 28，平均產量微升至 7.23。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT140.950S">02:20.950</time></a> <span class="until">至 <time datetime="PT147.150S">02:27.150</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At nine, all one hundred and fifty fill. Mean yield drops to one point eight nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">配額為 9，150 點全部填滿。平均產量跌至 1.89。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT147.150S">02:27.150</time></a> <span class="until">至 <time datetime="PT153.839S">02:33.839</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Why would asking for more bring in less? A request can exceed everything that&#x27;s available after growth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為何要求越高，所得越少？採收要求可以超過增長後的可用量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT153.839S">02:33.839</time></a> <span class="until">至 <time datetime="PT160.493S">02:40.493</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Once the population reaches zero, there&#x27;s nothing left to collect in all the remaining steps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一旦數量降到零，往後所有步驟都再無收成。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>風險與產量</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT160.493S">02:40.493</time></a> <span class="until">至 <time datetime="PT166.781S">02:46.781</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn each count into a fraction and move it up the page. Move right for a larger mean yield.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把崩潰次數化為比例，沿縱軸向上量度。平均產量越大，越向右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT166.781S">02:46.781</time></a> <span class="until">至 <time datetime="PT173.122S">02:53.122</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the three quota points turn back. The largest request lands farthest to the left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看這三個配額點怎樣折返。要求最大的點落在最左方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT173.122S">02:53.122</time></a> <span class="until">至 <time datetime="PT181.088S">03:01.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A proportional request of fourteen percent gives three collapses. At sixteen percent every run collapses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比例定為 14% 時有 3 次崩潰。升至 16%，每次都崩潰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT181.088S">03:01.088</time></a> <span class="until">至 <time datetime="PT187.129S">03:07.129</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That jump leaves an open question. The grid never sampled a rate halfway between those two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跳變位置仍有疑問。網格沒有測試兩個比例正中間的數值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT187.129S">03:07.129</time></a> <span class="until">至 <time datetime="PT194.091S">03:14.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The bent rule lands on the bottom edge. At eighty percent of the surplus its mean yield exceeds ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉折規則落在底邊。取超出部分的 80%，平均產量超過 10。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>零次意味着甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.091S">03:14.091</time></a> <span class="until">至 <time datetime="PT200.647S">03:20.647</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">None of those hundred and fifty runs collapsed. Would zero events rule out a risk of one percent?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這 150 次都沒有崩潰。零次事件能否排除 1% 的風險？</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.647S">03:20.647</time></a> <span class="until">至 <time datetime="PT207.601S">03:27.601</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine independent runs with that exact risk. Each has a ninety nine percent chance of avoiding collapse.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設各次模擬互相獨立，風險正好為 1%。每次有 99% 機會沒有崩潰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT207.601S">03:27.601</time></a> <span class="until">至 <time datetime="PT214.267S">03:34.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For two clean runs multiply those chances. For three, multiply once more. Keep going.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">連續兩次無事就把機率相乘，第三次再乘一次，如此類推。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT214.267S">03:34.267</time></a> <span class="until">至 <time datetime="PT220.262S">03:40.262</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a hundred and fifty factors, the chance of seeing no events is still about twenty two percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">乘到 150 項，仍有約 22% 機會完全看不到事件。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT220.262S">03:40.262</time></a> <span class="until">至 <time datetime="PT226.316S">03:46.316</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn the question around. What risk would make an empty set of events a five percent outcome?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反過來想。風險是多少時，零次事件的機率才降至 5%？</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT226.316S">03:46.316</time></a> <span class="until">至 <time datetime="PT232.504S">03:52.504</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s the exact one sided upper confidence limit here, a little under two percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是此處精確的 95% 單側信賴上限，略低於 2%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT232.504S">03:52.504</time></a> <span class="until">至 <time datetime="PT237.598S">03:57.598</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So a clean row of dots leaves plenty of room for a one percent risk.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以整排空心點，仍然容許 1% 的風險。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>兩條線之間</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT237.598S">03:57.598</time></a> <span class="until">至 <time datetime="PT244.283S">04:04.283</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Return to the bend at sixty. It&#x27;s forty units above the point where natural growth changes sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 60 的轉折點。它比自然增長轉向的門檻高 40 個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT244.283S">04:04.283</time></a> <span class="until">至 <time datetime="PT250.623S">04:10.623</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trace a decline from seventy to fifty. The two requests start together and pull apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿着數量從 70 降到 50 的過程，兩個要求從同一點分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT250.623S">04:10.623</time></a> <span class="until">至 <time datetime="PT256.776S">04:16.776</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Below sixty, the bent rule asks for nothing. The fixed quota still asks for eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">低於 60，轉折規則要求為零。固定配額仍要求 8。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT256.776S">04:16.776</time></a> <span class="until">至 <time datetime="PT264.364S">04:24.364</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At fifty, with capacity a hundred, natural growth adds seven and a half. Compare the next two positions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數量為 50，承載量為 100，自然增長是 7.5。比較下一步兩個位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT264.364S">04:24.364</time></a> <span class="until">至 <time datetime="PT270.219S">04:30.219</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One goes up to fifty seven and a half. The other slips to forty nine and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個升至 57.5，另一個卻降至 49.5。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>規則看到的是甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT270.219S">04:30.219</time></a> <span class="until">至 <time datetime="PT277.212S">04:37.212</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So far the bent rule has seen the true population immediately. Let&#x27;s separate the reading from the truth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到目前為止，轉折規則即時看見真實數量。現在把讀數和真值分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT277.212S">04:37.212</time></a> <span class="until">至 <time datetime="PT283.144S">04:43.144</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose the true value is fifty five, but the reading is fifteen percent too high.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設真值為 55，讀數卻高估 15%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT283.144S">04:43.144</time></a> <span class="until">至 <time datetime="PT289.743S">04:49.743</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The reading crosses sixty. A rule that should have stopped now requests two point six units.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讀數越過 60。本來應該停止的規則，改為要求採收 2.6。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT289.743S">04:49.743</time></a> <span class="until">至 <time datetime="PT296.231S">04:56.231</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A delay can do the same thing. Picture an old reading of seventy still driving today&#x27;s decision.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">延遲也有相似效果。想像今天仍按上一步的讀數 70 作決定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT296.231S">04:56.231</time></a> <span class="until">至 <time datetime="PT301.832S">05:01.832</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That would bring back our request of eight, even though the present abundance is below sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使目前數量已低於 60，要求也會回到 8。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>同路重播</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT301.832S">05:01.832</time></a> <span class="until">至 <time datetime="PT308.395S">05:08.395</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s isolate that effect with a short example. These next forty eight steps are a separate construction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另建一個短例子來分辨影響。以下 48 步與研究的模擬分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT308.395S">05:08.395</time></a> <span class="until">至 <time datetime="PT315.202S">05:15.202</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with a smooth seasonal cycle. Then lower capacity by eighteen for just two consecutive updates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先畫平滑的季節循環，再把連續兩步的承載量各調低 18。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT315.202S">05:15.202</time></a> <span class="until">至 <time datetime="PT321.635S">05:21.635</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Replay the identical dip for both rules. Only the response changes between the two traces.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個規則重播完全相同的低谷。兩條軌跡的差別只來自回應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT321.635S">05:21.635</time></a> <span class="until">至 <time datetime="PT329.403S">05:29.403</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A single shared path can expose the mechanism. Estimating a frequency takes many independent paths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一條共用路徑能顯示機制。估計頻率卻需要多條獨立路徑。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>移動探針</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT329.403S">05:29.403</time></a> <span class="until">至 <time datetime="PT336.008S">05:36.008</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the interactive example, follow the two paths through the dip. The fixed request keeps coming.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在互動例子裏，跟着兩條軌跡走過低谷。固定配額一直要求採收。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT336.008S">05:36.008</time></a> <span class="until">至 <time datetime="PT341.612S">05:41.612</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The quota path crosses twenty on step twenty one and reaches zero two steps later.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定配額的軌跡在第 21 步跌穿 20，兩步後降至零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT341.612S">05:41.612</time></a> <span class="until">至 <time datetime="PT347.653S">05:47.653</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The bent rule switches off while its population is low. This path recovers above sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉折規則在數量偏低時停止採收，這條軌跡回升至 60 以上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT347.653S">05:47.653</time></a> <span class="until">至 <time datetime="PT354.551S">05:54.551</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch to a delayed reading. Just after the dip begins, the old reading still triggers a request.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">切換成延遲讀數。低谷開始後，舊讀數仍觸發採收。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT354.551S">05:54.551</time></a> <span class="until">至 <time datetime="PT362.950S">06:02.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try a high reading as well. Those changes illustrate sensitivity. Neither appeared in the original comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再試高估讀數。這些變化只示範敏感度，原研究沒有測試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-10" aria-labelledby="heading-10">
+<div class="ch">
+<h2 id="heading-10"><b>10</b>把路徑與證據分開</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-10">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT362.950S">06:02.950</time></a> <span class="until">至 <time datetime="PT369.380S">06:09.380</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Reset the reading. Move the probe all the way right and compare the mean yield so far.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重設讀數。把探針移到最右邊，比較截至該步的平均產量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT369.380S">06:09.380</time></a> <span class="until">至 <time datetime="PT376.069S">06:16.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The horizontal rule keeps its request even after collapse. The realized harvest stays at zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">崩潰後，水平規則仍然提出要求，但實現採收量一直是零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT376.069S">06:16.069</time></a> <span class="until">至 <time datetime="PT382.228S">06:22.228</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now remove the dip. On this new path the same quota lasts through all forty eight steps.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在移走低谷。在新路徑上，同一配額維持了整整 48 步。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT382.228S">06:22.228</time></a> <span class="until">至 <time datetime="PT389.400S">06:29.400</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The study uses a longer horizon and thirty four settings. Every setting faces the same bank of shocks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究的期間更長，共有 34 種設定。每種都面對同一批擾動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT389.400S">06:29.400</time></a> <span class="until">至 <time datetime="PT395.611S">06:35.611</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A stronger check would freeze each rule and try fresh paths over several different horizons.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">更有力的檢查會固定規則，在不同長度的新路徑上再試。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-11" aria-labelledby="heading-11">
+<div class="ch">
+<h2 id="heading-11"><b>11</b>回到金點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-11">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT395.611S">06:35.611</time></a> <span class="until">至 <time datetime="PT401.828S">06:41.828</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are synthetic populations. There are no species measurements behind the curves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些都是合成族群。曲線背後沒有任何物種的實測數據。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT401.828S">06:41.828</time></a> <span class="until">至 <time datetime="PT407.858S">06:47.858</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The fixed and bent rules both start at the gold dot, asking for eight out of seventy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水平線和轉折線都從金點出發，在 70 個單位中要求採收 8。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT407.858S">06:47.858</time></a> <span class="until">至 <time datetime="PT413.554S">06:53.554</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They part ways because tomorrow&#x27;s request depends on where today&#x27;s population lands.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它們隨後分開，因為下一次要求如何改變，取決於今天的落點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT413.554S">06:53.554</time></a> <span class="until">至 <time datetime="PT419.275S">06:59.275</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember the two hundred step comparison. Count the filled dots separately from the mean yield.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回想 200 步的比較。把填滿的點和平均實現產量分開讀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT419.275S">06:59.275</time></a> <span class="until">至 <time datetime="PT427.350S">07:07.350</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So did that identical first request lead to identical risk? And what can an empty row really tell us?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣的首次要求，風險也一樣嗎？一行空心點究竟說明了甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT427.350S">07:07.350</time></a> <span class="until">至 <time datetime="PT434.448S">07:14.448</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No. With a fixed request of eight, twenty eight of the hundred and fifty paths crossed the collapse cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">觀察結果不同。固定配額 8 有 28 條路徑跌穿界線，共 150 條。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT434.448S">07:14.448</time></a> <span class="until">至 <time datetime="PT441.599S">07:21.599</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The bent rule stops asking at sixty or below. On those same paths it recorded no collapses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">轉折規則在 60 或以下停止採收。同一批路徑沒有崩潰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT441.599S">07:21.599</time></a> <span class="until">至 <time datetime="PT448.465S">07:28.465</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even at one percent risk per independent run, that empty row would turn up about twenty two percent of the time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使每次獨立模擬有 1% 風險，全排空心點的機會仍約有 22%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT448.465S">07:28.465</time></a> <span class="until">至 <time datetime="PT456.161S">07:36.161</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This synthetic comparison covers two hundred steps with immediate, accurate readings. What happens beyond them is still open.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合成比較只涵蓋 200 步，讀數即時準確。往後情況仍然未知。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/when-sustainable-harvesting-becomes-a-trap/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
