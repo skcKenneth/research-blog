@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Urban Microclimate Modeling: A Comprehensive Physics-Based Framework for Thermal Comfort Optimization and Strategic Tree Placement · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-10-18-blog-post-5/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 72</span>
+<h1>Advanced Urban Microclimate Modeling: A Comprehensive Physics-Based Framework for Thermal Comfort Optimization and Strategic Tree Placement</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>Ten trees missing?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT68.155S">01:08</time><span>Which branch carries the wind?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT129.849S">02:09</time><span>Why does shade stop changing at two?</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT193.507S">03:13</time><span>What does the score measure?</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT258.770S">04:18</time><span>What happens on a second visit?</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT347.288S">05:47</time><span>Which figure can we reproduce?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>Ten trees missing?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.025S">00:11.025</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The counter says fifty trees. The map shows forty. Where did the other ten go?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The counter says 50 trees. The map shows 40. Where did the other ten go?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.025S">00:11.025</time></a> <span class="until">to <time datetime="PT17.786S">00:17.786</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each little patch holds five trees. Count the patches along the top, then the row below.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Five trees per patch. Count the top row, then the one below.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.786S">00:17.786</time></a> <span class="until">to <time datetime="PT23.777S">00:23.777</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To see why this matters, lift one block out of the map. What does a tree actually change?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Lift one block out of the map. What does a tree change?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.777S">00:23.777</time></a> <span class="until">to <time datetime="PT29.234S">00:29.234</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start with a street in sunlight. Energy absorbed by the pavement can warm it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start with a sunlit street. Absorbed energy can warm the pavement.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.234S">00:29.234</time></a> <span class="until">to <time datetime="PT35.845S">00:35.845</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Some energy warms the air. Some evaporates water. Some travels into the ground.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Energy can warm the air, evaporate water or travel into the ground.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.845S">00:35.845</time></a> <span class="until">to <time datetime="PT41.299S">00:41.299</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That was a surface. The archived program tracks a lump of air instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">That was a surface. The archived program tracks a volume of air.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.299S">00:41.299</time></a> <span class="until">to <time datetime="PT47.895S">00:47.895</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take one illustrative block, a hundred meters across. Its air layer is ten meters deep.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Our example block is 100 m across. The modelled air layer is 10 m deep.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.895S">00:47.895</time></a> <span class="until">to <time datetime="PT54.716S">00:54.716</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the model&#x27;s noon setting, the ground and two facades contribute just over two megawatts of solar heat.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At model noon, the ground and two facades absorb 2.10 MW of solar heat.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.716S">00:54.716</time></a> <span class="until">to <time datetime="PT60.694S">01:00.694</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add heat from pedestrians. Subtract the convective and radiative losses in this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add heat from pedestrians. Subtract convection and radiation here.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.694S">01:00.694</time></a> <span class="until">to <time datetime="PT68.155S">01:08.155</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before any smoothing, one sixty second update adds about nine tenths of a degree to this air.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One 60 s update adds about 0.92°C before smoothing.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Which branch carries the wind?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT68.155S">01:08.155</time></a> <span class="until">to <time datetime="PT75.560S">01:15.560</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look closer at convection. A breeze can carry energy away when the street air is warmer than its surroundings.</dd></div>
+<div><dt>English captions</dt><dd lang="en">When street air is warmer than its surroundings, wind helps carry energy away.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT75.560S">01:15.560</time></a> <span class="until">to <time datetime="PT82.012S">01:22.012</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start with an upstream speed of five meters per second. Raise the buildings on either side.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start at 5 m/s upstream. Raise the buildings on either side.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT82.012S">01:22.012</time></a> <span class="until">to <time datetime="PT87.694S">01:27.694</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The code damps the wind exponentially as height grows relative to the width of the block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The code damps wind exponentially as the height to width ratio rises.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT87.694S">01:27.694</time></a> <span class="until">to <time datetime="PT93.868S">01:33.868</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At fifty meters tall and a hundred across, we get about four and a half meters per second.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 50 m high and 100 m across, the model gives about 4.52 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT93.868S">01:33.868</time></a> <span class="until">to <time datetime="PT100.301S">01:40.301</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now grow five trees. Each one takes away five percent of that same starting speed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Grow five trees. Each takes 5% off the same starting speed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT100.301S">01:40.301</time></a> <span class="until">to <time datetime="PT105.651S">01:45.651</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The separate wind calculation now gives three point three nine meters per second.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The separate wind calculation now gives 3.39 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.651S">01:45.651</time></a> <span class="until">to <time datetime="PT110.898S">01:50.898</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But follow the wire back to the air calculation. Which of those two speeds goes in?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Trace the connection to the air model. Which speed does it use?</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT110.898S">01:50.898</time></a> <span class="until">to <time datetime="PT117.802S">01:57.802</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Convection still uses four point five two. Tree drag enters the comfort score through a different branch.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Convection still uses 4.52. Tree drag enters the score on another branch.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.802S">01:57.802</time></a> <span class="until">to <time datetime="PT123.433S">02:03.433</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The wind input has another surprise. Its daily curve starts at negative three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The daily wind input starts at −3 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT123.433S">02:03.433</time></a> <span class="until">to <time datetime="PT129.849S">02:09.849</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a problem for a speed. Here it even reverses the sign of the convection coefficient.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A speed cannot be negative. Here even the convection coefficient changes sign.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Why does shade stop changing at two?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT129.849S">02:09.849</time></a> <span class="until">to <time datetime="PT135.313S">02:15.313</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now watch a shadow move. Use a flat canopy just for this drawing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Watch a shadow move under a flat illustrative canopy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT135.313S">02:15.313</time></a> <span class="until">to <time datetime="PT141.886S">02:21.886</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">When the light tilts, the shadow slides across the pavement, even with the trunk standing still.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Tilt the light and the shadow slides across the pavement.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT141.886S">02:21.886</time></a> <span class="until">to <time datetime="PT147.075S">02:27.075</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">On a real street, the shape of the crown and gaps between leaves would matter too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Crown shape and gaps between leaves would also matter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT147.075S">02:27.075</time></a> <span class="until">to <time datetime="PT154.422S">02:34.422</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archived calculation never draws that shadow. It assigns one solar multiplier to the whole block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The code applies a single solar multiplier to the entire block.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT154.422S">02:34.422</time></a> <span class="until">to <time datetime="PT160.315S">02:40.315</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The article describes a cut of fifteen percent per tree. That leaves eighty five percent after one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article says 15% less per tree. One tree leaves 85%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT160.315S">02:40.315</time></a> <span class="until">to <time datetime="PT167.047S">02:47.047</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the actual input. Each tree first becomes two and a half units of the cooling parameter.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the code, each tree first becomes 2.5 units of a cooling parameter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT167.047S">02:47.047</time></a> <span class="until">to <time datetime="PT173.310S">02:53.310</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply that by fifteen percent. One tree now leaves just sixty two and a half percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply by 15%. One tree now leaves just 62.5%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT173.310S">02:53.310</time></a> <span class="until">to <time datetime="PT180.595S">03:00.595</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With two trees the multiplier hits its floor. The program still admits thirty percent of the solar heat.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two trees reach the floor. The code still admits 30% of the solar heat.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT180.595S">03:00.595</time></a> <span class="until">to <time datetime="PT186.912S">03:06.912</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Adding three more leaves that part unchanged. A separate temperature subtraction keeps growing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three more leave that part unchanged. A separate temperature deduction grows.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT186.912S">03:06.912</time></a> <span class="until">to <time datetime="PT193.507S">03:13.507</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The code calls part of it evaporation. There&#x27;s no water budget here to tell us when it would run out.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Part is labelled evaporation. No water balance tracks when water runs out.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>What does the score measure?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT193.507S">03:13.507</time></a> <span class="until">to <time datetime="PT199.383S">03:19.383</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How does this become a comfort map? Start with the program&#x27;s score for a single block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">How does this become a comfort map? Start with one block&#x27;s score.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT199.383S">03:19.383</time></a> <span class="until">to <time datetime="PT205.294S">03:25.294</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take thirty degrees of air temperature, add ten, then subtract the local wind number.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Take 30°C, add 10, then subtract the wind speed value.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT205.294S">03:25.294</time></a> <span class="until">to <time datetime="PT213.600S">03:33.600</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It also subtracts a logarithmic term for pedestrian density. These coefficients belong to the prototype.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract a log term for pedestrian density. These coefficients are model choices.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT213.600S">03:33.600</time></a> <span class="until">to <time datetime="PT220.525S">03:40.525</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Hold temperature and density still. Five trees slow the wind and raise this score by over a point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At fixed temperature and density, five trees slow wind and raise the score.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT220.525S">03:40.525</time></a> <span class="until">to <time datetime="PT225.739S">03:45.739</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now let temperature change too. The two effects can pull in opposite directions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Let temperature change too. The effects can pull in opposite directions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT225.739S">03:45.739</time></a> <span class="until">to <time datetime="PT234.187S">03:54.187</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The file calls the score P E T. A full physiological equivalent temperature involves a human heat balance.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The code calls this PET. A full physiological equivalent temperature uses a heat balance.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT234.187S">03:54.187</time></a> <span class="until">to <time datetime="PT241.117S">04:01.117</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s no humidity or mean radiant temperature in this scoring formula. Treat it as a proxy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Humidity and mean radiant temperature are absent from this proxy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT241.117S">04:01.117</time></a> <span class="until">to <time datetime="PT246.977S">04:06.977</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s return to the actual grid. Average four midday scores within each block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to the grid. Average four midday scores in each block.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT246.977S">04:06.977</time></a> <span class="until">to <time datetime="PT252.147S">04:12.147</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the top middle block, the four readings average just over thirty six points.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The top middle block averages about 36.29 points.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT252.147S">04:12.147</time></a> <span class="until">to <time datetime="PT258.770S">04:18.770</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Repeat for all twenty five blocks. A higher number makes a block a candidate for trees.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Repeat across 25 blocks. Higher scores suggest candidate sites.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>What happens on a second visit?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT258.770S">04:18.770</time></a> <span class="until">to <time datetime="PT264.333S">04:24.333</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before choosing a site, the program shares a little of each score with nearby blocks.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before selecting sites, the code blends each score with nearby scores.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT264.333S">04:24.333</time></a> <span class="until">to <time datetime="PT269.884S">04:29.884</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This blur is a Gaussian filter. Watch what happens to the top middle block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Watch the top middle block as a Gaussian filter smooths the map.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT269.884S">04:29.884</time></a> <span class="until">to <time datetime="PT274.454S">04:34.454</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Draw the cutoff at the seventieth percentile of the smoothed scores.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Draw the cutoff at the 70th percentile of the smoothed scores.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT274.454S">04:34.454</time></a> <span class="until">to <time datetime="PT280.009S">04:40.009</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eight blocks lie strictly above it. Visit them from highest score to lowest.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Eight blocks are strictly above it. Rank them from highest to lowest.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT280.009S">04:40.009</time></a> <span class="until">to <time datetime="PT285.138S">04:45.138</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first choice is right here. Assign five trees to the middle of the top row.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Place five trees in the top middle block first.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT285.138S">04:45.138</time></a> <span class="until">to <time datetime="PT291.759S">04:51.759</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program tries the empty neighbors too. There&#x27;s room below, to the left and to the right.</dd></div>
+<div><dt>English captions</dt><dd lang="en">It also fills empty neighbors below, left and right.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT291.759S">04:51.759</time></a> <span class="until">to <time datetime="PT295.965S">04:55.965</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Four patches of five. The counter and the map both say twenty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four patches of five. Both the counter and the map say 20.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT295.965S">04:55.965</time></a> <span class="until">to <time datetime="PT302.542S">05:02.542</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The next highest score belongs to the block just left of center. Look closely. It&#x27;s already full.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The next candidate, just left of center, is already full.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT302.542S">05:02.542</time></a> <span class="until">to <time datetime="PT308.551S">05:08.551</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The empty neighbor check only applies to neighbors. A main choice can land on a filled block.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Only neighbors get the vacancy check. A main choice can revisit a full block.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT308.551S">05:08.551</time></a> <span class="until">to <time datetime="PT315.113S">05:15.113</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program writes five over five. The counter gains five. The map gains nothing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Five overwrites five. The counter gains five. The map gains nothing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT315.113S">05:15.113</time></a> <span class="until">to <time datetime="PT321.785S">05:21.785</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two empty neighbors each receive five. Now the counter says thirty five, but there are only thirty trees.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two empty neighbors fill. The counter reaches 35, the map only 30.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT321.785S">05:21.785</time></a> <span class="until">to <time datetime="PT327.696S">05:27.696</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">On the other side the same thing happens again. Another five overwrite an existing five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Across the row, five overwrites five once more.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT327.696S">05:27.696</time></a> <span class="until">to <time datetime="PT335.023S">05:35.023</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The last two assignments fill new blocks. The loop stops at fifty. The grid contains forty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two new blocks fill. The loop stops at 50. The grid contains 40.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT335.023S">05:35.023</time></a> <span class="until">to <time datetime="PT340.709S">05:40.709</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This is a greedy search. It never compares every possible arrangement of forty trees.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The greedy search never compares all possible layouts of 40 trees.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT340.709S">05:40.709</time></a> <span class="until">to <time datetime="PT347.288S">05:47.288</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So what does this particular arrangement do to the score? Run the archived calculation again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">What happens to the score for this layout? Rerun the archived calculation.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Which figure can we reproduce?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT347.288S">05:47.288</time></a> <span class="until">to <time datetime="PT353.966S">05:53.966</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take the same twenty five blocks and four midday slots. That&#x27;s a hundred entries in each run.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With 25 blocks and four midday slots, each run has 100 entries.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT353.966S">05:53.966</time></a> <span class="until">to <time datetime="PT359.545S">05:59.545</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Their mean drops from about thirty four point nine three to thirty one point five nine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The mean score drops from about 34.93 to 31.59.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT359.545S">05:59.545</time></a> <span class="until">to <time datetime="PT365.453S">06:05.453</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s three point three four score points. The change in mean air temperature is different.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gap is 3.34 score points. Mean air temperature changes by a different amount.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT365.453S">06:05.453</time></a> <span class="until">to <time datetime="PT372.381S">06:12.381</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Using the unrounded scores gives a relative drop of nine point six percent. That matches the saved plot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Unrounded scores give a 9.6% drop, matching the stored plot.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT372.381S">06:12.381</time></a> <span class="until">to <time datetime="PT379.608S">06:19.608</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The English figure description also says one percent. The saved plot and the replay disagree with that line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One line in the English caption says 1%. The plot and replay disagree.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT379.608S">06:19.608</time></a> <span class="until">to <time datetime="PT386.235S">06:26.235</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even the two starting temperature maps differ slightly. The second run draws fresh random noise.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The second run draws fresh noise, so the initial temperature maps differ.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT386.235S">06:26.235</time></a> <span class="until">to <time datetime="PT393.401S">06:33.401</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Reuse the first starting map for both runs. In this test the rounded percentage barely moves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reuse the initial map. The percentage still rounds to 9.6% in this test.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT393.401S">06:33.401</time></a> <span class="until">to <time datetime="PT400.520S">06:40.520</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s a larger question about time. The program samples a daily cycle at twenty four hourly positions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The code samples a daily cycle at 24 hourly positions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT400.520S">06:40.520</time></a> <span class="until">to <time datetime="PT405.188S">06:45.188</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Between them it makes just twenty three heat updates of one minute each.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Between them it makes only 23 heat updates of 60 seconds each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT405.188S">06:45.188</time></a> <span class="until">to <time datetime="PT410.649S">06:50.649</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So a curve spanning a day doesn&#x27;t give us a full day of minute by minute integration.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The daily forcing curve spans far more time than the heat updates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT410.649S">06:50.649</time></a> <span class="until">to <time datetime="PT417.968S">06:57.968</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try one grove in the interactive map. Move it between blocks, keeping the initial temperatures identical.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move one grove between blocks in the experiment. Hold initial temperatures fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT417.968S">06:57.968</time></a> <span class="until">to <time datetime="PT425.443S">07:05.443</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A field test would need local wind and radiation measurements, plus observations on days held out for testing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Field checks would need wind and radiation measurements on held-out days.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT425.443S">07:05.443</time></a> <span class="until">to <time datetime="PT431.985S">07:11.985</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And a district average can&#x27;t tell us who uses the shaded pavement. We&#x27;d need to know where people actually walk.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A district mean cannot tell us who uses the shade. We need pedestrian routes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT431.985S">07:11.985</time></a> <span class="until">to <time datetime="PT439.683S">07:19.683</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back on the original map, which tree count actually entered the calculation, and why?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Back on the original map, which tree count entered the calculation, and why?</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT439.683S">07:19.683</time></a> <span class="until">to <time datetime="PT443.421S">07:23.421</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The loop counted ten assignments of five trees each.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The loop counted ten assignments of five trees each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT443.421S">07:23.421</time></a> <span class="until">to <time datetime="PT447.796S">07:27.796</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two of those assignments wrote five over an existing five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two assignments wrote five over an existing five.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT447.796S">07:27.796</time></a> <span class="until">to <time datetime="PT453.086S">07:33.086</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eight blocks with five trees apiece. Forty trees went into the model.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Eight blocks of five. The model used 40 trees.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT453.086S">07:33.086</time></a> <span class="until">to <time datetime="PT460.225S">07:40.225</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The nine point six percent belongs to a prototype score. Cooling on a real street still needs to be measured.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The proxy fell 9.6%. Cooling on a real street still needs to be measured.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-10-18-blog-post-5/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

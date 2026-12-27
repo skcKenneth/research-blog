@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.255
+There's a bike on the corner. Work looks within reach.
+
+00:00:10.255 --> 00:00:14.747
+At the other end, where will you leave it?
+
+00:00:14.747 --> 00:00:19.787
+Another rider takes the last empty dock.
+
+00:00:19.787 --> 00:00:25.340
+A station beside the office can still leave you stranded.
+
+00:00:25.340 --> 00:00:29.981
+Rewind the wheel. What might a planner miss?
+
+00:00:29.981 --> 00:00:35.437
+The prototype generates scooter and bicycle trips.
+
+00:00:35.437 --> 00:00:41.413
+Across 30 sites, the morning has 286 scooter trips.
+
+00:00:41.413 --> 00:00:46.938
+Add 226 bicycle trips. That's 512 starts.
+
+00:00:46.938 --> 00:00:53.520
+By midday, bicycle trips outnumber scooter trips.
+
+00:00:53.520 --> 00:00:59.268
+Four periods and two modes give eight fits. Pick the first.
+
+00:00:59.268 --> 00:01:06.634
+Residents, jobs and visitors help fit morning scooter trips.
+
+00:01:06.634 --> 00:01:12.059
+The vertical gap to the diagonal is one site's absolute error.
+
+00:01:12.059 --> 00:01:18.232
+Across eight fits, mean training R² is 0.9068.
+
+00:01:18.232 --> 00:01:25.055
+Testing a forecast needs later observations.
+
+00:01:25.055 --> 00:01:30.529
+Keep each point's identity as it moves onto the map.
+
+00:01:30.529 --> 00:01:36.980
+Thirty candidates lie in a square five kilometers across.
+
+00:01:36.980 --> 00:01:43.049
+Opening costs $10,000 plus $100 per dock in this model.
+
+00:01:43.049 --> 00:01:49.354
+Switch a site off and its capacity must fall to zero.
+
+00:01:49.354 --> 00:01:55.087
+An open site allows up to 50 docks within the budget.
+
+00:01:55.087 --> 00:02:00.727
+Zoom in on three sites. Suppose we can afford just one.
+
+00:02:00.727 --> 00:02:06.960
+Start in the west. Sweep out a 500 m radius.
+
+00:02:06.960 --> 00:02:11.813
+Count the west and the 240 residents at the middle point.
+
+00:02:11.813 --> 00:02:17.956
+The east is about 593 m away, outside the circle.
+
+00:02:17.956 --> 00:02:23.776
+The western site covers 1,742 residents.
+
+00:02:23.776 --> 00:02:28.170
+Move the compass to the middle. Which side drops out?
+
+00:02:28.170 --> 00:02:34.808
+Both sides fit, at about 386 m and 267 m.
+
+00:02:34.808 --> 00:02:41.739
+The smallest group reaches all three. Count each person once.
+
+00:02:41.739 --> 00:02:47.912
+All 3,558 are within reach. How many can actually ride?
+
+00:02:47.912 --> 00:02:55.404
+Six imaginary riders live here. Two west, one middle, three east.
+
+00:02:55.404 --> 00:03:01.867
+They walk to station A and all want to ride to B.
+
+00:03:01.867 --> 00:03:07.189
+Each has eight docks. A has two bikes and B has seven.
+
+00:03:07.189 --> 00:03:14.121
+Everyone books at once and must reserve a return dock.
+
+00:03:14.121 --> 00:03:21.717
+Six requests, two bikes, one empty dock. Which limit binds?
+
+00:03:21.717 --> 00:03:26.630
+Take the minimum. Only one rider can reserve both ends.
+
+00:03:26.630 --> 00:03:32.193
+After arrival, A has one bike left and B is full.
+
+00:03:32.193 --> 00:03:38.194
+Rewind. Can a truck help without adding any bikes?
+
+00:03:38.194 --> 00:03:43.553
+Load three bikes at B before bookings. Count the empty docks.
+
+00:03:43.553 --> 00:03:49.716
+The truck travels to A. All nine bikes stay in the picture.
+
+00:03:49.716 --> 00:03:56.760
+A now has five bikes. B has four empty docks.
+
+00:03:56.760 --> 00:04:02.466
+The shortest of the three rows now reaches four.
+
+00:04:02.466 --> 00:04:07.898
+Subtract four from A. Add them to B on arrival.
+
+00:04:07.898 --> 00:04:12.734
+Two riders miss out even with a bike left at A.
+
+00:04:12.734 --> 00:04:18.936
+Move five instead of three. What happens to the minimum?
+
+00:04:18.936 --> 00:04:27.958
+6 empty docks, 7 bikes, 6 riders. All ride if the truck is on time.
+
+00:04:27.958 --> 00:04:35.419
+Back to four spaces. Suppose the operator changes the fare.
+
+00:04:35.419 --> 00:04:41.136
+Switch to expected demand. At the base fare, it's six.
+
+00:04:41.136 --> 00:04:49.043
+In this linear model, a 20% fare rise cuts demand by 10%.
+
+00:04:49.043 --> 00:04:55.377
+The mean is 5.4. Each morning still has whole riders.
+
+00:04:55.377 --> 00:05:01.804
+The articles illustrate power and exponential responses.
+
+00:05:01.804 --> 00:05:08.677
+Give all three the same value and slope at the base price.
+
+00:05:08.677 --> 00:05:14.331
+Try a larger change. Watch the three curves separate.
+
+00:05:14.331 --> 00:05:21.695
+Which curve fits real riders? We'd need evidence of choices.
+
+00:05:21.695 --> 00:05:26.801
+During the price sweep, how many docks did we free up?
+
+00:05:26.801 --> 00:05:33.451
+None. A shorter queue may mean someone was priced out.
+
+00:05:33.451 --> 00:05:40.351
+Four of six ride. What fraction got served?
+
+00:05:40.351 --> 00:05:46.142
+Four out of six is about 67%. Watch the two missed rides.
+
+00:05:46.142 --> 00:05:52.338
+Keep two misses. What if the denominator were 1,000?
+
+00:05:52.338 --> 00:05:57.848
+The score jumps to 99.8%. Nobody else gets a ride.
+
+00:05:57.848 --> 00:06:04.762
+The archived evaluator assumes a denominator of 1,000.
+
+00:06:04.762 --> 00:06:11.346
+The archive reports 100% service. Two misses were illustrative.
+
+00:06:11.346 --> 00:06:18.002
+Each modeled period starts with inventory equal to capacity.
+
+00:06:18.002 --> 00:06:23.659
+In operation, remaining bikes carry into the next period.
+
+00:06:23.659 --> 00:06:30.096
+The synthetic plan reports 13 stations and 90.8% coverage.
+
+00:06:30.096 --> 00:06:37.800
+When you see a station, picture both ends of the ride.
+
+00:06:37.800 --> 00:06:44.675
+Two bikes at A, one space at B. One of six can ride.
+
+00:06:44.675 --> 00:06:51.562
+A gains three bikes. B gains three spaces.
+
+00:06:51.562 --> 00:06:58.236
+Four can ride. Two miss out. Both ends matter.
+
+00:06:58.236 --> 00:07:06.104
+Real service needs actual requests, including missed rides.
+

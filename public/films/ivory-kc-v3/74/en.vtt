@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.709
+If this curve returns to its starting height, has the whole community recovered?
+
+00:00:10.709 --> 00:00:16.899
+The vegetation index drops from nearly 8 to about 1.5.
+
+00:00:16.899 --> 00:00:22.808
+It climbs past the start, peaks just above 10 and turns again.
+
+00:00:22.808 --> 00:00:27.995
+These are 500 saved samples from the first archived baseline run.
+
+00:00:27.995 --> 00:00:35.571
+These are model outputs. No field observations appear in this plot.
+
+00:00:35.571 --> 00:00:41.795
+Herbivore and predator indices follow different paths in the same run.
+
+00:00:41.795 --> 00:00:47.979
+The first 100 vegetation samples average about 5.1.
+
+00:00:47.979 --> 00:00:54.070
+The next 100 average about 9.4.
+
+00:00:54.070 --> 00:01:00.317
+All 500 average about 7.7. Which line should be our reference?
+
+00:01:00.317 --> 00:01:08.107
+The article also averages rates at a fixed state. That is a different calculation.
+
+00:01:08.107 --> 00:01:13.780
+A mean alone cannot locate a seasonal system at a particular moment.
+
+00:01:13.780 --> 00:01:21.280
+For a separate illustration, give three fictional populations a visible cycle.
+
+00:01:21.280 --> 00:01:25.724
+Start with 60, 30 and 30 units.
+
+00:01:25.724 --> 00:01:31.206
+A fixed total of 120 leaves two independent coordinates.
+
+00:01:31.206 --> 00:01:38.030
+Fit three line segments inside an equilateral triangle.
+
+00:01:38.030 --> 00:01:44.078
+Height above the base measures the first group.
+
+00:01:44.078 --> 00:01:50.776
+The other two segments meet the sloping sides at right angles.
+
+00:01:50.776 --> 00:01:57.037
+Join the dot to the corners. The three outer bases are equal.
+
+00:01:57.037 --> 00:02:02.051
+The areas add up, so the three heights sum to the full altitude.
+
+00:02:02.051 --> 00:02:08.689
+A circular path turns the three lengths into three waves.
+
+00:02:08.689 --> 00:02:15.377
+Half a turn later the values are 20, 50 and 50.
+
+00:02:15.377 --> 00:02:21.664
+Each point has an opposite partner. Their midpoint is the center.
+
+00:02:21.664 --> 00:02:29.018
+Each mean is 40, yet the dot never visits the mean state.
+
+00:02:29.018 --> 00:02:36.014
+An equilibrium stays put. This point returns after one full turn.
+
+00:02:36.014 --> 00:02:41.748
+Sample the moving reference every quarter turn.
+
+00:02:41.748 --> 00:02:47.131
+Compare each new point with the reference at the same phase.
+
+00:02:47.131 --> 00:02:52.787
+Add 24 to the first group. Subtract 12 from each of the others.
+
+00:02:52.787 --> 00:02:59.362
+84 + 18 + 18 = 120. The total misses the change.
+
+00:02:59.362 --> 00:03:05.166
+The largest absolute group difference starts at 24.
+
+00:03:05.166 --> 00:03:11.070
+Each other group offsets half the first change.
+
+00:03:11.070 --> 00:03:18.042
+Here the vertical gap gives the largest difference. Plot its size.
+
+00:03:18.042 --> 00:03:24.236
+Pick a tolerance of 5. Only gaps strictly below the line count.
+
+00:03:24.236 --> 00:03:30.213
+At check 1 the points coincide. The gap is zero.
+
+00:03:30.213 --> 00:03:35.463
+First entry takes one check. Would you stop looking?
+
+00:03:35.463 --> 00:03:41.660
+One quarter turn later the new dot is 12 units away, on the other side.
+
+00:03:41.660 --> 00:03:46.669
+The next gap is zero, then 6. Outside again.
+
+00:03:46.669 --> 00:03:52.085
+Two exact matches. Neither lasts until the next sample.
+
+00:03:52.085 --> 00:03:58.129
+When does the gap first stay below 5 at every remaining check?
+
+00:03:58.129 --> 00:04:04.562
+The next three gaps are 0, 3 and 0. All are inside.
+
+00:04:04.562 --> 00:04:11.414
+A finite record alone cannot cover the future. We need the rule.
+
+00:04:11.414 --> 00:04:18.752
+By construction, every odd check has zero displacement.
+
+00:04:18.752 --> 00:04:25.317
+Keep the signs at even checks. Start at +24, reverse and halve.
+
+00:04:25.317 --> 00:04:29.921
+That gives −12, +6, then −3.
+
+00:04:29.921 --> 00:04:35.984
+Sizes halve every two checks. From check 6 on, the gap is at most 3.
+
+00:04:35.984 --> 00:04:43.399
+Check 5 is zero and check 4 is 6. Sustained entry starts at 5.
+
+00:04:43.399 --> 00:04:49.551
+This guarantee covers samples only. Connecting strokes are visual guides.
+
+00:04:49.551 --> 00:04:53.757
+Raise the tolerance to 6. Does the answer change?
+
+00:04:53.757 --> 00:05:00.180
+A gap of 6 is on the boundary. Strictly below still excludes it.
+
+00:05:00.180 --> 00:05:07.278
+At 7, a gap of 6 passes. The last miss moves back to check 2.
+
+00:05:07.278 --> 00:05:12.969
+Sustained entry now starts at check 3. Only the rule changed.
+
+00:05:12.969 --> 00:05:19.123
+Restore the limit of 5. Keep the same reference for a second example.
+
+00:05:19.123 --> 00:05:26.198
+Hold the first change at +8. The other changes are −4 each.
+
+00:05:26.198 --> 00:05:32.544
+After a turn the two paths have the same shape, shifted apart.
+
+00:05:32.544 --> 00:05:39.086
+The totals match at every check. The second gap never falls below 5.
+
+00:05:39.086 --> 00:05:44.862
+Which looks worse? The second example peaks at just 8.
+
+00:05:44.862 --> 00:05:51.739
+The first peaked at 24, three times as far. That larger gap decayed.
+
+00:05:51.739 --> 00:05:56.963
+Peak departure and return time measure different aspects of resilience.
+
+00:05:56.963 --> 00:06:03.968
+A shifted drawing cannot establish an attractor. Nearby paths matter too.
+
+00:06:03.968 --> 00:06:11.230
+The archived curves need their own matched reference and justified tolerance.
+
+00:06:11.230 --> 00:06:19.417
+In our first example, did recovery happen at check 1 or check 5?
+
+00:06:19.417 --> 00:06:25.667
+Check 1 matches all three reference values. That is first entry.
+
+00:06:25.667 --> 00:06:32.069
+Gaps of 12 and 6 still lie ahead. Both exceed 5.
+
+00:06:32.069 --> 00:06:39.236
+From check 5 onward every sampled gap is at most 3. That is sustained entry.
+
+00:06:39.236 --> 00:06:45.092
+The total stayed at 120. Tracking the three groups revealed the difference.
+

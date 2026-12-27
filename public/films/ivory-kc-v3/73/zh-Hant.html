@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有車借，還有位還嗎？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-10-11-blog-post-4/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 73</span>
+<h1>有車借，還有位還嗎？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一個空位值多少？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT85.055S">01:25</time><span>五百米內有誰？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT167.912S">02:47</time><span>搬一架車，改變兩端</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT267.958S">04:27</time><span>加價騰出了甚麼？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT333.451S">05:33</time><span>看清服務率的分母</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一個空位值多少？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.255S">00:10.255</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture a bike waiting for you at the corner. The ride to work looks easy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">街角有單車等你，上班似乎很容易。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.255S">00:10.255</time></a> <span class="until">至 <time datetime="PT14.747S">00:14.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now put yourself at the other end. Where are you going to leave that bike?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換到目的地想一想，你可以在哪裏還車？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT14.747S">00:14.747</time></a> <span class="until">至 <time datetime="PT19.787S">00:19.787</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the last empty dock. Watch what happens when somebody beats you to it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是最後一個空位。有人早你一步到達。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT19.787S">00:19.787</time></a> <span class="until">至 <time datetime="PT25.340S">00:25.340</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A map can put a station right beside your office and still leave you stranded.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">辦公室旁就有車站，你仍可能無法還車。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT25.340S">00:25.340</time></a> <span class="until">至 <time datetime="PT29.981S">00:29.981</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s wind that wheel back and see how a planner might miss the problem.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒轉車輪，看看規劃時怎會漏掉這個問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT29.981S">00:29.981</time></a> <span class="until">至 <time datetime="PT35.437S">00:35.437</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are synthetic trip counts from a research prototype for shared scooters and bicycles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原型記錄的是合成滑板車和單車行程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT35.437S">00:35.437</time></a> <span class="until">至 <time datetime="PT41.413S">00:41.413</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across thirty sites, the morning rush adds up to two hundred eighty six scooter trips.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">30 個地點的早高峰合計有 286 次滑板車行程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT41.413S">00:41.413</time></a> <span class="until">至 <time datetime="PT46.938S">00:46.938</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add two hundred twenty six bicycle trips. That&#x27;s five hundred twelve starts in all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加上單車 226 次，共有 512 次出發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT46.938S">00:46.938</time></a> <span class="until">至 <time datetime="PT53.520S">00:53.520</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By midday that mix flips. Now bicycles outnumber scooters in the generated trip log.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到了中午，合成紀錄裏的單車行程反而較多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT53.520S">00:53.520</time></a> <span class="until">至 <time datetime="PT59.268S">00:59.268</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four periods and two vehicle types give us eight separate fits. Pick the first one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">4 個時段、2 種車，共 8 個擬合。先看第一個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT59.268S">00:59.268</time></a> <span class="until">至 <time datetime="PT66.634S">01:06.634</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The model uses residents, jobs and tourist traffic to estimate morning scooter trips at each site.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以人口、職位和遊客流量擬合各點早上滑板車行程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT66.634S">01:06.634</time></a> <span class="until">至 <time datetime="PT72.059S">01:12.059</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide a point straight to the diagonal. That little gap is the error for one site.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把點垂直移到對角線，移動距離就是該點的絕對誤差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT72.059S">01:12.059</time></a> <span class="until">至 <time datetime="PT78.232S">01:18.232</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Across all eight fits, the average R squared rounds to point nine zero six eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">8 個擬合的平均決定係數約為 0.9068。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT78.232S">01:18.232</time></a> <span class="until">至 <time datetime="PT85.055S">01:25.055</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those are the same records used for fitting. We&#x27;d need later observations to test a forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是訓練資料的擬合。預測還要用後來的數據檢驗。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>五百米內有誰？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT85.055S">01:25.055</time></a> <span class="until">至 <time datetime="PT90.529S">01:30.529</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep each dot attached to its site. Now let it find its place on the map.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓每個點回到地圖上原來的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT90.529S">01:30.529</time></a> <span class="until">至 <time datetime="PT96.980S">01:36.980</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty possible stations sit inside a square five kilometers on a side. We pay for every opening.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">邊長 5 公里的區域有 30 個候選站，每站都有成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT96.980S">01:36.980</time></a> <span class="until">至 <time datetime="PT103.049S">01:43.049</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The prototype charges ten thousand dollars to open a station, plus a hundred per dock.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原型設每站開辦費 10,000 元，每個車位另付 100 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT103.049S">01:43.049</time></a> <span class="until">至 <time datetime="PT109.354S">01:49.354</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One switch says whether to build. If it&#x27;s off, every dock at that site has to disappear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開關決定是否建站。關上時，該處車位必須清零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT109.354S">01:49.354</time></a> <span class="until">至 <time datetime="PT115.087S">01:55.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Switch it on and you can choose up to fifty docks, subject to the citywide budget.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開站後最多可設 50 個車位，仍受總預算限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT115.087S">01:55.087</time></a> <span class="until">至 <time datetime="PT120.727S">02:00.727</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s zoom in on these three candidates. Suppose there&#x27;s money for just one station here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大這三個候選點，假設這裏只夠錢建一站。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT120.727S">02:00.727</time></a> <span class="until">至 <time datetime="PT126.960S">02:06.960</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the western site first. Sweep a circle out to five hundred meters in a straight line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先試西側，畫出直線半徑 500 米的圓。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT126.960S">02:06.960</time></a> <span class="until">至 <time datetime="PT131.813S">02:11.813</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its own population counts, and so do the two hundred forty people at the middle point.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">西側人口和中間點的 240 人都算在內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT131.813S">02:11.813</time></a> <span class="until">至 <time datetime="PT137.956S">02:17.956</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The far point sits about five hundred ninety three meters away. Its residents fall outside.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">東側距離約 593 米，居民落在圓外。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT137.956S">02:17.956</time></a> <span class="until">至 <time datetime="PT143.776S">02:23.776</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So this location covers one thousand seven hundred forty two of the three groups&#x27; residents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個站覆蓋三組居民當中的 1,742 人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT143.776S">02:23.776</time></a> <span class="until">至 <time datetime="PT148.170S">02:28.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the compass to the middle. Which side would you expect to lose?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把圓心移到中間。你估哪一邊會離開圓內？</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT148.170S">02:28.170</time></a> <span class="until">至 <time datetime="PT154.808S">02:34.808</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Neither. The two distances are about three hundred eighty six and two hundred sixty seven meters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩側都在圓內，距離約 386 米及 267 米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT154.808S">02:34.808</time></a> <span class="until">至 <time datetime="PT161.739S">02:41.739</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The smallest population center reaches all three groups. Count each person once, even if circles overlap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">人口最少的點能覆蓋三組。圓圈重疊也只算一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT161.739S">02:41.739</time></a> <span class="until">至 <time datetime="PT167.912S">02:47.912</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s three thousand five hundred fifty eight people within reach. How many can actually ride?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">3,558 人可到達車站。當中有多少人真的能出發？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>搬一架車，改變兩端</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT167.912S">02:47.912</time></a> <span class="until">至 <time datetime="PT175.404S">02:55.404</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s follow six imaginary commuters. Two live west, one lives in the middle, and three live east.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">設 6 位虛構乘客，西側 2 位、中間 1 位、東側 3 位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT175.404S">02:55.404</time></a> <span class="until">至 <time datetime="PT181.867S">03:01.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They walk to our middle station, A. Everybody wants to go to the same destination, B.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">他們步行到中間的 A 站，全部要到 B 站。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT181.867S">03:01.867</time></a> <span class="until">至 <time datetime="PT187.189S">03:07.189</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each station eight docks. Put two bikes at A and seven at B.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩站各有 8 個車位。A 站有 2 架車，B 站有 7 架。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT187.189S">03:07.189</time></a> <span class="until">至 <time datetime="PT194.121S">03:14.121</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this example, reserve a return space before anyone leaves. The whole group books at once.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個例子要求先預留還車位，六人同時預約。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT194.121S">03:14.121</time></a> <span class="until">至 <time datetime="PT201.717S">03:21.717</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six requests, two bikes, one empty dock. Which of those numbers decides how many rides go through?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">6 個要求、2 架車、1 個空位。甚麼決定成行數？</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT201.717S">03:21.717</time></a> <span class="until">至 <time datetime="PT206.630S">03:26.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It&#x27;s the smallest. Only one rider can reserve both ends of the trip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取最小值。只有 1 人可以同時預約兩端。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT206.630S">03:26.630</time></a> <span class="until">至 <time datetime="PT212.193S">03:32.193</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch that bike arrive. A has one bike left and every dock at B is taken.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">車抵達後，A 站還有 1 架車，B 站已滿。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT212.193S">03:32.193</time></a> <span class="until">至 <time datetime="PT218.194S">03:38.194</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now rewind. Could a truck help our riders without bringing a single new bike into town?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒帶重試。貨車能否幫忙，又不用添置單車？</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT218.194S">03:38.194</time></a> <span class="until">至 <time datetime="PT223.553S">03:43.553</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before anyone books, load three bikes at B. Count the spaces that opens up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預約開始前，在 B 站搬走 3 架車，看看騰出多少空位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT223.553S">03:43.553</time></a> <span class="until">至 <time datetime="PT229.716S">03:49.716</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The truck carries those bikes back to A. All nine bikes are still somewhere in the picture.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">貨車把單車運回 A 站，全程都找得到那 9 架車。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT229.716S">03:49.716</time></a> <span class="until">至 <time datetime="PT236.760S">03:56.760</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now A has five bikes and B has four empty docks. One move changed both limits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在 A 站有 5 架車，B 站有 4 個空位，兩端都變了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT236.760S">03:56.760</time></a> <span class="until">至 <time datetime="PT242.466S">04:02.466</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Line up all three quantities again. This time the shortest row stretches to four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重新排好三列，今次最短的一列有 4 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT242.466S">04:02.466</time></a> <span class="until">至 <time datetime="PT247.898S">04:07.898</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">As four riders leave, subtract four from A. Add them to B only when they arrive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">4 人離開，A 站減 4。抵達時 B 站才加 4。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT247.898S">04:07.898</time></a> <span class="until">至 <time datetime="PT252.734S">04:12.734</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two people are left behind, even though you can still see a bike waiting at A.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">仍有 2 人未能成行，A 站卻還停着一架車。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT252.734S">04:12.734</time></a> <span class="until">至 <time datetime="PT258.936S">04:18.936</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try moving five instead of three before booking. What happens to the shortest row?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預約前改為搬走 5 架車，最短的一列會怎樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT258.936S">04:18.936</time></a> <span class="until">至 <time datetime="PT267.958S">04:27.958</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six spaces, seven bikes, six riders. Everyone can go, if the truck can finish that move in time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">6 個空位、7 架車、6 位乘客。貨車及時調度，六人就能出發。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>加價騰出了甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT267.958S">04:27.958</time></a> <span class="until">至 <time datetime="PT275.419S">04:35.419</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to four available spaces. Suppose the operator tries changing the fare instead of moving more bikes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 4 個空位。假設營辦者改為調整車費。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT275.419S">04:35.419</time></a> <span class="until">至 <time datetime="PT281.136S">04:41.136</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Replace our six individuals with an expected count of six requests at the base fare.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把六位乘客換成平均需求。原價時預期有 6 個要求。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT281.136S">04:41.136</time></a> <span class="until">至 <time datetime="PT289.043S">04:49.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The prototype assumes a straight line. Raise the price by twenty percent and expected demand falls ten percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原型假設直線反應。加價 20%，預期需求減少 10%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT289.043S">04:49.043</time></a> <span class="until">至 <time datetime="PT295.377S">04:55.377</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves five point four requests on average. You&#x27;d see whole people on any particular morning.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均需求變為 5.4 次。個別早上仍只會見到整數人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT295.377S">04:55.377</time></a> <span class="until">至 <time datetime="PT301.804S">05:01.804</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The English article uses a power curve. The Chinese version illustrates an exponential response.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">英文文章採用冪函數，中文文章以指數函數示範。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT301.804S">05:01.804</time></a> <span class="until">至 <time datetime="PT308.677S">05:08.677</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give all three curves the same starting value and slope. Near the base price they&#x27;re hard to tell apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓三條曲線在原價有相同數值和斜率，近看很相似。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT308.677S">05:08.677</time></a> <span class="until">至 <time datetime="PT314.331S">05:14.331</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Push the fare farther out as a thought experiment. See how that tiny gap opens up?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把車費再推高作思想實驗，細小差距便逐漸拉開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT314.331S">05:14.331</time></a> <span class="until">至 <time datetime="PT321.695S">05:21.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Which curve describes real commuters? A formula alone can&#x27;t tell us. We&#x27;d need evidence about their choices.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">哪條曲線符合真實乘客？還需要他們選擇的實證。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT321.695S">05:21.695</time></a> <span class="until">至 <time datetime="PT326.801S">05:26.801</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And through that whole price sweep, how many new spaces appeared at the destination?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整段調價過程，目的地多了多少個還車位？</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT326.801S">05:26.801</time></a> <span class="until">至 <time datetime="PT333.451S">05:33.451</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zero. A smaller queue can simply mean somebody decided the trip was too expensive.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個也沒有。排隊人數減少，可能只是有人嫌太貴。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>看清服務率的分母</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT333.451S">05:33.451</time></a> <span class="until">至 <time datetime="PT340.351S">05:40.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s put our six people back. Suppose four ride and two can&#x27;t. What fraction got served?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到六位乘客。4 人成行、2 人落空，服務率是多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT340.351S">05:40.351</time></a> <span class="until">至 <time datetime="PT346.142S">05:46.142</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four out of six is about sixty seven percent. Keep your eye on the two missing rides.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">6 次有 4 次成行，約為 67%。留意落空的 2 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT346.142S">05:46.142</time></a> <span class="until">至 <time datetime="PT352.338S">05:52.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if somebody divided those two misses by a thousand requests, keeping everything else the same?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣落空 2 次，假如改用 1,000 次作分母呢？</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT352.338S">05:52.338</time></a> <span class="until">至 <time datetime="PT357.848S">05:57.848</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The score jumps to ninety nine point eight percent. Nobody else got a ride.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分數升至 99.8%，實際成行人數完全沒變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT357.848S">05:57.848</time></a> <span class="until">至 <time datetime="PT364.762S">06:04.762</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a denominator test. The archived evaluator really does assume a thousand when scoring unmet demand.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是分母測試。原型的確假設總需求為 1,000 次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT364.762S">06:04.762</time></a> <span class="until">至 <time datetime="PT371.346S">06:11.346</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its saved summary reports a hundred percent service. Our two misses belong only to the teaching example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">報表列服務率 100%。落空 2 次只屬教學例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT371.346S">06:11.346</time></a> <span class="until">至 <time datetime="PT378.002S">06:18.002</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s another assumption hiding in that score. Each period starts with inventory equal to station capacity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分數還有一個假設。每個時段的起始車數都等於容量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT378.002S">06:18.002</time></a> <span class="until">至 <time datetime="PT383.659S">06:23.659</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In a working system, the bikes left at each station would carry over into the next period.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">真正營運時，各站餘下的單車會帶到下一時段。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT383.659S">06:23.659</time></a> <span class="until">至 <time datetime="PT390.096S">06:30.096</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The synthetic plan reports thirteen stations covering ninety point eight percent of the population by distance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合成方案列出 13 站，按距離覆蓋 90.8% 人口。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT390.096S">06:30.096</time></a> <span class="until">至 <time datetime="PT397.800S">06:37.800</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So when you see a station on the map, picture both ends of your ride. What&#x27;s waiting there?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下次看見地圖上的車站，試想旅程兩端各有甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT397.800S">06:37.800</time></a> <span class="until">至 <time datetime="PT404.675S">06:44.675</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We started with two bikes at A and one empty dock at B. Just one of six riders could go.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">A 有 2 架車，B 餘 1 個空位。6 人只有 1 人能成行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT404.675S">06:44.675</time></a> <span class="until">至 <time datetime="PT411.562S">06:51.562</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move three bikes the other way. Now we have three more bikes here and three more spaces over there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">搬走 3 架車，A 多了 3 架車，B 多了 3 個空位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT411.562S">06:51.562</time></a> <span class="until">至 <time datetime="PT418.236S">06:58.236</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four can ride. Two still miss out. Every trip needs a bike at one end and room at the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">4 人成行，2 人落空。借還兩端缺一不可。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT418.236S">06:58.236</time></a> <span class="until">至 <time datetime="PT426.104S">07:06.104</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s our teaching example. To measure real service, count actual requests, including the rides that never start.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是示例。量度實際服務須記錄所有要求，包括落空的。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-10-11-blog-post-4/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.025
+The counter says 50 trees. The map shows 40. Where did the other ten go?
+
+00:00:11.025 --> 00:00:17.786
+Five trees per patch. Count the top row, then the one below.
+
+00:00:17.786 --> 00:00:23.777
+Lift one block out of the map. What does a tree change?
+
+00:00:23.777 --> 00:00:29.234
+Start with a sunlit street. Absorbed energy can warm the pavement.
+
+00:00:29.234 --> 00:00:35.845
+Energy can warm the air, evaporate water or travel into the ground.
+
+00:00:35.845 --> 00:00:41.299
+That was a surface. The archived program tracks a volume of air.
+
+00:00:41.299 --> 00:00:47.895
+Our example block is 100 m across. The modelled air layer is 10 m deep.
+
+00:00:47.895 --> 00:00:54.716
+At model noon, the ground and two facades absorb 2.10 MW of solar heat.
+
+00:00:54.716 --> 00:01:00.694
+Add heat from pedestrians. Subtract convection and radiation here.
+
+00:01:00.694 --> 00:01:08.155
+One 60 s update adds about 0.92°C before smoothing.
+
+00:01:08.155 --> 00:01:15.560
+When street air is warmer than its surroundings, wind helps carry energy away.
+
+00:01:15.560 --> 00:01:22.012
+Start at 5 m/s upstream. Raise the buildings on either side.
+
+00:01:22.012 --> 00:01:27.694
+The code damps wind exponentially as the height to width ratio rises.
+
+00:01:27.694 --> 00:01:33.868
+At 50 m high and 100 m across, the model gives about 4.52 m/s.
+
+00:01:33.868 --> 00:01:40.301
+Grow five trees. Each takes 5% off the same starting speed.
+
+00:01:40.301 --> 00:01:45.651
+The separate wind calculation now gives 3.39 m/s.
+
+00:01:45.651 --> 00:01:50.898
+Trace the connection to the air model. Which speed does it use?
+
+00:01:50.898 --> 00:01:57.802
+Convection still uses 4.52. Tree drag enters the score on another branch.
+
+00:01:57.802 --> 00:02:03.433
+The daily wind input starts at −3 m/s.
+
+00:02:03.433 --> 00:02:09.849
+A speed cannot be negative. Here even the convection coefficient changes sign.
+
+00:02:09.849 --> 00:02:15.313
+Watch a shadow move under a flat illustrative canopy.
+
+00:02:15.313 --> 00:02:21.886
+Tilt the light and the shadow slides across the pavement.
+
+00:02:21.886 --> 00:02:27.075
+Crown shape and gaps between leaves would also matter.
+
+00:02:27.075 --> 00:02:34.422
+The code applies a single solar multiplier to the entire block.
+
+00:02:34.422 --> 00:02:40.315
+The article says 15% less per tree. One tree leaves 85%.
+
+00:02:40.315 --> 00:02:47.047
+In the code, each tree first becomes 2.5 units of a cooling parameter.
+
+00:02:47.047 --> 00:02:53.310
+Multiply by 15%. One tree now leaves just 62.5%.
+
+00:02:53.310 --> 00:03:00.595
+Two trees reach the floor. The code still admits 30% of the solar heat.
+
+00:03:00.595 --> 00:03:06.912
+Three more leave that part unchanged. A separate temperature deduction grows.
+
+00:03:06.912 --> 00:03:13.507
+Part is labelled evaporation. No water balance tracks when water runs out.
+
+00:03:13.507 --> 00:03:19.383
+How does this become a comfort map? Start with one block's score.
+
+00:03:19.383 --> 00:03:25.294
+Take 30°C, add 10, then subtract the wind speed value.
+
+00:03:25.294 --> 00:03:33.600
+Subtract a log term for pedestrian density. These coefficients are model choices.
+
+00:03:33.600 --> 00:03:40.525
+At fixed temperature and density, five trees slow wind and raise the score.
+
+00:03:40.525 --> 00:03:45.739
+Let temperature change too. The effects can pull in opposite directions.
+
+00:03:45.739 --> 00:03:54.187
+The code calls this PET. A full physiological equivalent temperature uses a heat balance.
+
+00:03:54.187 --> 00:04:01.117
+Humidity and mean radiant temperature are absent from this proxy.
+
+00:04:01.117 --> 00:04:06.977
+Return to the grid. Average four midday scores in each block.
+
+00:04:06.977 --> 00:04:12.147
+The top middle block averages about 36.29 points.
+
+00:04:12.147 --> 00:04:18.770
+Repeat across 25 blocks. Higher scores suggest candidate sites.
+
+00:04:18.770 --> 00:04:24.333
+Before selecting sites, the code blends each score with nearby scores.
+
+00:04:24.333 --> 00:04:29.884
+Watch the top middle block as a Gaussian filter smooths the map.
+
+00:04:29.884 --> 00:04:34.454
+Draw the cutoff at the 70th percentile of the smoothed scores.
+
+00:04:34.454 --> 00:04:40.009
+Eight blocks are strictly above it. Rank them from highest to lowest.
+
+00:04:40.009 --> 00:04:45.138
+Place five trees in the top middle block first.
+
+00:04:45.138 --> 00:04:51.759
+It also fills empty neighbors below, left and right.
+
+00:04:51.759 --> 00:04:55.965
+Four patches of five. Both the counter and the map say 20.
+
+00:04:55.965 --> 00:05:02.542
+The next candidate, just left of center, is already full.
+
+00:05:02.542 --> 00:05:08.551
+Only neighbors get the vacancy check. A main choice can revisit a full block.
+
+00:05:08.551 --> 00:05:15.113
+Five overwrites five. The counter gains five. The map gains nothing.
+
+00:05:15.113 --> 00:05:21.785
+Two empty neighbors fill. The counter reaches 35, the map only 30.
+
+00:05:21.785 --> 00:05:27.696
+Across the row, five overwrites five once more.
+
+00:05:27.696 --> 00:05:35.023
+Two new blocks fill. The loop stops at 50. The grid contains 40.
+
+00:05:35.023 --> 00:05:40.709
+The greedy search never compares all possible layouts of 40 trees.
+
+00:05:40.709 --> 00:05:47.288
+What happens to the score for this layout? Rerun the archived calculation.
+
+00:05:47.288 --> 00:05:53.966
+With 25 blocks and four midday slots, each run has 100 entries.
+
+00:05:53.966 --> 00:05:59.545
+The mean score drops from about 34.93 to 31.59.
+
+00:05:59.545 --> 00:06:05.453
+The gap is 3.34 score points. Mean air temperature changes by a different amount.
+
+00:06:05.453 --> 00:06:12.381
+Unrounded scores give a 9.6% drop, matching the stored plot.
+
+00:06:12.381 --> 00:06:19.608
+One line in the English caption says 1%. The plot and replay disagree.
+
+00:06:19.608 --> 00:06:26.235
+The second run draws fresh noise, so the initial temperature maps differ.
+
+00:06:26.235 --> 00:06:33.401
+Reuse the initial map. The percentage still rounds to 9.6% in this test.
+
+00:06:33.401 --> 00:06:40.520
+The code samples a daily cycle at 24 hourly positions.
+
+00:06:40.520 --> 00:06:45.188
+Between them it makes only 23 heat updates of 60 seconds each.
+
+00:06:45.188 --> 00:06:50.649
+The daily forcing curve spans far more time than the heat updates.
+
+00:06:50.649 --> 00:06:57.968
+Move one grove between blocks in the experiment. Hold initial temperatures fixed.
+
+00:06:57.968 --> 00:07:05.443
+Field checks would need wind and radiation measurements on held-out days.
+
+00:07:05.443 --> 00:07:11.985
+A district mean cannot tell us who uses the shade. We need pedestrian routes.
+
+00:07:11.985 --> 00:07:19.683
+Back on the original map, which tree count entered the calculation, and why?
+
+00:07:19.683 --> 00:07:23.421
+The loop counted ten assignments of five trees each.
+
+00:07:23.421 --> 00:07:27.796
+Two assignments wrote five over an existing five.
+
+00:07:27.796 --> 00:07:33.086
+Eight blocks of five. The model used 40 trees.
+
+00:07:33.086 --> 00:07:40.225
+The proxy fell 9.6%. Cooling on a real street still needs to be measured.
+
