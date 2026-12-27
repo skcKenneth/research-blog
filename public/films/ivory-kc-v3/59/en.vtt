@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.747
+Five parcels. One depot. The drone has to get home.
+
+00:00:11.747 --> 00:00:16.685
+Try A. The pencil hits a circle first.
+
+00:00:16.685 --> 00:00:22.389
+The entire link is excluded, at any speed.
+
+00:00:22.389 --> 00:00:29.550
+The study square spans 8 km and contains three no-fly zones.
+
+00:00:29.550 --> 00:00:35.264
+These five addresses are new. We'll visit the study records later.
+
+00:00:35.264 --> 00:00:41.759
+Cut through the rings. The penalty rises near the boundary.
+
+00:00:41.759 --> 00:00:47.769
+A Gaussian rim sits on a small, signed ripple.
+
+00:00:47.769 --> 00:00:54.010
+The field scores straight links. It never bends them.
+
+00:00:54.010 --> 00:01:00.566
+A to E clears the circle and passes through its pale rim.
+
+00:01:00.566 --> 00:01:07.907
+Sample 100 evenly spaced points, including both ends.
+
+00:01:07.907 --> 00:01:13.636
+Each sample reads the lower left grid node.
+
+00:01:13.636 --> 00:01:20.045
+Smooth contours become steps. One blocked reading rejects a link.
+
+00:01:20.045 --> 00:01:26.619
+Equal strips on a unit interval give the mean field.
+
+00:01:26.619 --> 00:01:32.787
+Multiply the length by one plus the mean field.
+
+00:01:32.787 --> 00:01:38.545
+A length of 4.07 km scores 5.89 equivalent km.
+
+00:01:38.545 --> 00:01:45.797
+Keep both rulers. The code uses the score to estimate energy.
+
+00:01:45.797 --> 00:01:51.710
+Power starts with a fixed 200 watts.
+
+00:01:51.710 --> 00:01:58.150
+A constant kilogram adds 50 watts throughout.
+
+00:01:58.150 --> 00:02:03.834
+At 60 km/h, the speed term adds 72 watts.
+
+00:02:03.834 --> 00:02:10.087
+Total power is 322 W, a rate of energy use.
+
+00:02:10.087 --> 00:02:17.614
+At constant speed, 4.07 km takes just over four minutes.
+
+00:02:17.614 --> 00:02:24.718
+Multiply watts by hours, then try the router's score in place of length.
+
+00:02:24.718 --> 00:02:30.549
+The same line goes from about 22 to nearly 32 Wh on paper.
+
+00:02:30.549 --> 00:02:37.656
+The difference comes from a formula. We have no measured flight times.
+
+00:02:37.656 --> 00:02:43.530
+Where should the three hubs go? Give each one a color.
+
+00:02:43.530 --> 00:02:50.200
+For each address keep the least costly available link.
+
+00:02:50.200 --> 00:02:54.940
+Sum the five scores. One square can serve nobody.
+
+00:02:54.940 --> 00:03:01.528
+Watch the lonely gold square. Now ask about visiting every stop.
+
+00:03:01.528 --> 00:03:06.837
+Start and end at gold even though every stop preferred another hub.
+
+00:03:06.837 --> 00:03:13.715
+Five choices, then four, then three. That's 120 orders before checks.
+
+00:03:13.715 --> 00:03:20.230
+Counting both directions, 36 orders pass both geometry checks.
+
+00:03:20.230 --> 00:03:27.564
+Assignment and routing have distinct objectives in this study.
+
+00:03:27.564 --> 00:03:34.930
+Each proposed layout contains three coordinate pairs.
+
+00:03:34.930 --> 00:03:40.810
+One new draw of the study code gives nine layouts for our five stops.
+
+00:03:40.810 --> 00:03:46.848
+Each point shows hub one. Its two partners appear on the map.
+
+00:03:46.848 --> 00:03:53.592
+Score the entire layout. The best of nine costs just over 10.
+
+00:03:53.592 --> 00:04:00.769
+Average the four lowest scoring layouts coordinate by coordinate.
+
+00:04:00.769 --> 00:04:06.658
+Picture the cloud stretching along directions of variation.
+
+00:04:06.658 --> 00:04:14.753
+Past steps and scale matter too. The ellipse is a two-dimensional sketch.
+
+00:04:14.753 --> 00:04:22.652
+One draw gives no guarantee. Return to the original depot.
+
+00:04:22.652 --> 00:04:29.450
+Three first stops are available. Every trail starts equally strong.
+
+00:04:29.450 --> 00:04:36.043
+Divide trail strength by squared cost. E stands out.
+
+00:04:36.043 --> 00:04:42.889
+After normalization E has about an 83% chance of going first.
+
+00:04:42.889 --> 00:04:49.701
+Draw a stop, remove it and check the next leg's energy.
+
+00:04:49.701 --> 00:04:56.343
+The return is checked at the end. Stop five alone won't do.
+
+00:04:56.343 --> 00:05:03.484
+Reverse the middle pair. Two crossing links disappear and the score falls.
+
+00:05:03.484 --> 00:05:10.524
+Halve the trails. Reinforce the best loop so far and enforce bounds.
+
+00:05:10.524 --> 00:05:17.934
+This changes the next draw. With five stops we can check every order.
+
+00:05:17.934 --> 00:05:25.834
+These eight marks come from the archived study, one per seed.
+
+00:05:25.834 --> 00:05:31.900
+Each seed changes both the addresses and the search.
+
+00:05:31.900 --> 00:05:37.892
+Fit three hubs to 50 customers. Sample five and route from hub one.
+
+00:05:37.892 --> 00:05:44.229
+Recorded scores range from about 14.3 to 24.1 equivalent km.
+
+00:05:44.229 --> 00:05:50.465
+The mean is 18.99 with a population standard deviation of 2.62.
+
+00:05:50.465 --> 00:05:56.398
+The same scores convert to about 102 Wh on average.
+
+00:05:56.398 --> 00:06:03.440
+Eight rows were marked feasible. The smallest margin exceeded 370 Wh.
+
+00:06:03.440 --> 00:06:12.715
+Archived means were 35.42 s for siting and 0.17 s for routing.
+
+00:06:12.715 --> 00:06:20.997
+Keep each set of hubs and stops. Vary one setting and reroute.
+
+00:06:20.997 --> 00:06:28.933
+Double the load. Mean cost holds while energy rises by almost 16 Wh.
+
+00:06:28.933 --> 00:06:35.828
+After a 20% cut, 400 Wh still covers every baseline bill.
+
+00:06:35.828 --> 00:06:43.299
+Wind misses the power formula. Both settings leave the means unchanged.
+
+00:06:43.299 --> 00:06:49.986
+With radii up 25%, mean cost rises by 1.26 equivalent km.
+
+00:06:49.986 --> 00:06:57.517
+With or without reversal, the archived mean and spread match.
+
+00:06:57.517 --> 00:07:04.884
+Two fresh solves after a removal agree on average. Neither reuses trails.
+
+00:07:04.884 --> 00:07:11.823
+Would preserving trails after a cancellation help? That test is still open.
+
+00:07:11.823 --> 00:07:18.656
+Back on our map, watch A to E as the circles grow.
+
+00:07:18.656 --> 00:07:23.703
+At contact, every loop that needs this link is excluded.
+
+00:07:23.703 --> 00:07:30.913
+With radii up 25%, 20 orders pass both checks.
+
+00:07:30.913 --> 00:07:36.793
+The shortest loop measures just over 24 km.
+
+00:07:36.793 --> 00:07:42.721
+Sort the very same loops by field score. The winner changes.
+
+00:07:42.721 --> 00:07:49.112
+The new winner adds over 2 km and pays less field penalty.
+
+00:07:49.112 --> 00:07:54.911
+Under the model's rule a 145 Wh budget separates these two.
+
+00:07:54.911 --> 00:08:02.367
+The difference comes from the price assigned to those pale rings.
+
+00:08:02.367 --> 00:08:07.197
+By length, the 24.03 km loop wins.
+
+00:08:07.197 --> 00:08:13.851
+The smaller field penalty more than covers the extra distance.
+
+00:08:13.851 --> 00:08:20.423
+Estimated energy drops from about 148 to 144 Wh.
+
+00:08:20.423 --> 00:08:27.016
+Keep both rulers. Actual energy use would need measurements.
+

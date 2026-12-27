@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>送同一批包裹，為甚麼繞遠路反而便宜？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2026-02-15-blog-post-1/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 59</span>
+<h1>送同一批包裹，為甚麼繞遠路反而便宜？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>禁飛區之外還有甚麼？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT54.010S">00:54</time><span>一條線，兩把尺</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT105.797S">01:45</time><span>哪把尺計算耗電？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT157.656S">02:37</time><span>分配和迴路</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT207.564S">03:27</time><span>九個樞紐方案</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT262.652S">04:22</time><span>螞蟻怎樣選下一站？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT317.934S">05:17</time><span>八個隨機種子</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT372.715S">06:12</time><span>哪些設定影響平均值？</span></a></li>
+<li><a href="#chapter-9"><time datetime="PT431.823S">07:11</time><span>多走兩公里反而省電？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>禁飛區之外還有甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.747S">00:11.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Which drone delivery would you pick? Five parcels, one depot, and a promise to come home.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五件包裹，一個樞紐，無人機還要回程。你怎樣選？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.747S">00:11.747</time></a> <span class="until">至 <time datetime="PT16.685S">00:16.685</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the stop straight above us. Your pencil runs into a circle before it gets there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試試上方的 A 站。筆尖還未到，便碰到圓圈。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.685S">00:16.685</time></a> <span class="until">至 <time datetime="PT22.389S">00:22.389</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That circle rules the whole connection out. Moving a little faster won&#x27;t put it back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整條直線因此淘汰。加速也無補於事。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.389S">00:22.389</time></a> <span class="until">至 <time datetime="PT29.550S">00:29.550</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll use a square from the study, eight kilometers across, with all three exclusion zones in place.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿用研究中邊長 8 公里的方形區域和三個禁飛區。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.550S">00:29.550</time></a> <span class="until">至 <time datetime="PT35.264S">00:35.264</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">I chose these five addresses for the film. We&#x27;ll look at the study&#x27;s own records a little later.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這五個地址是影片另設的例子，稍後再看原始紀錄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.264S">00:35.264</time></a> <span class="until">至 <time datetime="PT41.759S">00:41.759</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now take a slice through the pale rings. See how steeply the penalty rises near the boundary?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿淺色環切一刀，看看懲罰值在邊界附近怎樣急升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT41.759S">00:41.759</time></a> <span class="until">至 <time datetime="PT47.769S">00:47.769</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the code, each ring has a Gaussian profile. A small rippling term can go either way.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式以高斯曲線表達環帶，另加一項可正可負的小波動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.769S">00:47.769</time></a> <span class="until">至 <time datetime="PT54.010S">00:54.010</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The field gives a straight connection a score. It never bends that connection around a corner.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個場為直線評分，沒有把線彎成繞道。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>一條線，兩把尺</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.010S">00:54.010</time></a> <span class="until">至 <time datetime="PT60.566S">01:00.566</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the line from A to E. It clears the circle, yet it spends a while in that pale band.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">A 到 E 的線避開了圓，卻有一段落在淺色環內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.566S">01:00.566</time></a> <span class="until">至 <time datetime="PT67.907S">01:07.907</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Spread a hundred beads along it, including one at either end. Each bead asks for a field value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 100 顆珠均勻放在線上，連同兩端逐點讀值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT67.907S">01:07.907</time></a> <span class="until">至 <time datetime="PT73.636S">01:13.636</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a detail I nearly missed. The code reads the lower corner of each grid cell.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式取每個網格左下角的值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT73.636S">01:13.636</time></a> <span class="until">至 <time datetime="PT80.045S">01:20.045</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So a smooth outline turns into stairs. A blocked reading would discard the entire link.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平滑輪廓變成階梯。只要一點被禁，整段淘汰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT80.045S">01:20.045</time></a> <span class="until">至 <time datetime="PT86.619S">01:26.619</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide those readings together. The area under the steps gives us their average on a unit interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把取樣值排成等寬階梯，單位區間的面積就是平均值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT86.619S">01:26.619</time></a> <span class="until">至 <time datetime="PT92.787S">01:32.787</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add one, then multiply by the length of the line. Watch that burgundy ruler stretch.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均值加一，再乘線長。看酒紅色的尺怎樣拉長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT92.787S">01:32.787</time></a> <span class="until">至 <time datetime="PT98.545S">01:38.545</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four point zero seven kilometers on the map scores about five point eight nine in the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地圖上長 4.07 公里的線，模型評分約為 5.89。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT98.545S">01:38.545</time></a> <span class="until">至 <time datetime="PT105.797S">01:45.797</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep both rulers. One tells us how far the parcel travels. The software bills the battery using the other.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一把尺量實際路長，另一把供程式估算耗電。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>哪把尺計算耗電？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.797S">01:45.797</time></a> <span class="until">至 <time datetime="PT111.710S">01:51.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s build the power bill out of three pieces. The first two hundred watts stay fixed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">功率分三部分。第一部分固定為 200 瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT111.710S">01:51.710</time></a> <span class="until">至 <time datetime="PT118.150S">01:58.150</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A kilogram of payload adds fifty watts. The model keeps that load for the whole trip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一公斤載荷加 50 瓦，整程載重不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT118.150S">01:58.150</time></a> <span class="until">至 <time datetime="PT123.834S">02:03.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At sixty kilometers an hour, the squared speed term adds another seventy two watts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以時速 60 公里計，速度平方項再加 72 瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT123.834S">02:03.834</time></a> <span class="until">至 <time datetime="PT130.087S">02:10.087</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That comes to three hundred twenty two watts. Power tells us the rate of spending energy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計 322 瓦。功率是耗用能量的速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT130.087S">02:10.087</time></a> <span class="until">至 <time datetime="PT137.614S">02:17.614</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At that fixed speed, four point zero seven kilometers would take just over four minutes, ignoring stops.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個定速例子不計停站，4.07 公里需約四分鐘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT137.614S">02:17.614</time></a> <span class="until">至 <time datetime="PT144.718S">02:24.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply power by hours for watt hours. Now replace the length with the score, as the router does.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">瓦數乘小時得瓦時。程式會把路長換成評分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT144.718S">02:24.718</time></a> <span class="until">至 <time datetime="PT150.549S">02:30.549</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The same drawn line goes from about twenty two to nearly thirty two watt hours on paper.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一條線的帳面耗電便從約 22 升到近 32 瓦時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT150.549S">02:30.549</time></a> <span class="until">至 <time datetime="PT157.656S">02:37.656</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That extra charge came from a modeling choice. We haven&#x27;t measured a battery or timed a delivery.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">額外開支源於模型設定。這裡沒有實測電量或送達時間。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>分配和迴路</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT157.656S">02:37.656</time></a> <span class="until">至 <time datetime="PT163.530S">02:43.530</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where should the depots go? Drop three squares on our map and give each one a color.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個樞紐放哪裏？先在圖上放三個不同色的方塊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT163.530S">02:43.530</time></a> <span class="until">至 <time datetime="PT170.200S">02:50.200</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For each address, compare its available connections. Keep the cheapest one, measured with the stretched ruler.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個地址只保留評分最低的可用連線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT170.200S">02:50.200</time></a> <span class="until">至 <time datetime="PT174.940S">02:54.940</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add five winning lengths. A square can end up with no customers at all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五條勝出的連線加起來。有個方塊可以完全沒有客戶。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT174.940S">02:54.940</time></a> <span class="until">至 <time datetime="PT181.528S">03:01.528</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See that lonely gold square? Move the question from assigning addresses to visiting them in order.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意落單的金色方塊。現在改問按甚麼次序逐站配送。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT181.528S">03:01.528</time></a> <span class="until">至 <time datetime="PT186.837S">03:06.837</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Ask for a loop from that square, even though another hub was closer to every customer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雖然各站都另有較便宜的樞紐，仍指定由金色方塊出發回程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT186.837S">03:06.837</time></a> <span class="until">至 <time datetime="PT193.715S">03:13.715</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five choices for the first stop, then four, then three. That&#x27;s a hundred twenty orders before exclusions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首站五選一，下一站四選一。篩選前共有 120 個次序。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT193.715S">03:13.715</time></a> <span class="until">至 <time datetime="PT200.230S">03:20.230</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Count both directions. In our example thirty six orders clear the circles and the grid checks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正反向分開計。例子中有 36 個次序同時通過圓形和網格檢查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT200.230S">03:20.230</time></a> <span class="until">至 <time datetime="PT207.564S">03:27.564</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A good assignment and a short loop answer different questions. The study handles them in two stages.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分配地址和尋找短迴路是兩個問題。研究分兩階段處理。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>九個樞紐方案</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT207.564S">03:27.564</time></a> <span class="until">至 <time datetime="PT214.930S">03:34.930</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s peek inside the first stage. Three pairs of coordinates make a single proposal with six numbers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三對座標組成一個六維的樞紐方案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT214.930S">03:34.930</time></a> <span class="until">至 <time datetime="PT220.810S">03:40.810</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here are nine proposals from one fresh draw of the study&#x27;s optimizer on our five addresses.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿用研究程式，為五個示例地址重新抽出第一輪九個方案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT220.810S">03:40.810</time></a> <span class="until">至 <time datetime="PT226.848S">03:46.848</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each dot on the right shows just the first square. Its partners move with it on the map.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">右圖每點只畫第一個樞紐，另兩個同步顯示在地圖上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT226.848S">03:46.848</time></a> <span class="until">至 <time datetime="PT233.592S">03:53.592</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Price all three locations together. The best of these nine costs a little over ten for assignment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個位置一起評分。九個方案中，最低的分配成本略高於 10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT233.592S">03:53.592</time></a> <span class="until">至 <time datetime="PT240.769S">04:00.769</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the four lowest scores. Average their coordinates, one column at a time, to get the next center.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取評分最低的四組，每個座標分別求平均，得到下一輪中心。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT240.769S">04:00.769</time></a> <span class="until">至 <time datetime="PT246.658S">04:06.658</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine the sampling cloud stretching along directions where those selected points spread out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像抽樣雲沿入選點較分散的方向伸展。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT246.658S">04:06.658</time></a> <span class="until">至 <time datetime="PT254.753S">04:14.753</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The method also remembers previous steps and adapts its scale. That moving ellipse illustrates the idea in two dimensions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">方法也記錄過往步伐並調節尺度。橢圓是二維概念圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT254.753S">04:14.753</time></a> <span class="until">至 <time datetime="PT262.652S">04:22.652</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One draw can&#x27;t certify an optimum. Let&#x27;s return to our original gold square to study the second stage.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一輪抽樣無法證明最優。回到原來的金色樞紐，看配送階段。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>螞蟻怎樣選下一站？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT262.652S">04:22.652</time></a> <span class="until">至 <time datetime="PT269.450S">04:29.450</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An artificial ant at the depot has three available first stops. Each trail starts equally strong.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">樞紐上的模擬螞蟻有三個首站選擇，初始費洛蒙相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT269.450S">04:29.450</time></a> <span class="until">至 <time datetime="PT276.043S">04:36.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide each trail strength by the square of its link cost. The short connection to E stands out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以費洛蒙除以連線評分的平方，前往 E 的權重特別大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT276.043S">04:36.043</time></a> <span class="until">至 <time datetime="PT282.889S">04:42.889</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now divide each weight by their sum. E gets about eighty three percent of the first choices in probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各權重除以總和，首選 E 的機率約 83%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT282.889S">04:42.889</time></a> <span class="until">至 <time datetime="PT289.701S">04:49.701</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a choice, remove that address, and repeat. The code checks energy for the next leg as it goes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐次抽選，剔除已訪地址。程式每步檢查下一段的電量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT289.701S">04:49.701</time></a> <span class="until">至 <time datetime="PT296.343S">04:56.343</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It checks the final trip home at the end. Reaching the fifth address alone doesn&#x27;t finish a delivery loop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後才檢查回程。到第五站仍未完成整個迴路。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT296.343S">04:56.343</time></a> <span class="until">至 <time datetime="PT303.484S">05:03.484</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s another allowed order. Reverse the middle pair and two crossing links disappear. The score drops.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換個可行次序，倒轉中間兩站，消去一對交叉，評分隨之下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT303.484S">05:03.484</time></a> <span class="until">至 <time datetime="PT310.524S">05:10.524</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each round halves the trails. Edges of the best loop so far get an extra deposit, with upper and lower limits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每輪費洛蒙減半，歷來最佳迴路的邊獲補充，強度設有上下限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT310.524S">05:10.524</time></a> <span class="until">至 <time datetime="PT317.934S">05:17.934</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That tilts the next draw. With five addresses we can also check the answer against every possible order.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下輪抽選的機率隨之改變。五個地址還可以逐一枚舉核對。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>八個隨機種子</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT317.934S">05:17.934</time></a> <span class="until">至 <time datetime="PT325.834S">05:25.834</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Set our example aside. These eight dots come from the archived experiments, one for each random seed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先放下示例。這八點來自研究存檔，每個隨機種子一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT325.834S">05:25.834</time></a> <span class="until">至 <time datetime="PT331.900S">05:31.900</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each seed changed the addresses and the search. The spread mixes those two effects together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">種子同時影響地址與搜尋，離散程度混合了兩種影響。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT331.900S">05:31.900</time></a> <span class="until">至 <time datetime="PT337.892S">05:37.892</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first stage used fifty customers. Five were sampled for a loop from the first hub alone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第一階段有 50 位客戶，再抽 5 位，由第一個樞紐往返。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT337.892S">05:37.892</time></a> <span class="until">至 <time datetime="PT344.229S">05:44.229</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The recorded loop scores run from about fourteen point three to twenty four point one equivalent kilometers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">存檔中迴路評分由約 14.3 至 24.1 等效公里。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT344.229S">05:44.229</time></a> <span class="until">至 <time datetime="PT350.465S">05:50.465</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Their mean is just under nineteen, with a population standard deviation of about two point six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均剛低於 19，八筆數據的母體標準差約為 2.6。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT350.465S">05:50.465</time></a> <span class="until">至 <time datetime="PT356.398S">05:56.398</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Convert those same points to energy. The mean becomes about a hundred and two watt hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把各點換算成耗電，平均約 102 瓦時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT356.398S">05:56.398</time></a> <span class="until">至 <time datetime="PT363.440S">06:03.440</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All eight rows were marked feasible. Even the largest bill left more than three hundred seventy watt hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">八筆均標為可行。耗電最高一筆仍餘逾 370 瓦時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT363.440S">06:03.440</time></a> <span class="until">至 <time datetime="PT372.715S">06:12.715</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the separate timing table, fitting hubs took about thirty five seconds on average. Routing averaged under a fifth of a second.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另表記錄選址平均約 35 秒，配送搜尋平均少於 0.2 秒。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>哪些設定影響平均值？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT372.715S">06:12.715</time></a> <span class="until">至 <time datetime="PT380.997S">06:20.997</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What moves that average? Keep each seed&#x27;s hubs and addresses, change one setting and solve the route again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定各種子的樞紐和地址，每次只改一項，再求配送路線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT380.997S">06:20.997</time></a> <span class="until">至 <time datetime="PT388.933S">06:28.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Double the load. Mean cost holds steady, while mean energy rises by almost sixteen watt hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">載荷加倍，平均評分維持不變，平均耗電增加近 16 瓦時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT388.933S">06:28.933</time></a> <span class="until">至 <time datetime="PT395.828S">06:35.828</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Trim battery capacity by a fifth. Four hundred watt hours still cover every baseline bill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容量減兩成後剩 400 瓦時，仍足以支付全部基準耗電。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT395.828S">06:35.828</time></a> <span class="until">至 <time datetime="PT403.299S">06:43.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The wind rows barely need drawing. Neither setting enters the power formula, so both means stay put.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">風速沒有進入功率公式。調高或調低，兩個平均數都不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT403.299S">06:43.299</time></a> <span class="until">至 <time datetime="PT409.986S">06:49.986</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Widen the circles by a quarter. Mean cost rises by about one and a quarter equivalent kilometers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">半徑加四分之一，平均評分升約 1.26 等效公里。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT409.986S">06:49.986</time></a> <span class="until">至 <time datetime="PT417.517S">06:57.517</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now switch off the reversal step. The reported mean and spread match, even though our example showed an improvement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">關掉倒序步驟，存檔均值和離散程度相同。示例中卻有改善。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT417.517S">06:57.517</time></a> <span class="until">至 <time datetime="PT424.884S">07:04.884</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A second pair of equal means comes from two fresh solves after removing a stop. Neither carries a trail forward.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">刪除一站後，另兩次重新求解的平均值也相同。兩者都沒有承接費洛蒙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT424.884S">07:04.884</time></a> <span class="until">至 <time datetime="PT431.823S">07:11.823</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the table leaves a question open. Would keeping what the ants learned help when an order disappears?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">訂單消失後保留先前的搜尋記憶有沒有用？表格未能回答。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-9" aria-labelledby="heading-9">
+<div class="ch">
+<h2 id="heading-9"><b>09</b>多走兩公里反而省電？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-9">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT431.823S">07:11.823</time></a> <span class="until">至 <time datetime="PT438.656S">07:18.656</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s widen the circles on our own map. Watch the link between A and E as the boundary grows.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到示例，把圓圈放大。留意 A 和 E 之間的線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT438.656S">07:18.656</time></a> <span class="until">至 <time datetime="PT443.703S">07:23.703</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The moment the boundary touches that line, we discard every loop that needs it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只要邊界碰到這段線，所有依賴它的迴路都要淘汰。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT443.703S">07:23.703</time></a> <span class="until">至 <time datetime="PT450.913S">07:30.913</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At a quarter wider, twenty orders remain. We checked the whole segment as well as the sampled grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">半徑增四分之一後剩 20 個次序。整段幾何與網格取樣都要過關。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT450.913S">07:30.913</time></a> <span class="until">至 <time datetime="PT456.793S">07:36.793</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rank them by actual length. The shortest loop measures just over twenty four kilometers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按幾何長度排名，最短迴路略長於 24 公里。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT456.793S">07:36.793</time></a> <span class="until">至 <time datetime="PT462.721S">07:42.721</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now sort those very same loops by their field scores. The winning order changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">將同一批迴路按場評分重排。勝出的次序變了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT462.721S">07:42.721</time></a> <span class="until">至 <time datetime="PT469.112S">07:49.112</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The new winner travels over two kilometers farther. It spends less of its trip in expensive territory.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新一名多走超過兩公里，卻減少經過高懲罰區的代價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT469.112S">07:49.112</time></a> <span class="until">至 <time datetime="PT474.911S">07:54.911</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Under the model&#x27;s energy rule, a budget of a hundred forty five watt hours separates the two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按模型的耗電算法，145 瓦時的預算足以分開兩者。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT474.911S">07:54.911</time></a> <span class="until">至 <time datetime="PT482.367S">08:02.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Remember where that difference came from. We put a price on the pale rings around the circles.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還記得差別從哪裏來嗎？我們給圓外的淺色環帶定了價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT482.367S">08:02.367</time></a> <span class="until">至 <time datetime="PT487.197S">08:07.197</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If we measure with a ruler, the loop just over twenty four kilometers wins.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">量幾何長度，24.03 公里的迴路勝出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT487.197S">08:07.197</time></a> <span class="until">至 <time datetime="PT493.851S">08:13.851</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Charge for passing those rings and the longer loop wins. The smaller penalty pays for the extra distance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">環帶懲罰的減幅抵銷了額外路長，較長的迴路評分更低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT493.851S">08:13.851</time></a> <span class="until">至 <time datetime="PT500.423S">08:20.423</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That brings the estimated bill down from about a hundred forty eight to a hundred forty four watt hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">估算耗電從約 148 降至 144 瓦時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT500.423S">08:20.423</time></a> <span class="until">至 <time datetime="PT507.016S">08:27.016</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep both rulers. To tell which route actually uses less energy, we would need measurements.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留兩把尺。哪條路真正省電，仍要實測。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2026-02-15-blog-post-1/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
