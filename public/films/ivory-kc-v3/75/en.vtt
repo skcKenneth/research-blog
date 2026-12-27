@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.348
+Both roads take about 10 minutes. Can shifting cars to the longer road save 8 hours?
+
+00:00:11.348 --> 00:00:17.006
+Follow the gold car across this two-route illustration.
+
+00:00:17.006 --> 00:00:23.739
+The upper road is 5 km long. The lower one is 8 km. They share both endpoints.
+
+00:00:23.739 --> 00:00:30.978
+A steady stream of 1,000 vehicles per hour can be split continuously.
+
+00:00:30.978 --> 00:00:37.494
+Add 100 vehicles per hour above. Remove exactly 100 below.
+
+00:00:37.494 --> 00:00:44.947
+Each road has capacity 1,000 vehicles per hour. Flow changes travel time.
+
+00:00:44.947 --> 00:00:50.739
+Free-flow times are 9 minutes above and 10 below.
+
+00:00:50.739 --> 00:00:57.175
+Divide each flow by its capacity and take the fourth power.
+
+00:00:57.175 --> 00:01:03.000
+The article multiplies that fourth power by 15% for the relative delay.
+
+00:01:03.000 --> 00:01:10.767
+Send everyone above. That takes 10.35 minutes. The empty road looks faster.
+
+00:01:10.767 --> 00:01:16.928
+Shift some flow back. The upper time falls while the lower time rises.
+
+00:01:16.928 --> 00:01:23.502
+The times meet near 93% above. A tiny individual switch saves no time.
+
+00:01:23.502 --> 00:01:31.247
+That's user equilibrium. What does the whole stream experience?
+
+00:01:31.247 --> 00:01:36.859
+Hold this split and turn each trip time into a speed.
+
+00:01:36.859 --> 00:01:44.024
+The two speeds are about 30 and 48 km/h.
+
+00:01:44.024 --> 00:01:51.042
+The article gives illustrative carbon dioxide factors per vehicle-kilometer.
+
+00:01:51.042 --> 00:01:57.385
+Use 200 g/km at 30 km/h and 180 g/km at 48 km/h.
+
+00:01:57.385 --> 00:02:03.490
+The lower road emits less per kilometer. Multiply by the distance.
+
+00:02:03.490 --> 00:02:09.507
+One upper trip gives 1 kg. A lower trip gives 1.44 kg.
+
+00:02:09.507 --> 00:02:16.912
+Weight by flow. At equilibrium, the total is about 1,032 kg/h.
+
+00:02:16.912 --> 00:02:23.170
+Vary the split. Both roads stay in their respective speed bands.
+
+00:02:23.170 --> 00:02:30.330
+With fixed demand, emissions fall linearly as more cars take the shorter route.
+
+00:02:30.330 --> 00:02:35.155
+Now count time for the vehicles entering in that one hour.
+
+00:02:35.155 --> 00:02:41.726
+Give each road a rectangle. Width counts vehicles. Height gives minutes per trip.
+
+00:02:41.726 --> 00:02:49.043
+Add the areas and divide by 60. That's about 167 vehicle-hours at equilibrium.
+
+00:02:49.043 --> 00:02:56.579
+Slide the boundary left. The lower rectangle widens. Watch the other height.
+
+00:02:56.579 --> 00:03:03.117
+Every remaining short trip saves a little time. Hundreds of trips benefit.
+
+00:03:03.117 --> 00:03:08.943
+For the least total time, ask what a tiny addition to each flow costs.
+
+00:03:08.943 --> 00:03:14.737
+Count the new trip and the extra delay imposed on existing trips.
+
+00:03:14.737 --> 00:03:21.625
+That's the slope of flow times travel time. The product has a fifth power.
+
+00:03:21.625 --> 00:03:28.391
+Differentiation raises the delay coefficient from 0.15 to 0.75. Find the new crossing.
+
+00:03:28.391 --> 00:03:33.448
+Marginal costs agree with about 64% on the shorter road.
+
+00:03:33.448 --> 00:03:40.186
+Each marginal cost rises with its flow. Either move away increases total time.
+
+00:03:40.186 --> 00:03:46.420
+Plot total time against emissions. Each split gives one point.
+
+00:03:46.420 --> 00:03:53.322
+A different split beats an even split on both measures. The even split is dominated.
+
+00:03:53.322 --> 00:03:59.566
+From minimum time, send more cars above. Lower emissions now cost time.
+
+00:03:59.566 --> 00:04:06.697
+This is the two-objective Pareto frontier. Choosing a point requires judgment.
+
+00:04:06.697 --> 00:04:14.105
+For a larger network, the archived project uses NSGA-II.
+
+00:04:14.105 --> 00:04:22.097
+Dominance sorts candidates into layers. Spacing helps retain variety.
+
+00:04:22.097 --> 00:04:29.499
+Here are the nine saved pairs, with the reported time metric across the page.
+
+00:04:29.499 --> 00:04:34.945
+Point zero is the leftmost. Sweep a vertical line through it.
+
+00:04:34.945 --> 00:04:40.055
+Sweep horizontally. The same point is also the lowest.
+
+00:04:40.055 --> 00:04:46.329
+The other eight are higher on both displayed measures. No trade-off appears.
+
+00:04:46.329 --> 00:04:51.872
+The search compared different numbers from the ones on this plot.
+
+00:04:51.872 --> 00:04:59.004
+It scaled the objectives, added noise and penalized both for flow imbalance.
+
+00:04:59.004 --> 00:05:05.340
+Search scores include a penalty. The two displayed values omit it.
+
+00:05:05.340 --> 00:05:12.234
+The selector inserts the reported weight of 0.5 when no weight is supplied.
+
+00:05:12.234 --> 00:05:18.557
+Before calling a point a plan, can its traffic fit through the network?
+
+00:05:18.557 --> 00:05:27.412
+The archive has 15 nodes and 35 directed links. Watch node 1.
+
+00:05:27.412 --> 00:05:35.096
+The optimizer counts departures as positive. Here it requires net outflow.
+
+00:05:35.096 --> 00:05:40.666
+Node 1 requires about 7,227 vehicles per hour under this convention.
+
+00:05:40.666 --> 00:05:46.747
+The two exits lead to nodes 2 and 5. Fill both to capacity.
+
+00:05:46.747 --> 00:05:52.742
+Together they can carry at most about 1,693 vehicles per hour.
+
+00:05:52.742 --> 00:06:00.593
+Inflow only lowers net departures. Even the best case misses by over 5,000 per hour.
+
+00:06:00.593 --> 00:06:06.436
+The generator used the opposite sign. Would reversing the target help?
+
+00:06:06.436 --> 00:06:13.333
+No. The two incoming links together allow only about 1,109 vehicles per hour.
+
+00:06:13.333 --> 00:06:19.675
+Read the 35 selected link flows back from the dashboard.
+
+00:06:19.675 --> 00:06:26.749
+At node 1 alone it misses the optimizer's balance by about 5,537 vehicles per hour.
+
+00:06:26.749 --> 00:06:33.987
+Changing the penalty can move a point. It cannot enlarge the two exits.
+
+00:06:33.987 --> 00:06:40.637
+Test link 1 to 2 at 80% of capacity.
+
+00:06:40.637 --> 00:06:46.507
+The road term is about 112 seconds, stored in hours.
+
+00:06:46.507 --> 00:06:54.755
+The delay is labelled 1.5 seconds. The code adds 1.5 directly to hours.
+
+00:06:54.755 --> 00:07:01.799
+Converting first gives under 2 minutes. The raw sum reads over 90 minutes.
+
+00:07:01.799 --> 00:07:08.430
+That check flags a unit issue. It does not repair the full network.
+
+00:07:08.430 --> 00:07:16.318
+The factor table repeats speeds for several vehicle types without fleet shares.
+
+00:07:16.318 --> 00:07:24.484
+A real comparison needs measured demand, local factors and a check on who bears traffic.
+
+00:07:24.484 --> 00:07:29.819
+Return to the example. The flows add up and both fit within capacity.
+
+00:07:29.819 --> 00:07:36.083
+Keep the 1,000 trips. Move from user equilibrium toward minimum total time.
+
+00:07:36.083 --> 00:07:43.233
+How much time did the group save, and what did that cost in carbon dioxide?
+
+00:07:43.233 --> 00:07:49.630
+From equilibrium to least total time, the upper share falls from about 93% to 64%.
+
+00:07:49.630 --> 00:07:54.690
+Together the 1,000 trips save about 8.1 vehicle-hours.
+
+00:07:54.690 --> 00:08:00.113
+They emit about 127 kg more carbon dioxide.
+
+00:08:00.113 --> 00:08:09.119
+A real network needs its own checks on demand, capacity and emission factors.
+

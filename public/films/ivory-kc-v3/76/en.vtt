@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.340
+Follow the teal car. Its driver just switched to electric.
+
+00:00:12.340 --> 00:00:17.612
+It still takes up road space. Eventually it needs a plug.
+
+00:00:17.612 --> 00:00:22.403
+Can spreading out charging also reduce grid purchases?
+
+00:00:22.403 --> 00:00:29.281
+Start with the synthetic fleet in an archived city model.
+
+00:00:29.281 --> 00:00:36.997
+Count electric, hybrid and conventional vehicles, plus buses.
+
+00:00:36.997 --> 00:00:44.193
+The fleet starts with 30,000 electric vehicles out of 280,000.
+
+00:00:44.193 --> 00:00:51.495
+New vehicles and retirements both change each category's share.
+
+00:00:51.495 --> 00:00:58.325
+The baseline reports a 49.1% electric share after 25 years.
+
+00:00:58.325 --> 00:01:05.694
+The aggressive scenario reports a slightly lower 48.4%.
+
+00:01:05.694 --> 00:01:12.748
+Several inputs change together, including what drives fleet size.
+
+00:01:12.748 --> 00:01:19.085
+The fleet share alone cannot tell us how busy this road is.
+
+00:01:19.085 --> 00:01:25.581
+Build a small example and follow cars all the way to their plugs.
+
+00:01:25.581 --> 00:01:32.811
+Free travel takes 20 minutes. Capacity is 1,000 cars per hour.
+
+00:01:32.811 --> 00:01:39.859
+Flow divided by capacity is 0.5 at 500 cars per hour.
+
+00:01:39.859 --> 00:01:46.548
+Raise the ratio to the fourth power. Half becomes one sixteenth.
+
+00:01:46.548 --> 00:01:54.261
+Apply 15% of that fraction as an increase. About 20.2 minutes.
+
+00:01:54.261 --> 00:02:00.711
+At 1,000 cars per hour the same rule gives 23 minutes.
+
+00:02:00.711 --> 00:02:06.616
+Make half the cars electric. The travel time stays put.
+
+00:02:06.616 --> 00:02:12.552
+The delay rule uses traffic flow. Motor type is absent.
+
+00:02:12.552 --> 00:02:19.157
+One hour of traffic brings 500 electric cars to the lot.
+
+00:02:19.157 --> 00:02:26.169
+Each needs 4 kWh at the plug. Ignore losses in this example.
+
+00:02:26.169 --> 00:02:33.035
+500 times 4 gives 2,000 kWh of energy.
+
+00:02:33.035 --> 00:02:40.308
+How tall must the power bar be to deliver it all in one hour?
+
+00:02:40.308 --> 00:02:47.492
+Height is 2,000 kW of power. Area is 2,000 kWh of energy.
+
+00:02:47.492 --> 00:02:53.632
+Twice the width and half the height deliver the same energy.
+
+00:02:53.632 --> 00:03:01.433
+The archived model reports 230.2 MW of renewable capacity.
+
+00:03:01.433 --> 00:03:09.834
+Installed capacity is in MW. The annual energy rule uses GWh.
+
+00:03:09.834 --> 00:03:16.018
+Neither tells us how much solar power is available at plug-in.
+
+00:03:16.018 --> 00:03:23.126
+Give every car the same four hours of parking.
+
+00:03:23.126 --> 00:03:29.474
+In this example the first and last hours have no solar power.
+
+00:03:29.474 --> 00:03:35.900
+The gold outlines show 400 and 800 kW available in the middle.
+
+00:03:35.900 --> 00:03:42.910
+Use solar power as it arrives. The grid supplies the rest.
+
+00:03:42.910 --> 00:03:49.477
+Charge in the first hour. The grid supplies all 2,000 kWh.
+
+00:03:49.477 --> 00:03:55.816
+Slide the same block into the sunniest hour.
+
+00:03:55.816 --> 00:04:02.151
+Solar supplies 800 kW. The grid adds 1,200 kW for one hour.
+
+00:04:02.151 --> 00:04:08.696
+Split charging across both sunny hours. Watch the burgundy area.
+
+00:04:08.696 --> 00:04:14.833
+Each hour needs 1,000 kW. The grid first supplies 600 kW.
+
+00:04:14.833 --> 00:04:21.342
+The next needs 200 kW. Together the grid supplies 800 kWh.
+
+00:04:21.342 --> 00:04:28.466
+The tallest burgundy bar sets the charging peak on the grid.
+
+00:04:28.466 --> 00:04:35.199
+On the way to four equal hours the peak dips to 300 kW.
+
+00:04:35.199 --> 00:04:42.105
+Each hour needs 500 kW. Grid draw peaks at 500 kW.
+
+00:04:42.105 --> 00:04:48.133
+The lot leaves 300 kW of available solar power unused for one hour.
+
+00:04:48.133 --> 00:04:54.703
+Both outside hours use the grid. The second also needs 100 kW.
+
+00:04:54.703 --> 00:05:01.982
+Grid purchases rise to 1,100 kWh despite the lower peak.
+
+00:05:01.982 --> 00:05:08.238
+Plot peak grid power across and grid energy up.
+
+00:05:08.238 --> 00:05:13.848
+Two choices lose on both measures. Lower left is better.
+
+00:05:13.848 --> 00:05:23.854
+The blend goes beyond these four. It buys 900 kWh at a 300 kW peak.
+
+00:05:23.854 --> 00:05:30.106
+Try that comparison on the study's eight reported choices.
+
+00:05:30.106 --> 00:05:36.987
+The English account describes eight points on a frontier.
+
+00:05:36.987 --> 00:05:44.294
+The recorded search returned an invalid result and used a fallback.
+
+00:05:44.294 --> 00:05:51.063
+The fallback scales the first three entries and keeps the fourth.
+
+00:05:51.063 --> 00:05:56.385
+Read the four scores of example 2. Smaller is better for each.
+
+00:05:56.385 --> 00:06:02.244
+Multiply the first three by 0.8 to get example 1.
+
+00:06:02.244 --> 00:06:07.962
+The first falls from 35 to 28. The last stays at 0.25.
+
+00:06:07.962 --> 00:06:14.614
+Three improvements and a tie. Example 1 dominates example 2.
+
+00:06:14.614 --> 00:06:21.775
+Compare all four entries for every pair. Only three survive.
+
+00:06:21.775 --> 00:06:28.795
+Even the three survivors still need feasibility checks.
+
+00:06:28.795 --> 00:06:35.604
+Compare two hours with four again. Their ranking depends on sunlight.
+
+00:06:35.604 --> 00:06:41.874
+Keep all 500 electric cars. Halve the solar profile.
+
+00:06:41.874 --> 00:06:48.719
+Both schedules use all the sun and buy 1,400 kWh.
+
+00:06:48.719 --> 00:06:54.920
+Of these two, four hours now wins on peak and ties on grid energy.
+
+00:06:54.920 --> 00:07:00.920
+A pilot needs traffic counts and actual parking durations.
+
+00:07:00.920 --> 00:07:08.166
+Match charging to generation and check the existing grid load.
+
+00:07:08.166 --> 00:07:16.500
+Restore the original sunshine. Does spreading charging buy less?
+
+00:07:16.500 --> 00:07:24.449
+The two sunny hours need 800 kWh from the grid.
+
+00:07:24.449 --> 00:07:31.827
+Over four hours, peak grid power falls from 600 to 500 kW.
+
+00:07:31.827 --> 00:07:39.983
+We miss 300 kWh of solar energy and buy 1,100 kWh.
+
+00:07:39.983 --> 00:07:46.503
+The city peak depends on other loads at the same time.
+

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a lower charging peak mean buying less electricity? · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-07-25-blog-post-3/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 76</span>
+<h1>Does a lower charging peak mean buying less electricity?</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>What changes when cars go electric?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT85.581S">01:25</time><span>From traffic flow to charging power</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT196.018S">03:16</time><span>Peak power and total grid purchases</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT323.854S">05:23</time><span>Do all eight choices survive?</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT395.604S">06:35</time><span>What would a pilot need to measure?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>What changes when cars go electric?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.340S">00:12.340</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow that little blue green car. Its driver just traded a gasoline engine for an electric motor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow the teal car. Its driver just switched to electric.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.340S">00:12.340</time></a> <span class="until">to <time datetime="PT17.612S">00:17.612</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It still takes up a whole space on the road. And sooner or later it needs a plug.</dd></div>
+<div><dt>English captions</dt><dd lang="en">It still takes up road space. Eventually it needs a plug.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.612S">00:17.612</time></a> <span class="until">to <time datetime="PT22.403S">00:22.403</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Can we spread out the charging and buy less energy from the grid at the same time?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can spreading out charging also reduce grid purchases?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.403S">00:22.403</time></a> <span class="until">to <time datetime="PT29.281S">00:29.281</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s start with the fleet in an archived city model. These vehicles belong to a synthetic scenario.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start with the synthetic fleet in an archived city model.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.281S">00:29.281</time></a> <span class="until">to <time datetime="PT36.997S">00:36.997</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There are thirty thousand electric vehicles, alongside hybrids, conventional vehicles and buses. Count all four groups.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Count electric, hybrid and conventional vehicles, plus buses.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.997S">00:36.997</time></a> <span class="until">to <time datetime="PT44.193S">00:44.193</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That makes two hundred eighty thousand vehicles. The electric share starts near ten point seven percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The fleet starts with 30,000 electric vehicles out of 280,000.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT44.193S">00:44.193</time></a> <span class="until">to <time datetime="PT51.495S">00:51.495</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each year, additions push a category up and retirements pull it back down. Both change its share.</dd></div>
+<div><dt>English captions</dt><dd lang="en">New vehicles and retirements both change each category&#x27;s share.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT51.495S">00:51.495</time></a> <span class="until">to <time datetime="PT58.325S">00:58.325</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">After twenty five modeled years the baseline reports an electric share of forty nine point one percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The baseline reports a 49.1% electric share after 25 years.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT58.325S">00:58.325</time></a> <span class="until">to <time datetime="PT65.694S">01:05.694</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The scenario called aggressive comes in a little lower, at forty eight point four percent. Why be careful here?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The aggressive scenario reports a slightly lower 48.4%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT65.694S">01:05.694</time></a> <span class="until">to <time datetime="PT72.748S">01:12.748</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Several assumptions changed together. Even the number of vehicles underneath each percentage can change.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Several inputs change together, including what drives fleet size.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT72.748S">01:12.748</time></a> <span class="until">to <time datetime="PT79.085S">01:19.085</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A share of the fleet leaves another question wide open. How many cars actually take this road?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The fleet share alone cannot tell us how busy this road is.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT79.085S">01:19.085</time></a> <span class="until">to <time datetime="PT85.581S">01:25.581</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So let&#x27;s build a much smaller example where we can follow the cars all the way to their plugs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Build a small example and follow cars all the way to their plugs.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>From traffic flow to charging power</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT85.581S">01:25.581</time></a> <span class="until">to <time datetime="PT92.811S">01:32.811</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Our imaginary road takes twenty minutes in light traffic. Give it a reference capacity of a thousand cars an hour.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Free travel takes 20 minutes. Capacity is 1,000 cars per hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT92.811S">01:32.811</time></a> <span class="until">to <time datetime="PT99.859S">01:39.859</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide the hourly flow by that capacity. At five hundred cars an hour, we&#x27;re halfway across this axis.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Flow divided by capacity is 0.5 at 500 cars per hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT99.859S">01:39.859</time></a> <span class="until">to <time datetime="PT106.548S">01:46.548</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The article&#x27;s delay curve raises this fraction to the fourth power. Half becomes one sixteenth.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Raise the ratio to the fourth power. Half becomes one sixteenth.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT106.548S">01:46.548</time></a> <span class="until">to <time datetime="PT114.261S">01:54.261</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply by fifteen percent and apply that increase to twenty minutes. We get about twenty point two minutes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Apply 15% of that fraction as an increase. About 20.2 minutes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.261S">01:54.261</time></a> <span class="until">to <time datetime="PT120.711S">02:00.711</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Double the flow. At a thousand cars an hour the same calculation gives twenty three minutes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 1,000 cars per hour the same rule gives 23 minutes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT120.711S">02:00.711</time></a> <span class="until">to <time datetime="PT126.616S">02:06.616</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Color half those cars electric without changing the flow. See how the travel time stays put?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Make half the cars electric. The travel time stays put.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT126.616S">02:06.616</time></a> <span class="until">to <time datetime="PT132.552S">02:12.552</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this example the delay rule sees cars per hour. It has no input for the kind of motor.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The delay rule uses traffic flow. Motor type is absent.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT132.552S">02:12.552</time></a> <span class="until">to <time datetime="PT139.157S">02:19.157</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow one hour of traffic to a parking lot. That gives us five hundred electric cars to charge.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One hour of traffic brings 500 electric cars to the lot.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT139.157S">02:19.157</time></a> <span class="until">to <time datetime="PT146.169S">02:26.169</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Suppose each car needs four kilowatt hours from its plug. We&#x27;ll ignore losses in this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each needs 4 kWh at the plug. Ignore losses in this example.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT146.169S">02:26.169</time></a> <span class="until">to <time datetime="PT153.035S">02:33.035</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put those little packets together. Five hundred times four makes two thousand kilowatt hours of energy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">500 times 4 gives 2,000 kWh of energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT153.035S">02:33.035</time></a> <span class="until">to <time datetime="PT160.308S">02:40.308</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now hold out a single hour. To deliver all that energy evenly, how tall must the power bar be?</dd></div>
+<div><dt>English captions</dt><dd lang="en">How tall must the power bar be to deliver it all in one hour?</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT160.308S">02:40.308</time></a> <span class="until">to <time datetime="PT167.492S">02:47.492</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two thousand kilowatts. The height tells us how fast energy arrives. The area tells us how much.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Height is 2,000 kW of power. Area is 2,000 kWh of energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT167.492S">02:47.492</time></a> <span class="until">to <time datetime="PT173.632S">02:53.632</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Double the width and halve the height. You&#x27;ve got the same energy, now delivered over two hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Twice the width and half the height deliver the same energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT173.632S">02:53.632</time></a> <span class="until">to <time datetime="PT181.433S">03:01.433</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s a different number from the archive. Its renewable calculation reports two hundred thirty point two megawatts of capacity.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived model reports 230.2 MW of renewable capacity.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT181.433S">03:01.433</time></a> <span class="until">to <time datetime="PT189.834S">03:09.834</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That tells us about installed equipment. The calculation also has an annual energy constraint, measured in gigawatt hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Installed capacity is in MW. The annual energy rule uses GWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT189.834S">03:09.834</time></a> <span class="until">to <time datetime="PT196.018S">03:16.018</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Neither number tells us how much sunlight will be there when these particular drivers plug in.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Neither tells us how much solar power is available at plug-in.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Peak power and total grid purchases</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT196.018S">03:16.018</time></a> <span class="until">to <time datetime="PT203.126S">03:23.126</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give every car the same four hours of parking. Now we can compare schedules for the same drivers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Give every car the same four hours of parking.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT203.126S">03:23.126</time></a> <span class="until">to <time datetime="PT209.474S">03:29.474</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s our invented solar profile. The first and last hours have no solar power available for these cars.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In this example the first and last hours have no solar power.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT209.474S">03:29.474</time></a> <span class="until">to <time datetime="PT215.900S">03:35.900</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The middle hours have four hundred and eight hundred kilowatts. The gold outlines mark what&#x27;s available.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold outlines show 400 and 800 kW available in the middle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT215.900S">03:35.900</time></a> <span class="until">to <time datetime="PT222.910S">03:42.910</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Without storage, each car can use only the sunlight available while it&#x27;s charging. The grid fills the gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use solar power as it arrives. The grid supplies the rest.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT222.910S">03:42.910</time></a> <span class="until">to <time datetime="PT229.477S">03:49.477</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First try putting everything in the opening hour. All two thousand kilowatt hours come from the grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Charge in the first hour. The grid supplies all 2,000 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT229.477S">03:49.477</time></a> <span class="until">to <time datetime="PT235.816S">03:55.816</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide the entire block into the sunniest hour. Keep its area and its height exactly the same.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Slide the same block into the sunniest hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT235.816S">03:55.816</time></a> <span class="until">to <time datetime="PT242.151S">04:02.151</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the sun supplies eight hundred kilowatts. The grid provides the remaining twelve hundred for one hour.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Solar supplies 800 kW. The grid adds 1,200 kW for one hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT242.151S">04:02.151</time></a> <span class="until">to <time datetime="PT248.696S">04:08.696</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What if we split the charging evenly across both sunny hours? Watch the burgundy part shrink.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Split charging across both sunny hours. Watch the burgundy area.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT248.696S">04:08.696</time></a> <span class="until">to <time datetime="PT254.833S">04:14.833</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each hour needs a thousand kilowatts. In the first sunny hour, the grid supplies six hundred.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each hour needs 1,000 kW. The grid first supplies 600 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT254.833S">04:14.833</time></a> <span class="until">to <time datetime="PT261.342S">04:21.342</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The next needs just two hundred from the grid. Add both areas to get eight hundred kilowatt hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The next needs 200 kW. Together the grid supplies 800 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT261.342S">04:21.342</time></a> <span class="until">to <time datetime="PT268.466S">04:28.466</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Draw a horizontal line across the highest burgundy bar. That&#x27;s our peak grid draw for charging.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The tallest burgundy bar sets the charging peak on the grid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT268.466S">04:28.466</time></a> <span class="until">to <time datetime="PT275.199S">04:35.199</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Stretch toward four equal hours. Watch the peak dip to three hundred kilowatts before it climbs again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">On the way to four equal hours the peak dips to 300 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT275.199S">04:35.199</time></a> <span class="until">to <time datetime="PT282.105S">04:42.105</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every hour now calls for five hundred kilowatts. The tallest burgundy bar is only five hundred high.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each hour needs 500 kW. Grid draw peaks at 500 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT282.105S">04:42.105</time></a> <span class="until">to <time datetime="PT288.133S">04:48.133</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But look at the gold tip sticking out. Those three hundred kilowatts have nowhere to go in our lot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The lot leaves 300 kW of available solar power unused for one hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT288.133S">04:48.133</time></a> <span class="until">to <time datetime="PT294.703S">04:54.703</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both outside hours need the grid. Between them, the second hour still needs another hundred kilowatts.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both outside hours use the grid. The second also needs 100 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT294.703S">04:54.703</time></a> <span class="until">to <time datetime="PT301.982S">05:01.982</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That adds up to eleven hundred kilowatt hours purchased. The peak fell, but the grid supplied more energy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Grid purchases rise to 1,100 kWh despite the lower peak.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT301.982S">05:01.982</time></a> <span class="until">to <time datetime="PT308.238S">05:08.238</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn each schedule into a point. Slide right with peak power and climb with energy purchased.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Plot peak grid power across and grid energy up.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT308.238S">05:08.238</time></a> <span class="until">to <time datetime="PT313.848S">05:13.848</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two of our four choices lose on both counts. The bottom left corner is where we&#x27;d like to be.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two choices lose on both measures. Lower left is better.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT313.848S">05:13.848</time></a> <span class="until">to <time datetime="PT323.854S">05:23.854</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Only two survive that comparison. Remember the dip? Our intermediate blend buys nine hundred kilowatt hours at a much lower peak.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The blend goes beyond these four. It buys 900 kWh at a 300 kW peak.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Do all eight choices survive?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT323.854S">05:23.854</time></a> <span class="until">to <time datetime="PT330.106S">05:30.106</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That corner test also helps us read an intriguing claim in the archived study about eight choices.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Try that comparison on the study&#x27;s eight reported choices.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT330.106S">05:30.106</time></a> <span class="until">to <time datetime="PT336.987S">05:36.987</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The English account describes eight solutions along a frontier. Let&#x27;s check where those numbers actually came from.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The English account describes eight points on a frontier.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT336.987S">05:36.987</time></a> <span class="until">to <time datetime="PT344.294S">05:44.294</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the saved run, the search failed to return a valid result. The notebook switched to a backup list of examples.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The recorded search returned an invalid result and used a fallback.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT344.294S">05:44.294</time></a> <span class="until">to <time datetime="PT351.063S">05:51.063</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those examples come from a handful of starting patterns. Scale three entries together and leave the fourth alone.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The fallback scales the first three entries and keeps the fourth.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT351.063S">05:51.063</time></a> <span class="until">to <time datetime="PT356.385S">05:56.385</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are the four scores of the second example. Lower is better for every one of them.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Read the four scores of example 2. Smaller is better for each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT356.385S">05:56.385</time></a> <span class="until">to <time datetime="PT362.244S">06:02.244</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply the first three by eight tenths. That takes us straight to the first example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply the first three by 0.8 to get example 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT362.244S">06:02.244</time></a> <span class="until">to <time datetime="PT367.962S">06:07.962</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first entry drops from thirty five to twenty eight. The last stays at a quarter.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first falls from 35 to 28. The last stays at 0.25.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT367.962S">06:07.962</time></a> <span class="until">to <time datetime="PT374.614S">06:14.614</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three improvements and one tie. That means the first example dominates the second in this list.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three improvements and a tie. Example 1 dominates example 2.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT374.614S">06:14.614</time></a> <span class="until">to <time datetime="PT381.775S">06:21.775</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Repeat that test for every pair, always checking all four entries. Only three examples escape elimination.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare all four entries for every pair. Only three survive.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT381.775S">06:21.775</time></a> <span class="until">to <time datetime="PT388.795S">06:28.795</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a comparison of eight supplied examples. Even those three still need a separate check for feasibility.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Even the three survivors still need feasibility checks.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT388.795S">06:28.795</time></a> <span class="until">to <time datetime="PT395.604S">06:35.604</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to just the two hour and four hour schedules. Even their ranking depends on sunshine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare two hours with four again. Their ranking depends on sunlight.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>What would a pilot need to measure?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT395.604S">06:35.604</time></a> <span class="until">to <time datetime="PT401.874S">06:41.874</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep our five hundred electric cars. Cut the solar power in each sunny hour in half.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep all 500 electric cars. Halve the solar profile.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT401.874S">06:41.874</time></a> <span class="until">to <time datetime="PT408.719S">06:48.719</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now both schedules use all the available sunlight and buy fourteen hundred kilowatt hours from the grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both schedules use all the sun and buy 1,400 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT408.719S">06:48.719</time></a> <span class="until">to <time datetime="PT414.920S">06:54.920</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Between these two, four hours now has the lower peak and ties on energy. It dominates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Of these two, four hours now wins on peak and ties on grid energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT414.920S">06:54.920</time></a> <span class="until">to <time datetime="PT420.920S">07:00.920</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before trying this on a real street, measure traffic and how long those drivers actually stay parked.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A pilot needs traffic counts and actual parking durations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT420.920S">07:00.920</time></a> <span class="until">to <time datetime="PT428.166S">07:08.166</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Match charging records to local generation. Check the existing grid load, too. We left that out here.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Match charging to generation and check the existing grid load.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT428.166S">07:08.166</time></a> <span class="until">to <time datetime="PT436.500S">07:16.500</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s bring back our original sunshine. Does spreading out the charging really mean buying less electricity?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Restore the original sunshine. Does spreading charging buy less?</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT436.500S">07:16.500</time></a> <span class="until">to <time datetime="PT444.449S">07:24.449</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the two sunny hours, we draw six hundred and two hundred kilowatts from the grid. That adds up to eight hundred kilowatt hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The two sunny hours need 800 kWh from the grid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT444.449S">07:24.449</time></a> <span class="until">to <time datetime="PT451.827S">07:31.827</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Spread the same charge over four hours. Peak grid power falls from six hundred to five hundred kilowatts.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Over four hours, peak grid power falls from 600 to 500 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT451.827S">07:31.827</time></a> <span class="until">to <time datetime="PT459.983S">07:39.983</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now we miss three hundred kilowatt hours of sunlight. That pushes grid purchases up to eleven hundred kilowatt hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">We miss 300 kWh of solar energy and buy 1,100 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT459.983S">07:39.983</time></a> <span class="until">to <time datetime="PT466.503S">07:46.503</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That is charging alone. To find the city peak, we need to know what else was drawing power at the same time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The city peak depends on other loads at the same time.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-07-25-blog-post-3/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

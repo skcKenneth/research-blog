@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城市交通流多目標最佳化：由網絡守恆到排放權衡 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-10-04-blog-post-1/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 75</span>
+<h1>城市交通流多目標最佳化：由網絡守恆到排放權衡</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>兩路何時一樣快？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT91.247S">01:31</time><span>每公里還是每一程？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT150.330S">02:30</time><span>省時間要多排放多少？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT246.697S">04:06</time><span>九個點都是前緣嗎？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT318.557S">05:18</time><span>這些車能通過嗎？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT393.987S">06:33</time><span>秒可以直接加到小時嗎？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>兩路何時一樣快？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.348S">00:11.348</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both roads take ten minutes. Can we save eight hours by putting more drivers on the longer road?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條路都約需 10 分鐘。多些車改走長路，能省 8 小時嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.348S">00:11.348</time></a> <span class="until">至 <time datetime="PT17.006S">00:17.006</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a made up network with just two routes. Follow the gold car from left to right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是兩條路線的假設路網。跟着金色小車從左走到右。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.006S">00:17.006</time></a> <span class="until">至 <time datetime="PT23.739S">00:23.739</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The upper road runs five kilometers. The lower one runs eight. They share both endpoints.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上路長 5 公里，下路長 8 公里，起點和終點相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT23.739S">00:23.739</time></a> <span class="until">至 <time datetime="PT30.978S">00:30.978</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A thousand vehicles enter over one hour. Think of this as a steady stream that we can divide continuously.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一小時有 1,000 輛車進入，視作可以連續分割的穩定車流。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.978S">00:30.978</time></a> <span class="until">至 <time datetime="PT37.494S">00:37.494</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move a hundred vehicles per hour to the upper road. The lower road must give up exactly a hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上路每小時多 100 輛，下路就要少 100 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT37.494S">00:37.494</time></a> <span class="until">至 <time datetime="PT44.947S">00:44.947</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each road a capacity of a thousand vehicles an hour. The travel times depend on how full each road is.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條路容量為每小時 1,000 輛。行程時間隨流量改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT44.947S">00:44.947</time></a> <span class="until">至 <time datetime="PT50.739S">00:50.739</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Without congestion, the upper road takes nine minutes and the lower one takes ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">自由流下，上路需 9 分鐘，下路需 10 分鐘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.739S">00:50.739</time></a> <span class="until">至 <time datetime="PT57.175S">00:57.175</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">On each road, divide flow by capacity. Raise that fraction to the fourth power.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條路的流量除以容量，再取四次方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.175S">00:57.175</time></a> <span class="until">至 <time datetime="PT63.000S">01:03.000</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article multiplies that fourth power by fifteen percent to get the relative delay.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">依照文章公式，四次方乘以 15% 就是相對延誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.000S">01:03.000</time></a> <span class="until">至 <time datetime="PT70.767S">01:10.767</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Send everyone up top. Nine minutes grows to ten point three five. Now the empty road looks inviting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全部走上路，行程增至 10.35 分鐘。空着的下路反而更快。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.767S">01:10.767</time></a> <span class="until">至 <time datetime="PT76.928S">01:16.928</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let a little flow switch back. The upper time falls while the lower time begins to climb.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讓部分車流改走下路。上路時間縮短，下路時間開始增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT76.928S">01:16.928</time></a> <span class="until">至 <time datetime="PT83.502S">01:23.502</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They meet at about ninety three percent on the upper road. No tiny switch saves a driver time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上路約佔 93% 時兩者相等，個別微小轉移無法節省時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT83.502S">01:23.502</time></a> <span class="until">至 <time datetime="PT91.247S">01:31.247</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a user equilibrium. It answers a question about individual choices. What about the entire stream?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是使用者均衡。個人的選擇穩定了，整體又如何？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>每公里還是每一程？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT91.247S">01:31.247</time></a> <span class="until">至 <time datetime="PT96.859S">01:36.859</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with exhaust. Keep this split and turn each trip time into a speed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看排放。固定這個分流比例，把行程時間換成速度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.859S">01:36.859</time></a> <span class="until">至 <time datetime="PT104.024S">01:44.024</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five kilometers in ten minutes gives about thirty kilometers an hour. Eight in ten gives about forty eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">約 10 分鐘走 5 公里，時速約 30 公里。走 8 公里則約 48。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT104.024S">01:44.024</time></a> <span class="until">至 <time datetime="PT111.042S">01:51.042</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article gives simple bands for carbon dioxide per vehicle kilometer. These are example factors.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章按速度分段設定每車公里二氧化碳排放，僅供示範。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT111.042S">01:51.042</time></a> <span class="until">至 <time datetime="PT117.385S">01:57.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At thirty, use two hundred grams per kilometer. At forty eight, use a hundred and eighty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">時速 30 用每公里 200 克。時速 48 用 180 克。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT117.385S">01:57.385</time></a> <span class="until">至 <time datetime="PT123.490S">02:03.490</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The lower road looks cleaner per kilometer. Now stretch each factor along the whole route.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下路每公里排放較少。再把排放因子乘以全程距離。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT123.490S">02:03.490</time></a> <span class="until">至 <time datetime="PT129.507S">02:09.507</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One upper trip gives one kilogram. A lower trip gives one point four four kilograms.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上路每程 1 公斤，下路每程 1.44 公斤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT129.507S">02:09.507</time></a> <span class="until">至 <time datetime="PT136.912S">02:16.912</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Weight each trip by its flow. At equilibrium we get about a thousand and thirty two kilograms per hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各乘以車流量，均衡下每小時約排放 1,032 公斤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT136.912S">02:16.912</time></a> <span class="until">至 <time datetime="PT143.170S">02:23.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Change the split. Both speeds stay inside the same bands in this example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改變分流比例。在這個算例，兩條路各自留在原來的速度區間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT143.170S">02:23.170</time></a> <span class="until">至 <time datetime="PT150.330S">02:30.330</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So with demand fixed, emissions fall in a straight line as more drivers use the shorter road.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">需求固定時，越多車走短路，排放便沿直線下降。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>省時間要多排放多少？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT150.330S">02:30.330</time></a> <span class="until">至 <time datetime="PT155.155S">02:35.155</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let&#x27;s count time. Take the vehicles entering during that one hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在算時間，只計這一小時內進入路網的車。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT155.155S">02:35.155</time></a> <span class="until">至 <time datetime="PT161.726S">02:41.726</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each road a rectangle. Its width counts vehicles. Its height shows minutes per trip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每條路畫一個長方形。寬度是車數，高度是每程分鐘數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT161.726S">02:41.726</time></a> <span class="until">至 <time datetime="PT169.043S">02:49.043</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add the two areas and divide by sixty. At equilibrium that&#x27;s about a hundred and sixty seven vehicle hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩塊面積相加再除以 60。均衡下共約 167 車小時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT169.043S">02:49.043</time></a> <span class="until">至 <time datetime="PT176.579S">02:56.579</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the boundary left. The lower rectangle gets wider, but look at the top edge of the upper road&#x27;s rectangle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把分界向左移。下路長方形變寬，同時留意上路的高度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT176.579S">02:56.579</time></a> <span class="until">至 <time datetime="PT183.117S">03:03.117</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Everyone still taking the short road saves a little time. That saving spreads across hundreds of trips.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留在短路的每輛車都省下一點時間，加起來涉及數百程。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT183.117S">03:03.117</time></a> <span class="until">至 <time datetime="PT188.943S">03:08.943</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To find the best split for total time, look at the effect of adding a tiny bit of flow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要找總時間最短的分法，先看增加一點車流的影響。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT188.943S">03:08.943</time></a> <span class="until">至 <time datetime="PT194.737S">03:14.737</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It adds the travel time for the newcomer, plus extra delay for everyone already on the road.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除了新車自己的時間，還有原本車流多出的延誤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT194.737S">03:14.737</time></a> <span class="until">至 <time datetime="PT201.625S">03:21.625</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s the slope of flow times travel time. The fourth power becomes a fifth power in that product.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是流量乘行程時間的斜率。相乘後，四次方變成五次方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT201.625S">03:21.625</time></a> <span class="until">至 <time datetime="PT208.391S">03:28.391</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Differentiate and the delay term picks up a factor of five. Watch where these two new curves cross.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">微分後，延誤項的係數變成原來的 5 倍。看兩條新曲線在哪裏相交。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT208.391S">03:28.391</time></a> <span class="until">至 <time datetime="PT213.448S">03:33.448</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now the marginal costs agree at about sixty four percent on the short road.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在短路約佔 64%，兩邊的邊際時間成本相等。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT213.448S">03:33.448</time></a> <span class="until">至 <time datetime="PT220.186S">03:40.186</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both marginal curves rise with their own flow. Moving either way from here increases total time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各自的邊際成本隨車流增加。由交點向任何一邊移動，總時間都增加。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT220.186S">03:40.186</time></a> <span class="until">至 <time datetime="PT226.420S">03:46.420</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Plot total time against emissions. Every possible split puts one dot in this plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把總時間和排放畫成座標。每種分流比例對應一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT226.420S">03:46.420</time></a> <span class="until">至 <time datetime="PT233.322S">03:53.322</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At half and half, another split improves both numbers. That makes our halfway choice dominated.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各走一半時，有另一個分法令兩項都更低。原分法便受支配。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT233.322S">03:53.322</time></a> <span class="until">至 <time datetime="PT239.566S">03:59.566</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start at the minimum time and send more cars up top. Saving carbon now costs time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由最低總時間開始，再把車移往上路。此時減排便要付出時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT239.566S">03:59.566</time></a> <span class="until">至 <time datetime="PT246.697S">04:06.697</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This stretch is the Pareto frontier for our two objectives. Picking a point needs another judgment.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一段是兩個目標的帕累托前緣。選哪一點仍要判斷。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>九個點都是前緣嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT246.697S">04:06.697</time></a> <span class="until">至 <time datetime="PT254.105S">04:14.105</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if the network is larger? The archived project uses a search called N S G A two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">路網更大時怎樣辦？存檔專案用 NSGA-II 搜尋。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT254.105S">04:14.105</time></a> <span class="until">至 <time datetime="PT262.097S">04:22.097</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It compares a population of candidates. Dominance sorts them into layers, and spacing helps keep a range of choices.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">候選方案按支配關係分層，並按疏密程度保留多樣性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT262.097S">04:22.097</time></a> <span class="until">至 <time datetime="PT269.499S">04:29.499</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the saved dashboard. Here are the nine pairs it actually plotted, with time on the horizontal axis.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">打開存檔圖表。這是實際繪出的 9 對數值，橫軸是時間欄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT269.499S">04:29.499</time></a> <span class="until">至 <time datetime="PT274.945S">04:34.945</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The first point in the file is also the leftmost. Sweep a vertical line through it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">檔案第 0 點位於最左邊。讓垂直線移過它。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT274.945S">04:34.945</time></a> <span class="until">至 <time datetime="PT280.055S">04:40.055</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now sweep horizontally. That very same point is also the lowest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再移動水平線。同一點也是最低的。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT280.055S">04:40.055</time></a> <span class="until">至 <time datetime="PT286.329S">04:46.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">All eight others are worse on both displayed numbers. Those nine dots don&#x27;t trace a tradeoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">其餘 8 點兩項數值都較高。這 9 點沒有呈現取捨。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT286.329S">04:46.329</time></a> <span class="until">至 <time datetime="PT291.872S">04:51.872</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Why could a search return these? It compared different numbers from the ones drawn here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">為何搜尋會交出這些點？它比較的數值跟圖上兩軸不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT291.872S">04:51.872</time></a> <span class="until">至 <time datetime="PT299.004S">04:59.004</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It scaled the objectives, added small random changes, then charged both for flow imbalance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">它縮放目標、加入微小隨機擾動，再對兩項加入車流失衡罰分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT299.004S">04:59.004</time></a> <span class="until">至 <time datetime="PT305.340S">05:05.340</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those scores include a penalty. The plotted travel and emissions values leave that penalty out.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">搜尋評分包含罰分，圖上的行程與排放數值則不包含。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT305.340S">05:05.340</time></a> <span class="until">至 <time datetime="PT312.234S">05:12.234</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The report also lists a weight of one half. The selection routine inserts that label when the weight is absent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">報告列出權重 0.5。選擇程式會在缺少權重時補上這個標籤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT312.234S">05:12.234</time></a> <span class="until">至 <time datetime="PT318.557S">05:18.557</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before calling any point a plan, there&#x27;s a more basic test. Can the traffic physically fit?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把一點當成可行方案之前，先問路網能否容納這批車流。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>這些車能通過嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT318.557S">05:18.557</time></a> <span class="until">至 <time datetime="PT327.412S">05:27.412</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring back the archived network. Fifteen junctions, thirty five directed links. Follow the arrows around node one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到存檔路網，15 個節點、35 條有向路段。留意節點 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT327.412S">05:27.412</time></a> <span class="until">至 <time datetime="PT335.096S">05:35.096</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The optimizer counts departures as positive and arrivals as negative. It wants a net outward flow here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">優化程式把流出計為正，流入為負，這裏要求淨流出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT335.096S">05:35.096</time></a> <span class="until">至 <time datetime="PT340.666S">05:40.666</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The target at this node is about seventy two hundred and twenty seven vehicles an hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一點的目標是每小時淨流出約 7,227 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT340.666S">05:40.666</time></a> <span class="until">至 <time datetime="PT346.747S">05:46.747</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s one exit to node two and one to node five. Fill both all the way up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">出口分別通往節點 2 和 5。把兩條路都填到容量上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT346.747S">05:46.747</time></a> <span class="until">至 <time datetime="PT352.742S">05:52.742</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Together they carry at most sixteen hundred and ninety three vehicles an hour, rounded.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合計容量取整後，每小時最多約 1,693 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT352.742S">05:52.742</time></a> <span class="until">至 <time datetime="PT360.593S">06:00.593</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Any incoming traffic only lowers net departures. Even the most favorable case falls short by over five thousand.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">流入只會令淨流出更少。最有利的情況也相差超過 5,000 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT360.593S">06:00.593</time></a> <span class="until">至 <time datetime="PT366.436S">06:06.436</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The data generator used the opposite sign. Would reversing the target solve the problem?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">資料產生器用相反符號。把目標反過來就可行嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT366.436S">06:06.436</time></a> <span class="until">至 <time datetime="PT373.333S">06:13.333</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">No. Even both incoming links together allow only about eleven hundred and nine vehicles per hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">也不行。兩條入口加起來，每小時也只能通過約 1,109 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT373.333S">06:13.333</time></a> <span class="until">至 <time datetime="PT379.675S">06:19.675</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The dashboard saves the selected flow vector. Load all thirty five values back into the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">存檔圖表保存了所選方案。讀回全部 35 條路段的車流量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT379.675S">06:19.675</time></a> <span class="until">至 <time datetime="PT386.749S">06:26.749</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At node one alone, that vector misses the optimizer&#x27;s balance by about fifty five hundred vehicles an hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單是節點 1，所選方案與程式要求便相差約每小時 5,537 輛。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT386.749S">06:26.749</time></a> <span class="until">至 <time datetime="PT393.987S">06:33.987</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Changing a penalty can change which point we see. It can&#x27;t make two narrow exits carry that target.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">罰分可以改變選中的點，卻無法提高兩條出口的容量。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>秒可以直接加到小時嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT393.987S">06:33.987</time></a> <span class="until">至 <time datetime="PT400.637S">06:40.637</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s also a units check. Take just the link from one to two at eighty percent of capacity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還要核對單位。把 1 至 2 的路段設為容量的 80%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT400.637S">06:40.637</time></a> <span class="until">至 <time datetime="PT406.507S">06:46.507</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The road formula gives about a hundred and twelve seconds, stored as a fraction of an hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">路段公式算出約 112 秒，程式以小時儲存。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT406.507S">06:46.507</time></a> <span class="until">至 <time datetime="PT414.755S">06:54.755</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The delay function adds one and a half. Its comment says seconds. The code adds that number directly to hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">延誤函數加 1.5，註解寫秒，程式卻直接加到小時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT414.755S">06:54.755</time></a> <span class="until">至 <time datetime="PT421.799S">07:01.799</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Convert seconds first and the trip takes under two minutes. The raw sum reads over ninety minutes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先把秒換成小時，全程少於 2 分鐘。直接相加則超過 90 分鐘。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT421.799S">07:01.799</time></a> <span class="until">至 <time datetime="PT428.430S">07:08.430</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That single check doesn&#x27;t repair the whole network. It tells us why the archived times need review.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次單路段檢查指出存檔時間要覆核，沒有修正整個路網。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT428.430S">07:08.430</time></a> <span class="until">至 <time datetime="PT436.318S">07:16.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The emission code also interpolates across repeated speeds for several vehicle types without specifying fleet shares.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">排放程式用多種車型的重複速度插值，沒有指明車種比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT436.318S">07:16.318</time></a> <span class="until">至 <time datetime="PT444.484S">07:24.484</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A real comparison needs consistent units, measured demand and local emission factors. Who bears the traffic matters too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較實際方案要統一單位、量度需求和校準排放因子，也要關注車流負擔。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT444.484S">07:24.484</time></a> <span class="until">至 <time datetime="PT449.819S">07:29.819</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Return to our two roads. Their flows always add up and neither exceeds capacity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到兩路算例。車流總和一直符合需求，兩路都沒有超出容量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT449.819S">07:29.819</time></a> <span class="until">至 <time datetime="PT456.083S">07:36.083</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Hold those thousand trips fixed. Start at equilibrium and slide toward the minimum total time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定 1,000 程，由使用者均衡移向最低總時間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT456.083S">07:36.083</time></a> <span class="until">至 <time datetime="PT463.233S">07:43.233</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How much time did the group save? And what did that saving cost in carbon dioxide?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">整批車合計節省多少時間？二氧化碳排放又增加多少？</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT463.233S">07:43.233</time></a> <span class="until">至 <time datetime="PT469.630S">07:49.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">From equilibrium to the time minimum, the upper share fell from about ninety three percent to sixty four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">由均衡移至最低總時間，上路由約 93% 降至 64%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT469.630S">07:49.630</time></a> <span class="until">至 <time datetime="PT474.690S">07:54.690</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Together the thousand trips saved about eight point one vehicle hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這 1,000 程合計節省約 8.1 車小時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT474.690S">07:54.690</time></a> <span class="until">至 <time datetime="PT480.113S">08:00.113</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The price was about a hundred and twenty seven extra kilograms of carbon dioxide.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">二氧化碳排放則增加約 127 公斤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT480.113S">08:00.113</time></a> <span class="until">至 <time datetime="PT489.119S">08:09.119</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That tradeoff belongs to our two roads. A real network needs its own checks on demand, capacity and emission factors.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是兩路算例。實際需求、容量及排放因子須另行核實。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-10-04-blog-post-1/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
