@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.426
+The well reads zero. Can the traveler still collect anything?
+
+00:00:11.426 --> 00:00:16.783
+One gold bead escapes, then another. Where do they come from?
+
+00:00:16.783 --> 00:00:22.593
+The well is a simulated resource node. The traveler is an agent.
+
+00:00:22.593 --> 00:00:28.952
+Quantum language, classical rules for sharing a resource.
+
+00:00:28.952 --> 00:00:34.629
+Start one well at 5 and switch off random refills.
+
+00:00:34.629 --> 00:00:40.856
+Line up the five units. The program adds another half.
+
+00:00:40.856 --> 00:00:47.759
+One active visitor requests 8% of the full length per step.
+
+00:00:47.759 --> 00:00:53.142
+8% of 5.5 gives 0.44. Subtract that from the counter.
+
+00:00:53.142 --> 00:00:59.913
+The counter falls to 4.56. Even the “quantum number” can be fractional.
+
+00:00:59.913 --> 00:01:05.890
+As the counter falls, the next request shrinks.
+
+00:01:05.890 --> 00:01:11.859
+Withdrawal 29 clamps the counter at zero. Watch that extra half.
+
+00:01:11.859 --> 00:01:19.875
+8% of that half is 0.04. The request survives at zero.
+
+00:01:19.875 --> 00:01:27.489
+Two wells have equal energy, 2.2 units each.
+
+00:01:27.489 --> 00:01:33.473
+One lies 1 unit away, the other 2 units in the opposite direction.
+
+00:01:33.473 --> 00:01:39.773
+The greedy score divides energy by the sum of distance and 0.1.
+
+00:01:39.773 --> 00:01:45.736
+The near well scores 2. The far well barely clears 1.
+
+00:01:45.736 --> 00:01:51.768
+A rival arrives at the near well. The greedy score ignores the rival.
+
+00:01:51.768 --> 00:01:57.891
+The cooperative rule weighs quality and subtracts a crowding penalty.
+
+00:01:57.891 --> 00:02:04.598
+At full quality, the rival costs 2 points here and under a third there.
+
+00:02:04.598 --> 00:02:10.037
+The far well wins. Both supplies stayed fixed.
+
+00:02:10.037 --> 00:02:16.053
+A target guides movement. A different rule governs collection.
+
+00:02:16.053 --> 00:02:23.088
+Each traveler has a footprint. Nearby agents carry more weight.
+
+00:02:23.088 --> 00:02:29.996
+Move one away. Divide each eligible weight by their sum to split the request.
+
+00:02:29.996 --> 00:02:38.123
+The total request stays fixed while the split changes. Targets confer no monopoly.
+
+00:02:38.123 --> 00:02:43.998
+Here, eight withdrawals bring the quality down. A pause lets it recover.
+
+00:02:43.998 --> 00:02:49.285
+Better quality raises the chance of a refill.
+
+00:02:49.285 --> 00:02:55.913
+Can a pool keep up? Switch to a separate teaching example.
+
+00:02:55.913 --> 00:03:02.758
+Capacity is 10. The net refill rate rises with stock, then bends down.
+
+00:03:02.758 --> 00:03:08.937
+Loss at 0.2 times the stock lowers the curve.
+
+00:03:08.937 --> 00:03:14.979
+Withdraw at a constant rate of 1.2. Where does the pool break even?
+
+00:03:14.979 --> 00:03:21.514
+At stocks of 2 and 6, net refill exactly covers withdrawal.
+
+00:03:21.514 --> 00:03:28.329
+Between the crossings, surplus pushes the stock to the right.
+
+00:03:28.329 --> 00:03:36.554
+Above 6, stock falls back. Just below 2, it falls away. Only 6 attracts neighbors.
+
+00:03:36.554 --> 00:03:43.805
+Above a withdrawal rate of 1.6, both crossings disappear.
+
+00:03:43.805 --> 00:03:50.759
+A quota can lower the line. This threshold depends on the chosen rules.
+
+00:03:50.759 --> 00:03:57.699
+Back in the archived simulation, what team size performs best?
+
+00:03:57.699 --> 00:04:03.631
+First follow one payment. The program credits collection.
+
+00:04:03.631 --> 00:04:11.241
+Movement and waiting cost something. “Total harvest” sums net payoffs.
+
+00:04:11.241 --> 00:04:18.500
+Each dot is one of seven team sizes in the saved population table.
+
+00:04:18.500 --> 00:04:24.851
+Totals look almost flat. Magnify the narrow band near the top.
+
+00:04:24.851 --> 00:04:32.458
+Three lead at 95.53. Four trail by about 0.90.
+
+00:04:32.458 --> 00:04:38.064
+For a per-agent measure, divide each total by the team size.
+
+00:04:38.064 --> 00:04:45.782
+Two now lead at 46.77 per agent. Ten average only 9.31.
+
+00:04:45.782 --> 00:04:53.475
+Four lead on the stored fairness score, based on relative payoff spread.
+
+00:04:53.475 --> 00:04:59.483
+Three winners in one table. Which outcome matters to us?
+
+00:04:59.483 --> 00:05:06.638
+The English article reports a cooperative advantage of about 11%.
+
+00:05:06.638 --> 00:05:13.955
+The article gives 86.44 for greedy and 96.06 for cooperative.
+
+00:05:13.955 --> 00:05:19.898
+In the saved strategy table, both totals sit near 360.
+
+00:05:19.898 --> 00:05:26.497
+The gap is about 0.24. The rows cannot be matched to the reported run.
+
+00:05:26.497 --> 00:05:33.370
+New simulation. Save the starting positions of 3 agents among 8 wells.
+
+00:05:33.370 --> 00:05:40.014
+Both teams get the same random draws. Each well still sets its own refill chance.
+
+00:05:40.014 --> 00:05:47.370
+The routes diverge. Choices change well use and team payoffs.
+
+00:05:47.370 --> 00:05:53.562
+At step 200, greedy leads by about 0.28 for seed 0.
+
+00:05:53.562 --> 00:06:00.776
+Reset both teams. Seed 1 changes the starts and the random sequence.
+
+00:06:00.776 --> 00:06:06.899
+This time cooperative leads by about 10.43.
+
+00:06:06.899 --> 00:06:13.471
+With seed 2, greedy edges ahead again by about 0.45.
+
+00:06:13.471 --> 00:06:20.772
+Two payoff gaps lie just left of zero. One lies far to the right.
+
+00:06:20.772 --> 00:06:27.334
+One large win pulls the mean above zero, despite two losses.
+
+00:06:27.334 --> 00:06:33.197
+Three pairs show a reversal. They cannot establish a reliable advantage.
+
+00:06:33.197 --> 00:06:38.493
+Use many more paired runs under fixed rules and report uncertainty.
+
+00:06:38.493 --> 00:06:43.830
+What would one gold bead represent outside this program?
+
+00:06:43.830 --> 00:06:48.958
+A real network needs a measurable resource and validation against observations.
+
+00:06:48.958 --> 00:06:54.982
+The wells illustrate sharing rules. They provide no quantum hardware measurements.
+
+00:06:54.982 --> 00:07:02.133
+Back at zero, why does the next gold bead still appear?
+
+00:07:02.133 --> 00:07:04.568
+The counter is at zero.
+
+00:07:04.568 --> 00:07:08.352
+The program still adds 0.5.
+
+00:07:08.352 --> 00:07:13.709
+A lone visitor gets 8% of that half, or 0.04.
+
+00:07:13.709 --> 00:07:21.956
+The counter stops. Withdrawals continue. The bead comes from a bookkeeping rule.
+

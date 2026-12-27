@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子資源競爭的代理模型：可重現性邊界與策略收穫 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-10-28-blog-post-7/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 64</span>
+<h1>量子資源競爭的代理模型：可重現性邊界與策略收穫</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>歸零之後</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT79.875S">01:19</time><span>靠近，還是避開？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT158.123S">02:38</time><span>補充追得上嗎？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT223.805S">03:43</time><span>換一把尺</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT299.483S">04:59</time><span>同場重播</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT373.471S">06:13</time><span>一顆金珠的意思</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>歸零之後</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.426S">00:11.426</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch the little well on the left. Its counter says zero. Can the traveler collect anything?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊的小井讀數為零。旅人還取得到資源嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.426S">00:11.426</time></a> <span class="until">至 <time datetime="PT16.783S">00:16.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There goes a gold bead. And there&#x27;s another. Where on earth are they coming from?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一顆金珠飛出來，接着又一顆。它們從何而來？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.783S">00:16.783</time></a> <span class="until">至 <time datetime="PT22.593S">00:22.593</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This well represents a resource node in a computer model. The traveler is an agent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">井代表模型的資源節點，旅人就是代理。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.593S">00:22.593</time></a> <span class="until">至 <time datetime="PT28.952S">00:28.952</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The model borrows language from quantum physics. Underneath, it&#x27;s a classical set of rules for sharing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型借用量子物理詞彙，實際上用古典規則分配資源。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.952S">00:28.952</time></a> <span class="until">至 <time datetime="PT34.629S">00:34.629</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s refill the counter to five and isolate this well. We&#x27;ll leave random refills off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把讀數加到 5，單獨觀察這口井，暫停隨機補充。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT34.629S">00:34.629</time></a> <span class="until">至 <time datetime="PT40.856S">00:40.856</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay those five units side by side. The program tacks another half onto the end.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 5 個單位排開，程式還會多加半個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.856S">00:40.856</time></a> <span class="until">至 <time datetime="PT47.759S">00:47.759</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That entire length counts toward the request. A lone active visitor asks for eight percent per step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只得一個活躍代理，每步請求全長的 8%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.759S">00:47.759</time></a> <span class="until">至 <time datetime="PT53.142S">00:53.142</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight percent of five and a half gives us point four four. Take that from the counter.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">5.5 的 8% 是 0.44，從讀數扣除。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT53.142S">00:53.142</time></a> <span class="until">至 <time datetime="PT59.913S">00:59.913</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re down to four point five six. Even the variable called a quantum number takes fractional values.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">剩下 4.56。連名為「量子數」的變量都可以有小數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT59.913S">00:59.913</time></a> <span class="until">至 <time datetime="PT65.890S">01:05.890</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Repeat the same operation. As the well drains, the next request gets smaller.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重複操作。井裏的資源漸少，下一次請求也跟着縮小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.890S">01:05.890</time></a> <span class="until">至 <time datetime="PT71.859S">01:11.859</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After twenty nine withdrawals, the program clamps the counter at zero. Look at the extra half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 29 次提取後，讀數被截到零。留意多出來的半個單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT71.859S">01:11.859</time></a> <span class="until">至 <time datetime="PT79.875S">01:19.875</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Eight percent of that half is point zero four. The request survives, even when the counter can&#x27;t fall.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">半個單位的 8% 是 0.04。讀數不再下降，請求仍有值。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>靠近，還是避開？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT79.875S">01:19.875</time></a> <span class="until">至 <time datetime="PT87.489S">01:27.489</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now give the traveler a choice. Two wells have the same energy, two point two units apiece.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在有兩口井，能量值各為 2.2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT87.489S">01:27.489</time></a> <span class="until">至 <time datetime="PT93.473S">01:33.473</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One lies a single unit away. The other lies twice as far in the opposite direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一口井相距 1，另一口在反方向，距離是兩倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT93.473S">01:33.473</time></a> <span class="until">至 <time datetime="PT99.773S">01:39.773</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a greedy agent, divide energy by distance, plus a tenth in the denominator.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">貪心代理的分數是能量除以距離加 0.1 的和。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT99.773S">01:39.773</time></a> <span class="until">至 <time datetime="PT105.736S">01:45.736</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The nearer well scores two. The farther one barely clears one. Easy choice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">近井得 2 分，遠井只略高於 1 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.736S">01:45.736</time></a> <span class="until">至 <time datetime="PT111.768S">01:51.768</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if somebody else is already standing right on the near well? The greedy calculation ignores them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個代理正站在近井上。貪心分數完全不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT111.768S">01:51.768</time></a> <span class="until">至 <time datetime="PT117.891S">01:57.891</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The cooperative rule checks a quality factor and subtracts a penalty for nearby rivals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">合作規則先考慮品質係數，再扣除附近競爭者帶來的分數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.891S">01:57.891</time></a> <span class="until">至 <time datetime="PT124.598S">02:04.598</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give both wells full quality. Our rival wipes out two points here, but less than a third over there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩口井的品質都是 1。競爭者令近井扣 2 分，遠井扣不足三分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT124.598S">02:04.598</time></a> <span class="until">至 <time datetime="PT130.037S">02:10.037</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now the farther well wins. We&#x27;ve changed a decision without touching either supply.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在遠井勝出，兩口井的資源量始終沒變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT130.037S">02:10.037</time></a> <span class="until">至 <time datetime="PT136.053S">02:16.053</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A target tells you where to move. What you actually collect depends on a different calculation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">目標決定移動方向。實際分到多少，還要看另一條規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT136.053S">02:16.053</time></a> <span class="until">至 <time datetime="PT143.088S">02:23.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each traveler casts a soft footprint. The closer you are to a well, the stronger your weight there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個代理都有影響範圍，愈接近井，權重愈大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT143.088S">02:23.088</time></a> <span class="until">至 <time datetime="PT149.996S">02:29.996</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide one traveler away. Divide each eligible weight by their sum and watch the shares change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移遠一個代理。各合資格權重除以總和，份額隨之改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT149.996S">02:29.996</time></a> <span class="until">至 <time datetime="PT158.123S">02:38.123</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The split changes even when the total request stays fixed. A target doesn&#x27;t give anyone exclusive access.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總請求不變，分配卻會改變。選中一口井並不等於獨佔。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>補充追得上嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT158.123S">02:38.123</time></a> <span class="until">至 <time datetime="PT163.998S">02:43.998</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here, eight withdrawals bring the quality down. A pause lets it recover.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">例子中，頭八次提取令品質下降，暫停後逐漸恢復。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT163.998S">02:43.998</time></a> <span class="until">至 <time datetime="PT169.285S">02:49.285</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A better quality score gives the well a higher chance of a refill at the next draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">品質愈高，下一次抽到補充的機會愈大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT169.285S">02:49.285</time></a> <span class="until">至 <time datetime="PT175.913S">02:55.913</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Can a shared pool replenish fast enough? Let&#x27;s switch to a separate pencil and paper example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">補充追得上提取嗎？轉看一個獨立的紙筆例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT175.913S">02:55.913</time></a> <span class="until">至 <time datetime="PT182.758S">03:02.758</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine ten units of capacity. Let the net refill rate rise with stock and then bend back down.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">容量設為 10，淨補充率先隨存量上升，再往下彎。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT182.758S">03:02.758</time></a> <span class="until">至 <time datetime="PT188.937S">03:08.937</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our example loses one fifth of its stock per unit time. That pulls the whole curve down.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每單位時間損耗存量的五分之一，曲線隨之降低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT188.937S">03:08.937</time></a> <span class="until">至 <time datetime="PT194.979S">03:14.979</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now draw a steady withdrawal rate of one point two. Where does the pool break even?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每單位時間固定提取 1.2。哪個存量剛好收支平衡？</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT194.979S">03:14.979</time></a> <span class="until">至 <time datetime="PT201.514S">03:21.514</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are two crossings. At two units and at six, replenishment just covers the bill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交點有兩個。存量為 2 或 6 時，淨補充剛好抵銷提取。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT201.514S">03:21.514</time></a> <span class="until">至 <time datetime="PT208.329S">03:28.329</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Between those points, the curve sits higher. The surplus nudges our stock to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個交點之間，曲線較高。盈餘令存量往右移。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT208.329S">03:28.329</time></a> <span class="until">至 <time datetime="PT216.554S">03:36.554</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Above six we drift back down. Just below two we drift farther away. Only six attracts its neighbors.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">高於 6 會回落，略低於 2 則繼續下降。只有 6 能吸引鄰近狀態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.554S">03:36.554</time></a> <span class="until">至 <time datetime="PT223.805S">03:43.805</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Raise demand past one point six and even the peak falls short. Both crossings disappear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">提取率超過 1.6，連峰值也不足，兩個交點一起消失。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>換一把尺</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT223.805S">03:43.805</time></a> <span class="until">至 <time datetime="PT230.759S">03:50.759</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A quota could lower that line again. The threshold belongs to our chosen curve and withdrawal rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">配額可以把直線拉低。門檻只適用於這條曲線和提取規則。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT230.759S">03:50.759</time></a> <span class="until">至 <time datetime="PT237.699S">03:57.699</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back in the archived simulation, we can ask another question. How many travelers make the best team?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到封存模擬。多少名代理組隊，表現最好？</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT237.699S">03:57.699</time></a> <span class="until">至 <time datetime="PT243.631S">04:03.631</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we plot anything, follow a payment. The program credits the agent for collection.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">畫圖前先追蹤一筆收入。程式把提取所得計入代理收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT243.631S">04:03.631</time></a> <span class="until">至 <time datetime="PT251.241S">04:11.241</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Motion costs something. So does waiting. The column called total harvest actually adds up net payoffs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">移動和等待都有成本。「總收穫」欄加總的是淨收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT251.241S">04:11.241</time></a> <span class="until">至 <time datetime="PT258.500S">04:18.500</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Seven team sizes appear in the saved population table. Each dot is a stored summary.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">人口表保存了 7 種隊伍規模，每點代表一筆摘要。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT258.500S">04:18.500</time></a> <span class="until">至 <time datetime="PT264.851S">04:24.851</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The totals look almost flat. Magnify the narrow band near the top to see who&#x27;s ahead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總數看來幾乎一樣。放大頂端窄帶，才看得出誰領先。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT264.851S">04:24.851</time></a> <span class="until">至 <time datetime="PT272.458S">04:32.458</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three agents lead this column with ninety five point five three. Four agents trail by about nine tenths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">3 名代理以 95.53 領先，4 名落後約 0.90。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT272.458S">04:32.458</time></a> <span class="until">至 <time datetime="PT278.064S">04:38.064</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if you care about the average traveler? Divide every total by the number of people sharing it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若關心平均收益，就把各組總數除以組員數目。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT278.064S">04:38.064</time></a> <span class="until">至 <time datetime="PT285.782S">04:45.782</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two agents now lead at forty six point seven seven each. Ten agents average just nine point three one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">2 人組以人均 46.77 領先，10 人組人均只有 9.31。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT285.782S">04:45.782</time></a> <span class="until">至 <time datetime="PT293.475S">04:53.475</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The highest stored fairness score belongs to four. That score uses relative spread in individual payoffs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保存的公平分數以 4 人組最高，計算用到個人收益的相對離散程度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT293.475S">04:53.475</time></a> <span class="until">至 <time datetime="PT299.483S">04:59.483</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three different winners from the same table. Which outcome were we trying to improve?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一張表得出 3 個贏家。我們想改善的是哪個結果？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>同場重播</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT299.483S">04:59.483</time></a> <span class="until">至 <time datetime="PT306.638S">05:06.638</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now compare strategies. The English article reports a cooperative advantage of roughly eleven percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再比較策略。英文文章報告合作策略領先約 11%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT306.638S">05:06.638</time></a> <span class="until">至 <time datetime="PT313.955S">05:13.955</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article puts greedy at eighty six point four four, and cooperative at ninety six point zero six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文中貪心策略為 86.44，合作策略為 96.06。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT313.955S">05:13.955</time></a> <span class="until">至 <time datetime="PT319.898S">05:19.898</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the saved strategy table instead. Both totals sit close to three hundred and sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">打開保存的策略表，兩個總數都接近 360。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT319.898S">05:19.898</time></a> <span class="until">至 <time datetime="PT326.497S">05:26.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Their gap is about a quarter of a unit. We can&#x27;t match those rows to the run described in the article.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩者只差約 0.24，無法確認是文中那次實驗。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT326.497S">05:26.497</time></a> <span class="until">至 <time datetime="PT333.370S">05:33.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s run a fresh comparison. Place three agents among eight wells and save their starting positions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">重新比較。把 3 名代理放到 8 口井之間，記下起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT333.370S">05:33.370</time></a> <span class="until">至 <time datetime="PT340.014S">05:40.014</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give both teams the very same random draws. Each well still sets its own chance of a refill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩隊使用相同隨機數。每口井的補充概率仍取決於自身狀態。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT340.014S">05:40.014</time></a> <span class="until">至 <time datetime="PT347.370S">05:47.370</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See how the routes diverge? Their choices change which wells get used and what each team earns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">路線開始分開。不同選擇改變各井的使用情況和隊伍收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT347.370S">05:47.370</time></a> <span class="until">至 <time datetime="PT353.562S">05:53.562</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At two hundred steps, seed zero gives greedy a narrow lead of about point two eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 200 步，種子 0 下貪心策略領先約 0.28。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT353.562S">05:53.562</time></a> <span class="until">至 <time datetime="PT360.776S">06:00.776</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Reset both teams together. Seed one places them somewhere else and changes the sequence of draws.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同時重設兩隊。種子 1 會改變起點和隨機數序列。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT360.776S">06:00.776</time></a> <span class="until">至 <time datetime="PT366.899S">06:06.899</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time cooperation pulls ahead by about ten point four three. That&#x27;s quite a reversal.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次合作策略反超約 10.43，排名逆轉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT366.899S">06:06.899</time></a> <span class="until">至 <time datetime="PT373.471S">06:13.471</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try seed two. Now the greedy team edges ahead again by roughly point four five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試試種子 2。貪心策略再度以約 0.45 險勝。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>一顆金珠的意思</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT373.471S">06:13.471</time></a> <span class="until">至 <time datetime="PT380.772S">06:20.772</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put those three differences on a single line. Two fall just left of zero, one well to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把 3 個差值放上同一數軸。兩點略低於零，一點遠在右方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT380.772S">06:20.772</time></a> <span class="until">至 <time datetime="PT387.334S">06:27.334</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One large win can pull the average across zero. Winning on average and winning most runs differ.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一次大勝足以把平均值拉過零。平均領先和多數獲勝是兩回事。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT387.334S">06:27.334</time></a> <span class="until">至 <time datetime="PT393.197S">06:33.197</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three pairs show us a reversal. They&#x27;re far too few to estimate a reliable advantage.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">3 組配對足以展示排名逆轉，但不足以可靠估算優勢。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT393.197S">06:33.197</time></a> <span class="until">至 <time datetime="PT398.493S">06:38.493</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;d need many more paired runs, with the rules fixed and the uncertainty reported.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還要固定規則，進行更多配對實驗，報告不確定性。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT398.493S">06:38.493</time></a> <span class="until">至 <time datetime="PT403.830S">06:43.830</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a deeper question. What does one gold bead represent outside this program?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有一個更根本的問題。一顆金珠在程式以外代表甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT403.830S">06:43.830</time></a> <span class="until">至 <time datetime="PT408.958S">06:48.958</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A real network would need a measurable resource and a test against observations.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要研究真實網絡，必須定義可量度的資源，並用觀測數據驗證。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT408.958S">06:48.958</time></a> <span class="until">至 <time datetime="PT414.982S">06:54.982</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These wells let us study sharing rules. They give us no measurements of quantum hardware.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些井可以用來研究分配規則，卻沒有提供量子硬件的實測數據。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT414.982S">06:54.982</time></a> <span class="until">至 <time datetime="PT422.133S">07:02.133</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So back at our empty counter, why does the next gold bead still appear?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到讀數為零的小井。為甚麼仍然會冒出下一顆金珠？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT422.133S">07:02.133</time></a> <span class="until">至 <time datetime="PT424.568S">07:04.568</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The counter has reached zero.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讀數已降到零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT424.568S">07:04.568</time></a> <span class="until">至 <time datetime="PT428.352S">07:08.352</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The program still adds half a unit to that reading.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式仍在讀數上加 0.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT428.352S">07:08.352</time></a> <span class="until">至 <time datetime="PT433.709S">07:13.709</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A lone visitor asks for eight percent of that half and gets point zero four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有一個活躍代理，取得 0.5 的 8%，即 0.04。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT433.709S">07:13.709</time></a> <span class="until">至 <time datetime="PT441.956S">07:21.956</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The counter stops at zero. The withdrawal rule keeps going. That bead comes from the way the program keeps its books.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">讀數停在零，提取仍在繼續。金珠來自程式的記帳規則。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-10-28-blog-post-7/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

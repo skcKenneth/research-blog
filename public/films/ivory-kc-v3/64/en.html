@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent-Based Modeling of Quantum Resource Competition in Multi-Agent Systems: A Comprehensive Framework for Understanding Strategic Harvesting and Optimal Population Dynamics · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-10-28-blog-post-7/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 64</span>
+<h1>Agent-Based Modeling of Quantum Resource Competition in Multi-Agent Systems: A Comprehensive Framework for Understanding Strategic Harvesting and Optimal Population Dynamics</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>After the counter hits zero</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT79.875S">01:19</time><span>Approach or steer clear?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT158.123S">02:38</time><span>Can replenishment keep up?</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT223.805S">03:43</time><span>Change the measure</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT299.483S">04:59</time><span>Matched replays</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT373.471S">06:13</time><span>What does a bead mean?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>After the counter hits zero</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.426S">00:11.426</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the little well on the left. Its counter says zero. Can the traveler collect anything?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The well reads zero. Can the traveler still collect anything?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.426S">00:11.426</time></a> <span class="until">to <time datetime="PT16.783S">00:16.783</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There goes a gold bead. And there&#x27;s another. Where on earth are they coming from?</dd></div>
+<div><dt>English captions</dt><dd lang="en">One gold bead escapes, then another. Where do they come from?</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.783S">00:16.783</time></a> <span class="until">to <time datetime="PT22.593S">00:22.593</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This well represents a resource node in a computer model. The traveler is an agent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The well is a simulated resource node. The traveler is an agent.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.593S">00:22.593</time></a> <span class="until">to <time datetime="PT28.952S">00:28.952</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The model borrows language from quantum physics. Underneath, it&#x27;s a classical set of rules for sharing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Quantum language, classical rules for sharing a resource.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.952S">00:28.952</time></a> <span class="until">to <time datetime="PT34.629S">00:34.629</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s refill the counter to five and isolate this well. We&#x27;ll leave random refills off.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start one well at 5 and switch off random refills.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT34.629S">00:34.629</time></a> <span class="until">to <time datetime="PT40.856S">00:40.856</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Lay those five units side by side. The program tacks another half onto the end.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Line up the five units. The program adds another half.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.856S">00:40.856</time></a> <span class="until">to <time datetime="PT47.759S">00:47.759</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That entire length counts toward the request. A lone active visitor asks for eight percent per step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One active visitor requests 8% of the full length per step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT47.759S">00:47.759</time></a> <span class="until">to <time datetime="PT53.142S">00:53.142</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eight percent of five and a half gives us point four four. Take that from the counter.</dd></div>
+<div><dt>English captions</dt><dd lang="en">8% of 5.5 gives 0.44. Subtract that from the counter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT53.142S">00:53.142</time></a> <span class="until">to <time datetime="PT59.913S">00:59.913</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;re down to four point five six. Even the variable called a quantum number takes fractional values.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The counter falls to 4.56. Even the “quantum number” can be fractional.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT59.913S">00:59.913</time></a> <span class="until">to <time datetime="PT65.890S">01:05.890</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Repeat the same operation. As the well drains, the next request gets smaller.</dd></div>
+<div><dt>English captions</dt><dd lang="en">As the counter falls, the next request shrinks.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.890S">01:05.890</time></a> <span class="until">to <time datetime="PT71.859S">01:11.859</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">After twenty nine withdrawals, the program clamps the counter at zero. Look at the extra half.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Withdrawal 29 clamps the counter at zero. Watch that extra half.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT71.859S">01:11.859</time></a> <span class="until">to <time datetime="PT79.875S">01:19.875</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eight percent of that half is point zero four. The request survives, even when the counter can&#x27;t fall.</dd></div>
+<div><dt>English captions</dt><dd lang="en">8% of that half is 0.04. The request survives at zero.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Approach or steer clear?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT79.875S">01:19.875</time></a> <span class="until">to <time datetime="PT87.489S">01:27.489</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now give the traveler a choice. Two wells have the same energy, two point two units apiece.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two wells have equal energy, 2.2 units each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT87.489S">01:27.489</time></a> <span class="until">to <time datetime="PT93.473S">01:33.473</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One lies a single unit away. The other lies twice as far in the opposite direction.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One lies 1 unit away, the other 2 units in the opposite direction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT93.473S">01:33.473</time></a> <span class="until">to <time datetime="PT99.773S">01:39.773</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a greedy agent, divide energy by distance, plus a tenth in the denominator.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The greedy score divides energy by the sum of distance and 0.1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT99.773S">01:39.773</time></a> <span class="until">to <time datetime="PT105.736S">01:45.736</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The nearer well scores two. The farther one barely clears one. Easy choice.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The near well scores 2. The far well barely clears 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT105.736S">01:45.736</time></a> <span class="until">to <time datetime="PT111.768S">01:51.768</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What if somebody else is already standing right on the near well? The greedy calculation ignores them.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A rival arrives at the near well. The greedy score ignores the rival.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT111.768S">01:51.768</time></a> <span class="until">to <time datetime="PT117.891S">01:57.891</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The cooperative rule checks a quality factor and subtracts a penalty for nearby rivals.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The cooperative rule weighs quality and subtracts a crowding penalty.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT117.891S">01:57.891</time></a> <span class="until">to <time datetime="PT124.598S">02:04.598</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give both wells full quality. Our rival wipes out two points here, but less than a third over there.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At full quality, the rival costs 2 points here and under a third there.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT124.598S">02:04.598</time></a> <span class="until">to <time datetime="PT130.037S">02:10.037</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the farther well wins. We&#x27;ve changed a decision without touching either supply.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The far well wins. Both supplies stayed fixed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT130.037S">02:10.037</time></a> <span class="until">to <time datetime="PT136.053S">02:16.053</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A target tells you where to move. What you actually collect depends on a different calculation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A target guides movement. A different rule governs collection.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT136.053S">02:16.053</time></a> <span class="until">to <time datetime="PT143.088S">02:23.088</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each traveler casts a soft footprint. The closer you are to a well, the stronger your weight there.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each traveler has a footprint. Nearby agents carry more weight.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT143.088S">02:23.088</time></a> <span class="until">to <time datetime="PT149.996S">02:29.996</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide one traveler away. Divide each eligible weight by their sum and watch the shares change.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move one away. Divide each eligible weight by their sum to split the request.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT149.996S">02:29.996</time></a> <span class="until">to <time datetime="PT158.123S">02:38.123</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The split changes even when the total request stays fixed. A target doesn&#x27;t give anyone exclusive access.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The total request stays fixed while the split changes. Targets confer no monopoly.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Can replenishment keep up?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT158.123S">02:38.123</time></a> <span class="until">to <time datetime="PT163.998S">02:43.998</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here, eight withdrawals bring the quality down. A pause lets it recover.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Here, eight withdrawals bring the quality down. A pause lets it recover.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT163.998S">02:43.998</time></a> <span class="until">to <time datetime="PT169.285S">02:49.285</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A better quality score gives the well a higher chance of a refill at the next draw.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Better quality raises the chance of a refill.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT169.285S">02:49.285</time></a> <span class="until">to <time datetime="PT175.913S">02:55.913</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Can a shared pool replenish fast enough? Let&#x27;s switch to a separate pencil and paper example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can a pool keep up? Switch to a separate teaching example.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT175.913S">02:55.913</time></a> <span class="until">to <time datetime="PT182.758S">03:02.758</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Imagine ten units of capacity. Let the net refill rate rise with stock and then bend back down.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Capacity is 10. The net refill rate rises with stock, then bends down.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT182.758S">03:02.758</time></a> <span class="until">to <time datetime="PT188.937S">03:08.937</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Our example loses one fifth of its stock per unit time. That pulls the whole curve down.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Loss at 0.2 times the stock lowers the curve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT188.937S">03:08.937</time></a> <span class="until">to <time datetime="PT194.979S">03:14.979</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now draw a steady withdrawal rate of one point two. Where does the pool break even?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Withdraw at a constant rate of 1.2. Where does the pool break even?</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT194.979S">03:14.979</time></a> <span class="until">to <time datetime="PT201.514S">03:21.514</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There are two crossings. At two units and at six, replenishment just covers the bill.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At stocks of 2 and 6, net refill exactly covers withdrawal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT201.514S">03:21.514</time></a> <span class="until">to <time datetime="PT208.329S">03:28.329</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Between those points, the curve sits higher. The surplus nudges our stock to the right.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Between the crossings, surplus pushes the stock to the right.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT208.329S">03:28.329</time></a> <span class="until">to <time datetime="PT216.554S">03:36.554</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Above six we drift back down. Just below two we drift farther away. Only six attracts its neighbors.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Above 6, stock falls back. Just below 2, it falls away. Only 6 attracts neighbors.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT216.554S">03:36.554</time></a> <span class="until">to <time datetime="PT223.805S">03:43.805</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Raise demand past one point six and even the peak falls short. Both crossings disappear.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Above a withdrawal rate of 1.6, both crossings disappear.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Change the measure</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT223.805S">03:43.805</time></a> <span class="until">to <time datetime="PT230.759S">03:50.759</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A quota could lower that line again. The threshold belongs to our chosen curve and withdrawal rule.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A quota can lower the line. This threshold depends on the chosen rules.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT230.759S">03:50.759</time></a> <span class="until">to <time datetime="PT237.699S">03:57.699</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back in the archived simulation, we can ask another question. How many travelers make the best team?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Back in the archived simulation, what team size performs best?</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT237.699S">03:57.699</time></a> <span class="until">to <time datetime="PT243.631S">04:03.631</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before we plot anything, follow a payment. The program credits the agent for collection.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First follow one payment. The program credits collection.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT243.631S">04:03.631</time></a> <span class="until">to <time datetime="PT251.241S">04:11.241</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Motion costs something. So does waiting. The column called total harvest actually adds up net payoffs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Movement and waiting cost something. “Total harvest” sums net payoffs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT251.241S">04:11.241</time></a> <span class="until">to <time datetime="PT258.500S">04:18.500</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Seven team sizes appear in the saved population table. Each dot is a stored summary.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each dot is one of seven team sizes in the saved population table.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT258.500S">04:18.500</time></a> <span class="until">to <time datetime="PT264.851S">04:24.851</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The totals look almost flat. Magnify the narrow band near the top to see who&#x27;s ahead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Totals look almost flat. Magnify the narrow band near the top.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT264.851S">04:24.851</time></a> <span class="until">to <time datetime="PT272.458S">04:32.458</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three agents lead this column with ninety five point five three. Four agents trail by about nine tenths.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three lead at 95.53. Four trail by about 0.90.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT272.458S">04:32.458</time></a> <span class="until">to <time datetime="PT278.064S">04:38.064</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What if you care about the average traveler? Divide every total by the number of people sharing it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For a per-agent measure, divide each total by the team size.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT278.064S">04:38.064</time></a> <span class="until">to <time datetime="PT285.782S">04:45.782</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two agents now lead at forty six point seven seven each. Ten agents average just nine point three one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two now lead at 46.77 per agent. Ten average only 9.31.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT285.782S">04:45.782</time></a> <span class="until">to <time datetime="PT293.475S">04:53.475</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The highest stored fairness score belongs to four. That score uses relative spread in individual payoffs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four lead on the stored fairness score, based on relative payoff spread.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT293.475S">04:53.475</time></a> <span class="until">to <time datetime="PT299.483S">04:59.483</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three different winners from the same table. Which outcome were we trying to improve?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three winners in one table. Which outcome matters to us?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Matched replays</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT299.483S">04:59.483</time></a> <span class="until">to <time datetime="PT306.638S">05:06.638</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now compare strategies. The English article reports a cooperative advantage of roughly eleven percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The English article reports a cooperative advantage of about 11%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT306.638S">05:06.638</time></a> <span class="until">to <time datetime="PT313.955S">05:13.955</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The article puts greedy at eighty six point four four, and cooperative at ninety six point zero six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article gives 86.44 for greedy and 96.06 for cooperative.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT313.955S">05:13.955</time></a> <span class="until">to <time datetime="PT319.898S">05:19.898</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Open the saved strategy table instead. Both totals sit close to three hundred and sixty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In the saved strategy table, both totals sit near 360.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT319.898S">05:19.898</time></a> <span class="until">to <time datetime="PT326.497S">05:26.497</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Their gap is about a quarter of a unit. We can&#x27;t match those rows to the run described in the article.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gap is about 0.24. The rows cannot be matched to the reported run.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT326.497S">05:26.497</time></a> <span class="until">to <time datetime="PT333.370S">05:33.370</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s run a fresh comparison. Place three agents among eight wells and save their starting positions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">New simulation. Save the starting positions of 3 agents among 8 wells.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT333.370S">05:33.370</time></a> <span class="until">to <time datetime="PT340.014S">05:40.014</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give both teams the very same random draws. Each well still sets its own chance of a refill.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both teams get the same random draws. Each well still sets its own refill chance.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT340.014S">05:40.014</time></a> <span class="until">to <time datetime="PT347.370S">05:47.370</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">See how the routes diverge? Their choices change which wells get used and what each team earns.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The routes diverge. Choices change well use and team payoffs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT347.370S">05:47.370</time></a> <span class="until">to <time datetime="PT353.562S">05:53.562</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At two hundred steps, seed zero gives greedy a narrow lead of about point two eight.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At step 200, greedy leads by about 0.28 for seed 0.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT353.562S">05:53.562</time></a> <span class="until">to <time datetime="PT360.776S">06:00.776</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Reset both teams together. Seed one places them somewhere else and changes the sequence of draws.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reset both teams. Seed 1 changes the starts and the random sequence.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT360.776S">06:00.776</time></a> <span class="until">to <time datetime="PT366.899S">06:06.899</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This time cooperation pulls ahead by about ten point four three. That&#x27;s quite a reversal.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This time cooperative leads by about 10.43.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT366.899S">06:06.899</time></a> <span class="until">to <time datetime="PT373.471S">06:13.471</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try seed two. Now the greedy team edges ahead again by roughly point four five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With seed 2, greedy edges ahead again by about 0.45.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>What does a bead mean?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT373.471S">06:13.471</time></a> <span class="until">to <time datetime="PT380.772S">06:20.772</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put those three differences on a single line. Two fall just left of zero, one well to the right.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two payoff gaps lie just left of zero. One lies far to the right.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT380.772S">06:20.772</time></a> <span class="until">to <time datetime="PT387.334S">06:27.334</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One large win can pull the average across zero. Winning on average and winning most runs differ.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One large win pulls the mean above zero, despite two losses.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT387.334S">06:27.334</time></a> <span class="until">to <time datetime="PT393.197S">06:33.197</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three pairs show us a reversal. They&#x27;re far too few to estimate a reliable advantage.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three pairs show a reversal. They cannot establish a reliable advantage.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT393.197S">06:33.197</time></a> <span class="until">to <time datetime="PT398.493S">06:38.493</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;d need many more paired runs, with the rules fixed and the uncertainty reported.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use many more paired runs under fixed rules and report uncertainty.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT398.493S">06:38.493</time></a> <span class="until">to <time datetime="PT403.830S">06:43.830</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s a deeper question. What does one gold bead represent outside this program?</dd></div>
+<div><dt>English captions</dt><dd lang="en">What would one gold bead represent outside this program?</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT403.830S">06:43.830</time></a> <span class="until">to <time datetime="PT408.958S">06:48.958</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A real network would need a measurable resource and a test against observations.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A real network needs a measurable resource and validation against observations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT408.958S">06:48.958</time></a> <span class="until">to <time datetime="PT414.982S">06:54.982</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These wells let us study sharing rules. They give us no measurements of quantum hardware.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The wells illustrate sharing rules. They provide no quantum hardware measurements.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT414.982S">06:54.982</time></a> <span class="until">to <time datetime="PT422.133S">07:02.133</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So back at our empty counter, why does the next gold bead still appear?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Back at zero, why does the next gold bead still appear?</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT422.133S">07:02.133</time></a> <span class="until">to <time datetime="PT424.568S">07:04.568</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The counter has reached zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The counter is at zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT424.568S">07:04.568</time></a> <span class="until">to <time datetime="PT428.352S">07:08.352</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program still adds half a unit to that reading.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The program still adds 0.5.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT428.352S">07:08.352</time></a> <span class="until">to <time datetime="PT433.709S">07:13.709</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A lone visitor asks for eight percent of that half and gets point zero four.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A lone visitor gets 8% of that half, or 0.04.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT433.709S">07:13.709</time></a> <span class="until">to <time datetime="PT441.956S">07:21.956</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The counter stops at zero. The withdrawal rule keeps going. That bead comes from the way the program keeps its books.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The counter stops. Withdrawals continue. The bead comes from a bookkeeping rule.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-10-28-blog-post-7/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
