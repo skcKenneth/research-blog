@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Tracker Cost-Effectiveness: Integrated Economic Modeling and Solar Geometry for Optimal PV System Design · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-11-22-blog-post-4/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 70</span>
+<h1>Solar Tracker Cost-Effectiveness: Integrated Economic Modeling and Solar Geometry for Optimal PV System Design</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>How large does a panel look to the Sun?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT62.777S">01:02</time><span>The noon check</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT127.781S">02:07</time><span>How far can a hinge follow?</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT186.783S">03:06</time><span>From rays to kilowatt-hours</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT256.300S">04:16</time><span>Two ways to read the accounts</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT333.037S">05:33</time><span>Two different crossings</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT413.069S">06:53</time><span>Which cost changes the answer?</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>How large does a panel look to the Sun?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.555S">00:11.555</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s a panel that can turn toward the sun. Could it catch more light and still be worth less?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can a panel collect more light and still deliver less net value?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.555S">00:11.555</time></a> <span class="until">to <time datetime="PT16.830S">00:16.830</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take a beam of sunlight and look straight down its length. What shape do you see?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Look along a beam of sunlight. What shape does the panel present?</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.830S">00:16.830</time></a> <span class="until">to <time datetime="PT22.956S">00:22.956</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn the panel edge on. The glass stays the same size, but its outline almost disappears.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Turn the panel edge on. Its outline shrinks even though the glass stays the same size.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.956S">00:22.956</time></a> <span class="until">to <time datetime="PT27.338S">00:27.338</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Draw an arrow straight out of the glass. We call that arrow the normal.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The arrow perpendicular to the glass is the panel normal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.338S">00:27.338</time></a> <span class="until">to <time datetime="PT32.148S">00:32.148</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Measure the angle between this arrow and the direction back to the sun.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Measure the angle between the normal and the direction toward the Sun.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.148S">00:32.148</time></a> <span class="until">to <time datetime="PT38.860S">00:38.860</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Project one edge onto a line across the beam. The little right triangle gives us a cosine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Project one edge across the beam. The right triangle gives a cosine.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.860S">00:38.860</time></a> <span class="until">to <time datetime="PT44.091S">00:44.091</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At sixty degrees that edge looks half as long. The other edge hasn&#x27;t turned.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 60° that edge looks half as long. The other edge hasn’t turned.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT44.091S">00:44.091</time></a> <span class="until">to <time datetime="PT51.135S">00:51.135</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So only half the beam power reaches this face. Point the normal at the sun to recover the other half.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Half the face-on beam power remains. Aim the normal at the Sun to recover the rest.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.135S">00:51.135</time></a> <span class="until">to <time datetime="PT56.630S">00:56.630</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Of course the sun keeps moving. Let&#x27;s pin the panel to the ground and follow the light instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Pin the panel to the ground and follow the moving sunlight.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT56.630S">00:56.630</time></a> <span class="until">to <time datetime="PT62.777S">01:02.777</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Use an ideal equinox at the latitude of Macau. We can check one instant by eye.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At Macau’s latitude on an ideal equinox, we can check one instant by eye.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>The noon check</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT62.777S">01:02.777</time></a> <span class="until">to <time datetime="PT68.538S">01:08.538</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At solar noon the sun sits due south, about twenty two degrees from straight overhead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At solar noon the Sun is due south, about 22° from the zenith.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT68.538S">01:08.538</time></a> <span class="until">to <time datetime="PT75.099S">01:15.099</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Tilt a south facing panel by that same angle. The normal and the sun line up exactly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Tilt the panel south by that angle. Its normal points straight at the Sun.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT75.099S">01:15.099</time></a> <span class="until">to <time datetime="PT81.553S">01:21.553</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That makes the incidence angle zero. Let&#x27;s give the archived calculation exactly this test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Incidence is 0°. Test the archived calculation with these inputs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT81.553S">01:21.553</time></a> <span class="until">to <time datetime="PT86.696S">01:26.696</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It returns about forty four degrees. Where did the extra angle come from?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived formula gives about 44°. Where does that come from?</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT86.696S">01:26.696</time></a> <span class="until">to <time datetime="PT93.498S">01:33.498</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The controller labels south as a hundred and eighty degrees. Watch the tilt term change sign.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The controller calls south 180°. Watch the tilt term change sign.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT93.498S">01:33.498</time></a> <span class="until">to <time datetime="PT99.756S">01:39.756</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this noon case, the formula adds the two angles. Geometrically we need their difference.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At noon here, the formula adds the angles. The geometry needs their difference.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT99.756S">01:39.756</time></a> <span class="until">to <time datetime="PT107.787S">01:47.787</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Send in eight hundred watts per square meter of direct normal sunlight. The old calculation keeps about five hundred and seventy two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 800 W/m² of direct normal sunlight, the old calculation gives about 572 W/m².</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT107.787S">01:47.787</time></a> <span class="until">to <time datetime="PT114.115S">01:54.115</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a diagnostic for one ray. A real panel also receives scattered light from the sky.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This checks one beam. A real panel also receives diffuse light from the sky.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT114.115S">01:54.115</time></a> <span class="until">to <time datetime="PT120.869S">02:00.869</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Light reflected off the ground can reach it too. These components respond differently to tilt.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Ground reflections reach it too. Each component responds differently to tilt.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT120.869S">02:00.869</time></a> <span class="until">to <time datetime="PT127.781S">02:07.781</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the next experiment, keep only direct light. Now every difference will have a visible cause.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep only direct light for the next teaching experiment.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>How far can a hinge follow?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT127.781S">02:07.781</time></a> <span class="until">to <time datetime="PT134.932S">02:14.932</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Run one ideal day. Measure the sun&#x27;s progress in degrees from solar noon.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow an ideal day using the Sun’s hour angle relative to solar noon.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.932S">02:14.932</time></a> <span class="until">to <time datetime="PT140.801S">02:20.801</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At sixty degrees before noon, the fixed panel catches half the available beam again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At an hour angle of −60°, the fixed panel catches half the available beam.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT140.801S">02:20.801</time></a> <span class="until">to <time datetime="PT145.881S">02:25.881</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now run a horizontal axle from north to south through the middle of the panel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Put a horizontal north–south axle through the panel.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT145.881S">02:25.881</time></a> <span class="until">to <time datetime="PT150.815S">02:30.815</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its normal can swing east or west. It can&#x27;t lean along the axle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The normal can swing east or west, with no component along the axle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT150.815S">02:30.815</time></a> <span class="until">to <time datetime="PT157.300S">02:37.300</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Drop the sun direction onto that vertical plane. The nearest permitted normal follows the projection.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Project the Sun onto the plane perpendicular to the axle to find the closest direction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT157.300S">02:37.300</time></a> <span class="until">to <time datetime="PT163.060S">02:43.060</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put a stop sixty degrees from vertical. When the Sun is low, the panel runs out of travel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Limit travel to 60° from vertical. Low sunlight can take the panel to its stop.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT163.060S">02:43.060</time></a> <span class="until">to <time datetime="PT167.519S">02:47.519</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give it a second axis and it can turn toward the sun&#x27;s compass bearing too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With a second axis, the panel can follow the Sun’s bearing too.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT167.519S">02:47.519</time></a> <span class="until">to <time datetime="PT173.515S">02:53.515</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the same tilt limit. Even this tracker misses perfect alignment near the horizon.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With the same tilt limit, even two axes miss perfect alignment near the horizon.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT173.515S">02:53.515</time></a> <span class="until">to <time datetime="PT180.289S">03:00.289</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In a field of panels, one row can shade the next. Backtracking gives up some alignment to clear that shadow.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Rows can shade each other. Backtracking trades alignment for a clear next row.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT180.289S">03:00.289</time></a> <span class="until">to <time datetime="PT186.783S">03:06.783</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Our isolated panel has no neighbor. It also has no wind shutdowns or maintenance outages.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Our isolated panel has no neighboring rows, wind stow or maintenance outages.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>From rays to kilowatt-hours</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT186.783S">03:06.783</time></a> <span class="until">to <time datetime="PT193.530S">03:13.530</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give each design a ten kilowatt rating. Let the direct beam rise smoothly to eight hundred at noon.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each design is rated at 10 kW. Model the direct beam peaking at 800 W/m².</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT193.530S">03:13.530</time></a> <span class="until">to <time datetime="PT201.072S">03:21.072</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this simplified model, eight hundred on the glass means eight kilowatts before the motor takes its share.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In this model 800 W/m² on the glass gives 8 kW before motor use.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT201.072S">03:21.072</time></a> <span class="until">to <time datetime="PT208.285S">03:28.285</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Borrow the program&#x27;s drive allowances. Set aside three percent for one axis and five percent for two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use the program’s assumed drive losses of 3% for one axis and 5% for two.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT208.285S">03:28.285</time></a> <span class="until">to <time datetime="PT215.741S">03:35.741</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At noon the fixed panel is already pointing straight at the sun. Its eight beats the dual tracker&#x27;s seven point six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At noon the fixed panel delivers 8 kW. Dual-axis delivers 7.6 kW after drive use.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT215.741S">03:35.741</time></a> <span class="until">to <time datetime="PT222.319S">03:42.319</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Earlier and later, the trackers recover ground. To see who wins the day, fill the area below each curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The trackers recover energy on either side of noon. Fill the area under each curve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT222.319S">03:42.319</time></a> <span class="until">to <time datetime="PT229.223S">03:49.223</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Join readings five minutes apart with straight lines. Each narrow strip is a little trapezoid of energy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Join five-minute samples. Each narrow trapezoid measures energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT229.223S">03:49.223</time></a> <span class="until">to <time datetime="PT236.049S">03:56.049</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">By sunset the fixed panel has delivered forty eight kilowatt hours. One axis clears fifty six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">By sunset, fixed reaches 48 kWh. One axis delivers just over 56.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT236.049S">03:56.049</time></a> <span class="until">to <time datetime="PT242.914S">04:02.914</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Two axes reach almost fifty eight. These are teaching curves for a single invented day.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two axes reach almost 58 kWh. These curves describe one invented day.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT242.914S">04:02.914</time></a> <span class="until">to <time datetime="PT250.201S">04:10.201</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Heat, dirt, inverter limits and cloud cover would reshape them. We won&#x27;t stretch this day into a year.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Heat, dirt, inverter limits and clouds change the curves. We won’t extrapolate this day.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT250.201S">04:10.201</time></a> <span class="until">to <time datetime="PT256.300S">04:16.300</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the annual comparison, open the original report. Right away we hit a puzzle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Switch to the archived annual figures. There is a puzzle.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Two ways to read the accounts</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT256.300S">04:16.300</time></a> <span class="until">to <time datetime="PT263.214S">04:23.214</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the English article, one axis produces more than fixed. The saved report puts it below fixed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The English article places one axis above fixed. The saved report places it below.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT263.214S">04:23.214</time></a> <span class="until">to <time datetime="PT270.236S">04:30.236</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One says thirty eight hundred and forty seven kilowatt hours. The other says twenty four hundred and ninety nine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article gives 3,847 kWh. The report gives 2,499.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT270.236S">04:30.236</time></a> <span class="until">to <time datetime="PT278.131S">04:38.131</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The saved single axis rule keeps facing south and changes tilt with solar elevation. Our hinge moved east and west.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived single-axis rule faces south and adjusts tilt. Our hinge swung east–west.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT278.131S">04:38.131</time></a> <span class="until">to <time datetime="PT285.204S">04:45.204</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The hourly weather behind the report is missing. The noon check alone cannot explain the annual disagreement.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The report’s hourly inputs are missing. The noon test alone cannot explain the discrepancy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT285.204S">04:45.204</time></a> <span class="until">to <time datetime="PT292.838S">04:52.838</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s ask a narrower question. What would the report&#x27;s own rounded energy figures be worth under its assumptions?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reprice the report’s rounded annual energy using the program’s assumptions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT292.838S">04:52.838</time></a> <span class="until">to <time datetime="PT298.991S">04:58.991</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Use three thousand and eighty one for fixed and sixty eight hundred and seventy two for dual axis.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use 3,081 kWh for fixed and 6,872 kWh for dual-axis.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT298.991S">04:58.991</time></a> <span class="until">to <time datetime="PT305.006S">05:05.006</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those extra kilowatt hours come with an extra twenty three thousand six hundred yuan up front.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The extra energy costs an additional CNY 23,600 up front.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT305.006S">05:05.006</time></a> <span class="until">to <time datetime="PT312.818S">05:12.818</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every year we pay for upkeep. Here it&#x27;s eight tenths of a percent of capital for fixed, and three percent for dual axis.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Annual upkeep is 0.8% of capital for fixed and 3% for dual-axis.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT312.818S">05:12.818</time></a> <span class="until">to <time datetime="PT321.146S">05:21.146</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let energy production fall half a percent each year. Each new year&#x27;s revenue falls with it at a constant price.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At a constant price, revenue falls with the assumed 0.5% annual energy decline.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT321.146S">05:21.146</time></a> <span class="until">to <time datetime="PT326.104S">05:26.104</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now shrink future payments back to today&#x27;s value at five percent a year.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Discount future payments to the present at 5% a year.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT326.104S">05:26.104</time></a> <span class="until">to <time datetime="PT333.037S">05:33.037</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At year twenty there&#x27;s also a replacement charge. Carry all twenty five years into the comparison.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Include replacement in year 20 and count all 25 years.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Two different crossings</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT333.037S">05:33.037</time></a> <span class="until">to <time datetime="PT341.265S">05:41.265</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply discounted energy by a constant electricity price. Subtract discounted costs and you get net present value.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Constant price times discounted energy, less discounted cost, gives net present value.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT341.265S">05:41.265</time></a> <span class="until">to <time datetime="PT348.337S">05:48.337</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">As the price rises, each design traces a straight line. The one producing more climbs faster.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each design traces a line. Greater discounted energy makes a steeper slope.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT348.337S">05:48.337</time></a> <span class="until">to <time datetime="PT356.693S">05:56.693</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At point six zero yuan per kilowatt hour, dual axis trails fixed by roughly ten thousand three hundred and ten yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At CNY 0.60 per kWh, dual-axis trails fixed by about CNY 10,310.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT356.693S">05:56.693</time></a> <span class="until">to <time datetime="PT363.385S">06:03.385</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The report points to a price of point seven two. Slide over there. Is the tracker ahead?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The report points to 0.72. Does the tracker lead there?</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT363.385S">06:03.385</time></a> <span class="until">to <time datetime="PT371.718S">06:11.718</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It just cleared its own zero line. That happens around point seven one three, its levelized cost per kilowatt hour.</dd></div>
+<div><dt>English captions</dt><dd lang="en">It has cleared its own zero near 0.713, its levelized cost per kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT371.718S">06:11.718</time></a> <span class="until">to <time datetime="PT380.222S">06:20.222</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Fixed cleared zero earlier. At point seven two, the tracker still trails by about forty two hundred yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fixed cleared zero earlier. At 0.72, dual-axis still trails by about CNY 4,200.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT380.222S">06:20.222</time></a> <span class="until">to <time datetime="PT386.487S">06:26.487</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract the fixed line from the tracking line. Watch their vertical separation become a new curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract fixed from dual-axis. Their vertical separation becomes a new curve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT386.487S">06:26.487</time></a> <span class="until">to <time datetime="PT392.841S">06:32.841</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now zero means a tie between the designs. We need to cover the difference in discounted costs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Zero now means a tie. The extra revenue must cover the difference in discounted costs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT392.841S">06:32.841</time></a> <span class="until">to <time datetime="PT399.667S">06:39.667</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide that cost difference by the extra discounted energy. The crossing is about point eight zero two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Divide extra discounted cost by extra discounted energy. The crossing is about 0.802.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT399.667S">06:39.667</time></a> <span class="until">to <time datetime="PT405.894S">06:45.894</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try point eight five. The tracker is ahead by a little over twenty four hundred yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 0.85 the tracker leads by just over CNY 2,400.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT405.894S">06:45.894</time></a> <span class="until">to <time datetime="PT413.069S">06:53.069</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before trusting that lead, open up the replacement charge. What size system did we price?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before trusting that lead, check the system size used for replacement.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>Which cost changes the answer?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT413.069S">06:53.069</time></a> <span class="until">to <time datetime="PT420.262S">07:00.262</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The installation is ten kilowatts. The replacement routine asks for the mount cost of just one kilowatt.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The project is 10 kW. The replacement routine requests the mounting cost for 1 kW.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT420.262S">07:00.262</time></a> <span class="until">to <time datetime="PT425.085S">07:05.085</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Forty percent of that small mount comes to nine hundred and sixty yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Forty percent of the smaller mounting cost gives CNY 960.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT425.085S">07:05.085</time></a> <span class="until">to <time datetime="PT433.078S">07:13.078</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">If that fraction applies to the whole mount, it becomes nine thousand six hundred yuan. This is a sensitivity test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Applying 40% to the full mount gives CNY 9,600. This is a sensitivity test.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT433.078S">07:13.078</time></a> <span class="until">to <time datetime="PT440.608S">07:20.608</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Discount that extra bill from year twenty. It costs about thirty two hundred and fifty six yuan in today&#x27;s money.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The extra year-20 bill costs about CNY 3,256 in present value.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT440.608S">07:20.608</time></a> <span class="until">to <time datetime="PT448.253S">07:28.253</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That moves the crossing to about point eight six six. A quote for the actual work would settle the assumption.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The crossing moves to about 0.866. The repair scope and quote still need verification.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT448.253S">07:28.253</time></a> <span class="until">to <time datetime="PT455.710S">07:35.710</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A local study would also need hourly weather, usable space, storm shutdowns and maintenance records.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A local study also needs hourly weather, usable space, storm stow and maintenance records.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT455.710S">07:35.710</time></a> <span class="until">to <time datetime="PT464.333S">07:44.333</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the energy and price unchanged. Can that single replacement assumption reverse which design leads?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can one replacement assumption reverse the result with energy and price held fixed?</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT464.333S">07:44.333</time></a> <span class="until">to <time datetime="PT469.523S">07:49.523</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the price at point eight five, and hold both annual energy figures still.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fix the price at CNY 0.85/kWh. Keep both annual yields unchanged.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT469.523S">07:49.523</time></a> <span class="until">to <time datetime="PT476.823S">07:56.823</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With the program’s replacement charge, dual axis leads by about twenty four hundred and thirty three yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With the program’s replacement charge, dual-axis leads by about CNY 2,433.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT476.823S">07:56.823</time></a> <span class="until">to <time datetime="PT485.523S">08:05.523</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Price the same fraction of the full mount and that lead disappears. Dual axis now trails by about eight hundred and twenty four yuan.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With the full mount as the cost basis, dual-axis trails by about CNY 824.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT485.523S">08:05.523</time></a> <span class="until">to <time datetime="PT491.203S">08:11.203</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The light never changed. The replacement assumption flipped the answer in this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The light stayed the same. The replacement assumption flipped this result.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-11-22-blog-post-4/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.555
+Can a panel collect more light and still deliver less net value?
+
+00:00:11.555 --> 00:00:16.830
+Look along a beam of sunlight. What shape does the panel present?
+
+00:00:16.830 --> 00:00:22.956
+Turn the panel edge on. Its outline shrinks even though the glass stays the same size.
+
+00:00:22.956 --> 00:00:27.338
+The arrow perpendicular to the glass is the panel normal.
+
+00:00:27.338 --> 00:00:32.148
+Measure the angle between the normal and the direction toward the Sun.
+
+00:00:32.148 --> 00:00:38.860
+Project one edge across the beam. The right triangle gives a cosine.
+
+00:00:38.860 --> 00:00:44.091
+At 60° that edge looks half as long. The other edge hasn’t turned.
+
+00:00:44.091 --> 00:00:51.135
+Half the face-on beam power remains. Aim the normal at the Sun to recover the rest.
+
+00:00:51.135 --> 00:00:56.630
+Pin the panel to the ground and follow the moving sunlight.
+
+00:00:56.630 --> 00:01:02.777
+At Macau’s latitude on an ideal equinox, we can check one instant by eye.
+
+00:01:02.777 --> 00:01:08.538
+At solar noon the Sun is due south, about 22° from the zenith.
+
+00:01:08.538 --> 00:01:15.099
+Tilt the panel south by that angle. Its normal points straight at the Sun.
+
+00:01:15.099 --> 00:01:21.553
+Incidence is 0°. Test the archived calculation with these inputs.
+
+00:01:21.553 --> 00:01:26.696
+The archived formula gives about 44°. Where does that come from?
+
+00:01:26.696 --> 00:01:33.498
+The controller calls south 180°. Watch the tilt term change sign.
+
+00:01:33.498 --> 00:01:39.756
+At noon here, the formula adds the angles. The geometry needs their difference.
+
+00:01:39.756 --> 00:01:47.787
+At 800 W/m² of direct normal sunlight, the old calculation gives about 572 W/m².
+
+00:01:47.787 --> 00:01:54.115
+This checks one beam. A real panel also receives diffuse light from the sky.
+
+00:01:54.115 --> 00:02:00.869
+Ground reflections reach it too. Each component responds differently to tilt.
+
+00:02:00.869 --> 00:02:07.781
+Keep only direct light for the next teaching experiment.
+
+00:02:07.781 --> 00:02:14.932
+Follow an ideal day using the Sun’s hour angle relative to solar noon.
+
+00:02:14.932 --> 00:02:20.801
+At an hour angle of −60°, the fixed panel catches half the available beam.
+
+00:02:20.801 --> 00:02:25.881
+Put a horizontal north–south axle through the panel.
+
+00:02:25.881 --> 00:02:30.815
+The normal can swing east or west, with no component along the axle.
+
+00:02:30.815 --> 00:02:37.300
+Project the Sun onto the plane perpendicular to the axle to find the closest direction.
+
+00:02:37.300 --> 00:02:43.060
+Limit travel to 60° from vertical. Low sunlight can take the panel to its stop.
+
+00:02:43.060 --> 00:02:47.519
+With a second axis, the panel can follow the Sun’s bearing too.
+
+00:02:47.519 --> 00:02:53.515
+With the same tilt limit, even two axes miss perfect alignment near the horizon.
+
+00:02:53.515 --> 00:03:00.289
+Rows can shade each other. Backtracking trades alignment for a clear next row.
+
+00:03:00.289 --> 00:03:06.783
+Our isolated panel has no neighboring rows, wind stow or maintenance outages.
+
+00:03:06.783 --> 00:03:13.530
+Each design is rated at 10 kW. Model the direct beam peaking at 800 W/m².
+
+00:03:13.530 --> 00:03:21.072
+In this model 800 W/m² on the glass gives 8 kW before motor use.
+
+00:03:21.072 --> 00:03:28.285
+Use the program’s assumed drive losses of 3% for one axis and 5% for two.
+
+00:03:28.285 --> 00:03:35.741
+At noon the fixed panel delivers 8 kW. Dual-axis delivers 7.6 kW after drive use.
+
+00:03:35.741 --> 00:03:42.319
+The trackers recover energy on either side of noon. Fill the area under each curve.
+
+00:03:42.319 --> 00:03:49.223
+Join five-minute samples. Each narrow trapezoid measures energy.
+
+00:03:49.223 --> 00:03:56.049
+By sunset, fixed reaches 48 kWh. One axis delivers just over 56.
+
+00:03:56.049 --> 00:04:02.914
+Two axes reach almost 58 kWh. These curves describe one invented day.
+
+00:04:02.914 --> 00:04:10.201
+Heat, dirt, inverter limits and clouds change the curves. We won’t extrapolate this day.
+
+00:04:10.201 --> 00:04:16.300
+Switch to the archived annual figures. There is a puzzle.
+
+00:04:16.300 --> 00:04:23.214
+The English article places one axis above fixed. The saved report places it below.
+
+00:04:23.214 --> 00:04:30.236
+The article gives 3,847 kWh. The report gives 2,499.
+
+00:04:30.236 --> 00:04:38.131
+The archived single-axis rule faces south and adjusts tilt. Our hinge swung east–west.
+
+00:04:38.131 --> 00:04:45.204
+The report’s hourly inputs are missing. The noon test alone cannot explain the discrepancy.
+
+00:04:45.204 --> 00:04:52.838
+Reprice the report’s rounded annual energy using the program’s assumptions.
+
+00:04:52.838 --> 00:04:58.991
+Use 3,081 kWh for fixed and 6,872 kWh for dual-axis.
+
+00:04:58.991 --> 00:05:05.006
+The extra energy costs an additional CNY 23,600 up front.
+
+00:05:05.006 --> 00:05:12.818
+Annual upkeep is 0.8% of capital for fixed and 3% for dual-axis.
+
+00:05:12.818 --> 00:05:21.146
+At a constant price, revenue falls with the assumed 0.5% annual energy decline.
+
+00:05:21.146 --> 00:05:26.104
+Discount future payments to the present at 5% a year.
+
+00:05:26.104 --> 00:05:33.037
+Include replacement in year 20 and count all 25 years.
+
+00:05:33.037 --> 00:05:41.265
+Constant price times discounted energy, less discounted cost, gives net present value.
+
+00:05:41.265 --> 00:05:48.337
+Each design traces a line. Greater discounted energy makes a steeper slope.
+
+00:05:48.337 --> 00:05:56.693
+At CNY 0.60 per kWh, dual-axis trails fixed by about CNY 10,310.
+
+00:05:56.693 --> 00:06:03.385
+The report points to 0.72. Does the tracker lead there?
+
+00:06:03.385 --> 00:06:11.718
+It has cleared its own zero near 0.713, its levelized cost per kWh.
+
+00:06:11.718 --> 00:06:20.222
+Fixed cleared zero earlier. At 0.72, dual-axis still trails by about CNY 4,200.
+
+00:06:20.222 --> 00:06:26.487
+Subtract fixed from dual-axis. Their vertical separation becomes a new curve.
+
+00:06:26.487 --> 00:06:32.841
+Zero now means a tie. The extra revenue must cover the difference in discounted costs.
+
+00:06:32.841 --> 00:06:39.667
+Divide extra discounted cost by extra discounted energy. The crossing is about 0.802.
+
+00:06:39.667 --> 00:06:45.894
+At 0.85 the tracker leads by just over CNY 2,400.
+
+00:06:45.894 --> 00:06:53.069
+Before trusting that lead, check the system size used for replacement.
+
+00:06:53.069 --> 00:07:00.262
+The project is 10 kW. The replacement routine requests the mounting cost for 1 kW.
+
+00:07:00.262 --> 00:07:05.085
+Forty percent of the smaller mounting cost gives CNY 960.
+
+00:07:05.085 --> 00:07:13.078
+Applying 40% to the full mount gives CNY 9,600. This is a sensitivity test.
+
+00:07:13.078 --> 00:07:20.608
+The extra year-20 bill costs about CNY 3,256 in present value.
+
+00:07:20.608 --> 00:07:28.253
+The crossing moves to about 0.866. The repair scope and quote still need verification.
+
+00:07:28.253 --> 00:07:35.710
+A local study also needs hourly weather, usable space, storm stow and maintenance records.
+
+00:07:35.710 --> 00:07:44.333
+Can one replacement assumption reverse the result with energy and price held fixed?
+
+00:07:44.333 --> 00:07:49.523
+Fix the price at CNY 0.85/kWh. Keep both annual yields unchanged.
+
+00:07:49.523 --> 00:07:56.823
+With the program’s replacement charge, dual-axis leads by about CNY 2,433.
+
+00:07:56.823 --> 00:08:05.523
+With the full mount as the cost basis, dual-axis trails by about CNY 824.
+
+00:08:05.523 --> 00:08:11.203
+The light stayed the same. The replacement assumption flipped this result.
+

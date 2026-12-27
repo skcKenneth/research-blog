@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>誰坐在地圖的哪一格？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-12-26-blog-post-5/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 69</span>
+<h1>誰坐在地圖的哪一格？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>誰在圖上？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT66.911S">01:06</time><span>把座位變成面積</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT139.665S">02:19</time><span>把平均數畫成高度</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT209.775S">03:29</time><span>遺漏一點會怎樣？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT286.362S">04:46</time><span>均值藏起了甚麼？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>誰在圖上？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT13.171S">00:13.171</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a map you can fold into quarters. Two squares score above fifty. How many people are in those squares?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地圖對摺兩次，四格中有兩格超過 50 分。裏面有多少人？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT13.171S">00:13.171</time></a> <span class="until">至 <time datetime="PT17.610S">00:17.610</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">You might guess half. But watch what happens when the seats appear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">你可能會猜一半。看看座位出現時有甚麼變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.610S">00:17.610</time></a> <span class="until">至 <time datetime="PT24.185S">00:24.185</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are eight readers in this imaginary reading room. Each dot marks an occupied seat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這間虛構閱覽室有 8 名讀者。每一點代表一個有人坐的座位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.185S">00:24.185</time></a> <span class="until">至 <time datetime="PT30.446S">00:30.446</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each reader plays a game. The number on a square is the average score of the people sitting there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每位讀者都參加遊戲，格內數字是該格讀者的平均得分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.446S">00:30.446</time></a> <span class="until">至 <time datetime="PT35.137S">00:35.137</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the two squares below fifty. There&#x27;s one reader in each.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看平均低於 50 分的兩格，各有 1 名讀者。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT35.137S">00:35.137</time></a> <span class="until">至 <time datetime="PT39.763S">00:39.763</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Above fifty, we have two readers on the left and four on the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均超過 50 分的兩格，左邊有 2 人，右邊有 4 人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT39.763S">00:39.763</time></a> <span class="until">至 <time datetime="PT46.355S">00:46.355</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So half the floor holds three quarters of the readers. Both fractions describe the very same drawing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一半的地面坐了四分之三的讀者。兩個比例都來自同一張圖。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT46.355S">00:46.355</time></a> <span class="until">至 <time datetime="PT53.395S">00:53.395</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That distinction matters when we read a map in a modeling study. What does each patch of color stand for?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">閱讀模型研究的地圖時，也要分辨每塊顏色代表甚麼。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT53.395S">00:53.395</time></a> <span class="until">至 <time datetime="PT60.644S">01:00.644</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The archived dengue study uses an invented landscape and population. Its maps illustrate scenarios.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">封存的登革熱研究採用合成地理與人口，圖中展示的是模型情境。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT60.644S">01:00.644</time></a> <span class="until">至 <time datetime="PT66.911S">01:06.911</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll keep our own invented scores. What would you get if you averaged the colors across this floor?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">我們沿用自創的分數。按地面面積取平均，會得到多少分？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>把座位變成面積</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT66.911S">01:06.911</time></a> <span class="until">至 <time datetime="PT72.491S">01:12.491</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unfold the two rows into a strip. Keep each number with its seats as we move.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩排方格攤成一條帶，分數和座位跟着原來的格子移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT72.491S">01:12.491</time></a> <span class="until">至 <time datetime="PT78.077S">01:18.077</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every square takes up the same amount of floor. Give each one a quarter of the strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四格面積相同，每一格都佔長帶的四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT78.077S">01:18.077</time></a> <span class="until">至 <time datetime="PT82.457S">01:22.457</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pair the ends. Twenty and eighty add up to a hundred.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先配對兩端。20 加 80 等於 100。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT82.457S">01:22.457</time></a> <span class="until">至 <time datetime="PT88.641S">01:28.641</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The inner pair gives you another hundred. Four squares, two hundred points in all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">中間兩格相加也是 100。四個格均值合共 200。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT88.641S">01:28.641</time></a> <span class="until">至 <time datetime="PT96.102S">01:36.102</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide by four, and we get fifty. That&#x27;s the average value under a point picked uniformly on the floor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除以 4 得到 50。在地面均勻抽一點，這就是該格分數的期望值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT96.102S">01:36.102</time></a> <span class="until">至 <time datetime="PT101.157S">01:41.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try picking a reader instead. Each of the eight seats should get an equal chance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改為隨機選一位讀者。8 個座位獲選的機會應該一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT101.157S">01:41.157</time></a> <span class="until">至 <time datetime="PT107.178S">01:47.178</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Cut the strip into eighths. The first region needs just one piece, and so does the second.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把長帶分成八等份。第一區和第二區各佔一份。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT107.178S">01:47.178</time></a> <span class="until">至 <time datetime="PT114.865S">01:54.865</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The third needs two pieces. The last needs four. Let the boundaries slide until the widths fit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三區佔兩份，最後一區佔四份。移動分界線，讓寬度反映人數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT114.865S">01:54.865</time></a> <span class="until">至 <time datetime="PT122.096S">02:02.096</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In a population cartogram, area stands for the number of people. Here&#x27;s a simple strip version.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">人口變形圖以面積表示人數。這裏是簡化的長條示意。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT122.096S">02:02.096</time></a> <span class="until">至 <time datetime="PT128.013S">02:08.013</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Check the last two regions together. They take up six eighths, just as we counted on the floor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後兩區合共佔八分之六，和在原圖點算的人數比例相同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT128.013S">02:08.013</time></a> <span class="until">至 <time datetime="PT133.452S">02:13.452</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The labels haven&#x27;t budged on the score scale. But that eighty now covers half the strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分數沒有改變，但 80 分的一區現在佔了長帶的一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT133.452S">02:13.452</time></a> <span class="until">至 <time datetime="PT139.665S">02:19.665</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Do you expect the average to go up or down? Let&#x27;s turn that picture into arithmetic.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">你估計平均數會上升還是下降？我們把這幅圖變成算式。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>把平均數畫成高度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT139.665S">02:19.665</time></a> <span class="until">至 <time datetime="PT145.379S">02:25.379</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stand each number up as a height. Keep the width equal to the number of readers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用高度表示分數，寬度仍按讀者人數分配。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT145.379S">02:25.379</time></a> <span class="until">至 <time datetime="PT151.880S">02:31.880</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The area of each block now gives a total. One reader at twenty contributes twenty points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每塊面積代表總分。第一格 1 人，平均 20 分，合共 20 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT151.880S">02:31.880</time></a> <span class="until">至 <time datetime="PT156.821S">02:36.821</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One more reader adds forty. That&#x27;s sixty points from the first two squares.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二格 1 人，加上 40 分。首兩格合共 60 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT156.821S">02:36.821</time></a> <span class="until">至 <time datetime="PT162.385S">02:42.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two readers averaging sixty give us a hundred and twenty. Now we&#x27;re up to a hundred and eighty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三格 2 人平均 60 分，合共 120 分。累計 180 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT162.385S">02:42.385</time></a> <span class="until">至 <time datetime="PT167.457S">02:47.457</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four readers averaging eighty contribute three hundred and twenty points on their own.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後一格 4 人平均 80 分，單是這格就有 320 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT167.457S">02:47.457</time></a> <span class="until">至 <time datetime="PT173.981S">02:53.981</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes five hundred points across eight readers. How high would the blocks stand if we leveled them out?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">8 人合共 500 分。把積木削高填低，最後會有多高？</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT173.981S">02:53.981</time></a> <span class="until">至 <time datetime="PT179.825S">02:59.825</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try fifty first. The first two blocks would need thirty and ten extra points to get there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先試 50 分。前兩塊分別還欠 30 分和 10 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT179.825S">02:59.825</time></a> <span class="until">至 <time datetime="PT184.574S">03:04.574</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The taller blocks have a hundred and forty to spare. We&#x27;d have a hundred left over.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">較高的兩塊多出 140 分。填平低處後，還剩 100 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT184.574S">03:04.574</time></a> <span class="until">至 <time datetime="PT190.796S">03:10.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Spread that extra hundred across eight equal widths. The line has to rise twelve and a half points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把多出的 100 分攤分在 8 等份，高度要多 12.5 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT190.796S">03:10.796</time></a> <span class="until">至 <time datetime="PT197.157S">03:17.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At sixty two and a half, the last block has exactly seventy points above the line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">當高度是 62.5 分，最後一塊剛好有 70 分在上方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT197.157S">03:17.157</time></a> <span class="until">至 <time datetime="PT203.253S">03:23.253</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Watch those seventy points fill the three gaps. Every bit of the original area is still here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用這 70 分填平三個缺口，原來的總面積完全保留。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT203.253S">03:23.253</time></a> <span class="until">至 <time datetime="PT209.775S">03:29.775</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five hundred divided by eight gives sixty two and a half. That&#x27;s the average across readers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">500 除以 8 等於 62.5 分，這是按讀者計算的平均數。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>遺漏一點會怎樣？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT209.775S">03:29.775</time></a> <span class="until">至 <time datetime="PT216.291S">03:36.291</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring the blocks back up and return the seats to their squares. Let&#x27;s see what one missing dot could change.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把積木和座位放回原格。少一個點的位置，會有甚麼影響？</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT216.291S">03:36.291</time></a> <span class="until">至 <time datetime="PT222.426S">03:42.426</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose we still know the four averages and the total head count. One seat location has rubbed off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設我們知道四個均值和總人數，但有一個座位的位置被擦掉了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT222.426S">03:42.426</time></a> <span class="until">至 <time datetime="PT229.305S">03:49.305</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Seven dots remain. Multiply each printed average by the number of dots still showing in that square.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圖上剩下 7 點。把各格的平均分乘以仍可見的點數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT229.305S">03:49.305</time></a> <span class="until">至 <time datetime="PT234.626S">03:54.626</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives four hundred and twenty. We&#x27;re reconstructing a possible total from counts and means.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">結果是 420。我們正用人數和均值重建可能的總分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT234.626S">03:54.626</time></a> <span class="until">至 <time datetime="PT240.715S">04:00.715</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the missing dot in the square marked twenty. Now the total would be four hundred and forty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若缺失的點在 20 分的一格，總分就是 440。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT240.715S">04:00.715</time></a> <span class="until">至 <time datetime="PT247.391S">04:07.391</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide by eight, and the average would be fifty five. Mark that possibility with an open circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">除以 8，平均就是 55 分。用空心圓記下這種可能。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT247.391S">04:07.391</time></a> <span class="until">至 <time datetime="PT253.909S">04:13.909</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the next square. The total gains twenty points, so the average gains two and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改試下一格。總分增加 20，平均數就增加 2.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT253.909S">04:13.909</time></a> <span class="until">至 <time datetime="PT259.924S">04:19.924</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try sixty, then eighty. The last circle lands right back at sixty two and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再試 60 分和 80 分兩格。最後一個圓回到 62.5 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT259.924S">04:19.924</time></a> <span class="until">至 <time datetime="PT266.157S">04:26.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are four possibilities because we allowed four places for that dot. There&#x27;s nothing in between.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個點只可落在四格之一，所以平均數只得四個可能值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT266.157S">04:26.157</time></a> <span class="until">至 <time datetime="PT272.710S">04:32.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The spacing says nothing about which case is more likely. We haven&#x27;t assigned any probabilities.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各點的間距不能反映哪一個更可能。我們沒有指定概率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT272.710S">04:32.710</time></a> <span class="until">至 <time datetime="PT279.844S">04:39.844</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We could draw every circle perfectly and still be missing a fact. Which location did we actually observe?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使圓點畫得分毫不差，仍然欠一項資料。實際觀察到的位置在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT279.844S">04:39.844</time></a> <span class="until">至 <time datetime="PT286.362S">04:46.362</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this puzzle we can uncover the original drawing. That&#x27;s how we know which circle to fill.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這道謎題中，翻開原圖就能確定應填上哪個圓點。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>均值藏起了甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT286.362S">04:46.362</time></a> <span class="until">至 <time datetime="PT295.147S">04:55.147</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the archived study, a model run gives a scenario. Checking the arithmetic alone can&#x27;t turn it into a local forecast.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">封存研究的模型展示情境。只核對算術，無法把情境變成本地預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT295.147S">04:55.147</time></a> <span class="until">至 <time datetime="PT301.293S">05:01.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back in our room, every dot is visible again. There&#x27;s still a question the floor plan can&#x27;t settle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到閱覽室，所有點都看得見了。平面圖仍答不了一條問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT301.293S">05:01.293</time></a> <span class="until">至 <time datetime="PT307.324S">05:07.324</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How many readers actually scored above fifty? Look at those six seats we counted at the start.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到底幾位讀者個人超過 50 分？看看開頭數過的 6 個座位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT307.324S">05:07.324</time></a> <span class="until">至 <time datetime="PT314.770S">05:14.770</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pull each seat out onto a score line. For a first guess, give everyone the average of their square.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把座位移到分數軸上。第一種假設是每人都拿到所屬格的平均分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT314.770S">05:14.770</time></a> <span class="until">至 <time datetime="PT321.224S">05:21.224</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That works. Six dots lie above fifty, and all four averages agree with the drawing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個例子可行。6 點高於 50 分，四個均值都與原圖相符。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT321.224S">05:21.224</time></a> <span class="until">至 <time datetime="PT328.351S">05:28.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Focus on the two readers in the square marked sixty. Together they must have a hundred and twenty points.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意平均 60 分的那兩位讀者。他們合共必須有 120 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT328.351S">05:28.351</time></a> <span class="until">至 <time datetime="PT335.172S">05:35.172</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the first dot down five points and the other up five. Their midpoint stays at sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一點降低 5 分，另一點提高 5 分。中點仍是 60 分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT335.172S">05:35.172</time></a> <span class="until">至 <time datetime="PT340.220S">05:40.220</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep going. When the lower score reaches fifty, should we still count it?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">繼續移動。較低的一點到了 50 分，還應該算進去嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT340.220S">05:40.220</time></a> <span class="until">至 <time datetime="PT345.890S">05:45.890</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We asked for scores strictly above fifty. That one drops out of the count right here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">問題要求嚴格高於 50 分，這一點剛好不再算進去。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT345.890S">05:45.890</time></a> <span class="until">至 <time datetime="PT351.975S">05:51.975</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stretch the pair to forty and eighty. One score goes down by twenty and the other goes up by twenty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩點拉到 40 和 80 分。一個減 20，另一個加 20。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT351.975S">05:51.975</time></a> <span class="until">至 <time datetime="PT358.075S">05:58.075</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The pair still averages sixty. The whole room still averages sixty two and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩人的平均分仍是 60，整個閱覽室的平均分仍是 62.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT358.075S">05:58.075</time></a> <span class="until">至 <time datetime="PT363.167S">06:03.167</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But count the dots on the high side again. There are only five this time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再數高於界線的點，這次只有 5 個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT363.167S">06:03.167</time></a> <span class="until">至 <time datetime="PT370.052S">06:10.052</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fold both scores back into the square. Once you see only the average, the difference disappears.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把兩個分數摺回原格。只看均值，兩種分法的差別就消失了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT370.052S">06:10.052</time></a> <span class="until">至 <time datetime="PT376.833S">06:16.833</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So when we said three quarters at the start, what exactly had we counted?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開頭說的四分之三，究竟數的是甚麼？</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT376.833S">06:16.833</time></a> <span class="until">至 <time datetime="PT383.461S">06:23.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six of the eight readers sit in squares whose average is above fifty. That&#x27;s the three quarters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">8 位讀者中有 6 位坐在均分超過 50 的格內，這就是四分之三。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT383.461S">06:23.461</time></a> <span class="until">至 <time datetime="PT388.818S">06:28.818</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the pair both score sixty, six individual scores clear the line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若兩人都是 60 分，個人分數超過界線的有 6 位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT388.818S">06:28.818</time></a> <span class="until">至 <time datetime="PT395.210S">06:35.210</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give them forty and eighty instead. Now only five clear it, and the map looks exactly the same.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若兩人改為 40 和 80 分，就只剩 5 位超過界線，地圖卻完全一樣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT395.210S">06:35.210</time></a> <span class="until">至 <time datetime="PT402.034S">06:42.034</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The map tells us where people sit. To count who beat fifty, we&#x27;d need more than those four averages.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地圖顯示每個人坐在哪裏。要知道多少人超過 50 分，還需要格內的資料。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-12-26-blog-post-5/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

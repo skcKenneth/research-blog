@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更多授粉者，卻少了一類？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-11-01-blog-post-1/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 71</span>
+<h1>更多授粉者，卻少了一類？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一朵花有幾種訪客？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT57.168S">00:57</time><span>從一段飛行到能量帳</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT130.854S">02:10</time><span>一圈之內的授粉效益</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT200.740S">03:20</time><span>四種情境與累計產量</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT284.539S">04:44</time><span>拆開總數看組成</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT354.953S">05:54</time><span>把兩次抽樣畫成面積</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一朵花有幾種訪客？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT10.975S">00:10.975</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A bee lands on an almond blossom. A second one comes in, and then a third.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一隻蜂停在扁桃花上，接着來了第二隻、第三隻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT10.975S">00:10.975</time></a> <span class="until">至 <time datetime="PT17.406S">00:17.406</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine the bee population growing across the whole landscape. Could one group still disappear?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想像整片景觀的蜂群數量增加，會不會仍有一類消失？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.406S">00:17.406</time></a> <span class="until">至 <time datetime="PT22.351S">00:22.351</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To see how that can happen, let&#x27;s give each kind a mark that we can follow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要看清這個變化，先為每類訪客加上一個記號。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.351S">00:22.351</time></a> <span class="until">至 <time datetime="PT30.235S">00:30.235</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The circle follows a honeybee type. The diamond belongs to a specialist. The triangle is a generalist.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圓形是類蜜蜂型，菱形是專食型，三角形是廣食型。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.235S">00:30.235</time></a> <span class="until">至 <time datetime="PT37.339S">00:37.339</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are three groups in a computer model. All the numbers we&#x27;ll use come from simulations or worked examples.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是模型的三個類群。片中數字來自模擬或教學算例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT37.339S">00:37.339</time></a> <span class="until">至 <time datetime="PT44.321S">00:44.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pull back from the flower and you can see the cell it represents. There are ten thousand cells in this landscape.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">拉遠一點，花代表其中一格。整幅景觀有一萬格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT44.321S">00:44.321</time></a> <span class="until">至 <time datetime="PT50.408S">00:50.408</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Some cells grow crops. Patches of natural habitat and settlements break up the field.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">農田之間散布着天然生境與聚落。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT50.408S">00:50.408</time></a> <span class="until">至 <time datetime="PT57.168S">00:57.168</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This patch is a sketch. The records count bees across the entire simulated landscape.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這幅局部圖只供示意，紀錄統計整片模擬景觀的蜂。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>從一段飛行到能量帳</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.168S">00:57.168</time></a> <span class="until">至 <time datetime="PT65.192S">01:05.192</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take the circle for a moment. Under that little symbol is a position, an age, a health value and an energy reserve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看看圓形。模型逐隻記下位置、年齡、健康值與能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT65.192S">01:05.192</time></a> <span class="until">至 <time datetime="PT72.199S">01:12.199</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At each step, the bee can feed where it is, or it can move. Local resources tilt the odds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每一步，蜂會原地覓食或移動。當地資源影響兩者的機會。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT72.199S">01:12.199</time></a> <span class="until">至 <time datetime="PT77.972S">01:17.972</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Say it moves four grid units. Straighten out that distance and lay it along a number line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設牠移動 4 個網格單位，把這段距離移到數線上。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT77.972S">01:17.972</time></a> <span class="until">至 <time datetime="PT83.751S">01:23.751</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the flight alone, the program charges one hundredth of the distance times its square root.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單計飛行，能量成本是距離乘以其平方根，再除以 100。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT83.751S">01:23.751</time></a> <span class="until">至 <time datetime="PT90.534S">01:30.534</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four times two gives eight. Divide by a hundred, and the flight costs eight hundredths of an energy unit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">4 乘 2 再除以 100，飛行耗能 0.08 單位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.534S">01:30.534</time></a> <span class="until">至 <time datetime="PT97.695S">01:37.695</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Double the distance. If the price per unit stayed the same, the cost would double to sixteen hundredths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">距離加倍。若每單位成本不變，總成本會加倍至 0.16。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT97.695S">01:37.695</time></a> <span class="until">至 <time datetime="PT104.001S">01:44.001</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The curve bends above that prediction. The longer flight costs a little more than twenty two hundredths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">曲線高於這個預測。飛行 8 格，成本略高於 0.22。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT104.001S">01:44.001</time></a> <span class="until">至 <time datetime="PT110.933S">01:50.933</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to the shorter flight. This bee also spends three tenths on metabolism in one step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到 4 格的航程。這類蜂每步還要耗用 0.30 做代謝。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT110.933S">01:50.933</time></a> <span class="until">至 <time datetime="PT117.546S">01:57.546</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Together that&#x27;s thirty eight hundredths gone, even before the program accounts for exposure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">未計接觸農藥的影響，這一步已耗去 0.38。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT117.546S">01:57.546</time></a> <span class="until">至 <time datetime="PT124.480S">02:04.480</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Energy and health help determine which agents can reproduce. The program also removes agents that die.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">能量和健康值影響繁殖資格。模型也會移除死亡個體。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT124.480S">02:04.480</time></a> <span class="until">至 <time datetime="PT130.854S">02:10.854</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the collection of marks keeps changing. Which ones count toward the crop at this flower?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">於是圖上的記號不斷改變。哪些會計入這朵花的授粉效益？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>一圈之內的授粉效益</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT130.854S">02:10.854</time></a> <span class="until">至 <time datetime="PT138.756S">02:18.756</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Center a circle on the crop cell. In the program an agent counts if its distance is strictly less than five.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以作物格中心畫圓。程式只計距離嚴格小於 5 的個體。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT138.756S">02:18.756</time></a> <span class="until">至 <time datetime="PT145.899S">02:25.899</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a snapshot of who&#x27;s nearby. A field observer might instead count actual visits over an afternoon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是附近個體的瞬間分布。田野觀察則可以記錄一個下午的實際訪花。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT145.899S">02:25.899</time></a> <span class="until">至 <time datetime="PT151.148S">02:31.148</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An almond type crop gives the circle a weight of eight tenths and the diamond a full unit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">類扁桃作物給圓形 0.8 的權重，菱形則有 1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT151.148S">02:31.148</time></a> <span class="until">至 <time datetime="PT156.780S">02:36.780</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The triangle adds three tenths. One of each gives us a weighted count of two point one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三角形再加 0.3。三類各一隻，加權總數是 2.1。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT156.780S">02:36.780</time></a> <span class="until">至 <time datetime="PT163.706S">02:43.706</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Slide the diamond out to the rim. Right at the boundary, its contribution drops out in a single step.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把菱形移至圓周。一到邊界，它的貢獻便立即消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT163.706S">02:43.706</time></a> <span class="until">至 <time datetime="PT169.959S">02:49.959</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let it back in. Trace that total along the bottom, then look up to find the crop&#x27;s extra benefit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把它移回圈內。沿底軸找到加權總數，再向上讀取額外效益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT169.959S">02:49.959</time></a> <span class="until">至 <time datetime="PT178.489S">02:58.489</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each unit of weight adds sixteen hundredths to the multiplier. Two point one gives a bonus of thirty three point six percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每單位權重令乘數增加 0.16。權重 2.1 帶來 33.6% 加成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT178.489S">02:58.489</time></a> <span class="until">至 <time datetime="PT185.847S">03:05.847</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But watch what happens as more agents crowd in. At six and a quarter units of weight, the bonus hits its ceiling.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">個體愈來愈多，加權總數達 6.25 時，加成觸頂。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT185.847S">03:05.847</time></a> <span class="until">至 <time datetime="PT192.976S">03:12.976</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The code clips the bonus at one. Beyond that corner another visitor adds nothing to this cell&#x27;s score.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式把加成上限定為 1。越過轉角，再多一隻也不會加分。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT192.976S">03:12.976</time></a> <span class="until">至 <time datetime="PT200.740S">03:20.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even with nobody nearby, the calculation starts with a base yield. A separate damage term can reduce it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使附近沒有蜂，計算仍有基礎產量，再扣除另一項損失。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>四種情境與累計產量</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.740S">03:20.740</time></a> <span class="until">至 <time datetime="PT208.812S">03:28.812</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add the crop cells together and you get one entry in a saved run. The archive holds a hundred entries for each scenario.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把作物格的產量相加，就得到一次記錄。每個情境都有 100 筆。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT208.812S">03:28.812</time></a> <span class="until">至 <time datetime="PT215.144S">03:35.144</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll add those entries the way the program does. Think of the result as a model score in kilograms.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">仿照程式把各步相加。結果是以公斤表示的模型累計值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT215.144S">03:35.144</time></a> <span class="until">至 <time datetime="PT221.163S">03:41.163</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the baseline. Five hundred agents enter the simulation before the first update.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先看基準情境，第一次更新前有 500 個個體。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT221.163S">03:41.163</time></a> <span class="until">至 <time datetime="PT228.884S">03:48.884</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The cumulative curve climbs even after the population reaches zero at step seventy seven. Remember that base yield?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 77 步數量歸零後，累計曲線仍上升。還記得基礎產量嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT228.884S">03:48.884</time></a> <span class="until">至 <time datetime="PT235.646S">03:55.646</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The intensive run starts with three hundred. Its last agents disappear much earlier, at step thirty nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">集約情境從 300 隻開始，早在第 39 步就歸零。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT235.646S">03:55.646</time></a> <span class="until">至 <time datetime="PT242.682S">04:02.682</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The run called optimized starts with six hundred. Its exposure map varies from one cell to the next.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">名為「優化」的情境從 600 隻開始，接觸強度因格而異。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT242.682S">04:02.682</time></a> <span class="until">至 <time datetime="PT248.850S">04:08.850</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a name for one design. We haven&#x27;t compared every possible map to find a best one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">「優化」是這個方案的名稱。這裏未有遍查所有配置來證明最優。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT248.850S">04:08.850</time></a> <span class="until">至 <time datetime="PT256.991S">04:16.991</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now follow the conservation run. It begins with eight hundred agents and uses a lower exposure setting than baseline.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看保育情境。它從 800 隻開始，接觸強度設定低於基準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.991S">04:16.991</time></a> <span class="until">至 <time datetime="PT263.727S">04:23.727</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That green curve finishes highest, at roughly two hundred twenty eight thousand kilograms in model output.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">綠線終點最高，模型累計產量約 22.8 萬公斤。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT263.727S">04:23.727</time></a> <span class="until">至 <time datetime="PT269.862S">04:29.862</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Measure the gap against the baseline total. The increase comes to about sixty six percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用基準總數衡量差距，增幅約 66%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT269.862S">04:29.862</time></a> <span class="until">至 <time datetime="PT278.249S">04:38.249</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both the starting count and the exposure changed. That gap alone can&#x27;t tell us how much each change contributed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起始數量和接觸強度同時改變，無法單憑差距分辨各自的影響。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT278.249S">04:38.249</time></a> <span class="until">至 <time datetime="PT284.539S">04:44.539</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And there&#x27;s a bigger question hiding in that green point. Which of our three marks made it to the end?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">綠點還藏着一個問題。三種記號中，哪些留到了最後？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>拆開總數看組成</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT284.539S">04:44.539</time></a> <span class="until">至 <time datetime="PT290.983S">04:50.983</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open up that record. The conservation run ends with more than a hundred thirty five thousand agents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">打開保育情境的末筆紀錄，個體總數超過 13.5 萬。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT290.983S">04:50.983</time></a> <span class="until">至 <time datetime="PT298.461S">04:58.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fast simulation can give us that number. To check diversity, we have to keep the three separate columns.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式很快便能算出總數。檢查多樣性還要保留三個類群各自的紀錄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT298.461S">04:58.461</time></a> <span class="until">至 <time datetime="PT306.170S">05:06.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Rewind to the first saved step. The update has already happened, so eight hundred has become nine hundred twenty one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">倒回第一筆。此時已更新一次，800 隻變成 921 隻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT306.170S">05:06.170</time></a> <span class="until">至 <time datetime="PT313.360S">05:13.360</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a way to compare a small crowd with a huge one. Give the entire population the same width each time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">怎樣比較大小懸殊的群體？每次都把總數拉成相同寬度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT313.360S">05:13.360</time></a> <span class="until">至 <time datetime="PT319.354S">05:19.354</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide each count by the total. Now a section&#x27;s width tells us the share of that group.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各類數量除以總數，每段的寬度就代表該類所佔比例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT319.354S">05:19.354</time></a> <span class="until">至 <time datetime="PT326.092S">05:26.092</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the start the three pieces are close in size. By step thirty, triangles take up over half the strip.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最初三段相若。到了第 30 步，三角形已佔超過一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT326.092S">05:26.092</time></a> <span class="until">至 <time datetime="PT331.061S">05:31.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep your eye on the diamonds. Their strip narrows until you can barely see it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意菱形。這一段愈來愈窄，幾乎看不見。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT331.061S">05:31.061</time></a> <span class="until">至 <time datetime="PT337.159S">05:37.159</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in on that seam. A sliver of color and a count of zero mean very different things.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大交界處。即使顏色只剩一線，跟數量歸零仍有分別。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT337.159S">05:37.159</time></a> <span class="until">至 <time datetime="PT342.912S">05:42.912</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The specialist count first reaches zero at step forty five, and it stays there.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">專食型在第 45 步首次歸零，之後再沒有出現。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT342.912S">05:42.912</time></a> <span class="until">至 <time datetime="PT348.125S">05:48.125</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the end the triangles alone account for more than ninety eight percent of the agents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到最後，光是三角形就佔了超過 98%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT348.125S">05:48.125</time></a> <span class="until">至 <time datetime="PT354.953S">05:54.953</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The two groups are uneven. What if we picked two bees at random from the whole simulated population?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩類數量很不均勻。從整個模擬群體隨機抽兩隻，會怎樣？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>把兩次抽樣畫成面積</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT354.953S">05:54.953</time></a> <span class="until">至 <time datetime="PT361.053S">06:01.053</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the first strip. Pick a point at random along it, giving every spot the same chance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到第一條色帶。沿着它均勻隨機選一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT361.053S">06:01.053</time></a> <span class="until">至 <time datetime="PT366.378S">06:06.378</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the bee back. Make an independent second pick on a copy turned up the side.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把蜂放回去。將色帶複製一份轉到側邊，再獨立抽一次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT366.378S">06:06.378</time></a> <span class="until">至 <time datetime="PT372.440S">06:12.440</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read the first draw across the top and the second down the left. Each point gives an ordered pair.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">從上方讀取第一次，從左側讀取第二次。每一點都是一個有序對。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT372.440S">06:12.440</time></a> <span class="until">至 <time datetime="PT377.679S">06:17.679</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the two marks match, you land in one of the little squares along the diagonal.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個記號相同，就落在對角線上的其中一個小正方形。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT377.679S">06:17.679</time></a> <span class="until">至 <time datetime="PT384.796S">06:24.796</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each square has the group&#x27;s share on both sides. Its area is that share multiplied by itself.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個小正方形的邊長都是該類佔比，面積就是佔比的平方。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT384.796S">06:24.796</time></a> <span class="until">至 <time datetime="PT391.445S">06:31.445</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take those squares away. What&#x27;s left is the chance that two independent picks give different groups.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">扣掉這些小正方形，餘下面積就是兩次獨立抽到不同類的機率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT391.445S">06:31.445</time></a> <span class="until">至 <time datetime="PT398.282S">06:38.282</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the first record, the chance is about sixty six percent. Follow the same square forward.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首筆紀錄的機率約 66%。讓同一個正方形往後演變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT398.282S">06:38.282</time></a> <span class="until">至 <time datetime="PT404.554S">06:44.554</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By the last record, it&#x27;s down to about three and a half percent. Look how little space is left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到最後只剩約 3.5%。看看餘下面積有多小。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT404.554S">06:44.554</time></a> <span class="until">至 <time datetime="PT411.781S">06:51.781</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try the other surviving population. In the run labeled optimized, the chance drops below half a percent at the end.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">換到同樣有個體留下的「優化」情境，末筆機率不足 0.5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT411.781S">06:51.781</time></a> <span class="until">至 <time datetime="PT417.754S">06:57.754</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What about the empty baseline? We can&#x27;t even make the first draw, so the probability is undefined.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">基準情境最後沒有個體，連第一次也抽不到，機率沒有定義。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT417.754S">06:57.754</time></a> <span class="until">至 <time datetime="PT425.686S">07:05.686</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are single simulated histories. We&#x27;d need repeated runs and independent field counts to test this pattern outside the model.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每種情境只有一段模擬紀錄。要驗證這個現象，還須重複模擬及獨立田野調查。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT425.686S">07:05.686</time></a> <span class="until">至 <time datetime="PT435.083S">07:15.083</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Return to conservation, one step before the diamonds vanish. If you only saw the total, would you catch the loss?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到保育情境，菱形消失前一步。若只看總數，你能發現少了一類嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT435.083S">07:15.083</time></a> <span class="until">至 <time datetime="PT444.206S">07:24.206</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The total rises from six thousand one hundred seventy one to six thousand four hundred seventy. That&#x27;s a gain of two hundred ninety nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">總數由 6,171 增至 6,470，多了 299。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT444.206S">07:24.206</time></a> <span class="until">至 <time datetime="PT449.712S">07:29.712</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But watch that thin seam. All forty one remaining specialists disappear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">留意細縫，最後 41 隻專食型消失了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT449.712S">07:29.712</time></a> <span class="until">至 <time datetime="PT457.664S">07:37.664</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The blossom is a symbol. These counts cover the whole simulated population. Counting each group reveals the loss.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">花朵只是示意。把整個群體分組點算，才看出損失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT457.664S">07:37.664</time></a> <span class="until">至 <time datetime="PT463.476S">07:43.476</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s what happened in one simulation. It doesn&#x27;t tell us which visitors a real farm will keep.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單次模擬無法預測真實農場會留下哪些訪客。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-11-01-blog-post-1/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

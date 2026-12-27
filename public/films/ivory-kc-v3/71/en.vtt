@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.975
+One bee lands on an almond blossom. Two more arrive.
+
+00:00:10.975 --> 00:00:17.406
+Could one group disappear as the whole bee population grows?
+
+00:00:17.406 --> 00:00:22.351
+Give each kind a mark we can follow.
+
+00:00:22.351 --> 00:00:30.235
+Circle for honeybee-like, diamond for specialist, triangle for generalist.
+
+00:00:30.235 --> 00:00:37.339
+All three groups and the numbers here come from models or examples.
+
+00:00:37.339 --> 00:00:44.321
+The blossom represents one of 10,000 cells in a landscape.
+
+00:00:44.321 --> 00:00:50.408
+Natural patches and settlements break up the crop field.
+
+00:00:50.408 --> 00:00:57.168
+The patch is a sketch. Counts cover the whole simulated landscape.
+
+00:00:57.168 --> 00:01:05.192
+Each agent has a position, age, health value and energy reserve.
+
+00:01:05.192 --> 00:01:12.199
+Local resources affect the chance of feeding instead of moving.
+
+00:01:12.199 --> 00:01:17.972
+Take a flight of 4 grid units and lay the distance along an axis.
+
+00:01:17.972 --> 00:01:23.751
+The flight cost is d × √d / 100.
+
+00:01:23.751 --> 00:01:30.534
+At d = 4, flight costs 4 × 2 / 100 = 0.08 energy units.
+
+00:01:30.534 --> 00:01:37.695
+Double the distance. A constant cost per unit would give 0.16.
+
+00:01:37.695 --> 00:01:44.001
+At d = 8, the curve gives just over 0.22 energy units.
+
+00:01:44.001 --> 00:01:50.933
+Back at 4 units, add 0.30 for this type’s metabolism in one step.
+
+00:01:50.933 --> 00:01:57.546
+The two costs total 0.38 before exposure.
+
+00:01:57.546 --> 00:02:04.480
+Energy and health affect reproduction. Dead agents leave the count.
+
+00:02:04.480 --> 00:02:10.854
+Which of the changing marks count toward this crop?
+
+00:02:10.854 --> 00:02:18.756
+Count an agent only if its distance from the cell center is below 5.
+
+00:02:18.756 --> 00:02:25.899
+The snapshot counts neighbors. A field survey could count visits.
+
+00:02:25.899 --> 00:02:31.148
+For the almond type, the circle contributes 0.8 and the diamond 1.
+
+00:02:31.148 --> 00:02:36.780
+The triangle adds 0.3. One of each gives a weighted total of 2.1.
+
+00:02:36.780 --> 00:02:43.706
+Move the diamond onto the boundary. Its contribution drops out at once.
+
+00:02:43.706 --> 00:02:49.959
+Bring it back. Project the total up to the pollination bonus.
+
+00:02:49.959 --> 00:02:58.489
+Each unit adds 0.16. At 2.1 the bonus is 33.6%.
+
+00:02:58.489 --> 00:03:05.847
+The bonus reaches its ceiling at a weight of 6.25.
+
+00:03:05.847 --> 00:03:12.976
+The code caps the bonus at 1. More weight brings no extra benefit.
+
+00:03:12.976 --> 00:03:20.740
+With no bees nearby, base yield remains, subject to a damage term.
+
+00:03:20.740 --> 00:03:28.812
+Add the crop cells for one record. Each scenario has 100 records.
+
+00:03:28.812 --> 00:03:35.144
+Sum the steps as the program does. This is model output in kg.
+
+00:03:35.144 --> 00:03:41.163
+Baseline starts with 500 agents before the first update.
+
+00:03:41.163 --> 00:03:48.884
+The count reaches zero at step 77. Base yield keeps the sum rising.
+
+00:03:48.884 --> 00:03:55.646
+Intensive starts with 300 and reaches zero at step 39.
+
+00:03:55.646 --> 00:04:02.682
+The run labeled Optimized starts with 600 and varies exposure by cell.
+
+00:04:02.682 --> 00:04:08.850
+Optimized is a scenario name. No search here proves it best.
+
+00:04:08.850 --> 00:04:16.991
+Conservation starts with 800 and a lower exposure setting than Baseline.
+
+00:04:16.991 --> 00:04:23.727
+The green curve ends highest at about 228,000 kg of model output.
+
+00:04:23.727 --> 00:04:29.862
+Divide the gap by the baseline total. The increase is about 66%.
+
+00:04:29.862 --> 00:04:38.249
+Both inputs changed. The gap cannot isolate either effect.
+
+00:04:38.249 --> 00:04:44.539
+Which of our three marks survived to that green endpoint?
+
+00:04:44.539 --> 00:04:50.983
+The final Conservation record has more than 135,000 agents.
+
+00:04:50.983 --> 00:04:58.461
+To check diversity, keep all three columns behind that total.
+
+00:04:58.461 --> 00:05:06.170
+The first saved update takes the count from 800 to 921.
+
+00:05:06.170 --> 00:05:13.360
+Give every population the same total width.
+
+00:05:13.360 --> 00:05:19.354
+Divide each count by the total. Width now shows share.
+
+00:05:19.354 --> 00:05:26.092
+The three shares start close. By step 30, triangles take over half.
+
+00:05:26.092 --> 00:05:31.061
+Watch the diamond strip shrink almost out of sight.
+
+00:05:31.061 --> 00:05:37.159
+Magnify the seam. A sliver and a zero mean different things.
+
+00:05:37.159 --> 00:05:42.912
+The specialist count reaches zero at step 45 and stays there.
+
+00:05:42.912 --> 00:05:48.125
+By the end, triangles make up over 98% of the agents.
+
+00:05:48.125 --> 00:05:54.953
+What if we drew twice from the entire simulated population?
+
+00:05:54.953 --> 00:06:01.053
+Choose a point uniformly along the first strip.
+
+00:06:01.053 --> 00:06:06.378
+Replace the bee. Draw independently on a second, upright strip.
+
+00:06:06.378 --> 00:06:12.440
+Read the first draw across the top and the second down the left.
+
+00:06:12.440 --> 00:06:17.679
+Matching marks fall in the squares along the diagonal.
+
+00:06:17.679 --> 00:06:24.796
+Each matching square has area equal to its group’s share squared.
+
+00:06:24.796 --> 00:06:31.445
+The remaining area is the probability of different groups.
+
+00:06:31.445 --> 00:06:38.282
+It starts near 66%. Follow the same square through the records.
+
+00:06:38.282 --> 00:06:44.554
+By the end, only about 3.5% of the square remains.
+
+00:06:44.554 --> 00:06:51.781
+At the end of Optimized, the probability is below 0.5%.
+
+00:06:51.781 --> 00:06:57.754
+The baseline ends empty. No draw is possible, so the probability is undefined.
+
+00:06:57.754 --> 00:07:05.686
+Testing this pattern takes repeated runs and independent field counts.
+
+00:07:05.686 --> 00:07:15.083
+Just before the diamonds vanish, would the total reveal the loss?
+
+00:07:15.083 --> 00:07:24.206
+The total rises from 6,171 to 6,470, a gain of 299.
+
+00:07:24.206 --> 00:07:29.712
+Watch the seam. All 41 remaining specialists disappear.
+
+00:07:29.712 --> 00:07:37.664
+The flower is symbolic. Group counts across the population reveal the loss.
+
+00:07:37.664 --> 00:07:43.476
+One simulation cannot predict which visitors a real farm will keep.
+

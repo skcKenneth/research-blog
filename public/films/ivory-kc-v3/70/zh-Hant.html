@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>太陽能追日系統值不值得：太陽幾何與全壽命經濟模型 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-11-22-blog-post-4/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 70</span>
+<h1>太陽能追日系統值不值得：太陽幾何與全壽命經濟模型</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>陽光見到多大的一塊板？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT62.777S">01:02</time><span>用正午檢查角度</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT127.781S">02:07</time><span>鉸鏈可以追到哪裏？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT186.783S">03:06</time><span>把光線變成度數</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT256.300S">04:16</time><span>同一份發電量，兩種帳</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT333.037S">05:33</time><span>過零不等於追上</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT413.069S">06:53</time><span>哪筆費用改變結論？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>陽光見到多大的一塊板？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.555S">00:11.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a panel that can turn toward the sun. Could it catch more light and still be worth less?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">追日板能接收更多陽光，卻帶來更低的淨現值嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.555S">00:11.555</time></a> <span class="until">至 <time datetime="PT16.830S">00:16.830</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take a beam of sunlight and look straight down its length. What shape do you see?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿着一束陽光望向板面，會見到甚麼形狀？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.830S">00:16.830</time></a> <span class="until">至 <time datetime="PT22.956S">00:22.956</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Turn the panel edge on. The glass stays the same size, but its outline almost disappears.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把板轉到側面，玻璃大小不變，迎光輪廓卻幾乎消失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.956S">00:22.956</time></a> <span class="until">至 <time datetime="PT27.338S">00:27.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw an arrow straight out of the glass. We call that arrow the normal.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">畫一支垂直離開板面的箭，這就是法線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT27.338S">00:27.338</time></a> <span class="until">至 <time datetime="PT32.148S">00:32.148</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Measure the angle between this arrow and the direction back to the sun.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">入射角是法線與指向太陽方向的夾角。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT32.148S">00:32.148</time></a> <span class="until">至 <time datetime="PT38.860S">00:38.860</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Project one edge onto a line across the beam. The little right triangle gives us a cosine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把一條邊投影到垂直光束的直線上，直角三角形給出餘弦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT38.860S">00:38.860</time></a> <span class="until">至 <time datetime="PT44.091S">00:44.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At sixty degrees that edge looks half as long. The other edge hasn&#x27;t turned.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">入射角 60° 時，這條邊看來剩一半，另一條邊沒轉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT44.091S">00:44.091</time></a> <span class="until">至 <time datetime="PT51.135S">00:51.135</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So only half the beam power reaches this face. Point the normal at the sun to recover the other half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這一面只接收正對時一半的直射功率。法線對準太陽，就能收回另一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.135S">00:51.135</time></a> <span class="until">至 <time datetime="PT56.630S">00:56.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Of course the sun keeps moving. Let&#x27;s pin the panel to the ground and follow the light instead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">太陽不斷移動。固定板面，轉而追蹤光線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT56.630S">00:56.630</time></a> <span class="until">至 <time datetime="PT62.777S">01:02.777</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use an ideal equinox at the latitude of Macau. We can check one instant by eye.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以澳門緯度的理想春分或秋分為例，有一刻可以直接檢查。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>用正午檢查角度</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT62.777S">01:02.777</time></a> <span class="until">至 <time datetime="PT68.538S">01:08.538</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At solar noon the sun sits due south, about twenty two degrees from straight overhead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">太陽正午，太陽在正南，離天頂約 22°。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT68.538S">01:08.538</time></a> <span class="until">至 <time datetime="PT75.099S">01:15.099</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Tilt a south facing panel by that same angle. The normal and the sun line up exactly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">向南傾斜同樣角度，法線和太陽方向完全重合。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT75.099S">01:15.099</time></a> <span class="until">至 <time datetime="PT81.553S">01:21.553</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That makes the incidence angle zero. Let&#x27;s give the archived calculation exactly this test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這時入射角為 0°。用同一組輸入檢查存檔公式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT81.553S">01:21.553</time></a> <span class="until">至 <time datetime="PT86.696S">01:26.696</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It returns about forty four degrees. Where did the extra angle come from?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">存檔公式卻算出約 44°。多出的角度從何而來？</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT86.696S">01:26.696</time></a> <span class="until">至 <time datetime="PT93.498S">01:33.498</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The controller labels south as a hundred and eighty degrees. Watch the tilt term change sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">控制器把正南標成 180°。留意傾角項如何變號。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT93.498S">01:33.498</time></a> <span class="until">至 <time datetime="PT99.756S">01:39.756</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this noon case, the formula adds the two angles. Geometrically we need their difference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個正午例子，公式把兩角相加，但幾何上應取兩角之差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT99.756S">01:39.756</time></a> <span class="until">至 <time datetime="PT107.787S">01:47.787</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Send in eight hundred watts per square meter of direct normal sunlight. The old calculation keeps about five hundred and seventy two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">法向直射每平方米 800 瓦，舊算法得每平方米約 572 瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT107.787S">01:47.787</time></a> <span class="until">至 <time datetime="PT114.115S">01:54.115</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s a diagnostic for one ray. A real panel also receives scattered light from the sky.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這只檢查一束直射光。真實板面也接收天空散射。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT114.115S">01:54.115</time></a> <span class="until">至 <time datetime="PT120.869S">02:00.869</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Light reflected off the ground can reach it too. These components respond differently to tilt.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地面反射也會到達板面，不同分量對傾角反應不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT120.869S">02:00.869</time></a> <span class="until">至 <time datetime="PT127.781S">02:07.781</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the next experiment, keep only direct light. Now every difference will have a visible cause.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下一個教學實驗只保留直射，便於看清差異的成因。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>鉸鏈可以追到哪裏？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT127.781S">02:07.781</time></a> <span class="until">至 <time datetime="PT134.932S">02:14.932</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Run one ideal day. Measure the sun&#x27;s progress in degrees from solar noon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模擬理想的一天，以相對太陽正午的角度表示太陽位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.932S">02:14.932</time></a> <span class="until">至 <time datetime="PT140.801S">02:20.801</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At sixty degrees before noon, the fixed panel catches half the available beam again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正午前 60°，固定板再次只接到一半直射。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT140.801S">02:20.801</time></a> <span class="until">至 <time datetime="PT145.881S">02:25.881</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now run a horizontal axle from north to south through the middle of the panel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在穿過板面中心，加一條水平南北軸。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT145.881S">02:25.881</time></a> <span class="until">至 <time datetime="PT150.815S">02:30.815</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its normal can swing east or west. It can&#x27;t lean along the axle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">法線可以東西擺動，卻不能沿着轉軸傾斜。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT150.815S">02:30.815</time></a> <span class="until">至 <time datetime="PT157.300S">02:37.300</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Drop the sun direction onto that vertical plane. The nearest permitted normal follows the projection.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把太陽方向投影到垂直於轉軸的平面，法線沿着投影轉動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT157.300S">02:37.300</time></a> <span class="until">至 <time datetime="PT163.060S">02:43.060</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put a stop sixty degrees from vertical. When the Sun is low, the panel runs out of travel.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">設定偏離鉛直最多 60°。太陽低時，板會觸及轉動上限。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT163.060S">02:43.060</time></a> <span class="until">至 <time datetime="PT167.519S">02:47.519</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give it a second axis and it can turn toward the sun&#x27;s compass bearing too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">加上第二條軸，板面也可以跟隨太陽方位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT167.519S">02:47.519</time></a> <span class="until">至 <time datetime="PT173.515S">02:53.515</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the same tilt limit. Even this tracker misses perfect alignment near the horizon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">保留相同傾角上限，太陽近地平線時，雙軸也不能完全對準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT173.515S">02:53.515</time></a> <span class="until">至 <time datetime="PT180.289S">03:00.289</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In a field of panels, one row can shade the next. Backtracking gives up some alignment to clear that shadow.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">成排板面會互相遮蔭，回退追蹤犧牲部分對準，讓影子避開後排。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT180.289S">03:00.289</time></a> <span class="until">至 <time datetime="PT186.783S">03:06.783</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our isolated panel has no neighbor. It also has no wind shutdowns or maintenance outages.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">教學模型只有一塊板，沒有相鄰遮蔭、強風收板或維修停機。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>把光線變成度數</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT186.783S">03:06.783</time></a> <span class="until">至 <time datetime="PT193.530S">03:13.530</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give each design a ten kilowatt rating. Let the direct beam rise smoothly to eight hundred at noon.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三種設計都用 10 千瓦額定容量，假設法向直射在正午升至每平方米 800 瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT193.530S">03:13.530</time></a> <span class="until">至 <time datetime="PT201.072S">03:21.072</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this simplified model, eight hundred on the glass means eight kilowatts before the motor takes its share.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">簡化模型中，板面每平方米 800 瓦，扣除馬達耗電前為 8 千瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT201.072S">03:21.072</time></a> <span class="until">至 <time datetime="PT208.285S">03:28.285</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Borrow the program&#x27;s drive allowances. Set aside three percent for one axis and five percent for two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿用程式的驅動耗電假設，單軸扣 3%，雙軸扣 5%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT208.285S">03:28.285</time></a> <span class="until">至 <time datetime="PT215.741S">03:35.741</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At noon the fixed panel is already pointing straight at the sun. Its eight beats the dual tracker&#x27;s seven point six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">正午固定板已正對太陽，8 千瓦高於雙軸扣耗後的 7.6 千瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT215.741S">03:35.741</time></a> <span class="until">至 <time datetime="PT222.319S">03:42.319</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Earlier and later, the trackers recover ground. To see who wins the day, fill the area below each curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">早晚追日板追回差距。填滿功率曲線下方，看看全天結果。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT222.319S">03:42.319</time></a> <span class="until">至 <time datetime="PT229.223S">03:49.223</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Join readings five minutes apart with straight lines. Each narrow strip is a little trapezoid of energy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每隔 5 分鐘取樣，以直線相連。每個梯形的面積就是該段能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT229.223S">03:49.223</time></a> <span class="until">至 <time datetime="PT236.049S">03:56.049</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">By sunset the fixed panel has delivered forty eight kilowatt hours. One axis clears fifty six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">日落時固定板累計 48 度電，單軸超過 56 度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT236.049S">03:56.049</time></a> <span class="until">至 <time datetime="PT242.914S">04:02.914</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two axes reach almost fifty eight. These are teaching curves for a single invented day.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雙軸接近 58 度。這些曲線只屬於假設的一天。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT242.914S">04:02.914</time></a> <span class="until">至 <time datetime="PT250.201S">04:10.201</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Heat, dirt, inverter limits and cloud cover would reshape them. We won&#x27;t stretch this day into a year.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">溫度、污損、逆變器限制與雲量都會改變曲線，不能用這一天外推全年。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT250.201S">04:10.201</time></a> <span class="until">至 <time datetime="PT256.300S">04:16.300</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the annual comparison, open the original report. Right away we hit a puzzle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全年比較改看原始報告，立即遇到一個矛盾。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>同一份發電量，兩種帳</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT256.300S">04:16.300</time></a> <span class="until">至 <time datetime="PT263.214S">04:23.214</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the English article, one axis produces more than fixed. The saved report puts it below fixed.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">英文文章說單軸發電較多，存檔報告卻顯示它低於固定板。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT263.214S">04:23.214</time></a> <span class="until">至 <time datetime="PT270.236S">04:30.236</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One says thirty eight hundred and forty seven kilowatt hours. The other says twenty four hundred and ninety nine.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章寫 3,847 度，報告寫 2,499 度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT270.236S">04:30.236</time></a> <span class="until">至 <time datetime="PT278.131S">04:38.131</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The saved single axis rule keeps facing south and changes tilt with solar elevation. Our hinge moved east and west.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">舊單軸程式保持朝南，按太陽高度調傾角。剛才的鉸鏈向東西轉動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT278.131S">04:38.131</time></a> <span class="until">至 <time datetime="PT285.204S">04:45.204</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The hourly weather behind the report is missing. The noon check alone cannot explain the annual disagreement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">缺少報告採用的逐時天氣。只靠正午檢查無法解釋全年差異。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT285.204S">04:45.204</time></a> <span class="until">至 <time datetime="PT292.838S">04:52.838</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s ask a narrower question. What would the report&#x27;s own rounded energy figures be worth under its assumptions?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">收窄問題。沿用報告假設，把報告取整後的年發電量代回去，結果如何？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT292.838S">04:52.838</time></a> <span class="until">至 <time datetime="PT298.991S">04:58.991</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Use three thousand and eighty one for fixed and sixty eight hundred and seventy two for dual axis.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定板用 3,081 度，雙軸用 6,872 度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT298.991S">04:58.991</time></a> <span class="until">至 <time datetime="PT305.006S">05:05.006</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those extra kilowatt hours come with an extra twenty three thousand six hundred yuan up front.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雙軸多發電，初始成本也多 23,600 元人民幣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT305.006S">05:05.006</time></a> <span class="until">至 <time datetime="PT312.818S">05:12.818</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every year we pay for upkeep. Here it&#x27;s eight tenths of a percent of capital for fixed, and three percent for dual axis.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每年維護費按初始成本計，固定板 0.8%，雙軸 3%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT312.818S">05:12.818</time></a> <span class="until">至 <time datetime="PT321.146S">05:21.146</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let energy production fall half a percent each year. Each new year&#x27;s revenue falls with it at a constant price.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設發電量每年衰減 0.5%，單價不變，收入也跟着下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT321.146S">05:21.146</time></a> <span class="until">至 <time datetime="PT326.104S">05:26.104</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now shrink future payments back to today&#x27;s value at five percent a year.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再按每年 5% 折現，換成今天的價值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT326.104S">05:26.104</time></a> <span class="until">至 <time datetime="PT333.037S">05:33.037</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At year twenty there&#x27;s also a replacement charge. Carry all twenty five years into the comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第 20 年還有更換費。比較涵蓋全部 25 年。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>過零不等於追上</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT333.037S">05:33.037</time></a> <span class="until">至 <time datetime="PT341.265S">05:41.265</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Multiply discounted energy by a constant electricity price. Subtract discounted costs and you get net present value.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以固定電價乘折現發電量，再減折現成本，得到淨現值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT341.265S">05:41.265</time></a> <span class="until">至 <time datetime="PT348.337S">05:48.337</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">As the price rises, each design traces a straight line. The one producing more climbs faster.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">隨電價上升，淨現值畫出直線，折現發電量高的線升得更快。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT348.337S">05:48.337</time></a> <span class="until">至 <time datetime="PT356.693S">05:56.693</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At point six zero yuan per kilowatt hour, dual axis trails fixed by roughly ten thousand three hundred and ten yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按每度 0.60 元重算，雙軸淨現值比固定板低約 10,310 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT356.693S">05:56.693</time></a> <span class="until">至 <time datetime="PT363.385S">06:03.385</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The report points to a price of point seven two. Slide over there. Is the tracker ahead?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">報告提到每度 0.72 元。移過去看看，雙軸領先了嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT363.385S">06:03.385</time></a> <span class="until">至 <time datetime="PT371.718S">06:11.718</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It just cleared its own zero line. That happens around point seven one three, its levelized cost per kilowatt hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">雙軸剛跨過自身零線。過零點約 0.713，即平準化度電成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT371.718S">06:11.718</time></a> <span class="until">至 <time datetime="PT380.222S">06:20.222</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fixed cleared zero earlier. At point seven two, the tracker still trails by about forty two hundred yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定板更早過零。每度 0.72 元時，雙軸仍落後約 4,200 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT380.222S">06:20.222</time></a> <span class="until">至 <time datetime="PT386.487S">06:26.487</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the fixed line from the tracking line. Watch their vertical separation become a new curve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用雙軸線減固定板線，兩線之間的垂直差便成為另一條曲線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT386.487S">06:26.487</time></a> <span class="until">至 <time datetime="PT392.841S">06:32.841</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now zero means a tie between the designs. We need to cover the difference in discounted costs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在的零代表兩方案打和，必須抵銷兩者的折現成本差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT392.841S">06:32.841</time></a> <span class="until">至 <time datetime="PT399.667S">06:39.667</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide that cost difference by the extra discounted energy. The crossing is about point eight zero two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">折現成本差除以折現發電量差，交點約為每度 0.802 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT399.667S">06:39.667</time></a> <span class="until">至 <time datetime="PT405.894S">06:45.894</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try point eight five. The tracker is ahead by a little over twenty four hundred yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試試每度 0.85 元，雙軸領先 2,400 多元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT405.894S">06:45.894</time></a> <span class="until">至 <time datetime="PT413.069S">06:53.069</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before trusting that lead, open up the replacement charge. What size system did we price?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先拆開更換費。程式究竟用了多大容量計價？</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>哪筆費用改變結論？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT413.069S">06:53.069</time></a> <span class="until">至 <time datetime="PT420.262S">07:00.262</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The installation is ten kilowatts. The replacement routine asks for the mount cost of just one kilowatt.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">系統容量 10 千瓦，更換費函數卻只取 1 千瓦的支架成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT420.262S">07:00.262</time></a> <span class="until">至 <time datetime="PT425.085S">07:05.085</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Forty percent of that small mount comes to nine hundred and sixty yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">該支架成本取四成，得出 960 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT425.085S">07:05.085</time></a> <span class="until">至 <time datetime="PT433.078S">07:13.078</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If that fraction applies to the whole mount, it becomes nine thousand six hundred yuan. This is a sensitivity test.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若四成適用整套支架，費用變成 9,600 元。這是假設情境測試。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT433.078S">07:13.078</time></a> <span class="until">至 <time datetime="PT440.608S">07:20.608</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Discount that extra bill from year twenty. It costs about thirty two hundred and fifty six yuan in today&#x27;s money.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把第 20 年額外支出折現，今天約值 3,256 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT440.608S">07:20.608</time></a> <span class="until">至 <time datetime="PT448.253S">07:28.253</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That moves the crossing to about point eight six six. A quote for the actual work would settle the assumption.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">交點移至約 0.866。實際更換規模與報價仍需核實。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT448.253S">07:28.253</time></a> <span class="until">至 <time datetime="PT455.710S">07:35.710</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A local study would also need hourly weather, usable space, storm shutdowns and maintenance records.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">澳門個案還需逐時天氣、可用空間、風暴停機與維修記錄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT455.710S">07:35.710</time></a> <span class="until">至 <time datetime="PT464.333S">07:44.333</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the energy and price unchanged. Can that single replacement assumption reverse which design leads?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">發電量與電價都不變，只改更換費假設，能否逆轉結果？</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT464.333S">07:44.333</time></a> <span class="until">至 <time datetime="PT469.523S">07:49.523</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep the price at point eight five, and hold both annual energy figures still.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定每度 0.85 元，兩者年發電量不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT469.523S">07:49.523</time></a> <span class="until">至 <time datetime="PT476.823S">07:56.823</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With the program’s replacement charge, dual axis leads by about twenty four hundred and thirty three yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按程式更換費，雙軸領先約 2,433 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT476.823S">07:56.823</time></a> <span class="until">至 <time datetime="PT485.523S">08:05.523</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Price the same fraction of the full mount and that lead disappears. Dual axis now trails by about eight hundred and twenty four yuan.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按整套支架計價，雙軸反而落後約 824 元。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT485.523S">08:05.523</time></a> <span class="until">至 <time datetime="PT491.203S">08:11.203</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The light never changed. The replacement assumption flipped the answer in this example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">陽光沒變。這個算例的答案由更換費假設逆轉。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-11-22-blog-post-4/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
