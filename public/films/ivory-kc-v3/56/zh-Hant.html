@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凱斯勒臨界線：以平行化 Cowell 公式模擬軌道碎片級聯 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2026-01-17-blog-post-1/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 56</span>
+<h1>凱斯勒臨界線：以平行化 Cowell 公式模擬軌道碎片級聯</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>環上多了多少點？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT55.259S">00:55</time><span>地球不只向內拉</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT120.781S">02:00</time><span>六百個讀數</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT182.524S">03:02</time><span>方向怎樣抽樣？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT250.967S">04:10</time><span>把地球換成時鐘</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT311.386S">05:11</time><span>一點還是兩點？</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT374.318S">06:14</time><span>梳齒之間的空隙</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT438.632S">07:18</time><span>同一百塊碎片</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>環上多了多少點？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT9.334S">00:09.334</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Can you tell how many fragments are hiding in that one gold dot?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個金點裏藏了多少塊碎片，你看得出來嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT9.334S">00:09.334</time></a> <span class="until">至 <time datetime="PT15.461S">00:15.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pull the dots apart. Ten rows of ten. A hundred pieces start at the very same place.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把點分開，十行，每行十個。100 塊碎片由同一處出發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT15.461S">00:15.461</time></a> <span class="until">至 <time datetime="PT20.837S">00:20.837</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now fold them back together. Give each one a slightly different rhythm and let them go.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把點疊回去，給每塊碎片稍微不同的節奏，再放手。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT20.837S">00:20.837</time></a> <span class="until">至 <time datetime="PT25.358S">00:25.358</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A little knot of color can stretch almost all the way around the Earth.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">小小一團顏色，可以一直拉長，幾乎環繞地球。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT25.358S">00:25.358</time></a> <span class="until">至 <time datetime="PT31.081S">00:31.081</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When the arc gets longer, have we made any more debris? Keep that question in mind.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">弧線拉長了，碎片有增加嗎？先記住這個問題。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT31.081S">00:31.081</time></a> <span class="until">至 <time datetime="PT37.172S">00:37.172</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This drawing is a clock experiment. The archived program does something more ambitious with each dot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">眼前是時鐘示意。原程式對每一點做的計算更細緻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT37.172S">00:37.172</time></a> <span class="until">至 <time datetime="PT43.570S">00:43.570</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Pick one out. To follow it in space we need three coordinates, and three more for its velocity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">抽出一點。位置有三個分量，速度也有三個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT43.570S">00:43.570</time></a> <span class="until">至 <time datetime="PT49.287S">00:49.287</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the tangent. In the absence of any force, our dot would keep going straight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">沿切線看，假如沒有受力，金點會一直直走。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT49.287S">00:49.287</time></a> <span class="until">至 <time datetime="PT55.259S">00:55.259</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Earth pulls inward. Even as the dot falls, the surface curves away beneath it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">地球向內吸引金點。金點下墜時，地面也向下彎去。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>地球不只向內拉</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT55.259S">00:55.259</time></a> <span class="until">至 <time datetime="PT61.258S">01:01.258</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With a perfectly round Earth and just central gravity, that orbit would stay in one plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只計球形地球的中心引力，軌道會留在同一平面。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT61.258S">01:01.258</time></a> <span class="until">至 <time datetime="PT66.000S">01:06.000</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But look at the equator. I&#x27;ve exaggerated the bulge so we can see what&#x27;s missing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把地球赤道的隆起誇大一點，就看得出模型少了甚麼。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT66.000S">01:06.000</time></a> <span class="until">至 <time datetime="PT73.740S">01:13.740</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The leading correction, called jay two, can slowly turn the line where the orbit crosses the equatorial plane.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">主要修正項 J₂ 可令軌道面與赤道面的交線緩緩轉動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT73.740S">01:13.740</time></a> <span class="until">至 <time datetime="PT80.367S">01:20.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two orbits can turn at different rates. I&#x27;ve sped that motion up to make the separation visible.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條軌道轉動的快慢可以不同。這裏加快了進動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT80.367S">01:20.367</time></a> <span class="until">至 <time datetime="PT87.189S">01:27.189</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now come closer. The atmosphere in the program rotates with Earth. Which way does drag point?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再靠近一點。程式讓大氣隨地球自轉。阻力指向哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT87.189S">01:27.189</time></a> <span class="until">至 <time datetime="PT93.514S">01:33.514</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the motion of the air from the motion of the fragment. Drag points back along that difference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">碎片速度減去大氣速度，阻力沿這個差的反方向作用。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT93.514S">01:33.514</time></a> <span class="until">至 <time datetime="PT100.704S">01:40.704</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At the same speed through the same gas, twice the area per unit mass means twice the drag acceleration here.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相同氣體和相對速度下，面積質量比加倍，阻力加速度也加倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT100.704S">01:40.704</time></a> <span class="until">至 <time datetime="PT107.541S">01:47.541</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The model thins the air exponentially with height. It also gives each piece a small push away from the Sun.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型令大氣密度隨高度指數下降，陽光亦把碎片推離太陽。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT107.541S">01:47.541</time></a> <span class="until">至 <time datetime="PT113.413S">01:53.413</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even behind the Earth, that push stays on in the code. There&#x27;s no eclipse switch.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式沒有地影開關。即使在背陽面，這股力依然存在。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT113.413S">01:53.413</time></a> <span class="until">至 <time datetime="PT120.781S">02:00.781</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Put the four acceleration arrows tip to tail. Their sum tells us how velocity is changing right now.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把四支加速度箭頭首尾相接，總和就是此刻速度的變化率。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>六百個讀數</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT120.781S">02:00.781</time></a> <span class="until">至 <time datetime="PT129.649S">02:09.649</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Velocity changes position. Acceleration changes velocity. Integrate those two rules together and you&#x27;ve got Cowell&#x27;s method.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">速度改變位置，加速度改變速度。把兩式一起積分，就是 Cowell 方法。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT129.649S">02:09.649</time></a> <span class="until">至 <time datetime="PT135.711S">02:15.711</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each fragment follows those rules on its own. No fragment has to wait for a neighbor&#x27;s position.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每塊碎片獨立按這兩式運動，無須等待鄰近碎片的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT135.711S">02:15.711</time></a> <span class="until">至 <time datetime="PT142.918S">02:22.918</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The program follows a separate reference object first. Then four workers divide up the hundred fragment paths.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">程式先計算一個獨立參照物，再由四個工作程序分擔 100 條路徑。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT142.918S">02:22.918</time></a> <span class="until">至 <time datetime="PT149.045S">02:29.045</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives us parallel work. How much faster it runs takes an actual timing comparison.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這樣可以平行運算，實際加速多少仍要比較用時。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT149.045S">02:29.045</time></a> <span class="until">至 <time datetime="PT155.450S">02:35.450</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Zoom in on one path. A numerical solver can shorten its steps where the error estimate calls for it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放大其中一條路徑。數值求解器可按誤差估計縮短步長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT155.450S">02:35.450</time></a> <span class="until">至 <time datetime="PT161.492S">02:41.492</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay a comb over the curve. Those regularly spaced teeth are the times we ask to see.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把梳子疊在曲線上。等距梳齒代表指定的輸出時刻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT161.492S">02:41.492</time></a> <span class="until">至 <time datetime="PT168.151S">02:48.151</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We save six hundred snapshots in a day. Count the gaps, leaving both endpoints in place.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一天儲存 600 個時刻，保留兩端，數一數中間有多少段。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT168.151S">02:48.151</time></a> <span class="until">至 <time datetime="PT174.312S">02:54.312</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five hundred ninety nine. That&#x27;s a little over a hundred forty four seconds between saved positions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">599 段。每兩個輸出時刻相隔略多於 144 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT174.312S">02:54.312</time></a> <span class="until">至 <time datetime="PT182.524S">03:02.524</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the solver can take a step that leaves no tooth on this comb. That&#x27;ll matter when two paths pass close together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">求解器的內部步點未必落在梳齒上。兩物體靠近時，這個區別很重要。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>方向怎樣抽樣？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT182.524S">03:02.524</time></a> <span class="until">至 <time datetime="PT189.476S">03:09.476</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Go back to the first tooth. Every fragment inherits the same starting position and a change in velocity.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到第一齒。碎片的起點相同，速度各自有變化。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT189.476S">03:09.476</time></a> <span class="until">至 <time datetime="PT196.177S">03:16.177</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The article sketches a bell curve for those changes. Follow the code and you&#x27;ll find a different shape.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">文章用鐘形曲線描述速度變化。沿程式追下去，卻看到另一個形狀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT196.177S">03:16.177</time></a> <span class="until">至 <time datetime="PT204.280S">03:24.280</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It draws the size of each change from a shifted, scaled Pareto law. A long tail reaches out to the right.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">變化量的大小來自平移並縮放的帕累托型分布，右方有長尾。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT204.280S">03:24.280</time></a> <span class="until">至 <time datetime="PT211.340S">03:31.340</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Area per unit mass gets its own draw from a lognormal distribution. Now let&#x27;s look at direction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">面積質量比另按對數正態分布抽樣。方向又如何？</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT211.340S">03:31.340</time></a> <span class="until">至 <time datetime="PT218.248S">03:38.248</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Spin a pointer around the pole. Then tilt it through an angle chosen evenly from zero to half a turn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先繞極軸轉動指針，再由零至半圈均勻抽取傾角。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT218.248S">03:38.248</time></a> <span class="until">至 <time datetime="PT225.421S">03:45.421</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Sounds fair. But how often does the pointer land inside this little cap, thirty degrees from the pole?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">聽來很平均。指針落在距北極 30 度以內的機會有多大？</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT225.421S">03:45.421</time></a> <span class="until">至 <time datetime="PT231.330S">03:51.330</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Thirty out of a hundred eighty degrees. One chance in six. Now peel that cap off the globe.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">30 度佔 180 度的六分之一。試把球冠揭開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT231.330S">03:51.330</time></a> <span class="until">至 <time datetime="PT237.049S">03:57.049</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A band near the pole is much shorter around than a band of equal angular width near the equator.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">角寬相同，靠近極點的緯帶周長比赤道附近短得多。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT237.049S">03:57.049</time></a> <span class="until">至 <time datetime="PT244.348S">04:04.348</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The cap covers only about six point seven percent of the sphere. Uniform directions would give it that same share.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">球冠只佔球面約 6.7%。方向均勻時，落入球冠的機會也應是 6.7%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT244.348S">04:04.348</time></a> <span class="until">至 <time datetime="PT250.967S">04:10.967</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the code favors polar directions. That matters before the very first orbit is drawn.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">所以程式偏重兩極方向。還未畫第一圈，抽樣已有影響。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>把地球換成時鐘</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT250.967S">04:10.967</time></a> <span class="until">至 <time datetime="PT258.450S">04:18.450</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s set those random draws aside. We can explain the spreading with a hundred clocks and no drag at all.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">暫時擱下這些抽樣。只用一百個時鐘，不加阻力，也能看懂雲團拉開的原因。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT258.450S">04:18.450</time></a> <span class="until">至 <time datetime="PT264.462S">04:24.462</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give the reference clock a hundred minutes per turn. Ride along with its hand so it looks stationary.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">參考時鐘每圈 100 分鐘。跟着指針一起轉，指針便看似靜止。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT264.462S">04:24.462</time></a> <span class="until">至 <time datetime="PT270.378S">04:30.378</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If all the clocks agree, wait as long as you like. The hands stay stacked together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假如所有時鐘週期相同，等多久，指針還是疊在一起。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT270.378S">04:30.378</time></a> <span class="until">至 <time datetime="PT277.296S">04:37.296</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now space their periods evenly from ninety six to a hundred four minutes. These are invented clocks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在把週期由 96 到 104 分鐘等距排開。這些數值是教學設定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT277.296S">04:37.296</time></a> <span class="until">至 <time datetime="PT283.998S">04:43.998</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A shorter period buys more turns in the same time. Subtract the reference turns and we see the lead.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">時間相同，週期較短便多走一點。減去參考圈數，就得到領先量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT283.998S">04:43.998</time></a> <span class="until">至 <time datetime="PT291.418S">04:51.418</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After six hours the quickest hand is fifteen hundredths of a turn ahead. The slowest has fallen behind.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">六小時後，最快的領先 0.15 圈，最慢的已經落後。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT291.418S">04:51.418</time></a> <span class="until">至 <time datetime="PT297.280S">04:57.280</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide the ring into twenty four sectors. Light a sector as soon as any hand lands in it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把圓環分成 24 格。只要有指針落在格內，那格便亮起。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT297.280S">04:57.280</time></a> <span class="until">至 <time datetime="PT303.153S">05:03.153</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">After a day every sector lights up. The two ends have even started to lap one another.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模型經過一天，全部格都亮起，兩端甚至開始重疊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT303.153S">05:03.153</time></a> <span class="until">至 <time datetime="PT311.386S">05:11.386</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try switching back to equal periods. This ring measures spread in phase. It can&#x27;t tell us how much space is occupied.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">試試轉回相同週期。圓環只量度相位分散，無法告訴我們佔了多少空間。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>一點還是兩點？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT311.386S">05:11.386</time></a> <span class="until">至 <time datetime="PT317.906S">05:17.906</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Unroll those clocks along a line, shortest period on the left. Give each a simple elliptical orbit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把時鐘沿直線排開，最短週期在左。替每個時鐘配一條簡單橢圓軌道。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT317.906S">05:17.906</time></a> <span class="until">至 <time datetime="PT325.033S">05:25.033</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this illustration, all the ellipses share one turning point. The other end moves as the period changes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">示意中的橢圓共用一個轉折點。週期改變時，另一端隨之移動。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT325.033S">05:25.033</time></a> <span class="until">至 <time datetime="PT331.577S">05:31.577</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Kepler&#x27;s third law connects the period to the long axis. Watch what happens to the height of the gold dot.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">開普勒第三定律把週期連到長軸。留意金點的高度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT331.577S">05:31.577</time></a> <span class="until">至 <time datetime="PT338.315S">05:38.315</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Stop the motion. For that one period we have one height, somewhere between the two extremes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把運動停下來。這個週期對應一個瞬時高度，落在兩個極值之間。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT338.315S">05:38.315</time></a> <span class="until">至 <time datetime="PT346.818S">05:46.818</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s what the archived plotting routine saves. It infers a period from the last state and pairs it with the height right then.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原繪圖程式用最後狀態推算週期，配上當刻高度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT346.818S">05:46.818</time></a> <span class="until">至 <time datetime="PT353.736S">05:53.736</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take another snapshot of our ellipses. The dots slide, though the orbits themselves haven&#x27;t changed a bit.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再替這些橢圓拍一張。軌道沒有改變，圖上的點卻移動了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT353.736S">05:53.736</time></a> <span class="until">至 <time datetime="PT360.203S">06:00.203</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A conventional Gabbard diagram keeps two heights for each period, the lowest and the highest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">傳統 Gabbard 圖在每個週期保留兩個高度，分別是最低和最高。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT360.203S">06:00.203</time></a> <span class="until">至 <time datetime="PT366.687S">06:06.687</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let each point split into that pair. Now the two branches hold still while the gold dot keeps moving.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把每點分成一對。金點繼續走，兩支分支卻固定下來。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT366.687S">06:06.687</time></a> <span class="until">至 <time datetime="PT374.318S">06:14.318</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A gap in one snapshot is a poor witness. We&#x27;d need evidence of reentry to say that a fragment was lost.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">單張快照裏的空隙證據不足。要說碎片消失，還得核對再入證據。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>梳齒之間的空隙</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT374.318S">06:14.318</time></a> <span class="until">至 <time datetime="PT382.182S">06:22.182</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s that comb again. At every tooth the program compares a fragment with the reference object at the same instant.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">梳子又來了。每一齒上，程式比較碎片和參照物同一刻的位置。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT382.182S">06:22.182</time></a> <span class="until">至 <time datetime="PT388.775S">06:28.775</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It keeps the smallest of those sampled distances for each fragment. Where could the true minimum be hiding?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每塊碎片只保留各次取樣距離的最小值。真正的最小值可能藏在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT388.775S">06:28.775</time></a> <span class="until">至 <time datetime="PT396.055S">06:36.055</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take two neighboring teeth. In this unitless sketch, one dot slides past another on a straight line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">取相鄰兩齒。在這個無單位的示意裏，一點沿直線掠過另一點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT396.055S">06:36.055</time></a> <span class="until">至 <time datetime="PT402.987S">06:42.987</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At either tooth, our little triangle has legs one and point six. The distance is about one point one seven.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在兩齒上，直角三角形的兩股都是 1 和 0.6。距離約 1.17。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT402.987S">06:42.987</time></a> <span class="until">至 <time datetime="PT410.164S">06:50.164</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw a circle of radius one. Both samples fall outside. What happens halfway across?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">畫一個半徑為 1 的圓。兩個取樣點都在圓外。中途又如何？</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT410.164S">06:50.164</time></a> <span class="until">至 <time datetime="PT416.803S">06:56.803</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The horizontal leg disappears. The distance drops to point six, well inside the circle.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水平那一股縮到零，距離變成 0.6，已在圓內。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT416.803S">06:56.803</time></a> <span class="until">至 <time datetime="PT423.255S">07:03.255</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This is a counterexample about sampling. It says nothing about whether the archive actually missed a crossing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這個反例說明取樣的局限。原模擬有沒有漏掉越線，仍未知道。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT423.255S">07:03.255</time></a> <span class="until">至 <time datetime="PT430.526S">07:10.526</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The dashboard draws a guide at fifty kilometers. That line doesn&#x27;t give us the size of either object.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖在 50 公里畫了參考線。這條線沒有告訴我們任何物體的尺寸。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT430.526S">07:10.526</time></a> <span class="until">至 <time datetime="PT438.632S">07:18.632</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And counting bars near the line gives us no position uncertainties. We&#x27;d need those to assess a collision probability.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">數一數線旁的柱也得不到位置不確定性。評估碰撞概率需要這些資料。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>同一百塊碎片</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-8">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT438.632S">07:18.632</time></a> <span class="until">至 <time datetime="PT445.561S">07:25.561</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One last trap. Trace the height of a single dot and watch it fall, then rise again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後一個容易誤讀的地方。追蹤一點的高度，看它下降又回升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT445.561S">07:25.561</time></a> <span class="until">至 <time datetime="PT452.109S">07:32.109</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A fixed ellipse does that every turn. Compare one peak with the next, at the same phase.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定橢圓每一圈都這樣。試在同一相位比較相鄰的峰值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT452.109S">07:32.109</time></a> <span class="until">至 <time datetime="PT458.974S">07:38.974</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let the envelope drift down. I&#x27;ve exaggerated that drift so you can separate it from the ordinary swing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在讓包絡線下降。我把趨勢誇大，方便跟每圈的起伏分開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT458.974S">07:38.974</time></a> <span class="until">至 <time datetime="PT465.889S">07:45.889</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The archived plot follows ten example heights for one day. A lifetime forecast would need much more than that.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原圖展示十條為期一天的高度曲線。要預測壽命，這些資料遠遠不足。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT465.889S">07:45.889</time></a> <span class="until">至 <time datetime="PT473.791S">07:53.791</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Think back to the idea behind a Kessler cascade. A collision makes fragments that can take part in further collisions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回想凱斯勒級聯。碰撞產生碎片，碎片又可以參與後續碰撞。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT473.791S">07:53.791</time></a> <span class="until">至 <time datetime="PT480.156S">08:00.156</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Where in our program does a second generation enter? Follow any path and look for a fork.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第二代從程式哪裏進來？沿着任何一條路徑找找分叉。</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT480.156S">08:00.156</time></a> <span class="until">至 <time datetime="PT487.017S">08:07.017</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s no such rule here. Come back to the ring and count those dots with me.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏沒有這條規則。回到圓環，跟我一起數點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT487.017S">08:07.017</time></a> <span class="until">至 <time datetime="PT492.920S">08:12.920</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the gold dot back to its place. Every sector of our clock ring lit up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點回到原位。24 格都亮了。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT492.920S">08:12.920</time></a> <span class="until">至 <time datetime="PT498.299S">08:18.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Lay the dots out in rows of ten. We still have exactly ten rows.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每行十點，剛好十行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT498.299S">08:18.299</time></a> <span class="until">至 <time datetime="PT502.267S">08:22.267</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Different periods spread those same hundred points around the ring.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">週期有別，同一百點就此散開。</dd></div>
+</dl></li>
+<li class="cue" id="cue-76">
+<p class="range"><a href="#cue-76"><time datetime="PT502.267S">08:22.267</time></a> <span class="until">至 <time datetime="PT509.337S">08:29.337</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The program follows one generation. A cascade would require a model of what happens in later collisions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原程式只有一代。研究級聯還需模擬後續碰撞。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2026-01-17-blog-post-1/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

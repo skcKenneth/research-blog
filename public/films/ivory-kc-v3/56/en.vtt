@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:09.334
+How many fragments are hiding in one gold dot?
+
+00:00:09.334 --> 00:00:15.461
+Ten rows of ten. All 100 pieces start in the same place.
+
+00:00:15.461 --> 00:00:20.837
+Fold the dots together. Give each a slightly different rhythm.
+
+00:00:20.837 --> 00:00:25.358
+A tiny knot can stretch almost all the way around Earth.
+
+00:00:25.358 --> 00:00:31.081
+Does a longer arc mean more debris?
+
+00:00:31.081 --> 00:00:37.172
+These are model clocks. The archived program tracks each dot in more detail.
+
+00:00:37.172 --> 00:00:43.570
+One fragment has three position and three velocity components.
+
+00:00:43.570 --> 00:00:49.287
+With no force, the gold dot would continue along the tangent.
+
+00:00:49.287 --> 00:00:55.259
+Earth pulls inward as the surface curves away underneath.
+
+00:00:55.259 --> 00:01:01.258
+Central gravity keeps the orbit in a fixed plane.
+
+00:01:01.258 --> 00:01:06.000
+The equatorial bulge is exaggerated here.
+
+00:01:06.000 --> 00:01:13.740
+The J₂ correction can slowly rotate the line of nodes.
+
+00:01:13.740 --> 00:01:20.367
+Different precession rates separate the planes. Motion is accelerated.
+
+00:01:20.367 --> 00:01:27.189
+The model atmosphere rotates with Earth. Which way does drag point?
+
+00:01:27.189 --> 00:01:33.514
+Subtract air velocity. Drag opposes the resulting relative velocity.
+
+00:01:33.514 --> 00:01:40.704
+At fixed gas density and relative speed, doubling A/m doubles drag acceleration.
+
+00:01:40.704 --> 00:01:47.541
+Model density drops exponentially with altitude. Sunlight pushes outward.
+
+00:01:47.541 --> 00:01:53.413
+The code leaves sunlight on even in Earth's shadow.
+
+00:01:53.413 --> 00:02:00.781
+Add the four accelerations tip to tail to get the rate of change of velocity.
+
+00:02:00.781 --> 00:02:09.649
+Cowell's method integrates position and velocity together.
+
+00:02:09.649 --> 00:02:15.711
+Each fragment evolves independently of its neighbors.
+
+00:02:15.711 --> 00:02:22.918
+A separate reference path comes first. Four workers share 100 fragment paths.
+
+00:02:22.918 --> 00:02:29.045
+Independent paths allow parallel work. Speedup needs a timing comparison.
+
+00:02:29.045 --> 00:02:35.450
+The solver can shorten its steps in response to estimated error.
+
+00:02:35.450 --> 00:02:41.492
+The evenly spaced teeth mark requested output times.
+
+00:02:41.492 --> 00:02:48.151
+There are 600 saved instants in a day. Count the gaps.
+
+00:02:48.151 --> 00:02:54.312
+599 gaps give about 144.24 seconds between saved positions.
+
+00:02:54.312 --> 00:03:02.524
+Internal steps and saved positions can differ. Remember that for close passes.
+
+00:03:02.524 --> 00:03:09.476
+At the first tooth, positions coincide and velocities differ.
+
+00:03:09.476 --> 00:03:16.177
+The article describes a Gaussian change. The generator uses a different law.
+
+00:03:16.177 --> 00:03:24.280
+The magnitude follows a shifted, scaled Pareto-type law with a long right tail.
+
+00:03:24.280 --> 00:03:31.340
+Area per mass gets a separate lognormal draw. What about direction?
+
+00:03:31.340 --> 00:03:38.248
+Azimuth and polar angle are each sampled uniformly.
+
+00:03:38.248 --> 00:03:45.421
+How often does the pointer land within 30 degrees of the north pole?
+
+00:03:45.421 --> 00:03:51.330
+The angle gives one chance in six. Peel off the cap.
+
+00:03:51.330 --> 00:03:57.049
+Equal angular widths give much shorter rings near the pole.
+
+00:03:57.049 --> 00:04:04.348
+The cap covers about 6.7% of the surface. Uniform directions give it that share.
+
+00:04:04.348 --> 00:04:10.967
+The generator favors polar directions before the first orbit even begins.
+
+00:04:10.967 --> 00:04:18.450
+Set the random draws aside. A hundred clocks can show spreading without drag.
+
+00:04:18.450 --> 00:04:24.462
+Ride with a reference hand that turns once every 100 model minutes.
+
+00:04:24.462 --> 00:04:30.378
+With identical periods, the hands stay together.
+
+00:04:30.378 --> 00:04:37.296
+Choose illustrative periods evenly spaced from 96 to 104 minutes.
+
+00:04:37.296 --> 00:04:43.998
+A shorter period gains turns. Subtract reference turns to see the lead.
+
+00:04:43.998 --> 00:04:51.418
+After six model hours, the fastest leads by 0.15 turn. The slowest trails.
+
+00:04:51.418 --> 00:04:57.280
+Split the ring into 24 sectors. Light each sector that contains a hand.
+
+00:04:57.280 --> 00:05:03.153
+After a model day all 24 sectors are occupied. The ends overlap.
+
+00:05:03.153 --> 00:05:11.386
+Switch to equal periods. Phase coverage alone cannot measure occupied volume.
+
+00:05:11.386 --> 00:05:17.906
+Order the clocks by period. Give each a simple ellipse.
+
+00:05:17.906 --> 00:05:25.033
+These ellipses share one turning point. The opposite end moves with period.
+
+00:05:25.033 --> 00:05:31.577
+Kepler's third law connects period and major axis. Watch the gold dot's height.
+
+00:05:31.577 --> 00:05:38.315
+A snapshot gives one height between the two extremes.
+
+00:05:38.315 --> 00:05:46.818
+The routine pairs a period inferred from the last state with the height at that instant.
+
+00:05:46.818 --> 00:05:53.736
+Take a later snapshot. The dots move even though the orbits stay fixed.
+
+00:05:53.736 --> 00:06:00.203
+A conventional Gabbard diagram plots both minimum and maximum height against period.
+
+00:06:00.203 --> 00:06:06.687
+Split each point into the pair. Both branches stay fixed as the gold dot moves.
+
+00:06:06.687 --> 00:06:14.318
+An empty patch in a snapshot cannot establish that a fragment reentered.
+
+00:06:14.318 --> 00:06:22.182
+At each saved instant the program compares a fragment with the reference object.
+
+00:06:22.182 --> 00:06:28.775
+Each fragment keeps its smallest sampled distance. Where could a closer pass hide?
+
+00:06:28.775 --> 00:06:36.055
+Take two adjacent samples. In this unitless example a dot passes another in a straight line.
+
+00:06:36.055 --> 00:06:42.987
+At each sample, legs of 1 and 0.6 give a distance of about 1.17.
+
+00:06:42.987 --> 00:06:50.164
+Both samples fall outside a circle of radius 1. What happens halfway?
+
+00:06:50.164 --> 00:06:56.803
+The horizontal leg vanishes. The distance falls to 0.6, inside the circle.
+
+00:06:56.803 --> 00:07:03.255
+This example shows a sampling limit. An actual missed crossing remains unverified.
+
+00:07:03.255 --> 00:07:10.526
+The dashboard's 50 km guide gives no object dimensions.
+
+00:07:10.526 --> 00:07:18.632
+The histogram also lacks the position uncertainties needed for collision assessment.
+
+00:07:18.632 --> 00:07:25.561
+Trace one dot's height. It falls, then rises again.
+
+00:07:25.561 --> 00:07:32.109
+A fixed ellipse does this every turn. Compare peaks at the same phase.
+
+00:07:32.109 --> 00:07:38.974
+This exaggerated downward drift separates a trend from the ordinary swing.
+
+00:07:38.974 --> 00:07:45.889
+The archive plots ten height traces over one day. That cannot establish orbital lifetimes.
+
+00:07:45.889 --> 00:07:53.791
+In a Kessler cascade, fragments from one collision can participate in further collisions.
+
+00:07:53.791 --> 00:08:00.156
+Where would a second generation enter? Follow a path and look for a fork.
+
+00:08:00.156 --> 00:08:07.017
+The program has no branching rule. Come back to the ring and count the dots.
+
+00:08:07.017 --> 00:08:12.920
+All 24 sectors lit up. Follow the gold dot back.
+
+00:08:12.920 --> 00:08:18.299
+Ten rows of ten dots.
+
+00:08:18.299 --> 00:08:22.267
+Different periods spread the same 100 dots.
+
+00:08:22.267 --> 00:08:29.337
+A cascade needs subsequent collisions. The code tracks one generation.
+
