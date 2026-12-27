@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小船升降一次，能重用多少水？ · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2024-12-26-blog-post-4/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 67</span>
+<h1>小船升降一次，能重用多少水？</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>小船升降一次，要多少水？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT71.089S">01:11</time><span>水流為甚麼愈來愈慢？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT137.555S">02:17</time><span>多一個池，值多少？</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT211.692S">03:31</time><span>兩艘船，方向相反</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT278.867S">04:38</time><span>追查圖上的綠點</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT351.357S">05:51</time><span>回來了多少水？</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>小船升降一次，要多少水？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.141S">00:11.141</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See that boat up there? Bring it down, then back up. How much water do we need from upstream?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">小船先降再升，要向上游取多少水？</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.141S">00:11.141</time></a> <span class="until">至 <time datetime="PT17.316S">00:17.316</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s build a little imaginary lock with straight walls. Its chamber covers a hundred square meters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設閘室直壁，平面面積 100 平方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.316S">00:17.316</time></a> <span class="until">至 <time datetime="PT24.259S">00:24.259</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Our lift is six meters. With no side basin, refilling that space takes six hundred cubic meters of water.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">升程 6 米。沒有側池，回注要用 600 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.259S">00:24.259</time></a> <span class="until">至 <time datetime="PT30.652S">00:30.652</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now give that water somewhere else to go. The basin next door has exactly the same surface area.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">旁邊加一個同樣面積的節水池。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT30.652S">00:30.652</time></a> <span class="until">至 <time datetime="PT36.429S">00:36.429</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It already holds water up to the two meter mark. Watch what happens when we connect the two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">側池水位已有 2 米。把它接通閘室。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.429S">00:36.429</time></a> <span class="until">至 <time datetime="PT42.793S">00:42.793</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One side falls as the other rises. With equal areas, they meet halfway, at four meters.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一升一降，等面積使兩邊在 4 米相遇。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT42.793S">00:42.793</time></a> <span class="until">至 <time datetime="PT48.907S">00:48.907</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two meters times a hundred square meters. We&#x27;ve parked two hundred cubic meters right next door.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">閘室水位下降 2 米，乘以 100 平方米，暫存 200 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT48.907S">00:48.907</time></a> <span class="until">至 <time datetime="PT56.165S">00:56.165</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Close that connection. Let the other four hundred cubic meters go downstream. Zero marks the lower water level.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">關閉側池，向下游排 400 立方米。零點是下游水位。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT56.165S">00:56.165</time></a> <span class="until">至 <time datetime="PT63.188S">01:03.188</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the connection again. This time the basin sits higher, and those two hundred cubic meters come right back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再次接通。側池水位較高，回送 200 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.188S">01:03.188</time></a> <span class="until">至 <time datetime="PT71.089S">01:11.089</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Upstream supplies the last four hundred. Both levels are back where they started, and we saved a third.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上游補 400 立方米。兩邊復位，節省三分之一。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>水流為甚麼愈來愈慢？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT71.089S">01:11.089</time></a> <span class="until">至 <time datetime="PT78.547S">01:18.547</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s replay that first exchange in slow motion. Water has a reason to move while the surfaces are apart.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">慢看第一次交換。兩邊水位差推動水流。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT78.547S">01:18.547</time></a> <span class="until">至 <time datetime="PT84.630S">01:24.630</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The vertical gap starts at four meters. Engineers call that difference in water level the head.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最初水位相差 4 米，這個落差就是水頭差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT84.630S">01:24.630</time></a> <span class="until">至 <time datetime="PT90.170S">01:30.170</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For this ideal valve, take the square root of the gap in meters and multiply by ten.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">理想算例中，水頭差以米計，開平方再乘 10。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.170S">01:30.170</time></a> <span class="until">至 <time datetime="PT95.950S">01:35.950</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That gives twenty cubic meters a second at the start. How long would two hundred take at that rate?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">起初每秒 20 立方米。維持這個流量要多久？</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT95.950S">01:35.950</time></a> <span class="until">至 <time datetime="PT102.440S">01:42.440</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Ten seconds sounds about right. But that calculation needs the flow to stay just as fast the whole way.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">答案似乎是 10 秒。這假設流量一直不變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.440S">01:42.440</time></a> <span class="until">至 <time datetime="PT110.161S">01:50.161</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at both surfaces. Every drop leaving the chamber also lifts the basin, closing the gap from both ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">閘室下降，側池上升，兩端同時收窄水頭差。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT110.161S">01:50.161</time></a> <span class="until">至 <time datetime="PT116.050S">01:56.050</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Ten seconds in, the gap is down to one meter. Flow has fallen by half already.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">到第 10 秒，水頭差餘下 1 米，流量已減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT116.050S">01:56.050</time></a> <span class="until">至 <time datetime="PT123.299S">02:03.299</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The shaded area measures water moved. We&#x27;ve transferred a hundred and fifty cubic meters. Fifty still have to go.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">陰影面積是已交換水量。已送 150，還欠 50 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT123.299S">02:03.299</time></a> <span class="until">至 <time datetime="PT129.745S">02:09.745</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In this simple model the flow slides all the way to zero. The full exchange takes twenty seconds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">在這個簡化模型，流量降至零，整次交換需 20 秒。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT129.745S">02:09.745</time></a> <span class="until">至 <time datetime="PT137.555S">02:17.555</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s one valve. A boat has to wait through every exchange, the final refill and the gate movements too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這只算一次交換。整個週期還包括其餘交換、補水和開關閘門。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>多一個池，值多少？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT137.555S">02:17.555</time></a> <span class="until">至 <time datetime="PT144.849S">02:24.849</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try two basins now. Each covers the same area as our chamber. Their starting levels are different.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用兩個等面積側池，起始水位各異。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT144.849S">02:24.849</time></a> <span class="until">至 <time datetime="PT150.685S">02:30.685</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Start with the higher basin. Six meters meets three, so the new level is four and a half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先接高池，6 米與 3 米平均得 4.5 米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT150.685S">02:30.685</time></a> <span class="until">至 <time datetime="PT158.143S">02:38.143</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s the trick. The lower basin sees four and a half meters across the pipe. The original six is gone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">接低池時，閘室已是 4.5 米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT158.143S">02:38.143</time></a> <span class="until">至 <time datetime="PT165.367S">02:45.367</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They meet at three. Send what remains downstream. On the way up, visit the basins in reverse order.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊到 3 米，排走餘水。回升時倒序接通。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT165.367S">02:45.367</time></a> <span class="until">至 <time datetime="PT172.785S">02:52.785</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One hundred and fifty comes back from each. We only need three hundred from upstream. That&#x27;s half our baseline.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩池各回送 150。上游只需補 300 立方米，為基準一半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT172.785S">02:52.785</time></a> <span class="until">至 <time datetime="PT179.278S">02:59.278</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Add a third equal basin and let the pattern repeat. Our little lock now draws two hundred and forty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三個等面積側池循環運作，取水量降至 240 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT179.278S">02:59.278</time></a> <span class="until">至 <time datetime="PT187.520S">03:07.520</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So that extra basin saves sixty more cubic meters per cycle. Is it worth building? Let&#x27;s invent a price tag.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">第三個池每輪再省 60 立方米。以假設成本比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT187.520S">03:07.520</time></a> <span class="until">至 <time datetime="PT194.868S">03:14.868</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Say it costs sixty units today and six each year. Assume just one cycle a year for two years.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設建造費 60 單位，每年另付 6，兩年各運行一輪。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.868S">03:14.868</time></a> <span class="until">至 <time datetime="PT203.250S">03:23.250</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Value each cubic meter at half a unit. After expenses and five percent discounting, the extra basin falls short.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每立方米值 0.5 單位，扣除支出並按 5% 折現，仍未回本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT203.250S">03:23.250</time></a> <span class="until">至 <time datetime="PT211.692S">03:31.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Double that water value. Now the balance turns positive. Same water, same walls, a different decision.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水的價值加倍，淨值轉正。同樣的船閘，取捨卻改變了。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>兩艘船，方向相反</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT211.692S">03:31.692</time></a> <span class="until">至 <time datetime="PT217.493S">03:37.493</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if there&#x27;s another boat headed the other way? Give it a second chamber alongside the first.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若另一艘船正要上升，旁邊再設一個閘室。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT217.493S">03:37.493</time></a> <span class="until">至 <time datetime="PT224.225S">03:44.225</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Picture two equal chambers. One needs to go down six meters just as the other needs to rise six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個閘室等面積，一邊下降 6 米，另一邊同時上升 6 米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT224.225S">03:44.225</time></a> <span class="until">至 <time datetime="PT232.316S">03:52.316</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Run them separately and water goes right past the boat that needs it. Six hundred cubic meters leave downstream.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分開操作，第一個閘室向下游排出 600 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT232.316S">03:52.316</time></a> <span class="until">至 <time datetime="PT238.615S">03:58.615</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We draw a fresh six hundred to lift the second boat. Let&#x27;s replay that same pair of moves.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另一個要向上游取 600 立方米。再試一次相同升降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT238.615S">03:58.615</time></a> <span class="until">至 <time datetime="PT244.309S">04:04.309</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This time put a pipe between the chambers. The higher boat can help lift its neighbor.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這次兩室接通。高處的船下降，水托起鄰船。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT244.309S">04:04.309</time></a> <span class="until">至 <time datetime="PT251.479S">04:11.479</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There they are, side by side at three meters. Three hundred cubic meters have crossed between them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩船同到 3 米水位，兩室交換了 300 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT251.479S">04:11.479</time></a> <span class="until">至 <time datetime="PT257.111S">04:17.111</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Release the rest on the left and top up the right. We cut the upstream draw in half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">左邊排餘水，右邊注水。上游取水減半。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT257.111S">04:17.111</time></a> <span class="until">至 <time datetime="PT263.841S">04:23.841</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now imagine the second boat arrives late. Can the first boat wait? Where would that water stay?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若第二艘船遲到，第一艘能等嗎？水又能存在何處？</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT263.841S">04:23.841</time></a> <span class="until">至 <time datetime="PT270.829S">04:30.829</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">An early notebook filled a grid with assumed transfer factors for three chambers. The diagonal counts too.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">早期程式為三個閘室指定傳送係數，連對角線也計算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT270.829S">04:30.829</time></a> <span class="until">至 <time datetime="PT278.867S">04:38.867</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Averaging all nine entries gives about sixty one percent. That average tells us nothing about when a boat arrives.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">九格平均約 61%，沒有記錄船隻到達時間。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>追查圖上的綠點</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT278.867S">04:38.867</time></a> <span class="until">至 <time datetime="PT286.281S">04:46.281</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s another number worth checking. The original article reports roughly sixty three percent savings with three basins.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原文還提到三池節水約 63%。這個數字從何而來？</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT286.281S">04:46.281</time></a> <span class="until">至 <time datetime="PT292.964S">04:52.964</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Follow the green dot back to the notebook. Somebody typed sixty three into the plot as a reference.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">追溯綠點，程式直接輸入 63 作為參考值。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT292.964S">04:52.964</time></a> <span class="until">至 <time datetime="PT299.202S">04:59.202</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The blue line comes from a separate formula. Its thirty samples skip right over the integer three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">藍線來自另一條公式。30 個取樣點都避開了整數 3。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT299.202S">04:59.202</time></a> <span class="until">至 <time datetime="PT306.902S">05:06.902</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Evaluate that formula at three ourselves. It gives about sixty seven percent. Our repeating cycle gave sixty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">自行代入 3 得約 67%。等面積循環算例則得 60%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT306.902S">05:06.902</time></a> <span class="until">至 <time datetime="PT314.649S">05:14.649</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The economic plot also colored a band from sixty to sixty five percent. The code picked that band in advance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">經濟圖把 60% 至 65% 標成最佳區間，範圍是預設的。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT314.649S">05:14.649</time></a> <span class="until">至 <time datetime="PT322.573S">05:22.573</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Its cost proxy multiplies a basin count by height and area. Check the units. We&#x27;re still measuring volume.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">圖中以池數乘高度及面積代替成本。單位仍是體積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT322.573S">05:22.573</time></a> <span class="until">至 <time datetime="PT330.682S">05:30.682</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now look at the optimizer&#x27;s saved answer. Four basins, four heights. Count the entries on the area line.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再看最佳化輸出。四個池、四個高度。面積欄有幾項？</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT330.682S">05:30.682</time></a> <span class="until">至 <time datetime="PT337.968S">05:37.968</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are six. The first one slipped across from a spare height slot when the program split the list.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">竟有六項。切分清單時，第五個高度被當成第一個面積。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT337.968S">05:37.968</time></a> <span class="until">至 <time datetime="PT343.297S">05:43.297</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even the budget test points the wrong way. It accepts costs at or above the budget.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預算的不等號也反了。成本要大於或等於預算才通過此項。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT343.297S">05:43.297</time></a> <span class="until">至 <time datetime="PT351.357S">05:51.357</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before we call any design the best, let&#x27;s check something we can actually see. Where does every cubic meter go?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要比較哪個設計最好，先逐步核對每立方米水的去向。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>回來了多少水？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT351.357S">05:51.357</time></a> <span class="until">至 <time datetime="PT358.561S">05:58.561</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Come back to one side basin. This time start it at zero. Does it still save a third?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到單池，這次側池水位從零起步，仍能省三分之一嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT358.561S">05:58.561</time></a> <span class="until">至 <time datetime="PT366.088S">06:06.088</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Six meets zero at three. Three hundred cubic meters enter the basin, more than we stored the first time.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">6 米與零米在 3 米相遇，側池收到 300 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT366.088S">06:06.088</time></a> <span class="until">至 <time datetime="PT371.475S">06:11.475</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Send the other three hundred downstream. Now bring the basin and the chamber back together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另排 300 立方米到下游，再接通兩邊。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT371.475S">06:11.475</time></a> <span class="until">至 <time datetime="PT377.032S">06:17.032</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">They meet at one and a half meters. Only a hundred and fifty comes back to lift the boat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">水位在 1.5 米相遇，只有 150 立方米回流。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT377.032S">06:17.032</time></a> <span class="until">至 <time datetime="PT383.352S">06:23.352</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We need four hundred and fifty from upstream. Subtract the three hundred we released and look at what&#x27;s left.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上游要補 450 立方米。扣除排出的 300，差額在哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT383.352S">06:23.352</time></a> <span class="until">至 <time datetime="PT389.316S">06:29.316</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That missing hundred and fifty is still in the basin. The next cycle will start from a different level.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">差額 150 立方米仍在池內。下一輪起點已經改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT389.316S">06:29.316</time></a> <span class="until">至 <time datetime="PT396.620S">06:36.620</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Keep going. Each trip cuts the distance from our original two meter starting mark by a factor of four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每輪結束後，與 2 米起始水位的差距縮至原來四分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT396.620S">06:36.620</time></a> <span class="until">至 <time datetime="PT404.424S">06:44.424</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That&#x27;s how we can test a simulation. Compare every exchange to the balance and see whether smaller steps change the answer.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用守恆式逐次核對，縮小計算步長再比較答案。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT404.424S">06:44.424</time></a> <span class="until">至 <time datetime="PT413.283S">06:53.283</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A real comparison would also need measured valve flows, operating records and tests of what happens when equipment fails.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">實際比較還要量度流量、核對操作紀錄，並測試設備故障情境。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT413.283S">06:53.283</time></a> <span class="until">至 <time datetime="PT422.833S">07:02.833</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s our original boat again. The basin starts at two meters. This time, keep an eye on what comes back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到原來的小船，側池由 2 米開始。這次留意回流水量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT422.833S">07:02.833</time></a> <span class="until">至 <time datetime="PT429.617S">07:09.617</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two hundred cubic meters go next door. Four hundred go downstream.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">側池收到 200 立方米，下游收到 400。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT429.617S">07:09.617</time></a> <span class="until">至 <time datetime="PT434.749S">07:14.749</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Reverse the flow and the basin gives those two hundred cubic meters back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">反向接通，側池回送 200 立方米。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT434.749S">07:14.749</time></a> <span class="until">至 <time datetime="PT439.956S">07:19.956</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four hundred from upstream gets both surfaces right back to the starting marks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">上游補 400 立方米，兩邊回到起點。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT439.956S">07:19.956</time></a> <span class="until">至 <time datetime="PT448.211S">07:28.211</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So out of six hundred cubic meters, this little lock reuses two hundred on every round trip. One third.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每輪重用 600 立方米中的 200，正好三分之一。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2024-12-26-blog-post-4/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

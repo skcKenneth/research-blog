@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.141
+Lower the boat and raise it again. How much water comes from upstream?
+
+00:00:11.141 --> 00:00:17.316
+Our imaginary chamber has straight walls and an area of 100 m².
+
+00:00:17.316 --> 00:00:24.259
+A 6 m lift needs 600 m³ per refill without a basin.
+
+00:00:24.259 --> 00:00:30.652
+Add a side basin with the same surface area.
+
+00:00:30.652 --> 00:00:36.429
+The basin starts at 2 m. Connect it to the chamber.
+
+00:00:36.429 --> 00:00:42.793
+Equal areas bring the two surfaces together at 4 m.
+
+00:00:42.793 --> 00:00:48.907
+A 2 m drop over 100 m² puts 200 m³ in storage.
+
+00:00:48.907 --> 00:00:56.165
+Release 400 m³ downstream. Zero marks the lower water level.
+
+00:00:56.165 --> 00:01:03.188
+The basin is higher now. It sends 200 m³ back.
+
+00:01:03.188 --> 00:01:11.089
+Upstream adds 400 m³. Both levels reset. We saved one third.
+
+00:01:11.089 --> 00:01:18.547
+Replay the first exchange. The level gap drives the flow.
+
+00:01:18.547 --> 00:01:24.630
+The initial difference in head is 4 m.
+
+00:01:24.630 --> 00:01:30.170
+Our ideal valve gives a flow rate of 10 times the square root of the gap.
+
+00:01:30.170 --> 00:01:35.950
+At the initial 20 m³ per second, how long would 200 m³ take?
+
+00:01:35.950 --> 00:01:42.440
+Ten seconds would work if the initial flow stayed constant.
+
+00:01:42.440 --> 00:01:50.161
+The chamber falls and the basin rises. Both shrink the gap.
+
+00:01:50.161 --> 00:01:56.050
+At 10 seconds the gap is 1 m. Flow has halved.
+
+00:01:56.050 --> 00:02:03.299
+Area tracks volume. We have moved 150 m³, with 50 m³ to go.
+
+00:02:03.299 --> 00:02:09.745
+Flow reaches zero after 20 seconds in this ideal model.
+
+00:02:09.745 --> 00:02:17.555
+A full cycle also includes other exchanges, refilling and gate motion.
+
+00:02:17.555 --> 00:02:24.849
+Try two equal-area basins at different starting levels.
+
+00:02:24.849 --> 00:02:30.685
+Connect the higher basin first. The levels meet at 4.5 m.
+
+00:02:30.685 --> 00:02:38.143
+The lower basin now faces a chamber at 4.5 m.
+
+00:02:38.143 --> 00:02:45.367
+They meet at 3 m. Drain the chamber, then reverse the order.
+
+00:02:45.367 --> 00:02:52.785
+Each returns 150 m³. The 300 m³ top-up is half the baseline.
+
+00:02:52.785 --> 00:02:59.278
+Three equal basins in a repeating cycle draw 240 m³.
+
+00:02:59.278 --> 00:03:07.520
+The third basin saves another 60 m³ per cycle. Try fictional costs.
+
+00:03:07.520 --> 00:03:14.868
+Pay 60 units now and 6 each year. Run one cycle a year for two years.
+
+00:03:14.868 --> 00:03:23.250
+At 0.5 unit per m³ and a 5% discount rate, the extra basin falls short.
+
+00:03:23.250 --> 00:03:31.692
+Double the water value and the balance turns positive.
+
+00:03:31.692 --> 00:03:37.493
+Give an ascending boat a second chamber beside the first.
+
+00:03:37.493 --> 00:03:44.225
+Two identical chambers need opposite moves of 6 m each.
+
+00:03:44.225 --> 00:03:52.316
+Run them separately and 600 m³ goes downstream.
+
+00:03:52.316 --> 00:03:58.615
+The other boat needs 600 m³ from upstream. Replay the pair.
+
+00:03:58.615 --> 00:04:04.309
+Link the two chambers. The higher boat helps lift its neighbor.
+
+00:04:04.309 --> 00:04:11.479
+Both reach 3 m. The chambers exchanged 300 m³.
+
+00:04:11.479 --> 00:04:17.111
+Finish each move. Upstream demand falls by half.
+
+00:04:17.111 --> 00:04:23.841
+If the second boat is late, who can wait and where can water stay?
+
+00:04:23.841 --> 00:04:30.829
+An early notebook assigns transfer factors to three chambers, diagonal included.
+
+00:04:30.829 --> 00:04:38.867
+The nine entries average about 61%. Arrival times are missing.
+
+00:04:38.867 --> 00:04:46.281
+The article also reports about 63% water savings with three basins.
+
+00:04:46.281 --> 00:04:52.964
+The green dot at 63% was entered as a reference.
+
+00:04:52.964 --> 00:04:59.202
+The separate blue curve has 30 samples. None lands exactly at three.
+
+00:04:59.202 --> 00:05:06.902
+Evaluating the formula at three gives about 67%. Our cycle gives 60%.
+
+00:05:06.902 --> 00:05:14.649
+The economic plot highlights 60% to 65%. The code chose that band in advance.
+
+00:05:14.649 --> 00:05:22.573
+Count times height times area still has units of volume.
+
+00:05:22.573 --> 00:05:30.682
+The saved solution lists four basins and four heights. Count the areas.
+
+00:05:30.682 --> 00:05:37.968
+Six areas. A spare height slot became the first area.
+
+00:05:37.968 --> 00:05:43.297
+The budget test accepts costs at or above the limit.
+
+00:05:43.297 --> 00:05:51.357
+Before ranking designs, trace every cubic meter.
+
+00:05:51.357 --> 00:05:58.561
+Start the single basin at zero. Will it still save a third?
+
+00:05:58.561 --> 00:06:06.088
+The levels meet at 3 m. The basin takes 300 m³.
+
+00:06:06.088 --> 00:06:11.475
+Release 300 m³ downstream. Reconnect the two sides.
+
+00:06:11.475 --> 00:06:17.032
+The surfaces meet at 1.5 m. Only 150 m³ comes back.
+
+00:06:17.032 --> 00:06:23.352
+Upstream supplies 450 m³. Where is the difference from the 300 m³ released?
+
+00:06:23.352 --> 00:06:29.316
+The remaining 150 m³ is in the basin. The next cycle starts higher.
+
+00:06:29.316 --> 00:06:36.620
+Each cycle cuts the gap to the 2 m starting mark to one quarter.
+
+00:06:36.620 --> 00:06:44.424
+Check each exchange against the balance, then try smaller time steps.
+
+00:06:44.424 --> 00:06:53.283
+Real comparisons need measured flows, operating records and failure tests.
+
+00:06:53.283 --> 00:07:02.833
+Back to the original boat. Start at 2 m and watch what comes back.
+
+00:07:02.833 --> 00:07:09.617
+The basin takes 200 m³. The other 400 m³ goes downstream.
+
+00:07:09.617 --> 00:07:14.749
+The basin returns 200 m³.
+
+00:07:14.749 --> 00:07:19.956
+With 400 m³ from upstream, both levels reset.
+
+00:07:19.956 --> 00:07:28.211
+We reuse 200 of the 600 m³ each cycle. One third.
+
