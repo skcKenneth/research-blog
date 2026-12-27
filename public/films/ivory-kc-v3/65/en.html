@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Handoffs Does a Message Need? · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-10-25-blog-post-6/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 65</span>
+<h1>How Many Handoffs Does a Message Need?</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>One person, several circles</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT75.095S">01:15</time><span>How many rounds for three handoffs?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT146.960S">02:26</time><span>Where the two chances overlap</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT226.471S">03:46</time><span>From exposure to sharing</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT302.992S">05:02</time><span>An empty list of links</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT375.991S">06:15</time><span>Pairing two versions</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>One person, several circles</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.582S">00:11.582</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A note leaves the red dot. How many handoffs will it take to reach the gold ring on the other side?</dd></div>
+<div><dt>English captions</dt><dd lang="en">How many handoffs from the red dot to the gold ring?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.582S">00:11.582</time></a> <span class="until">to <time datetime="PT18.911S">00:18.911</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">You can count six along that blue thread. Keep your eye on the second person, the one marked B.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The blue thread takes six. Keep an eye on B.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.911S">00:18.911</time></a> <span class="until">to <time datetime="PT26.323S">00:26.323</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">B also belongs to a different circle. Pull that one into view and a little shortcut starts to appear.</dd></div>
+<div><dt>English captions</dt><dd lang="en">B belongs to another circle. A shortcut begins to appear.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT26.323S">00:26.323</time></a> <span class="until">to <time datetime="PT33.907S">00:33.907</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add one more circle. You can get across in three handoffs, provided a person can carry the note between circles.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With one more layer and free transfers, three handoffs suffice.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT33.907S">00:33.907</time></a> <span class="until">to <time datetime="PT41.499S">00:41.499</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those are eight imaginary people. The letters repeat because we&#x27;re seeing the same people in different settings.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Eight fictional people. The same letter means the same person.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT41.499S">00:41.499</time></a> <span class="until">to <time datetime="PT47.188S">00:47.188</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now here&#x27;s the catch. A line between two people only gives the note a chance to travel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A connection only gives the note a chance to travel.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT47.188S">00:47.188</time></a> <span class="until">to <time datetime="PT53.579S">00:53.579</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the research model, somebody can see a claim and sit with it for a while before deciding whether to share.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Someone can see a claim and wait before deciding to share.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT53.579S">00:53.579</time></a> <span class="until">to <time datetime="PT60.853S">01:00.853</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program keeps two tracks, one for items labeled factual and one for items labeled false in the simulation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The simulation assigns factual and false labels in advance.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT60.853S">01:00.853</time></a> <span class="until">to <time datetime="PT67.868S">01:07.868</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Either track can lead to active sharing. A sharer may turn skeptical or leave the conversation altogether.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Either track can lead to sharing, skepticism or departure.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT67.868S">01:07.868</time></a> <span class="until">to <time datetime="PT75.095S">01:15.095</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Count the starting point as well and you get seven states. Each person occupies just one at a time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Seven states in all. A person occupies one at a time.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>How many rounds for three handoffs?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT75.095S">01:15.095</time></a> <span class="until">to <time datetime="PT83.937S">01:23.937</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s separate the question of distance from the decision to share. For this little experiment, every handoff takes one round.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First study distance. Each handoff takes one round.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT83.937S">01:23.937</time></a> <span class="until">to <time datetime="PT90.528S">01:30.528</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start a fresh race from A. One copy stays on blue, and another can use every color.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start again at A. Compare blue alone with all layers.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT90.528S">01:30.528</time></a> <span class="until">to <time datetime="PT96.653S">01:36.653</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The two copies arrive at B together. On the next round, the second can take the green edge to G.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both reach B together. The green edge then leads to G.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT96.653S">01:36.653</time></a> <span class="until">to <time datetime="PT102.874S">01:42.874</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">From G, a single purple edge reaches H. The copy on blue has only made it halfway.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One purple edge reaches H. Blue is only halfway.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT102.874S">01:42.874</time></a> <span class="until">to <time datetime="PT109.475S">01:49.475</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give the blue copy three more rounds and it catches up. That&#x27;s the difference between our two routes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Blue needs three more rounds to catch up.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT109.475S">01:49.475</time></a> <span class="until">to <time datetime="PT115.773S">01:55.773</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">But what if changing circles takes a round of its own? Start over with the same links in place.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Restart with the same links and one extra round per transfer.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT115.773S">01:55.773</time></a> <span class="until">to <time datetime="PT123.318S">02:03.318</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The shortcut changes circles twice, once at B and once at G. Our three handoffs now cost five rounds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two transfers turn three handoffs into five rounds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT123.318S">02:03.318</time></a> <span class="until">to <time datetime="PT130.529S">02:10.529</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Raise each wait to two rounds. The blue route wins, even though every one of those extra connections is still there.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Wait two rounds per transfer and blue wins with every link intact.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT130.529S">02:10.529</time></a> <span class="until">to <time datetime="PT139.074S">02:19.074</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a new timing rule for our drawing. The archived program represents each person with one state shared across layers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The wait is our example. The archived model shares one state across layers.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT139.074S">02:19.074</time></a> <span class="until">to <time datetime="PT146.960S">02:26.960</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So what actually makes a message cross a layer in that program? Let&#x27;s take apart one calculation for B.</dd></div>
+<div><dt>English captions</dt><dd lang="en">How does the program handle exposure? Work through B.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Where the two chances overlap</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT146.960S">02:26.960</time></a> <span class="until">to <time datetime="PT155.646S">02:35.646</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Freeze a new example. A and G are already sharing the red item. B has two neighbors on blue and one on green.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A and G share red. B has two blue contacts and one green.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT155.646S">02:35.646</time></a> <span class="until">to <time datetime="PT165.072S">02:45.072</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One out of two blue contacts is active. On green the only contact is active. The program uses those fractions separately.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One of two on blue. One of one on green. Keep the fractions separate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT165.072S">02:45.072</time></a> <span class="until">to <time datetime="PT172.414S">02:52.414</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Across the two layers, two of the three contacts are busy. The model takes one divided by one plus that fraction.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two of three are active. Divide one by one plus that fraction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT172.414S">02:52.414</time></a> <span class="until">to <time datetime="PT180.931S">03:00.931</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gives a congestion factor of six tenths. For this snapshot, use full attention and set the momentum input to zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Congestion gives 0.6. Set attention to one and momentum to zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT180.931S">03:00.931</time></a> <span class="until">to <time datetime="PT188.613S">03:08.613</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start with the model&#x27;s eight percent base rate for the red item. Multiply by congestion and the fraction on each layer.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply the 8% base rate by congestion and each active fraction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT188.613S">03:08.613</time></a> <span class="until">to <time datetime="PT195.579S">03:15.579</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gives two point four percent on blue and four point eight percent on green. Can we just add them?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Blue gives 2.4% and green 4.8%. Can we add them?</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT195.579S">03:15.579</time></a> <span class="until">to <time datetime="PT202.523S">03:22.523</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Some draws succeed on both layers. Imagine a square with one independent draw along each side.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both draws can succeed. Give each independent draw its own axis.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT202.523S">03:22.523</time></a> <span class="until">to <time datetime="PT209.477S">03:29.477</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The narrow strips overlap in that tiny corner. Add their areas and you&#x27;ve counted the corner twice.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The two strips overlap. Adding them counts that corner twice.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT209.477S">03:29.477</time></a> <span class="until">to <time datetime="PT217.018S">03:37.018</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract the overlap once. The chance of at least one exposure is just over seven percent in this frozen example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract the overlap. Exposure here is just over 7%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT217.018S">03:37.018</time></a> <span class="until">to <time datetime="PT226.471S">03:46.471</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now imagine averaging everybody together. That shortcut loses the very detail we used, which neighbors were active on which layer.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A population average loses the layer-by-layer contact pattern.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>From exposure to sharing</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT226.471S">03:46.471</time></a> <span class="until">to <time datetime="PT234.463S">03:54.463</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Suppose B did receive the red item. What turns that exposure into a share? There&#x27;s another pair of decisions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Suppose B saw red. Two more decisions lead to a share.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT234.463S">03:54.463</time></a> <span class="until">to <time datetime="PT241.353S">04:01.353</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First comes a chance to review it. For this type of item the program gives B one chance in five each round.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For this item there is a one-in-five review chance per round.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT241.353S">04:01.353</time></a> <span class="until">to <time datetime="PT249.419S">04:09.419</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">If that gate opens, a payoff rule enters the picture. The program credits half a unit per connection across all layers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Once review starts, each connection earns half a unit in the model.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT249.419S">04:09.419</time></a> <span class="until">to <time datetime="PT256.916S">04:16.916</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three connections earn one and a half. Subtract a tenth for effort. At full reputation, the other cost vanishes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three links earn 1.5. Effort costs 0.1. Full reputation cancels the other cost.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT256.916S">04:16.916</time></a> <span class="until">to <time datetime="PT264.605S">04:24.605</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Feed that payoff into an S shaped curve. Once B reviews the item, the chance of sharing is about eighty percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The S curve gives about 80% conditional on review.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT264.605S">04:24.605</time></a> <span class="until">to <time datetime="PT272.545S">04:32.545</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply by the chance of getting that review. From the exposed state, the chance of sharing next round is only about sixteen percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">From exposure to sharing in one round, the chance is about 16%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT272.545S">04:32.545</time></a> <span class="until">to <time datetime="PT281.018S">04:41.018</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That distinction matters when we compare individual agents with a model that moves fractions of the whole population between states.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Now compare agents with a model that moves population fractions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT281.018S">04:41.018</time></a> <span class="until">to <time datetime="PT288.393S">04:48.393</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look at the start of the archived comparison. Each model has five hundred people or their equivalent in fractions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both models represent a population of 500.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT288.393S">04:48.393</time></a> <span class="until">to <time datetime="PT296.119S">04:56.119</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The agent simulation starts with forty active sharers. In the average model those forty start in the exposed states instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Forty start as sharers in one model and as exposed in the other.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT296.119S">04:56.119</time></a> <span class="until">to <time datetime="PT302.992S">05:02.992</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So even before a curve starts to rise, the two models are already answering slightly different questions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The initial conditions differ before either curve rises.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>An empty list of links</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT302.992S">05:02.992</time></a> <span class="until">to <time datetime="PT310.786S">05:10.786</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s follow the individual agents in a fresh run of the archived code. Each dot is one simulated person.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Replay the archived code. Each dot represents one simulated agent.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT310.786S">05:10.786</time></a> <span class="until">to <time datetime="PT316.867S">05:16.867</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the start, twenty five are sharing the false item and fifteen are sharing the factual one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Initially 25 share the false item and 15 share the factual one.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT316.867S">05:16.867</time></a> <span class="until">to <time datetime="PT324.671S">05:24.671</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The red count reaches two hundred fifty seven at round thirty two. The other count reaches eighty two four rounds later.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Red peaks at 257 in round 32. The other peaks at 82 four rounds later.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT324.671S">05:24.671</time></a> <span class="until">to <time datetime="PT331.783S">05:31.783</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those peaks match the saved report. Each one tells us how many people were active together at a particular moment.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both peaks match the report. They count simultaneous sharers.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT331.783S">05:31.783</time></a> <span class="until">to <time datetime="PT339.711S">05:39.711</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now shade the area under red, one recorded count at a time. A person who stays active for several rounds counts repeatedly.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Sum the red counts. A person active for several rounds counts repeatedly.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT339.711S">05:39.711</time></a> <span class="until">to <time datetime="PT347.440S">05:47.440</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That sum is over seventeen thousand agent rounds, even though there were only five hundred agents in the whole network.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The sum exceeds 17,000 agent-rounds in a network of 500.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT347.440S">05:47.440</time></a> <span class="until">to <time datetime="PT355.406S">05:55.406</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s a tempting explanation for the gap between the curves. The network file lists fifty one links between layers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Could the 51 recorded links between layers explain the gap?</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT355.406S">05:55.406</time></a> <span class="until">to <time datetime="PT362.286S">06:02.286</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">I cleared just that list after building the network, kept the same random seed, and ran the model again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Clear only that list after construction. Replay with the same seed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT362.286S">06:02.286</time></a> <span class="until">to <time datetime="PT369.822S">06:09.822</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every recorded count matched. The update loop reads each person&#x27;s state across all layers without consulting that list.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Every count matched. The update reads shared states without using the list.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT369.822S">06:09.822</time></a> <span class="until">to <time datetime="PT375.991S">06:15.991</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To study a change, we need to check which part of the program actually changes the outcome.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before testing a change, check which rule actually affects the outcome.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Pairing two versions</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT375.991S">06:15.991</time></a> <span class="until">to <time datetime="PT384.400S">06:24.400</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take five pairs of runs, each lasting a hundred and fifty rounds. Within each pair, match the network and the initial sharers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Five pairs, 150 rounds each. Match the network and initial sharers.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT384.400S">06:24.400</time></a> <span class="until">to <time datetime="PT391.231S">06:31.231</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In the second version, three rates change together. We cannot isolate what any single change did.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three rates change together. Their individual effects remain unclear.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT391.231S">06:31.231</time></a> <span class="until">to <time datetime="PT398.547S">06:38.547</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each line joins a pair of peaks. Average those peaks and you get two hundred seventy two and eighty nine point six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Average the five run peaks on each side. We get 272 and 89.6.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT398.547S">06:38.547</time></a> <span class="until">to <time datetime="PT407.308S">06:47.308</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now average those same runs at each round, then find the peaks. We get two hundred seventy point six and eighty six point two.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Take the peaks of the mean curves instead. We get 270.6 and 86.2.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT407.308S">06:47.308</time></a> <span class="until">to <time datetime="PT415.466S">06:55.466</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The article describes that second calculation. It reports peaks of two hundred fifty seven and one hundred forty seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article reports mean-curve peaks of 257 and 147.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT415.466S">06:55.466</time></a> <span class="until">to <time datetime="PT424.048S">07:04.048</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Different runs can peak at different moments. That explains why our two calculations differ. The gap with the article remains unresolved.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Peak timing explains our two calculations. The article gap is unresolved.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT424.048S">07:04.048</time></a> <span class="until">to <time datetime="PT432.127S">07:12.127</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try varying one rate at a time instead. These ten dots come from a separate, shorter experiment saved with the code.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Ten saved points come from a separate, shorter single-rate sweep.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT432.127S">07:12.127</time></a> <span class="until">to <time datetime="PT440.427S">07:20.427</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The dots climb overall, with a few dips. Each setting got just one run. We don&#x27;t know the spread around each dot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">There are dips. A single run per setting gives no estimate of variability.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT440.427S">07:20.427</time></a> <span class="until">to <time datetime="PT446.944S">07:26.944</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And we still haven&#x27;t measured who might lose a useful message, or how often the labels themselves are wrong.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Who loses useful messages? How often do the labels fail?</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT446.944S">07:26.944</time></a> <span class="until">to <time datetime="PT456.533S">07:36.533</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are synthetic networks. Judging a real platform would take independent evidence, including mistakes and a way to appeal them.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Real evaluation needs independent evidence on errors and appeals.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT456.533S">07:36.533</time></a> <span class="until">to <time datetime="PT463.111S">07:43.111</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back to our note. Let both transfers happen instantly and it gets there in three rounds.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With free transfers the note arrives in three rounds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT463.111S">07:43.111</time></a> <span class="until">to <time datetime="PT468.401S">07:48.401</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add two rounds of waiting at each transfer, and that shortcut takes seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two extra rounds per transfer make seven.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT468.401S">07:48.401</time></a> <span class="until">to <time datetime="PT474.113S">07:54.113</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Blue takes six. The connections stayed the same, and the winning route changed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Blue takes six. Same network, different winner.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT474.113S">07:54.113</time></a> <span class="until">to <time datetime="PT480.333S">08:00.333</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A line tells us where a message could go. Somebody still has to decide to pass it on.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A line offers a path. Someone still has to pass the note on.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-10-25-blog-post-6/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.582
+How many handoffs from the red dot to the gold ring?
+
+00:00:11.582 --> 00:00:18.911
+The blue thread takes six. Keep an eye on B.
+
+00:00:18.911 --> 00:00:26.323
+B belongs to another circle. A shortcut begins to appear.
+
+00:00:26.323 --> 00:00:33.907
+With one more layer and free transfers, three handoffs suffice.
+
+00:00:33.907 --> 00:00:41.499
+Eight fictional people. The same letter means the same person.
+
+00:00:41.499 --> 00:00:47.188
+A connection only gives the note a chance to travel.
+
+00:00:47.188 --> 00:00:53.579
+Someone can see a claim and wait before deciding to share.
+
+00:00:53.579 --> 00:01:00.853
+The simulation assigns factual and false labels in advance.
+
+00:01:00.853 --> 00:01:07.868
+Either track can lead to sharing, skepticism or departure.
+
+00:01:07.868 --> 00:01:15.095
+Seven states in all. A person occupies one at a time.
+
+00:01:15.095 --> 00:01:23.937
+First study distance. Each handoff takes one round.
+
+00:01:23.937 --> 00:01:30.528
+Start again at A. Compare blue alone with all layers.
+
+00:01:30.528 --> 00:01:36.653
+Both reach B together. The green edge then leads to G.
+
+00:01:36.653 --> 00:01:42.874
+One purple edge reaches H. Blue is only halfway.
+
+00:01:42.874 --> 00:01:49.475
+Blue needs three more rounds to catch up.
+
+00:01:49.475 --> 00:01:55.773
+Restart with the same links and one extra round per transfer.
+
+00:01:55.773 --> 00:02:03.318
+Two transfers turn three handoffs into five rounds.
+
+00:02:03.318 --> 00:02:10.529
+Wait two rounds per transfer and blue wins with every link intact.
+
+00:02:10.529 --> 00:02:19.074
+The wait is our example. The archived model shares one state across layers.
+
+00:02:19.074 --> 00:02:26.960
+How does the program handle exposure? Work through B.
+
+00:02:26.960 --> 00:02:35.646
+A and G share red. B has two blue contacts and one green.
+
+00:02:35.646 --> 00:02:45.072
+One of two on blue. One of one on green. Keep the fractions separate.
+
+00:02:45.072 --> 00:02:52.414
+Two of three are active. Divide one by one plus that fraction.
+
+00:02:52.414 --> 00:03:00.931
+Congestion gives 0.6. Set attention to one and momentum to zero.
+
+00:03:00.931 --> 00:03:08.613
+Multiply the 8% base rate by congestion and each active fraction.
+
+00:03:08.613 --> 00:03:15.579
+Blue gives 2.4% and green 4.8%. Can we add them?
+
+00:03:15.579 --> 00:03:22.523
+Both draws can succeed. Give each independent draw its own axis.
+
+00:03:22.523 --> 00:03:29.477
+The two strips overlap. Adding them counts that corner twice.
+
+00:03:29.477 --> 00:03:37.018
+Subtract the overlap. Exposure here is just over 7%.
+
+00:03:37.018 --> 00:03:46.471
+A population average loses the layer-by-layer contact pattern.
+
+00:03:46.471 --> 00:03:54.463
+Suppose B saw red. Two more decisions lead to a share.
+
+00:03:54.463 --> 00:04:01.353
+For this item there is a one-in-five review chance per round.
+
+00:04:01.353 --> 00:04:09.419
+Once review starts, each connection earns half a unit in the model.
+
+00:04:09.419 --> 00:04:16.916
+Three links earn 1.5. Effort costs 0.1. Full reputation cancels the other cost.
+
+00:04:16.916 --> 00:04:24.605
+The S curve gives about 80% conditional on review.
+
+00:04:24.605 --> 00:04:32.545
+From exposure to sharing in one round, the chance is about 16%.
+
+00:04:32.545 --> 00:04:41.018
+Now compare agents with a model that moves population fractions.
+
+00:04:41.018 --> 00:04:48.393
+Both models represent a population of 500.
+
+00:04:48.393 --> 00:04:56.119
+Forty start as sharers in one model and as exposed in the other.
+
+00:04:56.119 --> 00:05:02.992
+The initial conditions differ before either curve rises.
+
+00:05:02.992 --> 00:05:10.786
+Replay the archived code. Each dot represents one simulated agent.
+
+00:05:10.786 --> 00:05:16.867
+Initially 25 share the false item and 15 share the factual one.
+
+00:05:16.867 --> 00:05:24.671
+Red peaks at 257 in round 32. The other peaks at 82 four rounds later.
+
+00:05:24.671 --> 00:05:31.783
+Both peaks match the report. They count simultaneous sharers.
+
+00:05:31.783 --> 00:05:39.711
+Sum the red counts. A person active for several rounds counts repeatedly.
+
+00:05:39.711 --> 00:05:47.440
+The sum exceeds 17,000 agent-rounds in a network of 500.
+
+00:05:47.440 --> 00:05:55.406
+Could the 51 recorded links between layers explain the gap?
+
+00:05:55.406 --> 00:06:02.286
+Clear only that list after construction. Replay with the same seed.
+
+00:06:02.286 --> 00:06:09.822
+Every count matched. The update reads shared states without using the list.
+
+00:06:09.822 --> 00:06:15.991
+Before testing a change, check which rule actually affects the outcome.
+
+00:06:15.991 --> 00:06:24.400
+Five pairs, 150 rounds each. Match the network and initial sharers.
+
+00:06:24.400 --> 00:06:31.231
+Three rates change together. Their individual effects remain unclear.
+
+00:06:31.231 --> 00:06:38.547
+Average the five run peaks on each side. We get 272 and 89.6.
+
+00:06:38.547 --> 00:06:47.308
+Take the peaks of the mean curves instead. We get 270.6 and 86.2.
+
+00:06:47.308 --> 00:06:55.466
+The article reports mean-curve peaks of 257 and 147.
+
+00:06:55.466 --> 00:07:04.048
+Peak timing explains our two calculations. The article gap is unresolved.
+
+00:07:04.048 --> 00:07:12.127
+Ten saved points come from a separate, shorter single-rate sweep.
+
+00:07:12.127 --> 00:07:20.427
+There are dips. A single run per setting gives no estimate of variability.
+
+00:07:20.427 --> 00:07:26.944
+Who loses useful messages? How often do the labels fail?
+
+00:07:26.944 --> 00:07:36.533
+Real evaluation needs independent evidence on errors and appeals.
+
+00:07:36.533 --> 00:07:43.111
+With free transfers the note arrives in three rounds.
+
+00:07:43.111 --> 00:07:48.401
+Two extra rounds per transfer make seven.
+
+00:07:48.401 --> 00:07:54.113
+Blue takes six. Same network, different winner.
+
+00:07:54.113 --> 00:08:00.333
+A line offers a path. Someone still has to pass the note on.
+
