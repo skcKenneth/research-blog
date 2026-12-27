@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能微電網協作交易：能量動力學、博弈與價格穩定 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-11-28-blog-post-5/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 58</span>
+<h1>智能微電網協作交易：能量動力學、博弈與價格穩定</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>電價背後的一度電</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT70.865S">01:10</time><span>邊個願意買？</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT133.337S">02:13</time><span>被平方遮住的方向</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT229.147S">03:49</time><span>買家會改口嗎？</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT308.679S">05:08</time><span>公平量度了甚麼？</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT370.181S">06:10</time><span>重跑同一週</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT466.463S">07:46</time><span>相同報價，兩個社區</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>電價背後的一度電</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.450S">00:11.450</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A neighborhood offers a kilowatt hour of solar energy. The quote comes back at fourteen cents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">社區送出一度太陽能電，報價是每度 14 美仙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.450S">00:11.450</time></a> <span class="until">至 <time datetime="PT16.941S">00:16.941</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">I can triple the solar power and get exactly the same quote. How can that happen?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">太陽能功率增至三倍，報價竟然完全一樣。怎麼會這樣？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.941S">00:16.941</time></a> <span class="until">至 <time datetime="PT24.533S">00:24.533</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s follow that gold strip through a model neighborhood. Each strip represents energy delivered over five minutes.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">跟着金色長條走進模型社區。每條代表五分鐘內送出的能量。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT24.533S">00:24.533</time></a> <span class="until">至 <time datetime="PT29.875S">00:29.875</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Look at the roof. Twelve kilowatts tells us how fast energy is flowing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">看屋頂。12 千瓦表示能量流動的速率。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.875S">00:29.875</time></a> <span class="until">至 <time datetime="PT36.304S">00:36.304</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Five minutes is one twelfth of an hour. The area under that flat line is one kilowatt hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五分鐘是十二分之一小時。水平線下的面積就是一度電。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.304S">00:36.304</time></a> <span class="until">至 <time datetime="PT43.205S">00:43.205</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give that strip to a battery instead. In the archived model, two percent is lost on the way in.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改把這度電送入電池。原模型充電時損失 2%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT43.205S">00:43.205</time></a> <span class="until">至 <time datetime="PT49.641S">00:49.641</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">What if we withdraw just the amount we stored, in a later interval? Another two percent comes off.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下一段時間只取回剛才存起的能量，又會損失 2%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT49.641S">00:49.641</time></a> <span class="until">至 <time datetime="PT56.143S">00:56.143</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves just over ninety six hundredths of a kilowatt hour. The two losses act on different amounts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最後取回略多於 0.96 度電。兩次損失的基數不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT56.143S">00:56.143</time></a> <span class="until">至 <time datetime="PT63.494S">01:03.494</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In the weekly simulation, one shared battery has room for a hundred kilowatt hours. It starts with thirty.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一週模擬有一個共用電池，容量 100 度，起步時有 30 度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.494S">01:03.494</time></a> <span class="until">至 <time datetime="PT70.865S">01:10.865</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For our price puzzle, park it at its twenty percent reserve. Now put the strip back on the market.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">解開價格謎題時，先把電池停在兩成儲備，再把金條送回市場。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>邊個願意買？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.865S">01:10.865</time></a> <span class="until">至 <time datetime="PT78.472S">01:18.472</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll use three small grids to make the arithmetic visible. One offers solar power. Two want to buy.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用三個小電網看清計算。一個提供太陽能，兩個想買電。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT78.472S">01:18.472</time></a> <span class="until">至 <time datetime="PT85.390S">01:25.390</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A shop asks for eight kilowatts. A workshop asks for sixteen. Together that&#x27;s twenty four.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">商店需要 8 千瓦，工場需要 16 千瓦，合共 24 千瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT85.390S">01:25.390</time></a> <span class="until">至 <time datetime="PT90.484S">01:30.484</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Over five minutes that fills two strips. Our roof can supply just one of them.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">五分鐘內正好需要兩條，屋頂只供應到一條。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT90.484S">01:30.484</time></a> <span class="until">至 <time datetime="PT97.974S">01:37.974</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose we share what&#x27;s available in proportion to those requests. Watch the cut land one third of the way along.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設按需求比例分配，分界點落在全長的三分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT97.974S">01:37.974</time></a> <span class="until">至 <time datetime="PT105.462S">01:45.462</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">This sharing rule belongs to our example. The original simulator works with totals across a single community.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按比例分配是教學設定。原程式只彙總一個社區的數字。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT105.462S">01:45.462</time></a> <span class="until">至 <time datetime="PT112.127S">01:52.127</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now let money flow in the opposite direction. Try a price of fifteen cents per kilowatt hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">現在讓錢反方向流動。試試每度 15 美仙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT112.127S">01:52.127</time></a> <span class="until">至 <time datetime="PT120.214S">02:00.214</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The code uses a two percent fee on each side. For a full strip, buyers together pay fifteen point three cents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按程式雙方各計 2% 費用。整條電量，買家共付 15.3 美仙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT120.214S">02:00.214</time></a> <span class="until">至 <time datetime="PT127.986S">02:07.986</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The seller receives fourteen point seven. The gap is six tenths of a cent. That&#x27;s a financial gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">賣家收到 14.7 美仙。相差 0.6 美仙，這是金錢上的差額。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT127.986S">02:07.986</time></a> <span class="until">至 <time datetime="PT133.337S">02:13.337</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So the buyer and seller see different incentives even when we post just one price.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">就算只掛出一個價格，買賣雙方實際面對的誘因也有分別。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>被平方遮住的方向</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT133.337S">02:13.337</time></a> <span class="until">至 <time datetime="PT139.900S">02:19.900</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s compare three rules from the program. The simplest draws a horizontal line at fifteen cents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">比較原程式的三條規則。最簡單的是每度 15 美仙的水平線。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT139.900S">02:19.900</time></a> <span class="until">至 <time datetime="PT146.338S">02:26.338</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The next one carries the label auction. Look inside. It computes a price directly from an imbalance.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">下一條名叫「拍賣」。打開程式，它直接用供需差計價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT146.338S">02:26.338</time></a> <span class="until">至 <time datetime="PT152.039S">02:32.039</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There are no individual bids to sort here. Start with demand and subtract supply.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏沒有逐份競價排序。先用需求減去供應。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT152.039S">02:32.039</time></a> <span class="until">至 <time datetime="PT158.242S">02:38.242</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Divide by demand. Twelve short on a request of twenty four gives us positive one half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再除以需求。需要 24，還欠 12，結果是正二分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT158.242S">02:38.242</time></a> <span class="until">至 <time datetime="PT165.461S">02:45.461</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now triple the generation. Thirty six available against twenty four requested gives us negative one half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把發電量增至三倍。供應 36，需求 24，結果是負二分之一。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT165.461S">02:45.461</time></a> <span class="until">至 <time datetime="PT169.551S">02:49.551</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Take either length and build a square. What happens to the sign?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">用任何一邊的長度砌一個正方形。正負號去了哪裏？</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT169.551S">02:49.551</time></a> <span class="until">至 <time datetime="PT177.413S">02:57.413</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both squares cover a quarter of a unit. Eight cents times a quarter adds two cents to a base of twelve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩個正方形面積都是四分之一。8 美仙乘四分之一，底價 12 美仙再加 2。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT177.413S">02:57.413</time></a> <span class="until">至 <time datetime="PT183.585S">03:03.585</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s our fourteen cents. Slide either point toward balance and the quote falls along the same bowl.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這就是 14 美仙。把任何一點推向平衡，報價都沿同一條曲線下降。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT183.585S">03:03.585</time></a> <span class="until">至 <time datetime="PT191.773S">03:11.773</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The hybrid rule can tell these cases apart. It starts at ten cents, then considers demand, storage and sunlight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">混合規則分得出兩個情境。它由 10 美仙起，考慮需求、儲能和日照。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT191.773S">03:11.773</time></a> <span class="until">至 <time datetime="PT200.049S">03:20.049</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here demand is below its trigger. At the reserve the storage term adds ten cents. Solar power earns a discount.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這裏需求未達門檻。儲備水平令電價加 10 美仙，太陽能再帶來折扣。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.049S">03:20.049</time></a> <span class="until">至 <time datetime="PT206.248S">03:26.248</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the first quote, that gives eighteen and a half cents with one strip, fifteen and a half with three.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首次報價，一條是 18.5 美仙，三條是 15.5 美仙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT206.248S">03:26.248</time></a> <span class="until">至 <time datetime="PT213.335S">03:33.335</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move the battery down a hair in a separate test. The code switches formulas just below twenty percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">另做一次測試，讓電量稍降。剛低於兩成時，程式會切換公式。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT213.335S">03:33.335</time></a> <span class="until">至 <time datetime="PT222.514S">03:42.514</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At nineteen point nine percent, that first quote for one strip drops to eight point six cents. Our weekly runs never went that low.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">電量 19.9% 時，一條的首次報價跌至 8.6 美仙。一週重跑未到這麼低。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT222.514S">03:42.514</time></a> <span class="until">至 <time datetime="PT229.147S">03:49.147</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">When there&#x27;s a previous quote, it gets ten percent of the weight. That softens the jump without removing it.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有上一個報價時，舊價佔一成權重。跳幅縮小了，仍然存在。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>買家會改口嗎？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT229.147S">03:49.147</time></a> <span class="until">至 <time datetime="PT236.149S">03:56.149</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So far we&#x27;ve frozen the requests. Now let the buyers hear the quote and change their minds.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">剛才先固定需求。現在讓買家聽完報價再改變心意。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT236.149S">03:56.149</time></a> <span class="until">至 <time datetime="PT243.605S">04:03.605</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At fifteen cents, keep the shop at eight kilowatts and the workshop at sixteen. Double the price.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">15 美仙時，商店維持 8 千瓦，工場維持 16 千瓦。把價錢加倍。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT243.605S">04:03.605</time></a> <span class="until">至 <time datetime="PT250.205S">04:10.205</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The shop keeps about sixty six percent of its original request. The workshop keeps about eighty one percent.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">商店保留原需求約 66%，工場則保留約 81%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT250.205S">04:10.205</time></a> <span class="until">至 <time datetime="PT256.993S">04:16.993</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Those curves come from the two elasticities in the program. The steeper response belongs to the shop.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩條曲線用上程式裏的兩個彈性值。反應較大的是商店。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT256.993S">04:16.993</time></a> <span class="until">至 <time datetime="PT264.786S">04:24.786</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Households use a different rule. Move the price past a threshold based on a household&#x27;s own recent average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">家庭採用另一條規則。把價格推過以該戶近期平均價為準的門檻。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT264.786S">04:24.786</time></a> <span class="until">至 <time datetime="PT272.181S">04:32.181</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The fraction it offers for sale jumps. The parameters vary across homes, so the jumps needn&#x27;t happen together.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">願意出售的比例突然跳升。各戶參數有別，未必同時跳升。</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT272.181S">04:32.181</time></a> <span class="until">至 <time datetime="PT278.994S">04:38.994</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">These are decision rules. A separate game asks whether anyone could gain by changing a choice alone.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這些是決策規則。另一個博弈問題則問，有沒有人可以單獨改變決定而獲益？</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT278.994S">04:38.994</time></a> <span class="until">至 <time datetime="PT286.876S">04:46.876</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That equilibrium calculation doesn&#x27;t set the weekly trades. Let&#x27;s put the two buyer curves back into our small example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一週交易沒有採用那個均衡計算。把兩條買家曲線放回小例子。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT286.876S">04:46.876</time></a> <span class="until">至 <time datetime="PT294.431S">04:54.431</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At fourteen cents both ask for a little more. Demand after the quote is about twenty four point seven kilowatts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">14 美仙時，兩邊都多要一點。報價後需求合共約 24.7 千瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT294.431S">04:54.431</time></a> <span class="until">至 <time datetime="PT301.513S">05:01.513</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">With one strip available, the shop now gets about a third of a kilowatt hour. The workshop gets the rest.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">只有一度可分，商店現分到約三分之一度，餘下歸工場。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT301.513S">05:01.513</time></a> <span class="until">至 <time datetime="PT308.679S">05:08.679</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try three strips. Both buyers get their full requests and a little under one strip remains.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改成三度電。兩個買家都足額分到，還剩下接近一度。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>公平量度了甚麼？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT308.679S">05:08.679</time></a> <span class="until">至 <time datetime="PT315.321S">05:15.321</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the shop gets less energy, is that unfair? Look at the fraction of its request we filled.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">商店分到較少電，就代表不公平嗎？看看它的需求滿足了多少。</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT315.321S">05:15.321</time></a> <span class="until">至 <time datetime="PT322.030S">05:22.030</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Proportional sharing fills the same fraction for both buyers. Equal amounts would tell a different story.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">按比例分配時，雙方的滿足比例相同。若分到相同電量，結果便不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT322.030S">05:22.030</time></a> <span class="until">至 <time datetime="PT329.131S">05:29.131</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The weekly study asks another question. It compares three estimated rates with a benchmark of ten cents.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一週研究問另一個問題。把三個估算單價與 10 美仙基準比較。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT329.131S">05:29.131</time></a> <span class="until">至 <time datetime="PT336.539S">05:36.539</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One is a seller&#x27;s receipt per unit. The other two represent costs for commercial and industrial users.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一個是賣家每單位收入，另外兩個是商業和工業用戶的單位成本。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT336.539S">05:36.539</time></a> <span class="until">至 <time datetime="PT343.290S">05:43.290</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Fold each deviation onto the same side of the benchmark. Divide by the benchmark, then average.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把偏差摺向基準同一側，除以基準後再取平均。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT343.290S">05:43.290</time></a> <span class="until">至 <time datetime="PT350.067S">05:50.067</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For hybrid pricing the score rounds to point two four six. A smaller number means closer to that benchmark.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">混合定價的分數約為 0.246。數字越小，越接近這個基準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT350.067S">05:50.067</time></a> <span class="until">至 <time datetime="PT355.970S">05:55.970</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s a catch in the denominator. The analysis estimates sales at sixty percent of generation.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">分母有個假設。分析把售電量估成發電量的六成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT355.970S">05:55.970</time></a> <span class="until">至 <time datetime="PT362.623S">06:02.623</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">It also estimates how much each buyer group used. Change those estimates and the score can move.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">各買家群組用量也是估算。估值改變，分數亦可改變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT362.623S">06:02.623</time></a> <span class="until">至 <time datetime="PT370.181S">06:10.181</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To ask whether every household benefits, we&#x27;d need a separate comparison for each one against its outside option.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要知道每戶有沒有受惠，還要逐戶比較不參與時的選擇。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>重跑同一週</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT370.181S">06:10.181</time></a> <span class="until">至 <time datetime="PT378.330S">06:18.330</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now open the original simulation. Fifty homes, five businesses and two industrial users share one battery.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">打開原模擬。50 戶家庭、5 個商戶和 2 個工業用戶共用一個電池。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT378.330S">06:18.330</time></a> <span class="until">至 <time datetime="PT386.017S">06:26.017</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each day has two hundred eighty eight five minute intervals. Seven days give us two thousand sixteen prices for each rule.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每天有 288 個五分鐘時段。七天，每條規則得到 2,016 個報價。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT386.017S">06:26.017</time></a> <span class="until">至 <time datetime="PT393.585S">06:33.585</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We reran all three rules. The solar generation arrays matched exactly. Follow the three price traces.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">我們重跑三條規則，太陽能發電序列完全相同。跟着三條價格曲線走。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT393.585S">06:33.585</time></a> <span class="until">至 <time datetime="PT402.803S">06:42.803</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The fixed line stays at fifteen cents. Hybrid averages ten point two eight. The squared rule averages seventeen point one eight.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">固定價維持 15 美仙。混合平均 10.28，平方規則平均 17.18。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT402.803S">06:42.803</time></a> <span class="until">至 <time datetime="PT409.762S">06:49.762</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Measure the vertical spread around each mean. The squared rule has the largest standard deviation this week.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">量度各線偏離平均值的幅度。這一週，平方規則的標準差最大。</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT409.762S">06:49.762</time></a> <span class="until">至 <time datetime="PT415.497S">06:55.497</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A quiet trace over a week doesn&#x27;t guarantee that feedback will settle under other conditions.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一週曲線平靜，未能保證在其他條件下回饋也會穩定。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT415.497S">06:55.497</time></a> <span class="until">至 <time datetime="PT422.091S">07:02.091</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now add up the grid imports. Each five minute sample contributes its power divided by twelve.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再把主網輸入逐段相加。每段五分鐘，功率數值除以十二換成度數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT422.091S">07:02.091</time></a> <span class="until">至 <time datetime="PT428.692S">07:08.692</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The squared rule records the smallest total, about twenty two thousand seven hundred kilowatt hours.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平方規則記錄的總輸入最少，約 22,700 度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT428.692S">07:08.692</time></a> <span class="until">至 <time datetime="PT436.937S">07:16.937</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The exact totals on screen match the saved comparison file to its printed precision. The earlier article gives slightly different figures.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">畫面數值與原比較檔的顯示精度一致。舊文章的數字略有不同。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT436.937S">07:16.937</time></a> <span class="until">至 <time datetime="PT444.285S">07:24.285</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Before calling that a saving, check the ledger. The program can charge the battery from solar power.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">說這是節省之前，先查能量帳。程式可以用太陽能為電池充電。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT444.285S">07:24.285</time></a> <span class="until">至 <time datetime="PT452.483S">07:32.483</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">But the import calculation leaves that charging flow in the available supply. The same power can get counted twice.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">輸入計算卻把充電用的功率留在可用供應裏，可能重複計算。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT452.483S">07:32.483</time></a> <span class="until">至 <time datetime="PT458.804S">07:38.804</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">And the weekly payment sums multiply power by a unit price without the five minute duration.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一週款項加總時，程式把功率乘單價，漏了五分鐘的時段長度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT458.804S">07:38.804</time></a> <span class="until">至 <time datetime="PT466.463S">07:46.463</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a constant twelve kilowatts at fifteen cents, the missing factor makes the number twelve times too large.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以 12 千瓦、每度 15 美仙為例。漏掉時段因子，數字會變成十二倍。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>相同報價，兩個社區</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-7">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT466.463S">07:46.463</time></a> <span class="until">至 <time datetime="PT472.720S">07:52.720</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s one more limit in the settings. Grid imports are supposed to have a ceiling of two hundred kilowatts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">設定還有一條限制。主網輸入的上限設為 200 千瓦。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT472.720S">07:52.720</time></a> <span class="until">至 <time datetime="PT480.191S">08:00.191</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The import formula never applies that ceiling. The hybrid rerun crosses it in three hundred forty seven intervals.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">輸入公式未套用這個上限。混合規則重跑有 347 段超出。</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT480.191S">08:00.191</time></a> <span class="until">至 <time datetime="PT488.222S">08:08.222</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So these are comparisons inside a synthetic model. A real network would also need checks on its wires and voltages.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是合成模型內的比較。真實電網還要檢查線路與電壓等限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT488.222S">08:08.222</time></a> <span class="until">至 <time datetime="PT495.188S">08:15.188</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s leave the weekly totals and bring back our gold strip. Give the two neighborhoods identical starting requests.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">放下一週總數，拿回金條。讓兩個社區由相同的需求出發。</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT495.188S">08:15.188</time></a> <span class="until">至 <time datetime="PT504.400S">08:24.400</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">One roof supplies one strip. The other supplies three. Can the quote alone tell us which neighborhood needs more power?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">一邊的屋頂供應一度，另一邊供應三度。單靠報價，看得出哪邊還缺電嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT504.400S">08:24.400</time></a> <span class="until">至 <time datetime="PT511.602S">08:31.602</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Both started by asking for two strips. One side is a strip short. The other has a strip to spare.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩邊原需兩度，一邊少一度，另一邊多一度。</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT511.602S">08:31.602</time></a> <span class="until">至 <time datetime="PT516.178S">08:36.178</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The relative gaps are positive one half and negative one half.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">相對缺口是 +0.5 和 −0.5。</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT516.178S">08:36.178</time></a> <span class="until">至 <time datetime="PT523.046S">08:43.046</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Square either one and you get a quarter. Both quotes come back at fourteen cents per kilowatt hour.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平方後都得 0.25，報價都是每度 14 美仙。</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT523.046S">08:43.046</time></a> <span class="until">至 <time datetime="PT528.716S">08:48.716</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">To see which side still needs power, keep the sign from before we squared the gap.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要辨別哪邊缺電，保留平方前的正負號。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-11-28-blog-post-5/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>

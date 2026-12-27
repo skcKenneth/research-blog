@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.450
+One solar kilowatt-hour gets a quote of 14 cents.
+
+00:00:11.450 --> 00:00:16.941
+Triple the solar power. Why does the quote stay the same?
+
+00:00:16.941 --> 00:00:24.533
+Follow the gold strip. Each strip represents energy over five minutes.
+
+00:00:24.533 --> 00:00:29.875
+The rooftop delivers power at 12 kilowatts.
+
+00:00:29.875 --> 00:00:36.304
+Five minutes equal 1/12 hour. The area is 1 kWh.
+
+00:00:36.304 --> 00:00:43.205
+Send it to storage. Charging loses 2% in this model.
+
+00:00:43.205 --> 00:00:49.641
+Withdraw that stored amount later. Another 2% comes off.
+
+00:00:49.641 --> 00:00:56.143
+The result is 0.9604 kWh. The losses apply to different amounts.
+
+00:00:56.143 --> 00:01:03.494
+The shared battery holds 100 kWh and starts with 30.
+
+00:01:03.494 --> 00:01:10.865
+For the price puzzle, hold storage at the 20% reserve.
+
+00:01:10.865 --> 00:01:18.472
+Our teaching model has one solar seller and two buyers.
+
+00:01:18.472 --> 00:01:25.390
+A shop wants 8 kW and a workshop wants 16 kW. Together they need 24.
+
+00:01:25.390 --> 00:01:30.484
+That fills two strips in five minutes. The roof supplies just one.
+
+00:01:30.484 --> 00:01:37.974
+Share local supply in proportion to the requests. Cut at one third.
+
+00:01:37.974 --> 00:01:45.462
+Proportional sharing is our example. The archive aggregates one community.
+
+00:01:45.462 --> 00:01:52.127
+Run payments the other way at 15 cents per kWh.
+
+00:01:52.127 --> 00:02:00.214
+With a 2% buyer fee, a full strip costs the buyers 15.3 cents.
+
+00:02:00.214 --> 00:02:07.986
+The seller receives 14.7 cents. The payment gap is 0.6 cent.
+
+00:02:07.986 --> 00:02:13.337
+One posted price gives the two sides different incentives.
+
+00:02:13.337 --> 00:02:19.900
+The fixed rule draws a horizontal line at 15 cents.
+
+00:02:19.900 --> 00:02:26.338
+The rule labeled auction computes a quote directly from imbalance.
+
+00:02:26.338 --> 00:02:32.039
+No bid list is sorted. Subtract supply from demand.
+
+00:02:32.039 --> 00:02:38.242
+A shortfall of 12 on 24 gives a relative gap of +0.5.
+
+00:02:38.242 --> 00:02:45.461
+With 36 available against 24 requested, the gap is −0.5.
+
+00:02:45.461 --> 00:02:49.551
+Build a square from either length. What happens to the sign?
+
+00:02:49.551 --> 00:02:57.413
+Both areas are 0.25. Add 8 times that area to a base of 12 cents.
+
+00:02:57.413 --> 00:03:03.585
+Both give 14 cents. Moving either gap toward zero brings the quote down.
+
+00:03:03.585 --> 00:03:11.773
+Hybrid starts at 10 cents and adjusts for demand, storage and solar power.
+
+00:03:11.773 --> 00:03:20.049
+Demand stays below its trigger. The reserve adds 10 cents before the solar discount.
+
+00:03:20.049 --> 00:03:26.248
+The first hybrid quotes are 18.5 cents for one strip and 15.5 for three.
+
+00:03:26.248 --> 00:03:33.335
+In a separate stress test the formula changes just below 20% charge.
+
+00:03:33.335 --> 00:03:42.514
+At 19.9% the first quote falls to 8.6 cents. The weekly runs never went that low.
+
+00:03:42.514 --> 00:03:49.147
+A previous price gets 10% weight. Smoothing reduces the jump.
+
+00:03:49.147 --> 00:03:56.149
+Let the buyers revise their requests after hearing the quote.
+
+00:03:56.149 --> 00:04:03.605
+At 15 cents the requests are 8 and 16 kW. Double the price.
+
+00:04:03.605 --> 00:04:10.205
+The shop keeps about 66% of its request and the workshop about 81%.
+
+00:04:10.205 --> 00:04:16.993
+The two elasticities in the program make the shop more responsive.
+
+00:04:16.993 --> 00:04:24.786
+A household compares price with a threshold based on its own running average.
+
+00:04:24.786 --> 00:04:32.181
+The offered fraction jumps. Different households can switch at different prices.
+
+00:04:32.181 --> 00:04:38.994
+A separate game asks whether a unilateral change could improve a payoff.
+
+00:04:38.994 --> 00:04:46.876
+The weekly trades use separate rules. Return to the two buyers.
+
+00:04:46.876 --> 00:04:54.431
+At 14 cents adjusted demand is about 24.7 kW.
+
+00:04:54.431 --> 00:05:01.513
+One kWh is available. The shop gets about a third and the workshop the rest.
+
+00:05:01.513 --> 00:05:08.679
+Three kWh cover both buyers with just under one kWh left over.
+
+00:05:08.679 --> 00:05:15.321
+Does the smaller share hurt the shop? Look at the fraction of its request filled.
+
+00:05:15.321 --> 00:05:22.030
+Proportional sharing gives equal fulfillment. Equal quantities need not.
+
+00:05:22.030 --> 00:05:29.131
+The study compares three estimated unit rates with a 10-cent benchmark.
+
+00:05:29.131 --> 00:05:36.539
+One rate measures receipts. Two measure commercial and industrial costs.
+
+00:05:36.539 --> 00:05:43.290
+Take absolute differences, divide by the benchmark and average.
+
+00:05:43.290 --> 00:05:50.067
+Hybrid scores 0.246. Smaller means closer to this benchmark.
+
+00:05:50.067 --> 00:05:55.970
+The analysis estimates sales at 60% of generation.
+
+00:05:55.970 --> 00:06:02.623
+Buyer-group use is estimated too. Changing the estimates can move the score.
+
+00:06:02.623 --> 00:06:10.181
+Testing individual benefit requires a separate outside option for each household.
+
+00:06:10.181 --> 00:06:18.330
+The archive models 50 homes, 5 businesses, 2 industrial users and one battery.
+
+00:06:18.330 --> 00:06:26.017
+Each day has 288 intervals. Seven days give 2,016 prices per rule.
+
+00:06:26.017 --> 00:06:33.585
+The three reruns had identical solar generation. Follow the price traces.
+
+00:06:33.585 --> 00:06:42.803
+Weekly means in cents are 15 fixed, 10.28 hybrid and 17.18 squared.
+
+00:06:42.803 --> 00:06:49.762
+The squared rule has the largest price standard deviation this week.
+
+00:06:49.762 --> 00:06:55.497
+A quiet week cannot establish stability under different conditions.
+
+00:06:55.497 --> 00:07:02.091
+Multiply each grid power sample by 1/12 hour and add.
+
+00:07:02.091 --> 00:07:08.692
+The squared rule records the least import, about 22,700 kWh.
+
+00:07:08.692 --> 00:07:16.937
+The totals match the saved table at its precision. The earlier article differs.
+
+00:07:16.937 --> 00:07:24.285
+Before claiming savings, check the ledger. Solar power can charge the battery.
+
+00:07:24.285 --> 00:07:32.483
+The import formula leaves charging power in available supply. It can be counted twice.
+
+00:07:32.483 --> 00:07:38.804
+The weekly payment sums omit the five-minute duration.
+
+00:07:38.804 --> 00:07:46.463
+At 12 kW and 15 cents, omitting the interval gives 12 times the amount.
+
+00:07:46.463 --> 00:07:52.720
+The configuration lists a grid import limit of 200 kW.
+
+00:07:52.720 --> 00:08:00.191
+The code omits that cap. Hybrid exceeds it in 347 intervals.
+
+00:08:00.191 --> 00:08:08.222
+These are synthetic comparisons. Physical network limits need separate checks.
+
+00:08:08.222 --> 00:08:15.188
+Return to the gold strip and start both neighborhoods with equal requests.
+
+00:08:15.188 --> 00:08:24.400
+One roof supplies one strip, the other three. Which one needs more power?
+
+00:08:24.400 --> 00:08:31.602
+Both asked for two strips. One is short by one and the other has one extra.
+
+00:08:31.602 --> 00:08:36.178
+The relative gaps are +0.5 and −0.5.
+
+00:08:36.178 --> 00:08:43.046
+Both squares are 0.25. Both quotes are 14 cents per kWh.
+
+00:08:43.046 --> 00:08:48.716
+Keep the original sign to see which side needs power.
+
