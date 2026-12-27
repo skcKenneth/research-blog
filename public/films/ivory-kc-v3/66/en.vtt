@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.756
+Can the elbow move to a different pose and leave the tip at the same point?
+
+00:00:11.756 --> 00:00:17.126
+Keep the direction of the last link fixed too.
+
+00:00:17.126 --> 00:00:22.909
+Stretch out the three links of the planar model.
+
+00:00:22.909 --> 00:00:28.320
+The three lengths are 1, 0.8 and 0.6 meters.
+
+00:00:28.320 --> 00:00:34.717
+Turn the base alone. Every downstream point sweeps a concentric arc.
+
+00:00:34.717 --> 00:00:40.743
+Hold the first link still. The second turn pivots at its end.
+
+00:00:40.743 --> 00:00:46.622
+The second bend is relative. Add both angles to get the second heading.
+
+00:00:46.622 --> 00:00:51.646
+An equal wrist bend in the opposite direction cancels the second turn.
+
+00:00:51.646 --> 00:00:57.660
+In the target pose, the first and last links are parallel.
+
+00:00:57.660 --> 00:01:03.216
+Motion also depends on where mass sits.
+
+00:01:03.216 --> 00:01:10.261
+Centers of mass sit at 50%, 40% and 30% along the respective links.
+
+00:01:10.261 --> 00:01:16.937
+Each rising center contributes weight times height to potential energy.
+
+00:01:16.937 --> 00:01:22.905
+At equal angular speed, a center farther from the pivot moves faster.
+
+00:01:22.905 --> 00:01:30.216
+Fold the elbow. The outer mass comes closer and rotational inertia changes.
+
+00:01:30.216 --> 00:01:37.144
+The mass matrix records inertia and coupling as the pose changes.
+
+00:01:37.144 --> 00:01:45.541
+The Lagrangian is kinetic minus potential energy. Its derivatives give the dynamics.
+
+00:01:45.541 --> 00:01:52.146
+Applied torque balances the effects of motion, gravity and friction.
+
+00:01:52.146 --> 00:01:58.752
+Acceleration tells us how velocity changes. How far should we step?
+
+00:01:58.752 --> 00:02:05.170
+Separate example. A spring pulls a bead toward the center.
+
+00:02:05.170 --> 00:02:11.763
+Plot position against velocity. In these units, the exact path is a circle.
+
+00:02:11.763 --> 00:02:18.312
+One explicit Euler step follows the tangent outside the circle.
+
+00:02:18.312 --> 00:02:23.845
+The radius and step are perpendicular. Add their squared lengths.
+
+00:02:23.845 --> 00:02:29.882
+At step size 0.2 the squared radius grows 4% per step.
+
+00:02:29.882 --> 00:02:36.364
+After 30 steps the numerical energy more than triples, with no driving force.
+
+00:02:36.364 --> 00:02:42.714
+Half-sized steps over the same interval reduce the drift.
+
+00:02:42.714 --> 00:02:49.810
+Fourth-order Runge–Kutta combines four slopes in a weighted average.
+
+00:02:49.810 --> 00:02:57.017
+At the original step size, the path nearly follows the circle in this spring test.
+
+00:02:57.017 --> 00:03:04.169
+The dashed target is a fixed pose throughout the arm simulation.
+
+00:03:04.169 --> 00:03:11.751
+Start straight and still. Each error is target angle minus current angle.
+
+00:03:11.751 --> 00:03:17.138
+Proportional feedback pulls toward the target. Velocity feedback damps motion.
+
+00:03:17.138 --> 00:03:22.119
+Under PD control, the base joint rises and falls short.
+
+00:03:22.119 --> 00:03:29.347
+At rest on target, both feedback terms vanish. Gravity remains.
+
+00:03:29.347 --> 00:03:35.062
+A second controller accounts for gravity and coupled motion.
+
+00:03:35.062 --> 00:03:40.110
+Computed torque brings the simulated tip close to the target.
+
+00:03:40.110 --> 00:03:45.942
+The adaptive routine changes a multiplier on the gravity estimate.
+
+00:03:45.942 --> 00:03:52.118
+It overshoots and comes back. Compare the runs on the same basis.
+
+00:03:52.118 --> 00:03:58.474
+We reran the archived code with the same target and 1 ms steps.
+
+00:03:58.474 --> 00:04:04.468
+Square the errors over 10,000 samples, average them, then take the square root.
+
+00:04:04.468 --> 00:04:11.279
+The reported measure averages the three joint RMS errors.
+
+00:04:11.279 --> 00:04:17.241
+The rerun matches the reported ranking. Computed torque has the smallest mean error.
+
+00:04:17.241 --> 00:04:22.000
+It also has the largest integrated sum of squared torques.
+
+00:04:22.000 --> 00:04:26.738
+This effort measure and energy have different units.
+
+00:04:26.738 --> 00:04:34.199
+Every absolute error must be below 2% of its target magnitude.
+
+00:04:34.199 --> 00:04:40.755
+When the largest relative error drops below the line, every joint is inside.
+
+00:04:40.755 --> 00:04:46.698
+The adaptive run first enters at 1.264 seconds.
+
+00:04:46.698 --> 00:04:53.788
+It leaves 24 ms later. The program reports the first entry.
+
+00:04:53.788 --> 00:04:58.728
+It enters and stays through the last sample from 3.353 seconds.
+
+00:04:58.728 --> 00:05:05.680
+Computed torque stays inside from about 1.18 seconds. PD never enters.
+
+00:05:05.680 --> 00:05:13.179
+For PD, 10.00 s is the rounded last sample. The code falls back to the test end.
+
+00:05:13.179 --> 00:05:19.491
+Replay computed torque. As the arm lifts, its centers of mass rise.
+
+00:05:19.491 --> 00:05:27.338
+Kinetic energy rises and falls. Mechanical energy changes by about 38 joules.
+
+00:05:27.338 --> 00:05:32.738
+The article calls this drift. The motors supplied work during the lift.
+
+00:05:32.738 --> 00:05:39.754
+Compare the energy change with motor work less friction losses.
+
+00:05:39.754 --> 00:05:46.426
+Trapezoidal integration gives about 38.32 joules of net work.
+
+00:05:46.426 --> 00:05:53.898
+The gap is about 0.67 joules. Sampling matters. Can we check the equations directly?
+
+00:05:53.898 --> 00:06:00.790
+Separate test pose. Bend the elbow 90° and give the first two joints equal speeds.
+
+00:06:00.790 --> 00:06:08.139
+The changing mass matrix contributes to the rate of kinetic energy.
+
+00:06:08.139 --> 00:06:13.865
+The velocity coupling term must account for this contribution.
+
+00:06:13.865 --> 00:06:22.007
+Centered difference gives −2.92 W. The code’s coupling term gives −1.28 W.
+
+00:06:22.007 --> 00:06:28.712
+The gap remains about 1.64 W as the difference interval shrinks.
+
+00:06:28.712 --> 00:06:34.113
+The tracking scores reproduce, yet the model fails this consistency check.
+
+00:06:34.113 --> 00:06:41.076
+Controller and simulated arm share equations. Agreement alone cannot validate the physics.
+
+00:06:41.076 --> 00:06:47.974
+A hardware comparison needs measured mass distribution, delays and torque limits.
+
+00:06:47.974 --> 00:06:53.135
+Remember the gold tip? One matching point can hide another difference.
+
+00:06:53.135 --> 00:06:59.883
+Can the elbow change position while the tip and its direction stay fixed?
+
+00:06:59.883 --> 00:07:04.683
+Fix the tip and its direction. That fixes the wrist.
+
+00:07:04.683 --> 00:07:09.413
+The elbow must lie on a circle 1 meter from the base.
+
+00:07:09.413 --> 00:07:14.996
+The elbow must also be 0.8 meters from the wrist. The circles cross twice.
+
+00:07:14.996 --> 00:07:22.828
+Choose the other crossing. The elbow changes sides. The tip and heading match.
+
