@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delays, Limit Cycles, and Phase Diffusion: A Mathematical Framework for Optomechanically Levitated Nanoparticles · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2026-02-23-blog-post-2/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 54</span>
+<h1>Delays, Limit Cycles, and Phase Diffusion: A Mathematical Framework for Optomechanically Levitated Nanoparticles</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>One position, two futures</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT57.914S">00:57</time><span>The angle of the feedback</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT161.176S">02:41</time><span>Between two stored samples</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT216.776S">03:36</time><span>Sweeping the delay</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT255.869S">04:15</time><span>Two windows on one spiral</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT341.397S">05:41</time><span>Reading a noisy peak</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT402.058S">06:42</time><span>From wandering phase to linewidth</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT471.103S">07:51</time><span>Back to the particle</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>One position, two futures</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.910S">00:11.910</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This gold speck is at rest, right in the middle of a light trap. Which way will it move?</dd></div>
+<div><dt>English captions</dt><dd lang="en">A particle rests at the center of a light trap. Which way will it move?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.910S">00:11.910</time></a> <span class="until">to <time datetime="PT18.839S">00:18.839</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take a guess. The particle is tiny compared with the wavelength, and we&#x27;re watching just one direction.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The particle is small compared with the wavelength. Consider one axis.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.839S">00:18.839</time></a> <span class="until">to <time datetime="PT25.885S">00:25.885</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Near the center, light pulls the particle back much like a spring. Gas slows the motion down.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Light pulls toward the center. Gas damps the motion.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT25.885S">00:25.885</time></a> <span class="until">to <time datetime="PT33.487S">00:33.487</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Right here, the restoring force and drag both vanish. But somebody left the feedback on.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At rest in the middle, restoring force and drag vanish. Feedback remains active.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT33.487S">00:33.487</time></a> <span class="until">to <time datetime="PT39.181S">00:39.181</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the trace unroll. The circuit is acting on a position it recorded a little while ago.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The circuit acts on an earlier position.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.181S">00:39.181</time></a> <span class="until">to <time datetime="PT45.571S">00:45.571</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are two possible histories. Both end at the center with exactly the same velocity, zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both illustrative histories end at the center with zero velocity.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT45.571S">00:45.571</time></a> <span class="until">to <time datetime="PT52.287S">00:52.287</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One approaches from the right. The other approaches from the left. Which piece does the circuit read?</dd></div>
+<div><dt>English captions</dt><dd lang="en">One arrives from the right and one from the left. Which sample is read?</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT52.287S">00:52.287</time></a> <span class="until">to <time datetime="PT57.914S">00:57.914</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gap is the delay. To keep stepping forward we need a whole stretch of the past.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gap is the delay. Advancing the model requires a history segment.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>The angle of the feedback</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT57.914S">00:57.914</time></a> <span class="until">to <time datetime="PT63.716S">01:03.716</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Call the present position zee. We&#x27;ll measure distance and time in the trap&#x27;s own units.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use the trap&#x27;s natural units for position z and model time.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT63.716S">01:03.716</time></a> <span class="until">to <time datetime="PT70.113S">01:10.113</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The spring bends a little. A cubic correction softens the pull as the displacement grows.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A cubic term softens the restoring force.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT70.113S">01:10.113</time></a> <span class="until">to <time datetime="PT75.751S">01:15.751</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Run the earlier position through a different curve. That gives us the delayed feedback force.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A separate force curve takes the delayed position as its input.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT75.751S">01:15.751</time></a> <span class="until">to <time datetime="PT82.898S">01:22.898</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At a quarter unit to the right, the feedback points left. Reverse the old position and the force reverses.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A past position of +0.25 gives a leftward force. Reversing it reverses the force.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT82.898S">01:22.898</time></a> <span class="until">to <time datetime="PT89.264S">01:29.264</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now let the particle oscillate. The same correction can slow it down or help it along.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A push can oppose the motion or assist it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT89.264S">01:29.264</time></a> <span class="until">to <time datetime="PT96.706S">01:36.706</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the velocity arrow. A push along that arrow adds energy. A push against it removes energy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Energy enters when force and velocity agree in sign.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT96.706S">01:36.706</time></a> <span class="until">to <time datetime="PT103.466S">01:43.466</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Can the feedback replace exactly what drag takes out over a cycle? Let&#x27;s try a tiny oscillation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For a small oscillation, can feedback balance a cycle of damping?</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT103.466S">01:43.466</time></a> <span class="until">to <time datetime="PT110.041S">01:50.041</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At that scale the cubic terms fade. A delayed sine wave is just a wave shifted in angle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Linearize near zero. A delay shifts a sinusoid&#x27;s phase.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT110.041S">01:50.041</time></a> <span class="until">to <time datetime="PT116.815S">01:56.815</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn that shift into an arrow. Its length is the feedback gain, three tenths in this model.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The rotating arrow has length κ = 0.3.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT116.815S">01:56.815</time></a> <span class="until">to <time datetime="PT123.942S">02:03.942</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a steady oscillation, its horizontal component has to equal the angular frequency squared minus one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The horizontal component must equal ω² − 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT123.942S">02:03.942</time></a> <span class="until">to <time datetime="PT131.003S">02:11.003</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The vertical component has to match damping times angular frequency. Both conditions must hold together.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The vertical component must equal γω. Both conditions must hold.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT131.003S">02:11.003</time></a> <span class="until">to <time datetime="PT137.530S">02:17.530</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Sweep through frequencies. The required tip traces this curve. Where does it touch the circle?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Vary ω and find the intersections with the gain circle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT137.530S">02:17.530</time></a> <span class="until">to <time datetime="PT144.548S">02:24.548</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There are two intersections. Read each angle with both coordinates, then divide by its own angular frequency.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For each intersection use both coordinates to find the angle, then divide by ω.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT144.548S">02:24.548</time></a> <span class="until">to <time datetime="PT152.316S">02:32.316</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first delays are about point one six eight and three point five eight. Extra turns give later candidates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First candidate delays are about 0.168 and 3.580. Full turns add branches.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT152.316S">02:32.316</time></a> <span class="until">to <time datetime="PT161.176S">02:41.176</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first pair of roots moves toward growth. The second moves back toward decay. Neither tells us the eventual amplitude.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The crossings point toward growth, then decay. Nonlinear amplitude remains open.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Between two stored samples</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT161.176S">02:41.176</time></a> <span class="until">to <time datetime="PT167.627S">02:47.627</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How do we follow the motion once it grows? Start the calculation with a short, flat history.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start the numerical calculation with a constant history.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT167.627S">02:47.627</time></a> <span class="until">to <time datetime="PT173.374S">02:53.374</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before the start the position stays at one hundredth. The initial velocity is zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before the start z = 0.01. Initial velocity is zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT173.374S">02:53.374</time></a> <span class="until">to <time datetime="PT179.883S">02:59.883</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each new sample joins the trail. Count backward by the chosen delay to fetch the old position.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Append each new sample, then look back by the delay.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT179.883S">02:59.883</time></a> <span class="until">to <time datetime="PT186.394S">03:06.394</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The mark can fall between samples. Connect the neighbors and read the height along that short segment.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Interpolate linearly between adjacent stored positions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT186.394S">03:06.394</time></a> <span class="until">to <time datetime="PT192.256S">03:12.256</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A quarter of the way across takes three quarters of the first value and one quarter of the next.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A quarter step gives weights 0.75 and 0.25.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT192.256S">03:12.256</time></a> <span class="until">to <time datetime="PT200.910S">03:20.910</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Four force evaluations build each deterministic step. The middle two need the delayed position halfway through.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four Runge–Kutta stages use the delayed position at the start, midpoint and end.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.910S">03:20.910</time></a> <span class="until">to <time datetime="PT208.073S">03:28.073</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For a noisy run, add a random kick to velocity. Its size scales with the square root of the step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The added random velocity increment scales with √Δt.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT208.073S">03:28.073</time></a> <span class="until">to <time datetime="PT216.776S">03:36.776</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That extra step matters. Four deterministic stages alone give us no fourth order guarantee for the noisy path.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four drift stages do not establish fourth-order accuracy for the stochastic path.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Sweeping the delay</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT216.776S">03:36.776</time></a> <span class="until">to <time datetime="PT223.384S">03:43.384</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First switch off the kicks. Run the same starting history at a hundred and fifty different delays.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Switch off noise and repeat the same history at 150 delays.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT223.384S">03:43.384</time></a> <span class="until">to <time datetime="PT229.430S">03:49.430</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For each run keep the last forty percent. Lift the local crests straight out of the trace.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Keep the last 40% of each run and pick local maxima.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT229.430S">03:49.430</time></a> <span class="until">to <time datetime="PT236.163S">03:56.163</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Stack those heights above the delay that produced them. Each column now belongs to one trajectory.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Stack the peaks at their delay. Each column comes from one trajectory.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT236.163S">03:56.163</time></a> <span class="until">to <time datetime="PT241.725S">04:01.725</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The rise is easy to spot around a quarter. Our first linear crossing came earlier.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Growth is visible near 0.25. The linear crossing occurs earlier.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT241.725S">04:01.725</time></a> <span class="until">to <time datetime="PT249.163S">04:09.163</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slow growth needs room to show itself. A finite run can hide motion that a longer run reveals.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Slow growth can remain hidden in a finite run.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT249.163S">04:09.163</time></a> <span class="until">to <time datetime="PT255.869S">04:15.869</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Pick a column near the other edge. At three and a half, are we seeing a settled cycle?</dd></div>
+<div><dt>English captions</dt><dd lang="en">At delay 3.5, has the cycle settled?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Two windows on one spiral</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT255.869S">04:15.869</time></a> <span class="until">to <time datetime="PT262.778S">04:22.778</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Turn the position trace sideways and use velocity for height. Watch the gold point come around again.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Plot position against velocity and follow the next turn.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT262.778S">04:22.778</time></a> <span class="until">to <time datetime="PT268.248S">04:28.248</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">On this pass it comes back a little farther out. The next pass leaves another gap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each return leaves another small gap.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT268.248S">04:28.248</time></a> <span class="until">to <time datetime="PT275.212S">04:35.212</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archived portrait covers model time from one hundred twenty up to three hundred. We rebuilt that window.</dd></div>
+<div><dt>English captions</dt><dd lang="en">We recomputed the archived interval from model time 120 to 300.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT275.212S">04:35.212</time></a> <span class="until">to <time datetime="PT282.032S">04:42.032</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its largest absolute displacement rounds to point one two. The picture is still opening into a spiral.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Maximum absolute displacement rounds to 0.12. The spiral is still expanding.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT282.032S">04:42.032</time></a> <span class="until">to <time datetime="PT289.407S">04:49.407</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Keep the same equations and let the calculation run four times as long. Take an equally long window at the end.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Extend the simulation to four times its length and take an equal final window.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT289.407S">04:49.407</time></a> <span class="until">to <time datetime="PT297.395S">04:57.395</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the maximum is about point five two. Successive turns nearly lie on top of one another.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The later maximum is about 0.52. Successive turns nearly coincide.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT297.395S">04:57.395</time></a> <span class="until">to <time datetime="PT305.762S">05:05.762</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Halving the numerical step barely changes either maximum. Changing the observation window makes a much bigger difference.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Halving the step changes these maxima far less than moving the window.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT305.762S">05:05.762</time></a> <span class="until">to <time datetime="PT312.747S">05:12.747</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One starting history still can&#x27;t establish attraction from neighboring histories. That&#x27;s a separate stability test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Attraction from nearby histories still needs a separate stability test.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT312.747S">05:12.747</time></a> <span class="until">to <time datetime="PT319.785S">05:19.785</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try the delay selector. Each portrait gets its own scale, so check the number beside the orbit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each portrait rescales. Check the maximum beside the orbit.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT319.785S">05:19.785</time></a> <span class="until">to <time datetime="PT326.692S">05:26.692</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At four the motion shrinks toward zero. At one and a half nearly every turn follows the same loop.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At delay 4 motion decays. At 1.5 the turns nearly coincide.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT326.692S">05:26.692</time></a> <span class="until">to <time datetime="PT334.207S">05:34.207</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take those same positions and ask which repeating wave lines up best. That&#x27;s the tallest spectral peak.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The strongest repeating component gives the tallest spectral peak.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT334.207S">05:34.207</time></a> <span class="until">to <time datetime="PT341.397S">05:41.397</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At three and a half the strongest bin hardly moves between windows. The amplitude changed a lot more.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At delay 3.5 the peak bin stays fixed while the amplitude changes.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Reading a noisy peak</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT341.397S">05:41.397</time></a> <span class="until">to <time datetime="PT348.330S">05:48.330</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put the kicks back in. Instead of a clean repeating trace we get an irregular train of waves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Random kicks make the wave train irregular.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT348.330S">05:48.330</time></a> <span class="until">to <time datetime="PT355.603S">05:55.603</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Welch&#x27;s method cuts overlapping stretches, tapers their edges, and averages their power spectra.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Welch averages spectra from overlapping, tapered segments.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT355.603S">05:55.603</time></a> <span class="until">to <time datetime="PT362.896S">06:02.896</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each tick here counts cycles per model time unit. Multiply by two pi to get angular frequency.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The horizontal axis uses cycles per model time unit. Angular frequency is 2πf.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT362.896S">06:02.896</time></a> <span class="until">to <time datetime="PT369.453S">06:09.453</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With noise strength point zero five, our seeded run peaks near point one three six cycles per unit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At σ = 0.05 our seeded spectrum peaks near f = 0.136.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT369.453S">06:09.453</time></a> <span class="until">to <time datetime="PT376.470S">06:16.470</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archived fitting routine uses a different noise strength, point zero eight. Let&#x27;s run that case separately.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived fit uses σ = 0.08. Recompute that case separately.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT376.470S">06:16.470</time></a> <span class="until">to <time datetime="PT382.515S">06:22.515</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This time our peak falls near point one three seven. Now bring in the original fitting window.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The second run peaks near f = 0.137. Mark the original fit window.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT382.515S">06:22.515</time></a> <span class="until">to <time datetime="PT388.817S">06:28.817</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Its lower edge is point one five. That cuts off our peak and the center quoted in the tutorial.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The lower cut at 0.15 excludes our peak and the article&#x27;s quoted center.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT388.817S">06:28.817</time></a> <span class="until">to <time datetime="PT394.744S">06:34.744</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A fit to one flank is a shaky way to measure a width. Keep the reported value separate.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fitting one flank gives weak evidence for a width. Keep the archive value separate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT394.744S">06:34.744</time></a> <span class="until">to <time datetime="PT402.058S">06:42.058</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even the scaling graph labels a high fit score as expected. Its code never calculates that score.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The scaling plot labels R² &gt; 0.99 as expected. The script never computes R².</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>From wandering phase to linewidth</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT402.058S">06:42.058</time></a> <span class="until">to <time datetime="PT409.153S">06:49.153</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What would produce a clean width in theory? Imagine a stable cycle and two kinds of tiny kicks.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Assume a stable cycle and compare two small perturbations.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT409.153S">06:49.153</time></a> <span class="until">to <time datetime="PT414.699S">06:54.699</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Push outward. A stable orbit can draw the particle back toward its old radius.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A radial disturbance can relax back toward the orbit.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT414.699S">06:54.699</time></a> <span class="until">to <time datetime="PT420.893S">07:00.893</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Push along the orbit. Nothing on this autonomous cycle tells it which point it should have reached.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A tangential kick shifts the phase. The cycle has no external clock.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT420.893S">07:00.893</time></a> <span class="until">to <time datetime="PT428.292S">07:08.292</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let many copies take independent little steps in phase. Their angles spread even as their radii agree.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Independent phase increments spread the angles at a common radius.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT428.292S">07:08.292</time></a> <span class="until">to <time datetime="PT435.598S">07:15.598</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For Gaussian phase diffusion, unwrapped phase variance grows at twice the diffusion coefficient per unit time.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Unwrapped phase variance grows as 2Dφt in the Gaussian diffusion model.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT435.598S">07:15.598</time></a> <span class="until">to <time datetime="PT442.517S">07:22.517</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Average the little arrows. Their mean length decays exponentially as the angles spread.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The mean phasor decays exponentially as the angles spread.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT442.517S">07:22.517</time></a> <span class="until">to <time datetime="PT450.487S">07:30.487</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That falling envelope transforms into a rounded peak called a Lorentzian. Mark half the height above the baseline.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The exponential envelope yields a Lorentzian peak. Mark half-height.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT450.487S">07:30.487</time></a> <span class="until">to <time datetime="PT456.684S">07:36.684</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The full width in angular frequency is twice the phase diffusion coefficient under these assumptions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For ideal phase diffusion the angular full width is 2Dφ.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT456.684S">07:36.684</time></a> <span class="until">to <time datetime="PT463.380S">07:43.380</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A third harmonic triples every phase error. That multiplies its variance and ideal width by nine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Tripling phase errors multiplies variance and ideal linewidth by 9.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT463.380S">07:43.380</time></a> <span class="until">to <time datetime="PT471.103S">07:51.103</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a prediction we could test. The archived calculation doesn&#x27;t supply those independent linewidth measurements.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The harmonic prediction still needs separate linewidth measurements.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>Back to the particle</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-8">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT471.103S">07:51.103</time></a> <span class="until">to <time datetime="PT477.892S">07:57.892</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A real trap has three directions. Colored noise and an uncertain delay can also change a peak&#x27;s shape.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three-dimensional coupling, colored noise and delay jitter can change the spectrum.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT477.892S">07:57.892</time></a> <span class="until">to <time datetime="PT483.271S">08:03.271</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring back the particle at rest. This time keep the earlier positions in view.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to the resting particle with both earlier positions visible.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT483.271S">08:03.271</time></a> <span class="until">to <time datetime="PT490.683S">08:10.683</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Given the same position and velocity now, can we tell which way that first push will go?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can the same present position and velocity tell us the direction of the first push?</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT490.683S">08:10.683</time></a> <span class="until">to <time datetime="PT495.984S">08:15.984</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;re missing the history. Both copies start at the center with zero speed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both start at rest in the middle. The history is missing.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT495.984S">08:15.984</time></a> <span class="until">to <time datetime="PT501.843S">08:21.843</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For the path arriving from the right, the circuit reads positive one quarter and pushes left.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At a past position of +0.25, feedback pushes left.</dd></div>
+</dl></li>
+<li class="cue" id="cue-74">
+<p class="range"><a href="#cue-74"><time datetime="PT501.843S">08:21.843</time></a> <span class="until">to <time datetime="PT507.152S">08:27.152</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Reverse the earlier position and the initial acceleration points the other way.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reverse the past position and the initial acceleration reverses.</dd></div>
+</dl></li>
+<li class="cue" id="cue-75">
+<p class="range"><a href="#cue-75"><time datetime="PT507.152S">08:27.152</time></a> <span class="until">to <time datetime="PT515.083S">08:35.083</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That memory changes the first move. We still need separate tests for stability and for the width of a measured peak.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Memory changes the first move. Stability and linewidths need separate tests.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2026-02-23-blog-post-2/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

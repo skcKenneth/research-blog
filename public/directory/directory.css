@@ -208,3 +208,13 @@
 }
 @media(max-width:24rem){.kc-page .kc-panel-search svg,.kc-finder .kc-field svg {display:none}}
 @media print{.kc-page .kc-panel-search,.kc-finder form,.kc-find .kc-expand {display:none!important}}
+
+/* Keep the complete KC illustration visible before playback. */
+html:has(link[href$="/films/ivory-kc-v3/player.css"]) #research-film .rb-stage > .rb-start:not([hidden]) {
+  position: static;
+  transform: none;
+  display: block;
+  margin: 12px auto;
+  min-height: 44px;
+  scroll-margin-block-start: var(--reader-header-offset, 6rem);
+}
