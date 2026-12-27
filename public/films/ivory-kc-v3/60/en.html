@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Aether: Autonomous Station-Keeping of Solar-Powered HAPS via Particle Swarm Optimization and Nonlinear Flight Dynamics · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-12-19-blog-post-4/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 60</span>
+<h1>Project Aether: Autonomous Station-Keeping of Solar-Powered HAPS via Particle Swarm Optimization and Nonlinear Flight Dynamics</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>How far did the wing move?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT59.808S">00:59</time><span>A minute of energy</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT133.821S">02:13</time><span>Take the wind away</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT194.751S">03:14</time><span>What does a particle represent?</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT269.460S">04:29</time><span>Halfway between two directions</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT328.123S">05:28</time><span>Still draining after sunrise</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT399.054S">06:39</time><span>The extra step</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>How far did the wing move?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.350S">00:11.350</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">This wing catches enough sunlight to make about eighty four kilowatt hours in one simulated day.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This modeled wing collects about 84 kWh in one day.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.350S">00:11.350</time></a> <span class="until">to <time datetime="PT17.703S">00:17.703</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The aircraft uses about twenty six. That leaves more energy than the whole battery can hold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">It uses about 26 kWh. The surplus exceeds one battery&#x27;s capacity.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT17.703S">00:17.703</time></a> <span class="until">to <time datetime="PT22.342S">00:22.342</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Yet it ends the day below ninety percent. Where did the rest go?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Yet the day ends below 90% charge. Where did the rest go?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.342S">00:22.342</time></a> <span class="until">to <time datetime="PT29.877S">00:29.877</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First, watch its shadow. Can this aircraft stay over the same patch of ground while the air moves underneath it?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Watch its shadow. Can it stay over the same patch of ground in moving air?</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT29.877S">00:29.877</time></a> <span class="until">to <time datetime="PT36.443S">00:36.443</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put a dot at the center of the service area. Draw a circle with a radius of fifty kilometers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Mark the service center and draw a circle of radius 50 km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT36.443S">00:36.443</time></a> <span class="until">to <time datetime="PT42.772S">00:42.772</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Imagine the air itself is a sheet of paper. Draw the motion through the air on that sheet.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Picture the air as a moving sheet. Draw the air-relative motion on it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT42.772S">00:42.772</time></a> <span class="until">to <time datetime="PT49.133S">00:49.133</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now slide the paper. The wind adds a second arrow, and the ground sees their sum.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Slide the sheet. Wind adds a second arrow. The ground sees their sum.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT49.133S">00:49.133</time></a> <span class="until">to <time datetime="PT54.108S">00:54.108</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The aircraft can keep flying through the air even when the tip of the sum barely moves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The aircraft can keep flying while the ground displacement nearly vanishes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT54.108S">00:54.108</time></a> <span class="until">to <time datetime="PT59.808S">00:59.808</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A short ground track can still take power. Let&#x27;s see how the model pays for it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A short ground track can still cost energy. How does the model account for it?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>A minute of energy</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT59.808S">00:59.808</time></a> <span class="until">to <time datetime="PT65.561S">01:05.561</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Start with level flight. One part of the drag grows with the square of airspeed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In level flight one part of drag grows with airspeed squared.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.561S">01:05.561</time></a> <span class="until">to <time datetime="PT73.148S">01:13.148</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply that force by speed and its power grows like a cube. Double the speed and this part grows eightfold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply by speed. Doubling speed multiplies this power term by eight.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT73.148S">01:13.148</time></a> <span class="until">to <time datetime="PT79.986S">01:19.986</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The other drag term comes from producing lift. In this approximation its power falls as speed rises.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The modeled power associated with induced drag falls as speed rises.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT79.986S">01:19.986</time></a> <span class="until">to <time datetime="PT87.192S">01:27.192</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Stack those two curves, then include the propeller efficiency and the electronics. The total has a low point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add the terms, propeller losses and electronics. The sum has a low point.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT87.192S">01:27.192</time></a> <span class="until">to <time datetime="PT94.333S">01:34.333</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Climbing adds the cost of gaining height. Descending can lower the modeled draw, all the way to zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Climbing costs potential energy. Descending can reduce modeled draw to zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT94.333S">01:34.333</time></a> <span class="until">to <time datetime="PT102.016S">01:42.016</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the gold curve rise. The code gives solar power a smooth half wave between sunrise and sunset.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Solar power follows a smooth half wave between sunrise and sunset.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT102.016S">01:42.016</time></a> <span class="until">to <time datetime="PT109.220S">01:49.220</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The peak is just over eleven kilowatts. This idealized sky has no clouds or seasons.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The peak is just over 11 kW in a sky without clouds or seasons.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT109.220S">01:49.220</time></a> <span class="until">to <time datetime="PT116.301S">01:56.301</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take a thin slice. Power tells us the height. Energy is the area inside that slice.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Power is the height of the slice. Energy is its area.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT116.301S">01:56.301</time></a> <span class="until">to <time datetime="PT121.339S">02:01.339</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A constant kilowatt over one minute gives one sixtieth of a kilowatt hour.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One kilowatt for one minute gives 1/60 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT121.339S">02:01.339</time></a> <span class="until">to <time datetime="PT127.188S">02:07.188</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract the outgoing slice from the incoming one, and the difference changes the charge.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract the outgoing slice from the incoming one to change stored energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT127.188S">02:07.188</time></a> <span class="until">to <time datetime="PT133.821S">02:13.821</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s one more operation at the top of this battery. We&#x27;ll come back when the gold curve reaches it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The battery has one more rule at the top. We&#x27;ll come back to it.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Take the wind away</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT133.821S">02:13.821</time></a> <span class="until">to <time datetime="PT141.883S">02:21.883</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now bring back that moving sheet. In this synthetic weather model the wind points along one horizontal axis.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The synthetic wind acts along one horizontal axis.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT141.883S">02:21.883</time></a> <span class="until">to <time datetime="PT147.790S">02:27.790</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It changes over the day. Shift the height of the aircraft and the sheet moves at a different speed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Wind varies through the day and changes with altitude.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT147.790S">02:27.790</time></a> <span class="until">to <time datetime="PT155.758S">02:35.758</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;re going to replay one saved plan. Keep the feedback on and trace the position at the end of every minute.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Replay one saved plan with feedback. Mark the position after each minute.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT155.758S">02:35.758</time></a> <span class="until">to <time datetime="PT162.294S">02:42.294</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The ring measures distance from the center. The line on the right follows that same distance through a full day.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The trace on the right follows the same distance from the center over one day.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT162.294S">02:42.294</time></a> <span class="until">to <time datetime="PT170.425S">02:50.425</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With the original wind, the average distance is about fourteen kilometers. The farthest sample is a little over twenty seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Original wind gives a mean of 14.23 km and a maximum of 27.40 km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT170.425S">02:50.425</time></a> <span class="until">to <time datetime="PT174.664S">02:54.664</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take the wind away. Would you expect those numbers to get smaller?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Remove the wind. Would both numbers get smaller?</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT174.664S">02:54.664</time></a> <span class="until">to <time datetime="PT180.186S">03:00.186</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The farthest point does come in a little. But the average moves out past twenty three kilometers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The maximum falls to 26.05 km, but the mean rises to 23.42 km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT180.186S">03:00.186</time></a> <span class="until">to <time datetime="PT187.092S">03:07.092</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The original plan was selected with wind in the model. We held the plan fixed when we changed the weather.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The search used the original wind. The replay keeps the plan fixed when weather changes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT187.092S">03:07.092</time></a> <span class="until">to <time datetime="PT194.751S">03:14.751</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Raise the baseline wind in one more test. This time the farthest sample is about forty five and a half kilometers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With a stronger background wind the farthest sample reaches about 45.5 km.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>What does a particle represent?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT194.751S">03:14.751</time></a> <span class="until">to <time datetime="PT200.531S">03:20.531</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How did the program choose its plan? Divide the day into twelve pieces.</dd></div>
+<div><dt>English captions</dt><dd lang="en">How was the plan chosen? Divide one day into 12 segments.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT200.531S">03:20.531</time></a> <span class="until">to <time datetime="PT207.835S">03:27.835</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every piece carries three numbers for speed, heading and pitch. That&#x27;s thirty six choices packed into one point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Speed, heading and pitch in each segment give one 36-dimensional point.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT207.835S">03:27.835</time></a> <span class="until">to <time datetime="PT213.711S">03:33.711</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That point is called a particle. Moving it changes a whole day&#x27;s plan at once.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each particle represents a whole plan for one day.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT213.711S">03:33.711</time></a> <span class="until">to <time datetime="PT220.864S">03:40.864</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To see the search, shrink the problem to two dimensions. Here&#x27;s a practice landscape with a low spot.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use a separate two-dimensional example to see the search.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT220.864S">03:40.864</time></a> <span class="until">to <time datetime="PT227.539S">03:47.539</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each particle remembers the best place it has seen. The swarm also remembers the best place anyone has seen.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each particle remembers its own best. The swarm remembers the best across the group.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT227.539S">03:47.539</time></a> <span class="until">to <time datetime="PT235.551S">03:55.551</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three arrows shape the next move. Some momentum, a pull toward personal memory and a pull toward shared memory.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Momentum, personal memory and shared memory contribute to the next move.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT235.551S">03:55.551</time></a> <span class="until">to <time datetime="PT242.057S">04:02.057</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Random weights change the two pulls. As the points move, a better discovery can redirect the group.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Random weights change the pulls. A better discovery can redirect the swarm.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT242.057S">04:02.057</time></a> <span class="until">to <time datetime="PT249.832S">04:09.832</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Return to the aircraft. The score starts with mean distance in meters, then adds penalties for violations.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The flight score starts with mean distance in meters and adds penalties.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT249.832S">04:09.832</time></a> <span class="until">to <time datetime="PT256.438S">04:16.438</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One large excursion can matter even when the average looks good. Check the worst point separately.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A good mean can hide one large excursion. Check the maximum separately.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT256.438S">04:16.438</time></a> <span class="until">to <time datetime="PT261.475S">04:21.475</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archive keeps forty eight best scores. The last eleven are identical.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archive keeps 48 best scores. The last 11 are identical.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT261.475S">04:21.475</time></a> <span class="until">to <time datetime="PT269.460S">04:29.460</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A flat tail explains why the search stopped. It can&#x27;t tell us whether a better plan exists somewhere else.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The flat tail explains stopping. A better plan elsewhere remains possible.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Halfway between two directions</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT269.460S">04:29.460</time></a> <span class="until">to <time datetime="PT275.135S">04:35.135</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now pull one heading out of the plan. Is this the direction the model actually uses?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Is the planned heading the one the model actually uses?</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT275.135S">04:35.135</time></a> <span class="until">to <time datetime="PT280.388S">04:40.388</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A feedback rule blends that direction with another one pointing back toward the center.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Feedback blends the planned heading with the direction toward the center.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT280.388S">04:40.388</time></a> <span class="until">to <time datetime="PT288.106S">04:48.106</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try averaging three hundred and fifty nine degrees and one degree. Both arrows face almost exactly the same way.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Try averaging 359° and 1°. Their arrows nearly agree.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT288.106S">04:48.106</time></a> <span class="until">to <time datetime="PT293.193S">04:53.193</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Average the numbers and you get a hundred and eighty. The arrow points backward.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The arithmetic mean points backward at 180°.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT293.193S">04:53.193</time></a> <span class="until">to <time datetime="PT300.199S">05:00.199</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Instead, draw two unit arrows. Split the distance between their tips, and read the direction from the center.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Draw two unit arrows. Read the direction of the midpoint between their tips.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT300.199S">05:00.199</time></a> <span class="until">to <time datetime="PT305.096S">05:05.096</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The sideways components cancel. We&#x27;re back at zero degrees, right between them.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The transverse components cancel. The midpoint points at 0°.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT305.096S">05:05.096</time></a> <span class="until">to <time datetime="PT312.132S">05:12.132</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The weights shift as the aircraft drifts. There&#x27;s a separate correction for pitch when the height changes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The weights change with drift. Height errors also affect pitch.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT312.132S">05:12.132</time></a> <span class="until">to <time datetime="PT320.534S">05:20.534</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Disconnect feedback and replay the same plan. Now thirteen hundred and ninety five of the day&#x27;s samples lie outside the ring.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Without feedback, 1,395 of the day&#x27;s 1,440 samples fall outside the ring.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT320.534S">05:20.534</time></a> <span class="until">to <time datetime="PT328.123S">05:28.123</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With feedback, none do. The search evaluated the two together, so that&#x27;s the combination we&#x27;re testing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With feedback, none do. The search evaluated the plan and feedback together.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Still draining after sunrise</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT328.123S">05:28.123</time></a> <span class="until">to <time datetime="PT335.369S">05:35.369</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s look at the charge in that original replay. At midnight we start halfway up a fifty kilowatt hour battery.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The original replay starts at midnight with 25 of 50 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT335.369S">05:35.369</time></a> <span class="until">to <time datetime="PT339.298S">05:39.298</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before sunrise, most minutes draw on that reserve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before sunrise, most minutes draw on that reserve.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT339.298S">05:39.298</time></a> <span class="until">to <time datetime="PT343.224S">05:43.224</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here&#x27;s sunrise. Shouldn&#x27;t the battery start filling now?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The sun rises. Does the battery start filling now?</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT343.224S">05:43.224</time></a> <span class="until">to <time datetime="PT350.725S">05:50.725</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look closer. Gold is incoming power. Until it overtakes the draw, the battery still pays the difference.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Gold marks input power. The battery supplies the gap until input overtakes draw.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT350.725S">05:50.725</time></a> <span class="until">to <time datetime="PT355.793S">05:55.793</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The low point comes thirty three minutes after sunrise, at about thirty nine percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The minimum comes 33 minutes after sunrise at 38.59% charge.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT355.793S">05:55.793</time></a> <span class="until">to <time datetime="PT361.239S">06:01.239</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the battery fills. Just before the middle of the day, it reaches the ceiling.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Charge rises and reaches the ceiling shortly before midday.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT361.239S">06:01.239</time></a> <span class="until">to <time datetime="PT369.182S">06:09.182</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow the flat stretch. Every minute the model adds the difference, then clips the result to the battery&#x27;s capacity.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each minute the model adds net input, then clips the result at capacity.</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT369.182S">06:09.182</time></a> <span class="until">to <time datetime="PT374.796S">06:14.796</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Count the clipped steps. There are three hundred and fifty nine of them, almost six hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">359 clipped steps span almost six hours.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT374.796S">06:14.796</time></a> <span class="until">to <time datetime="PT382.485S">06:22.485</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Could we store the extra energy as height instead? Take the entire allowed band, from eighteen to twenty two kilometers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">What could height store across the entire allowed band from 18 to 22 km?</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT382.485S">06:22.485</time></a> <span class="until">to <time datetime="PT389.262S">06:29.262</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For this seventy five kilogram model, that whole climb adds less than one kilowatt hour of potential energy.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For a mass of 75 kg, that entire climb adds less than 1 kWh of potential energy.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT389.262S">06:29.262</time></a> <span class="until">to <time datetime="PT399.054S">06:39.054</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The replay uses a narrower band. Going downhill can save power here, but the code never turns descent into electrical generation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The replay covers less height. Descent can reduce draw but never generates electricity here.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>The extra step</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT399.054S">06:39.054</time></a> <span class="until">to <time datetime="PT408.500S">06:48.500</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before we close the energy account, let&#x27;s count the samples. At one step per minute, we expect fourteen hundred and forty steps per day.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One day takes 1,440 one-minute steps.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT408.500S">06:48.500</time></a> <span class="until">to <time datetime="PT416.326S">06:56.326</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The original loop takes one more. Adding a sixtieth of an hour repeatedly leaves the clock just shy of the stopping point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Repeated floating-point addition leaves the clock just short. The loop takes one extra step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT416.326S">06:56.326</time></a> <span class="until">to <time datetime="PT421.892S">07:01.892</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Include that extra sample and the mean distance in meters matches the saved score.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Including the extra step reproduces the saved score as a mean distance in meters.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT421.892S">07:01.892</time></a> <span class="until">to <time datetime="PT428.708S">07:08.708</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Trim it off and we have exactly one day. The average changes by barely more than a meter.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Trim the last step for exactly one day. The mean shifts by just over a meter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT428.708S">07:08.708</time></a> <span class="until">to <time datetime="PT435.418S">07:15.418</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now try a different question. What happens to the farthest point if the model updates twice as often?</dd></div>
+<div><dt>English captions</dt><dd lang="en">What if we double the update rate? Watch the farthest sample.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT435.418S">07:15.418</time></a> <span class="until">to <time datetime="PT443.347S">07:23.347</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With two minute steps the peak distance is about twenty nine and a half kilometers. With half minute steps it&#x27;s closer to twenty six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The peak falls from 29.47 km at 120-second steps to 26.04 km at 30-second steps.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT443.347S">07:23.347</time></a> <span class="until">to <time datetime="PT450.373S">07:30.373</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The plan stayed fixed. We changed how often the model moves, samples the path and applies feedback.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The plan stays fixed. Motion, sampling and feedback all update at a different rate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT450.373S">07:30.373</time></a> <span class="until">to <time datetime="PT459.007S">07:39.007</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So those distances describe sampled paths under synthetic wind and instantaneous steering. A real flight would be a different test.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These sampled paths assume synthetic wind and instant steering. Flight testing is separate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT459.007S">07:39.007</time></a> <span class="until">to <time datetime="PT465.367S">07:45.367</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s return to that first day. Where did all the extra sunlight go?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to that first day. Where did the extra solar energy go?</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT465.367S">07:45.367</time></a> <span class="until">to <time datetime="PT471.008S">07:51.008</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take the draw away from the sunlight. That leaves fifty eight point four two kilowatt hours.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Solar input minus draw leaves 58.42 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT471.008S">07:51.008</time></a> <span class="until">to <time datetime="PT475.960S">07:55.960</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the top of the battery, the model clips away thirty eight point seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The capacity limit clips 38.70 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT475.960S">07:55.960</time></a> <span class="until">to <time datetime="PT482.565S">08:02.565</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That leaves a gain of nineteen point seven two. Add it to the twenty five we started with.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add the 19.72 kWh gain to the initial 25 kWh.</dd></div>
+</dl></li>
+<li class="cue" id="cue-73">
+<p class="range"><a href="#cue-73"><time datetime="PT482.565S">08:02.565</time></a> <span class="until">to <time datetime="PT489.990S">08:09.990</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We finish with forty four point seven two. After sunset, we can only use the sunshine we managed to keep.</dd></div>
+<div><dt>English captions</dt><dd lang="en">We finish with 44.72 kWh. After sunset only stored sunshine remains.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-12-19-blog-post-4/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

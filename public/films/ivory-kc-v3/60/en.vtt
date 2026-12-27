@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.350
+This modeled wing collects about 84 kWh in one day.
+
+00:00:11.350 --> 00:00:17.703
+It uses about 26 kWh. The surplus exceeds one battery's capacity.
+
+00:00:17.703 --> 00:00:22.342
+Yet the day ends below 90% charge. Where did the rest go?
+
+00:00:22.342 --> 00:00:29.877
+Watch its shadow. Can it stay over the same patch of ground in moving air?
+
+00:00:29.877 --> 00:00:36.443
+Mark the service center and draw a circle of radius 50 km.
+
+00:00:36.443 --> 00:00:42.772
+Picture the air as a moving sheet. Draw the air-relative motion on it.
+
+00:00:42.772 --> 00:00:49.133
+Slide the sheet. Wind adds a second arrow. The ground sees their sum.
+
+00:00:49.133 --> 00:00:54.108
+The aircraft can keep flying while the ground displacement nearly vanishes.
+
+00:00:54.108 --> 00:00:59.808
+A short ground track can still cost energy. How does the model account for it?
+
+00:00:59.808 --> 00:01:05.561
+In level flight one part of drag grows with airspeed squared.
+
+00:01:05.561 --> 00:01:13.148
+Multiply by speed. Doubling speed multiplies this power term by eight.
+
+00:01:13.148 --> 00:01:19.986
+The modeled power associated with induced drag falls as speed rises.
+
+00:01:19.986 --> 00:01:27.192
+Add the terms, propeller losses and electronics. The sum has a low point.
+
+00:01:27.192 --> 00:01:34.333
+Climbing costs potential energy. Descending can reduce modeled draw to zero.
+
+00:01:34.333 --> 00:01:42.016
+Solar power follows a smooth half wave between sunrise and sunset.
+
+00:01:42.016 --> 00:01:49.220
+The peak is just over 11 kW in a sky without clouds or seasons.
+
+00:01:49.220 --> 00:01:56.301
+Power is the height of the slice. Energy is its area.
+
+00:01:56.301 --> 00:02:01.339
+One kilowatt for one minute gives 1/60 kWh.
+
+00:02:01.339 --> 00:02:07.188
+Subtract the outgoing slice from the incoming one to change stored energy.
+
+00:02:07.188 --> 00:02:13.821
+The battery has one more rule at the top. We'll come back to it.
+
+00:02:13.821 --> 00:02:21.883
+The synthetic wind acts along one horizontal axis.
+
+00:02:21.883 --> 00:02:27.790
+Wind varies through the day and changes with altitude.
+
+00:02:27.790 --> 00:02:35.758
+Replay one saved plan with feedback. Mark the position after each minute.
+
+00:02:35.758 --> 00:02:42.294
+The trace on the right follows the same distance from the center over one day.
+
+00:02:42.294 --> 00:02:50.425
+Original wind gives a mean of 14.23 km and a maximum of 27.40 km.
+
+00:02:50.425 --> 00:02:54.664
+Remove the wind. Would both numbers get smaller?
+
+00:02:54.664 --> 00:03:00.186
+The maximum falls to 26.05 km, but the mean rises to 23.42 km.
+
+00:03:00.186 --> 00:03:07.092
+The search used the original wind. The replay keeps the plan fixed when weather changes.
+
+00:03:07.092 --> 00:03:14.751
+With a stronger background wind the farthest sample reaches about 45.5 km.
+
+00:03:14.751 --> 00:03:20.531
+How was the plan chosen? Divide one day into 12 segments.
+
+00:03:20.531 --> 00:03:27.835
+Speed, heading and pitch in each segment give one 36-dimensional point.
+
+00:03:27.835 --> 00:03:33.711
+Each particle represents a whole plan for one day.
+
+00:03:33.711 --> 00:03:40.864
+Use a separate two-dimensional example to see the search.
+
+00:03:40.864 --> 00:03:47.539
+Each particle remembers its own best. The swarm remembers the best across the group.
+
+00:03:47.539 --> 00:03:55.551
+Momentum, personal memory and shared memory contribute to the next move.
+
+00:03:55.551 --> 00:04:02.057
+Random weights change the pulls. A better discovery can redirect the swarm.
+
+00:04:02.057 --> 00:04:09.832
+The flight score starts with mean distance in meters and adds penalties.
+
+00:04:09.832 --> 00:04:16.438
+A good mean can hide one large excursion. Check the maximum separately.
+
+00:04:16.438 --> 00:04:21.475
+The archive keeps 48 best scores. The last 11 are identical.
+
+00:04:21.475 --> 00:04:29.460
+The flat tail explains stopping. A better plan elsewhere remains possible.
+
+00:04:29.460 --> 00:04:35.135
+Is the planned heading the one the model actually uses?
+
+00:04:35.135 --> 00:04:40.388
+Feedback blends the planned heading with the direction toward the center.
+
+00:04:40.388 --> 00:04:48.106
+Try averaging 359° and 1°. Their arrows nearly agree.
+
+00:04:48.106 --> 00:04:53.193
+The arithmetic mean points backward at 180°.
+
+00:04:53.193 --> 00:05:00.199
+Draw two unit arrows. Read the direction of the midpoint between their tips.
+
+00:05:00.199 --> 00:05:05.096
+The transverse components cancel. The midpoint points at 0°.
+
+00:05:05.096 --> 00:05:12.132
+The weights change with drift. Height errors also affect pitch.
+
+00:05:12.132 --> 00:05:20.534
+Without feedback, 1,395 of the day's 1,440 samples fall outside the ring.
+
+00:05:20.534 --> 00:05:28.123
+With feedback, none do. The search evaluated the plan and feedback together.
+
+00:05:28.123 --> 00:05:35.369
+The original replay starts at midnight with 25 of 50 kWh.
+
+00:05:35.369 --> 00:05:39.298
+Before sunrise, most minutes draw on that reserve.
+
+00:05:39.298 --> 00:05:43.224
+The sun rises. Does the battery start filling now?
+
+00:05:43.224 --> 00:05:50.725
+Gold marks input power. The battery supplies the gap until input overtakes draw.
+
+00:05:50.725 --> 00:05:55.793
+The minimum comes 33 minutes after sunrise at 38.59% charge.
+
+00:05:55.793 --> 00:06:01.239
+Charge rises and reaches the ceiling shortly before midday.
+
+00:06:01.239 --> 00:06:09.182
+Each minute the model adds net input, then clips the result at capacity.
+
+00:06:09.182 --> 00:06:14.796
+359 clipped steps span almost six hours.
+
+00:06:14.796 --> 00:06:22.485
+What could height store across the entire allowed band from 18 to 22 km?
+
+00:06:22.485 --> 00:06:29.262
+For a mass of 75 kg, that entire climb adds less than 1 kWh of potential energy.
+
+00:06:29.262 --> 00:06:39.054
+The replay covers less height. Descent can reduce draw but never generates electricity here.
+
+00:06:39.054 --> 00:06:48.500
+One day takes 1,440 one-minute steps.
+
+00:06:48.500 --> 00:06:56.326
+Repeated floating-point addition leaves the clock just short. The loop takes one extra step.
+
+00:06:56.326 --> 00:07:01.892
+Including the extra step reproduces the saved score as a mean distance in meters.
+
+00:07:01.892 --> 00:07:08.708
+Trim the last step for exactly one day. The mean shifts by just over a meter.
+
+00:07:08.708 --> 00:07:15.418
+What if we double the update rate? Watch the farthest sample.
+
+00:07:15.418 --> 00:07:23.347
+The peak falls from 29.47 km at 120-second steps to 26.04 km at 30-second steps.
+
+00:07:23.347 --> 00:07:30.373
+The plan stays fixed. Motion, sampling and feedback all update at a different rate.
+
+00:07:30.373 --> 00:07:39.007
+These sampled paths assume synthetic wind and instant steering. Flight testing is separate.
+
+00:07:39.007 --> 00:07:45.367
+Return to that first day. Where did the extra solar energy go?
+
+00:07:45.367 --> 00:07:51.008
+Solar input minus draw leaves 58.42 kWh.
+
+00:07:51.008 --> 00:07:55.960
+The capacity limit clips 38.70 kWh.
+
+00:07:55.960 --> 00:08:02.565
+Add the 19.72 kWh gain to the initial 25 kWh.
+
+00:08:02.565 --> 00:08:09.990
+We finish with 44.72 kWh. After sunset only stored sunshine remains.
+
