@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Does a Traffic Jam Travel Backward? · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2026-01-10-blog-post-2/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 57</span>
+<h1>Why Does a Traffic Jam Travel Backward?</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>Which way does a slowdown travel?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT63.025S">01:03</time><span>Close the loop</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT115.772S">01:55</time><span>Who feels a lane change?</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT171.663S">02:51</time><span>Check the car bodies first</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT226.272S">03:46</time><span>Trace the speed minima</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT284.213S">04:44</time><span>Flow and disturbance size</span></a></li>
+<li><a href="#chapter-7"><time datetime="PT342.836S">05:42</time><span>Change the mix, density and step</span></a></li>
+<li><a href="#chapter-8"><time datetime="PT400.905S">06:40</time><span>Back to the gold car</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>Which way does a slowdown travel?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.579S">00:12.579</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the gold car. It moves forward. Now watch the brake lights. How can they sweep the other way?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold car moves forward. Why do brake lights spread backward?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.579S">00:12.579</time></a> <span class="until">to <time datetime="PT18.909S">00:18.909</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Follow one pair of cars. There&#x27;s nothing blocking the road, just a gap between two bumpers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Follow one pair. The road is clear except for the car ahead.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT18.909S">00:18.909</time></a> <span class="until">to <time datetime="PT26.421S">00:26.421</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The intelligent driver model balances two effects. An empty road lets the driver accelerate toward a chosen speed.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The Intelligent Driver Model balances a free-road term and an interaction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT26.421S">00:26.421</time></a> <span class="until">to <time datetime="PT33.185S">00:33.185</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A close leader pulls that acceleration down. Halve the gap, and the size of this braking term quadruples.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Halve the gap and the braking term quadruples at fixed speeds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT33.185S">00:33.185</time></a> <span class="until">to <time datetime="PT39.870S">00:39.870</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">To see why, build the gap this driver wants. Start with two meters even at a standstill.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Build the desired gap from a 2 m standstill allowance.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.870S">00:39.870</time></a> <span class="until">to <time datetime="PT46.494S">00:46.494</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At fifteen meters a second, a headway setting of one point six seconds adds twenty four meters.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 15 m/s a headway of 1.6 s adds 24 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT46.494S">00:46.494</time></a> <span class="until">to <time datetime="PT54.541S">00:54.541</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let the leader slow down by two meters a second. The closing speed now stretches that target another twelve meters or so.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A closing speed of 2 m/s adds about 12 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT54.541S">00:54.541</time></a> <span class="until">to <time datetime="PT63.025S">01:03.025</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That larger target feeds back into the squared ratio. Our follower brakes, becoming the next driver&#x27;s slower leader.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The squared ratio grows. The follower becomes the next slower leader.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Close the loop</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT63.025S">01:03.025</time></a> <span class="until">to <time datetime="PT68.671S">01:08.671</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s join the ends of this road. Now a pulse has room to travel without running out of cars.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Close the road into a ring so the pulse can keep traveling.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT68.671S">01:08.671</time></a> <span class="until">to <time datetime="PT76.498S">01:16.498</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archive uses two lanes around a loop fifteen hundred meters long. Each modeled car is five meters long.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived two-lane loop is 1,500 m long. Cars are 5 m long.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT76.498S">01:16.498</time></a> <span class="until">to <time datetime="PT82.839S">01:22.839</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put one car at fourteen ninety and its leader at ten. The two front bumpers are only twenty meters apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fronts at 1,490 m and 10 m are 20 m apart along the ring.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT82.839S">01:22.839</time></a> <span class="until">to <time datetime="PT89.973S">01:29.973</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Wrap that forward distance first. Then subtract the leader&#x27;s length. Fifteen meters of road are clear.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Wrap front-to-front distance first. Subtract 5 m to get 15 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT89.973S">01:29.973</time></a> <span class="until">to <time datetime="PT96.514S">01:36.514</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Would it matter if we subtracted first and then wrapped? Move the fronts just two meters apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reverse the order and put the fronts just 2 m apart.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT96.514S">01:36.514</time></a> <span class="until">to <time datetime="PT102.096S">01:42.096</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Five meters of car won&#x27;t fit in two meters. The correct gap is negative three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A 5 m car overlaps by 3 m. The signed gap is −3 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT102.096S">01:42.096</time></a> <span class="until">to <time datetime="PT108.761S">01:48.761</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archived routine can wrap that negative number into almost a mile of apparently empty road.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archived order can turn that into 1,497 m of apparent room.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT108.761S">01:48.761</time></a> <span class="until">to <time datetime="PT115.772S">01:55.772</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A braking guard only sees the gap it&#x27;s handed. It can&#x27;t catch an overlap disguised as open road.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The braking guard cannot detect an overlap hidden by wrapping.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Who feels a lane change?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT115.772S">01:55.772</time></a> <span class="until">to <time datetime="PT123.175S">02:03.175</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now open the next lane. Our gold car would like to pass. Which drivers feel the move immediately?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The gold car wants to pass. Who feels the move immediately?</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT123.175S">02:03.175</time></a> <span class="until">to <time datetime="PT129.511S">02:09.511</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s our driver, the follower left behind, and the driver who would suddenly have a new leader.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Track the car itself, its old follower and the new follower.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT129.511S">02:09.511</time></a> <span class="until">to <time datetime="PT136.803S">02:16.803</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The lane change rule asks two questions. First, how hard would that new follower have to brake?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first MOBIL test checks braking by the new follower.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT136.803S">02:16.803</time></a> <span class="until">to <time datetime="PT144.399S">02:24.399</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Leave twelve meters behind us. In this example the new follower would brake at over seven meters per second squared.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At a 12 m rear gap, the modeled deceleration exceeds 7 m/s².</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT144.399S">02:24.399</time></a> <span class="until">to <time datetime="PT151.027S">02:31.027</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The model&#x27;s cutoff is four, so the move fails. Slide the follower back another six meters.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The model rejects it at a limit of 4. Add 6 m behind.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT151.027S">02:31.027</time></a> <span class="until">to <time datetime="PT158.441S">02:38.441</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the braking check passes. Add our acceleration gain to one fifth of the two followers&#x27; combined change.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Now add the driver&#x27;s gain to 20% of the followers&#x27; combined change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT158.441S">02:38.441</time></a> <span class="until">to <time datetime="PT164.206S">02:44.206</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The score tops two. That&#x27;s well above the required two tenths in this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The score exceeds 2 m/s², above the 0.2 threshold.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT164.206S">02:44.206</time></a> <span class="until">to <time datetime="PT171.663S">02:51.663</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both tests pass for this one move. But what happens if everybody makes decisions from the same snapshot?</dd></div>
+<div><dt>English captions</dt><dd lang="en">One move passes. What if all drivers decide from the same snapshot?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>Check the car bodies first</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT171.663S">02:51.663</time></a> <span class="until">to <time datetime="PT178.663S">02:58.663</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">I checked the archived program with a new random seed, fifty seven. Watch cars six and seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A fresh seed-57 check of the archived code follows cars 6 and 7.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT178.663S">02:58.663</time></a> <span class="until">to <time datetime="PT185.428S">03:05.428</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">They start side by side. One tenth of a second later, the program puts them in the same lane.</dd></div>
+<div><dt>English captions</dt><dd lang="en">They start side by side. After 0.1 s they share a lane.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT185.428S">03:05.428</time></a> <span class="until">to <time datetime="PT192.420S">03:12.420</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Their fronts are less than a fifth of a meter apart. Count around the ring and fifteen pairs overlap.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Their fronts are under 0.2 m apart. Fifteen pairs overlap at step one.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT192.420S">03:12.420</time></a> <span class="until">to <time datetime="PT199.080S">03:19.080</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s one fresh run. The old figures don&#x27;t tell us their seed or give us the individual records.</dd></div>
+<div><dt>English captions</dt><dd lang="en">This is a fresh run. The archived figures lack a seed and raw histories.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT199.080S">03:19.080</time></a> <span class="until">to <time datetime="PT204.994S">03:24.994</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program assigns each of sixty cars a one in five chance of getting the automated settings.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Each of 60 cars has a 20% chance of automated settings.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT204.994S">03:24.994</time></a> <span class="until">to <time datetime="PT212.573S">03:32.573</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The time gap drops from one point six seconds to six tenths. Both acceleration parameters change too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Headway falls from 1.6 s to 0.6 s. Both acceleration parameters change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT212.573S">03:32.573</time></a> <span class="until">to <time datetime="PT218.823S">03:38.823</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Look at the brake command near fifty seconds. It picks the first car in a list that can change order.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Near 50 s the code brakes the first car in a changing list.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT218.823S">03:38.823</time></a> <span class="until">to <time datetime="PT226.272S">03:46.272</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Three different cars got that command in this check. Let&#x27;s isolate one pulse and follow it ourselves.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Three different cars received it here. Isolate one pulse in a new experiment.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Trace the speed minima</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT226.272S">03:46.272</time></a> <span class="until">to <time datetime="PT234.075S">03:54.075</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For our new experiment, close the second lane. Keep the same following equation and the same length of road.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A new single-lane experiment keeps the IDM equation and ring length.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT234.075S">03:54.075</time></a> <span class="until">to <time datetime="PT241.202S">04:01.202</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Fit sixty human model cars around the loop. Choose a common speed where each acceleration is zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Find an equilibrium speed for 60 human-model cars.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT241.202S">04:01.202</time></a> <span class="until">to <time datetime="PT247.888S">04:07.888</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each front is twenty five meters from the next. Subtract five, and the clear gap is twenty.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fronts are 25 m apart. The clear gap is 20 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT247.888S">04:07.888</time></a> <span class="until">to <time datetime="PT256.176S">04:16.176</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take four meters a second off the gold car&#x27;s speed, just once. Watch its neighbors pick up the disturbance.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reduce the gold car&#x27;s initial speed by 4 m/s once.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT256.176S">04:16.176</time></a> <span class="until">to <time datetime="PT264.492S">04:24.492</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each curve now traces a car&#x27;s position. Mark the instant when that car moves slowest in the observation window.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Trace position and mark each car’s slowest instant in the window.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT264.492S">04:24.492</time></a> <span class="until">to <time datetime="PT271.672S">04:31.672</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The cars climb the graph as they move forward. But the marked points drift toward smaller road positions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Cars climb the graph. The slowest points move toward smaller positions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT271.672S">04:31.672</time></a> <span class="until">to <time datetime="PT278.074S">04:38.074</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Fit a line to the first sixteen marks. Its slope is about negative two and a half meters a second.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A fit to the first 16 marks gives about −2.56 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT278.074S">04:38.074</time></a> <span class="until">to <time datetime="PT284.213S">04:44.213</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">No car drove backward. That slope belongs to a pattern passed along the line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">No car reversed. The negative slope belongs to the slowdown pattern.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Flow and disturbance size</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT284.213S">04:44.213</time></a> <span class="until">to <time datetime="PT290.498S">04:50.498</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Does a smaller wave automatically mean a road can carry more cars? That&#x27;s a different measurement.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Does a smaller disturbance imply greater capacity?</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT290.498S">04:50.498</time></a> <span class="until">to <time datetime="PT298.185S">04:58.185</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Count cars per kilometer. Multiply by the average speed in kilometers per hour, and you get hourly flow.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Density times mean speed gives flow in vehicles per hour.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT298.185S">04:58.185</time></a> <span class="until">to <time datetime="PT305.994S">05:05.994</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With sixty cars across both lanes, the archive reports forty per kilometer. Our sixty now share one lane.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archive counts 40 per km across two lanes. Our 60 share one lane.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT305.994S">05:05.994</time></a> <span class="until">to <time datetime="PT314.441S">05:14.441</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A capacity comparison would look for the peak of flow as we vary density. Two samples alone can&#x27;t locate that peak.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Estimating capacity requires a density sweep for peak flow.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT314.441S">05:14.441</time></a> <span class="until">to <time datetime="PT321.649S">05:21.649</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The written account gives mixed traffic a gain of about twenty four percent. Check the saved plot before accepting it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The article claims about a 24% gain. Check its saved figure.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT321.649S">05:21.649</time></a> <span class="until">to <time datetime="PT328.064S">05:28.064</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The tallest spike in that picture is actually on the human curve. The promised error bars aren&#x27;t there either.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The tallest archived spike is on the human curve. Error bars are absent.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT328.064S">05:28.064</time></a> <span class="until">to <time datetime="PT336.389S">05:36.389</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The sweep script runs once at each density for each scenario. We can&#x27;t infer a reliable capacity gain from that.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The script runs once per density and scenario. The gain remains unverified.</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT336.389S">05:36.389</time></a> <span class="until">to <time datetime="PT342.836S">05:42.836</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s ask a question we can measure directly. How much of the initial disturbance is left later on?</dd></div>
+<div><dt>English captions</dt><dd lang="en">How much of the speed disturbance remains later?</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-7" aria-labelledby="heading-7">
+<div class="ch">
+<h2 id="heading-7"><b>07</b>Change the mix, density and step</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-7">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT342.836S">05:42.836</time></a> <span class="until">to <time datetime="PT351.819S">05:51.819</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Measure every car&#x27;s departure from the starting equilibrium speed. Square those differences so opposite signs can&#x27;t cancel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Square each car’s deviation from its starting equilibrium speed.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT351.819S">05:51.819</time></a> <span class="until">to <time datetime="PT357.820S">05:57.820</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Average across the cars and take the square root. Repeat once a second to draw this curve.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Average across cars and take the square root once per second.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT357.820S">05:57.820</time></a> <span class="until">to <time datetime="PT364.558S">06:04.558</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Compare the last thirty samples with the first thirty. A ratio below one means a smaller late average.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Divide the last 30-sample mean by the first. Below 1 means a smaller late mean.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT364.558S">06:04.558</time></a> <span class="until">to <time datetime="PT371.254S">06:11.254</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With sixty human model cars, that ratio is about point eight three. Now change every fifth car.</dd></div>
+<div><dt>English captions</dt><dd lang="en">For 60 human-model cars the ratio is 0.83. Change every fifth car.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT371.254S">06:11.254</time></a> <span class="until">to <time datetime="PT377.458S">06:17.458</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Rebalance the starting gaps and speed for that mix. Give the same gold car the same speed cut.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Rebalance equilibrium gaps and speed. Give the gold car the same cut.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT377.458S">06:17.458</time></a> <span class="until">to <time datetime="PT384.817S">06:24.817</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The ratio falls to about point seven five. Both waves shrink by this measure, and the mixed one shrinks more.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The mixed ratio falls to 0.75. Both decay by this measure.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT384.817S">06:24.817</time></a> <span class="until">to <time datetime="PT391.720S">06:31.720</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Pack ninety cars onto the same loop with one in five automated. Now the ratio is barely below one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With 90 cars and 20% automated, the ratio is just below 1.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT391.720S">06:31.720</time></a> <span class="until">to <time datetime="PT400.905S">06:40.905</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Cut the numerical step in half. The ratio edges above one. Even the direction of that tiny change is uncertain.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Halve the step and the ratio rises above 1. The sign is unresolved.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-8" aria-labelledby="heading-8">
+<div class="ch">
+<h2 id="heading-8"><b>08</b>Back to the gold car</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-8">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT400.905S">06:40.905</time></a> <span class="until">to <time datetime="PT407.574S">06:47.574</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try changing the mix and the size of the first speed cut. Keep an eye on the smallest gap too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Change the mix and initial speed cut. Watch the minimum gap too.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT407.574S">06:47.574</time></a> <span class="until">to <time datetime="PT415.220S">06:55.220</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With sixty cars, that smallest gap drops from nearly seventeen meters to under nine when we change every fifth car.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 60 cars the minimum gap drops from about 17 m to under 9 m.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT415.220S">06:55.220</time></a> <span class="until">to <time datetime="PT422.474S">07:02.474</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So a lower disturbance ratio can come with less room. We also track braking and how quickly gaps close.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A smaller ratio can mean less space. Track braking and closing speeds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT422.474S">07:02.474</time></a> <span class="until">to <time datetime="PT430.327S">07:10.327</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Dividing a gap by the closing speed assumes both speeds stay fixed. It&#x27;s a diagnostic with a very short memory.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Gap divided by closing speed assumes unchanged speeds.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT430.327S">07:10.327</time></a> <span class="until">to <time datetime="PT437.134S">07:17.134</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A real experiment would have to confront reaction delays, sensor noise, ramps and very different drivers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Real traffic adds delays, sensor noise, ramps and driver variation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT437.134S">07:17.134</time></a> <span class="until">to <time datetime="PT444.367S">07:24.367</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Field experiments have tested wave control on a ring. Their controller and observations are separate from our little model.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Field tests used their own controller and observations on a ring.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT444.367S">07:24.367</time></a> <span class="until">to <time datetime="PT451.627S">07:31.627</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Bring back the gold car. As it recovers, each follower reaches its own slowest point farther upstream.</dd></div>
+<div><dt>English captions</dt><dd lang="en">As the gold car recovers, the following minima occur farther upstream.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT451.627S">07:31.627</time></a> <span class="until">to <time datetime="PT458.617S">07:38.617</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So what went backward? And did changing one car in five make the slowdown disappear?</dd></div>
+<div><dt>English captions</dt><dd lang="en">What moved backward? Did changing one car in five erase the slowdown?</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT458.617S">07:38.617</time></a> <span class="until">to <time datetime="PT463.928S">07:43.928</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Every car went forward. The points where they slowed down most marched backward.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Cars went forward. Their slowest points moved backward.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT463.928S">07:43.928</time></a> <span class="until">to <time datetime="PT469.706S">07:49.706</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this single lane test, those marks traveled upstream at about two and a half meters a second.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In this single lane, the fitted slowdown moves upstream at about 2.56 m/s.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT469.706S">07:49.706</time></a> <span class="until">to <time datetime="PT478.128S">07:58.128</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With sixty cars, changing one in five brought the ratio down from point eight three to point seven five. The pulse remained.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At 60 cars, changing one in five lowers the ratio from 0.83 to 0.75. The pulse remains.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT478.128S">07:58.128</time></a> <span class="until">to <time datetime="PT484.320S">08:04.320</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">On the denser ring even the time step mattered. We haven&#x27;t established a universal threshold.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At higher density even the step matters. No universal threshold is established.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2026-01-10-blog-post-2/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

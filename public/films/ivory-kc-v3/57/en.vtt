@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.579
+The gold car moves forward. Why do brake lights spread backward?
+
+00:00:12.579 --> 00:00:18.909
+Follow one pair. The road is clear except for the car ahead.
+
+00:00:18.909 --> 00:00:26.421
+The Intelligent Driver Model balances a free-road term and an interaction.
+
+00:00:26.421 --> 00:00:33.185
+Halve the gap and the braking term quadruples at fixed speeds.
+
+00:00:33.185 --> 00:00:39.870
+Build the desired gap from a 2 m standstill allowance.
+
+00:00:39.870 --> 00:00:46.494
+At 15 m/s a headway of 1.6 s adds 24 m.
+
+00:00:46.494 --> 00:00:54.541
+A closing speed of 2 m/s adds about 12 m.
+
+00:00:54.541 --> 00:01:03.025
+The squared ratio grows. The follower becomes the next slower leader.
+
+00:01:03.025 --> 00:01:08.671
+Close the road into a ring so the pulse can keep traveling.
+
+00:01:08.671 --> 00:01:16.498
+The archived two-lane loop is 1,500 m long. Cars are 5 m long.
+
+00:01:16.498 --> 00:01:22.839
+Fronts at 1,490 m and 10 m are 20 m apart along the ring.
+
+00:01:22.839 --> 00:01:29.973
+Wrap front-to-front distance first. Subtract 5 m to get 15 m.
+
+00:01:29.973 --> 00:01:36.514
+Reverse the order and put the fronts just 2 m apart.
+
+00:01:36.514 --> 00:01:42.096
+A 5 m car overlaps by 3 m. The signed gap is −3 m.
+
+00:01:42.096 --> 00:01:48.761
+The archived order can turn that into 1,497 m of apparent room.
+
+00:01:48.761 --> 00:01:55.772
+The braking guard cannot detect an overlap hidden by wrapping.
+
+00:01:55.772 --> 00:02:03.175
+The gold car wants to pass. Who feels the move immediately?
+
+00:02:03.175 --> 00:02:09.511
+Track the car itself, its old follower and the new follower.
+
+00:02:09.511 --> 00:02:16.803
+The first MOBIL test checks braking by the new follower.
+
+00:02:16.803 --> 00:02:24.399
+At a 12 m rear gap, the modeled deceleration exceeds 7 m/s².
+
+00:02:24.399 --> 00:02:31.027
+The model rejects it at a limit of 4. Add 6 m behind.
+
+00:02:31.027 --> 00:02:38.441
+Now add the driver's gain to 20% of the followers' combined change.
+
+00:02:38.441 --> 00:02:44.206
+The score exceeds 2 m/s², above the 0.2 threshold.
+
+00:02:44.206 --> 00:02:51.663
+One move passes. What if all drivers decide from the same snapshot?
+
+00:02:51.663 --> 00:02:58.663
+A fresh seed-57 check of the archived code follows cars 6 and 7.
+
+00:02:58.663 --> 00:03:05.428
+They start side by side. After 0.1 s they share a lane.
+
+00:03:05.428 --> 00:03:12.420
+Their fronts are under 0.2 m apart. Fifteen pairs overlap at step one.
+
+00:03:12.420 --> 00:03:19.080
+This is a fresh run. The archived figures lack a seed and raw histories.
+
+00:03:19.080 --> 00:03:24.994
+Each of 60 cars has a 20% chance of automated settings.
+
+00:03:24.994 --> 00:03:32.573
+Headway falls from 1.6 s to 0.6 s. Both acceleration parameters change.
+
+00:03:32.573 --> 00:03:38.823
+Near 50 s the code brakes the first car in a changing list.
+
+00:03:38.823 --> 00:03:46.272
+Three different cars received it here. Isolate one pulse in a new experiment.
+
+00:03:46.272 --> 00:03:54.075
+A new single-lane experiment keeps the IDM equation and ring length.
+
+00:03:54.075 --> 00:04:01.202
+Find an equilibrium speed for 60 human-model cars.
+
+00:04:01.202 --> 00:04:07.888
+Fronts are 25 m apart. The clear gap is 20 m.
+
+00:04:07.888 --> 00:04:16.176
+Reduce the gold car's initial speed by 4 m/s once.
+
+00:04:16.176 --> 00:04:24.492
+Trace position and mark each car’s slowest instant in the window.
+
+00:04:24.492 --> 00:04:31.672
+Cars climb the graph. The slowest points move toward smaller positions.
+
+00:04:31.672 --> 00:04:38.074
+A fit to the first 16 marks gives about −2.56 m/s.
+
+00:04:38.074 --> 00:04:44.213
+No car reversed. The negative slope belongs to the slowdown pattern.
+
+00:04:44.213 --> 00:04:50.498
+Does a smaller disturbance imply greater capacity?
+
+00:04:50.498 --> 00:04:58.185
+Density times mean speed gives flow in vehicles per hour.
+
+00:04:58.185 --> 00:05:05.994
+The archive counts 40 per km across two lanes. Our 60 share one lane.
+
+00:05:05.994 --> 00:05:14.441
+Estimating capacity requires a density sweep for peak flow.
+
+00:05:14.441 --> 00:05:21.649
+The article claims about a 24% gain. Check its saved figure.
+
+00:05:21.649 --> 00:05:28.064
+The tallest archived spike is on the human curve. Error bars are absent.
+
+00:05:28.064 --> 00:05:36.389
+The script runs once per density and scenario. The gain remains unverified.
+
+00:05:36.389 --> 00:05:42.836
+How much of the speed disturbance remains later?
+
+00:05:42.836 --> 00:05:51.819
+Square each car’s deviation from its starting equilibrium speed.
+
+00:05:51.819 --> 00:05:57.820
+Average across cars and take the square root once per second.
+
+00:05:57.820 --> 00:06:04.558
+Divide the last 30-sample mean by the first. Below 1 means a smaller late mean.
+
+00:06:04.558 --> 00:06:11.254
+For 60 human-model cars the ratio is 0.83. Change every fifth car.
+
+00:06:11.254 --> 00:06:17.458
+Rebalance equilibrium gaps and speed. Give the gold car the same cut.
+
+00:06:17.458 --> 00:06:24.817
+The mixed ratio falls to 0.75. Both decay by this measure.
+
+00:06:24.817 --> 00:06:31.720
+With 90 cars and 20% automated, the ratio is just below 1.
+
+00:06:31.720 --> 00:06:40.905
+Halve the step and the ratio rises above 1. The sign is unresolved.
+
+00:06:40.905 --> 00:06:47.574
+Change the mix and initial speed cut. Watch the minimum gap too.
+
+00:06:47.574 --> 00:06:55.220
+At 60 cars the minimum gap drops from about 17 m to under 9 m.
+
+00:06:55.220 --> 00:07:02.474
+A smaller ratio can mean less space. Track braking and closing speeds.
+
+00:07:02.474 --> 00:07:10.327
+Gap divided by closing speed assumes unchanged speeds.
+
+00:07:10.327 --> 00:07:17.134
+Real traffic adds delays, sensor noise, ramps and driver variation.
+
+00:07:17.134 --> 00:07:24.367
+Field tests used their own controller and observations on a ring.
+
+00:07:24.367 --> 00:07:31.627
+As the gold car recovers, the following minima occur farther upstream.
+
+00:07:31.627 --> 00:07:38.617
+What moved backward? Did changing one car in five erase the slowdown?
+
+00:07:38.617 --> 00:07:43.928
+Cars went forward. Their slowest points moved backward.
+
+00:07:43.928 --> 00:07:49.706
+In this single lane, the fitted slowdown moves upstream at about 2.56 m/s.
+
+00:07:49.706 --> 00:07:58.128
+At 60 cars, changing one in five lowers the ratio from 0.83 to 0.75. The pulse remains.
+
+00:07:58.128 --> 00:08:04.320
+At higher density even the step matters. No universal threshold is established.
+
