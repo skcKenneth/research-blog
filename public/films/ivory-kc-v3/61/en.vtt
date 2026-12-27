@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:10.104
+Pick out the gold stars. How far apart are they?
+
+00:00:10.104 --> 00:00:15.061
+On paper a ruler spans almost the whole chart.
+
+00:00:15.061 --> 00:00:22.497
+Their right ascensions differ by almost 344°. Slide the map seam.
+
+00:00:22.497 --> 00:00:27.473
+The two stars sit side by side. Only the seam moved.
+
+00:00:27.473 --> 00:00:33.362
+Stand inside a glass globe. Each star marks a direction.
+
+00:00:33.362 --> 00:00:40.897
+Right ascension turns along the equator. Declination tilts your gaze.
+
+00:00:40.897 --> 00:00:46.859
+The horizontal component shrinks with the cosine of the tilt.
+
+00:00:46.859 --> 00:00:52.480
+The vertical component is the sine. Three numbers give the direction.
+
+00:00:52.480 --> 00:00:58.469
+The dot product gives the cosine of the angle.
+
+00:00:58.469 --> 00:01:04.167
+Clamp roundoff to the valid interval before taking the inverse cosine.
+
+00:01:04.167 --> 00:01:10.546
+The shorter arc spans 14.21° and crosses the old seam smoothly.
+
+00:01:10.546 --> 00:01:17.009
+Bring in eight neighbors from the Bright Star Catalogue.
+
+00:01:17.009 --> 00:01:24.191
+Ten stars have magnitude 3 or brighter in this crop. We assign letters.
+
+00:01:24.191 --> 00:01:31.786
+Five magnitudes correspond to a factor of 100 in flux.
+
+00:01:31.786 --> 00:01:39.025
+Weight the final score by flux. Keep all angular distances fixed.
+
+00:01:39.025 --> 00:01:45.549
+Start with ten groups. Join the closest pair.
+
+00:01:45.549 --> 00:01:50.698
+How do we measure the distance between two groups?
+
+00:01:50.698 --> 00:01:58.013
+Complete linkage uses the longest cross-group distance.
+
+00:01:58.013 --> 00:02:04.446
+Merge the pair with the smallest such distance. Record its height.
+
+00:02:04.446 --> 00:02:11.813
+Cut the tree at four groups, then merge two branches to get three.
+
+00:02:11.813 --> 00:02:18.596
+D has one companion about 14° away. Call that distance a.
+
+00:02:18.596 --> 00:02:25.285
+The smallest mean distance from D to another group gives b.
+
+00:02:25.285 --> 00:02:31.635
+Divide b minus a by the larger value. D scores about 0.21.
+
+00:02:31.635 --> 00:02:39.974
+With flux weights, two groups win among the five cuts tested here.
+
+00:02:39.974 --> 00:02:46.591
+The left branch holds both gold stars and three neighbors.
+
+00:02:46.591 --> 00:02:53.159
+The full study extends the magnitude limit to 6.5.
+
+00:02:53.159 --> 00:03:00.504
+The catalog filter leaves 8,404 usable entries.
+
+00:03:00.504 --> 00:03:07.831
+The code tests 40 through 115 groups in steps of five.
+
+00:03:07.831 --> 00:03:14.862
+The best weighted silhouette picks a starting cut. Its curve is missing.
+
+00:03:14.862 --> 00:03:22.316
+Each group needs three stars and at least one with magnitude below 3.
+
+00:03:22.316 --> 00:03:28.803
+A failing group merges toward the nearest eligible center.
+
+00:03:28.803 --> 00:03:35.306
+A later split above 50° can undo an earlier condition.
+
+00:03:35.306 --> 00:03:41.574
+The files contain 76 groups. That number was absent from the search grid.
+
+00:03:41.574 --> 00:03:49.761
+Sizes range from 28 to 287. The largest diameter is 49.03°.
+
+00:03:49.761 --> 00:03:55.584
+The saved counts show three groups without a bright anchor.
+
+00:03:55.584 --> 00:04:03.030
+The final checks reveal something the starting score missed. What about shape?
+
+00:04:03.030 --> 00:04:09.283
+Join the five stars near the seam with the least total thread.
+
+00:04:09.283 --> 00:04:15.413
+Take edges in length order. Skip any that close a loop.
+
+00:04:15.413 --> 00:04:21.608
+Four edges connect five stars in 46.05° of arc.
+
+00:04:21.608 --> 00:04:26.580
+One viewer sees a bent line. Another might draw a box with a tail.
+
+00:04:26.580 --> 00:04:33.797
+The first shape rule calls every five-point group a pentagon.
+
+00:04:33.797 --> 00:04:40.635
+For larger groups, start with the greatest pairwise angle.
+
+00:04:40.635 --> 00:04:47.676
+Normalize the flux-weighted sum of directions to get a center.
+
+00:04:47.676 --> 00:04:55.193
+Divide the diameter by the unweighted mean angle to that center.
+
+00:04:55.193 --> 00:05:00.307
+The saved shape column contains 69 belts and 7 chains.
+
+00:05:00.307 --> 00:05:08.568
+A second set of templates checks size, proportion and structure.
+
+00:05:08.568 --> 00:05:15.413
+The pattern column has 38 arrows, 5 serpents and 33 unmatched rows.
+
+00:05:15.413 --> 00:05:21.804
+A template score cannot settle what different viewers recognize.
+
+00:05:21.804 --> 00:05:27.373
+How close do the saved centers come to one another?
+
+00:05:27.373 --> 00:05:32.730
+Seventy-six centers give 2,850 distinct pairs.
+
+00:05:32.730 --> 00:05:40.892
+The closest pair is 11.66° apart, above the 10° target.
+
+00:05:40.892 --> 00:05:46.772
+Find the two pointer stars of the Big Dipper.
+
+00:05:46.772 --> 00:05:53.686
+Extend the chord from Merak to Dubhe five more lengths beyond Dubhe.
+
+00:05:53.686 --> 00:05:59.549
+Normalize the tip back to the sphere and compare with Polaris.
+
+00:05:59.549 --> 00:06:06.269
+The code's formula misses by 4.46°, within the 5° threshold.
+
+00:06:06.269 --> 00:06:11.499
+What happens if we continue by five equal arcs?
+
+00:06:11.499 --> 00:06:18.355
+The separate arc construction misses by 2.62°.
+
+00:06:18.355 --> 00:06:24.957
+Neither test measures recall. That would take observers.
+
+00:06:24.957 --> 00:06:33.796
+The 88 official constellations cover the sky. Our groups contain selected stars.
+
+00:06:33.796 --> 00:06:41.067
+Back to the gold stars. What stays true as the map moves?
+
+00:06:41.067 --> 00:06:48.064
+A seam can split the pair. Their angle stays 14.21°.
+
+00:06:48.064 --> 00:06:53.523
+With two groups the gold stars share a branch.
+
+00:06:53.523 --> 00:06:58.918
+At three groups they separate. Neither star moved.
+
+00:06:58.918 --> 00:07:05.416
+We can measure the arc. The connections and pictures are choices.
+
