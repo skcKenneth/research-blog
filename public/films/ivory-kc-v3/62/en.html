@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous Satellite Collision Avoidance: A Differential Game Approach to Multi-Agent Orbital Dynamics and Strategic Maneuver Optimization · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-11-02-blog-post-2/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 62</span>
+<h1>Autonomous Satellite Collision Avoidance: A Differential Game Approach to Multi-Agent Orbital Dynamics and Strategic Maneuver Optimization</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>One path, three answers</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT65.095S">01:05</time><span>The nearest point and its uncertainty</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT149.074S">02:29</time><span>Two players, two choices</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT234.244S">03:54</time><span>From one pair to a network</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT295.297S">04:55</time><span>Replaying the synthetic pair</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT370.133S">06:10</time><span>Change the sampling, test the claim</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>One path, three answers</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT11.596S">00:11.596</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These two dots are going to pass each other just once. Keep your eye on the little circle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two dots pass each other just once. Watch the little circle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.596S">00:11.596</time></a> <span class="until">to <time datetime="PT16.908S">00:16.908</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">I can run the very same pass through a counter and get zero, one, or seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The same pass can register zero, one, or seven.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT16.908S">00:16.908</time></a> <span class="until">to <time datetime="PT22.332S">00:22.332</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Nothing about the paths has changed. What exactly is this counter counting?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The paths never change. What exactly does the counter count?</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT22.332S">00:22.332</time></a> <span class="until">to <time datetime="PT28.849S">00:28.849</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s start with a pair of imaginary satellites. From here, each one draws a long curve around Earth.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Start with two imaginary satellites drawing long arcs around Earth.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT28.849S">00:28.849</time></a> <span class="until">to <time datetime="PT33.509S">00:33.509</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Put the camera on the burgundy dot. The blue one now draws a much shorter path.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move the camera to the burgundy dot. The blue path becomes much shorter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT33.509S">00:33.509</time></a> <span class="until">to <time datetime="PT40.134S">00:40.134</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The arrow between them is the difference of two positions. Its length tells us how far apart they are.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The arrow between them is the position difference. Its length gives separation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT40.134S">00:40.134</time></a> <span class="until">to <time datetime="PT45.162S">00:45.162</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give both dots exactly the same shift. What happens to that arrow?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Shift both dots by the same vector. What happens to their separation arrow?</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT45.162S">00:45.162</time></a> <span class="until">to <time datetime="PT51.539S">00:51.539</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It stays the same. Subtract their velocities, and any part they share drops out too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The arrow stays fixed. Shared velocity cancels in the difference too.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT51.539S">00:51.539</time></a> <span class="until">to <time datetime="PT57.625S">00:57.625</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s another choice. We can let the axes turn with a nearly circular reference orbit.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The axes can also rotate with a nearly circular reference orbit.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT57.625S">00:57.625</time></a> <span class="until">to <time datetime="PT65.095S">01:05.095</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That rotating view underlies a common local model. We&#x27;ll use a straight line first, so we can see every step.</dd></div>
+<div><dt>English captions</dt><dd lang="en">That rotating view underlies a local model. Start with a straight-line example.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>The nearest point and its uncertainty</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT65.095S">01:05.095</time></a> <span class="until">to <time datetime="PT70.948S">01:10.948</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For this drawing, forget kilometers. A square on the grid is one unit wide.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Use a teaching grid with unit squares. Distances here are unitless.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT70.948S">01:10.948</time></a> <span class="until">to <time datetime="PT75.654S">01:15.654</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The moving point starts four squares to the left and three above the origin.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The moving point begins four squares left and three up.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT75.654S">01:15.654</time></a> <span class="until">to <time datetime="PT81.110S">01:21.110</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a three, four, five triangle. The separation starts at five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A three-four-five triangle gives an initial separation of five.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT81.110S">01:21.110</time></a> <span class="until">to <time datetime="PT87.886S">01:27.886</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Slide the point to the right. The vertical side stays three, but the horizontal side shrinks.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Slide right. The vertical leg stays at three as the horizontal leg shrinks.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT87.886S">01:27.886</time></a> <span class="until">to <time datetime="PT93.211S">01:33.211</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Plot the squared distance. Every step away from the middle adds a square to nine.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Squared distance is nine plus the square of the horizontal offset.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT93.211S">01:33.211</time></a> <span class="until">to <time datetime="PT100.459S">01:40.459</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The shortest arrow is perpendicular to the path. Its length is three. That&#x27;s the nominal miss distance.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The shortest arrow is perpendicular to the path. The nominal minimum is three.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT100.459S">01:40.459</time></a> <span class="until">to <time datetime="PT105.969S">01:45.969</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now imagine a different picture. Look straight down the direction of relative motion.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Now look along the direction of relative motion.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT105.969S">01:45.969</time></a> <span class="until">to <time datetime="PT113.025S">01:53.025</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The picture flattens into a plane. Put a disk at the center to represent the two radii added together.</dd></div>
+<div><dt>English captions</dt><dd lang="en">On the encounter plane draw a disk using the sum of the two body radii.</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT113.025S">01:53.025</time></a> <span class="until">to <time datetime="PT120.144S">02:00.144</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">An uncertain prediction lands somewhere in a cloud. We want the probability mass inside that disk.</dd></div>
+<div><dt>English captions</dt><dd lang="en">An uncertain prediction forms a cloud. What probability lies inside the disk?</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT120.144S">02:00.144</time></a> <span class="until">to <time datetime="PT127.243S">02:07.243</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In this separate example, the disk has radius one. The center of a round Gaussian cloud sits two units away.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Here the disk has radius one. A circular Gaussian has its center two units away.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT127.243S">02:07.243</time></a> <span class="until">to <time datetime="PT134.396S">02:14.396</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A tight cloud puts about one and a half percent inside. Spread it out and that rises to about nine percent.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Widen the cloud and the probability rises from about 1.5% to 9%.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT134.396S">02:14.396</time></a> <span class="until">to <time datetime="PT141.567S">02:21.567</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Spread it even further, and the share drops below five percent. The center hasn&#x27;t moved an inch.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Spread it further and the share falls below 5%. The center never moved.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT141.567S">02:21.567</time></a> <span class="until">to <time datetime="PT149.074S">02:29.074</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The result depends on the uncertainty model. We have no tracking observations for these imaginary objects.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The uncertainty model matters. There are no tracking observations for these objects.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>Two players, two choices</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT149.074S">02:29.074</time></a> <span class="until">to <time datetime="PT155.266S">02:35.266</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even with a shared picture, two owners can have different ideas about who should bear the cost.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The owners may agree on the picture and still disagree about sharing the cost.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT155.266S">02:35.266</time></a> <span class="until">to <time datetime="PT161.016S">02:41.016</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s trade the satellites for two sliders. This little game has a shared target of three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Replace the satellites with two sliders. This little game has a shared target of three.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT161.016S">02:41.016</time></a> <span class="until">to <time datetime="PT168.174S">02:48.174</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both players pay for the square of the gap. Each also pays for the square of their own contribution.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both pay the squared gap. Each also pays the square of their own contribution.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT168.174S">02:48.174</time></a> <span class="until">to <time datetime="PT175.032S">02:55.032</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Freeze the second slider at zero. Move the first and watch those two squares change size.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Hold the second slider at zero. Move the first. Watch the two squares change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT175.032S">02:55.032</time></a> <span class="until">to <time datetime="PT181.188S">03:01.188</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The sum of their areas is smallest halfway to three. That&#x27;s the first player&#x27;s best reply.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Halfway to three gives the smallest total area and the first player&#x27;s best reply.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT181.188S">03:01.188</time></a> <span class="until">to <time datetime="PT186.530S">03:06.530</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Give the second player a head start. The first now has less ground to cover.</dd></div>
+<div><dt>English captions</dt><dd lang="en">If the second contributes more, the first has less ground to cover.</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT186.530S">03:06.530</time></a> <span class="until">to <time datetime="PT191.809S">03:11.809</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Trace the best reply for every choice on the other slider. Then swap the roles.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Trace the best reply to every choice on the other slider. Then swap roles.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT191.809S">03:11.809</time></a> <span class="until">to <time datetime="PT199.145S">03:19.145</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The lines cross where both sliders are set to one. Neither player can lower their own cost by changing alone.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At (1, 1), neither player can lower their cost by changing alone.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT199.145S">03:19.145</time></a> <span class="until">to <time datetime="PT205.169S">03:25.169</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s a Nash equilibrium in our little game. Notice that the total still falls short of three.</dd></div>
+<div><dt>English captions</dt><dd lang="en">That is a Nash equilibrium in this game. The total still falls short of three.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT205.169S">03:25.169</time></a> <span class="until">to <time datetime="PT213.659S">03:33.659</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">In a differential game, choices also change future states. Each player&#x27;s calculation can depend on the other&#x27;s response.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Choices in a differential game affect future states and can depend on each other.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT213.659S">03:33.659</time></a> <span class="until">to <time datetime="PT221.190S">03:41.190</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The prototype updates two matrices. Look inside the updates and the cross terms described in the article are missing.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The prototype&#x27;s two matrix updates omit the cross terms described in the article.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT221.190S">03:41.190</time></a> <span class="until">to <time datetime="PT228.406S">03:48.406</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s another catch. A positive cost on squared separation alone is smallest when the objects coincide.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A positive squared-separation cost alone is smallest at zero separation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT228.406S">03:48.406</time></a> <span class="until">to <time datetime="PT234.244S">03:54.244</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So a label on a plot cannot establish that we&#x27;ve found an equilibrium for collision avoidance.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The label on a plot cannot establish an avoidance equilibrium.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>From one pair to a network</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT234.244S">03:54.244</time></a> <span class="until">to <time datetime="PT241.363S">04:01.363</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now pull back. Each dot has more than one neighbor, so a change can affect several pairs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Pull back. Each dot has several neighbors. A change can affect several pairs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT241.363S">04:01.363</time></a> <span class="until">to <time datetime="PT247.070S">04:07.070</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With ten satellites, draw a line between every pair. Count each line just once.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Connect every pair among ten satellites. Count each line once.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT247.070S">04:07.070</time></a> <span class="until">to <time datetime="PT254.729S">04:14.729</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first dot adds nine lines. The next adds eight new ones. Keep going and you get forty five.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Nine new lines, then eight, and so on. The total is 45.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT254.729S">04:14.729</time></a> <span class="until">to <time datetime="PT261.055S">04:21.055</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">For fifty satellites the count grows to twelve hundred and twenty five. Those are possible pairs.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With 50 satellites there are 1,225 possible pairs.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT261.055S">04:21.055</time></a> <span class="until">to <time datetime="PT269.775S">04:29.775</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The constellation program checks positions at discrete steps. It logs a pair whenever the sampled distance is under five kilometers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The constellation code logs each pair at every sample below 5 km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT269.775S">04:29.775</time></a> <span class="until">to <time datetime="PT275.834S">04:35.834</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch a pair linger inside the circle. One visit can produce a whole string of records.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One visit inside the circle can produce a string of records.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT275.834S">04:35.834</time></a> <span class="until">to <time datetime="PT281.725S">04:41.725</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now zoom way in. The two default body radii add up to just four meters.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Zoom in. The two default radii sum to just 4 meters.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT281.725S">04:41.725</time></a> <span class="until">to <time datetime="PT289.383S">04:49.383</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The logging circle has twelve hundred and fifty times that radius. A log entry can&#x27;t tell us the bodies touched.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The logging radius is 1,250 times as large. A record alone cannot establish contact.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT289.383S">04:49.383</time></a> <span class="until">to <time datetime="PT295.297S">04:55.297</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">And if a brief visit falls between two samples, the counter can miss it altogether.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A brief visit between samples can escape the counter entirely.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>Replaying the synthetic pair</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT295.297S">04:55.297</time></a> <span class="until">to <time datetime="PT302.427S">05:02.427</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s check the project&#x27;s separate two-satellite example. It has its own numerical model and sampling grid.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The project&#x27;s two-satellite example uses a separate solver and sampling grid.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT302.427S">05:02.427</time></a> <span class="until">to <time datetime="PT309.135S">05:09.135</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The example takes half a kilometer as an input. Is that how close the two paths actually get?</dd></div>
+<div><dt>English captions</dt><dd lang="en">The example takes 0.5 km as an input. Is that its computed closest distance?</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT309.135S">05:09.135</time></a> <span class="until">to <time datetime="PT315.813S">05:15.813</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It helps set up the starting positions. The initial separation is already a little over one kilometer.</dd></div>
+<div><dt>English captions</dt><dd lang="en">That input helps set initial positions. The starting separation is about 1.173 km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT315.813S">05:15.813</time></a> <span class="until">to <time datetime="PT322.935S">05:22.935</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The left view projects the relative path onto two axes. The distance on the right includes all three dimensions.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Left shows a two-axis projection. Right uses distance in all three dimensions.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT322.935S">05:22.935</time></a> <span class="until">to <time datetime="PT329.787S">05:29.787</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">First replay the pair unchanged. The output has seven hundred and twenty one samples, including the starting point.</dd></div>
+<div><dt>English captions</dt><dd lang="en">First replay the unchanged pair. There are 721 samples including the start.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT329.787S">05:29.787</time></a> <span class="until">to <time datetime="PT337.013S">05:37.013</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now replay the version with both changes returned by the prototype. Watch the far ends of the curves move apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Replay the prototype&#x27;s changes to both objects. Watch the far ends separate.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT337.013S">05:37.013</time></a> <span class="until">to <time datetime="PT344.598S">05:44.598</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back at the beginning, the closest samples look almost identical. Both round to one thousand and eighty six meters.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Near the start both sampled minima round to 1,086 meters.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT344.598S">05:44.598</time></a> <span class="until">to <time datetime="PT351.407S">05:51.407</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">How can that be? The program gave the two objects exactly the same velocity change in this example.</dd></div>
+<div><dt>English captions</dt><dd lang="en">In this example the two objects receive the same velocity change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT351.407S">05:51.407</time></a> <span class="until">to <time datetime="PT357.023S">05:57.023</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Subtract those arrows. The immediate change in relative velocity is zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Subtract the arrows. The immediate relative velocity change is zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT357.023S">05:57.023</time></a> <span class="until">to <time datetime="PT364.220S">06:04.220</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The curved paths can still evolve differently later. Their near match here tells us very little about fuel efficiency.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The curved paths can differ later. The near match tells us little about fuel efficiency.</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT364.220S">06:04.220</time></a> <span class="until">to <time datetime="PT370.133S">06:10.133</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">We&#x27;d need a fair comparison at the same risk and mission requirements to make that claim.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Fuel efficiency would require a comparison under shared risk and mission requirements.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>Change the sampling, test the claim</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT370.133S">06:10.133</time></a> <span class="until">to <time datetime="PT375.715S">06:15.715</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Go back to the unchanged pair. Look between those samples, which are ten seconds apart.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to the unchanged pair. Look between the ten-second samples.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT375.715S">06:15.715</time></a> <span class="until">to <time datetime="PT382.137S">06:22.137</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Ask the same solver for output every second. A new point sits a little lower than the old minimum.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Request output every second. A new point lies a little below the previous minimum.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT382.137S">06:22.137</time></a> <span class="until">to <time datetime="PT387.824S">06:27.824</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now the smallest sample is about ten eighty four meters. Even that number is a sampled minimum.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The smallest sample is now about 1,084 meters. It is still a sampled minimum.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT387.824S">06:27.824</time></a> <span class="until">to <time datetime="PT392.820S">06:32.820</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Try that five kilometer counting rule on these paths as a separate check.</dd></div>
+<div><dt>English captions</dt><dd lang="en">As a separate check, apply the 5 km counting rule to this replay.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT392.820S">06:32.820</time></a> <span class="until">to <time datetime="PT399.524S">06:39.524</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The coarse output gives thirty two entries. The fine output gives three hundred and nineteen.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The coarse grid gives 32 entries. The fine grid gives 319.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT399.524S">06:39.524</time></a> <span class="until">to <time datetime="PT405.320S">06:45.320</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s almost ten times as many records for the same pair, simply from asking for more samples.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Nearly ten times as many entries for the same pair simply by sampling more often.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT405.320S">06:45.320</time></a> <span class="until">to <time datetime="PT412.223S">06:52.223</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A flight assessment would need tracking uncertainty, checks against other objects, and independent validation.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Flight assessment needs uncertainty data, other-object checks and validation.</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT412.223S">06:52.223</time></a> <span class="until">to <time datetime="PT419.693S">06:59.693</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">These are synthetic paths. They don&#x27;t authorize a maneuver. Let&#x27;s return to our first little circle.</dd></div>
+<div><dt>English captions</dt><dd lang="en">These synthetic paths cannot authorize a maneuver. Return to our first circle.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT419.693S">06:59.693</time></a> <span class="until">to <time datetime="PT427.467S">07:07.467</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Same path. Same closest point. How did our counter get three different answers?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Same path, same closest point. Why three different counts?</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT427.467S">07:07.467</time></a> <span class="until">to <time datetime="PT433.668S">07:13.668</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both endpoints sit on the boundary. Count only points strictly inside and we get zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both endpoints are on the boundary. Zero samples are strictly inside.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT433.668S">07:13.668</time></a> <span class="until">to <time datetime="PT436.572S">07:16.572</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Take a sample in the middle and we get one.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add the midpoint. One sample lies inside.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT436.572S">07:16.572</time></a> <span class="until">to <time datetime="PT441.544S">07:21.544</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now sample at every grid line. Seven points land inside.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Sample every grid line. Seven points lie inside.</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT441.544S">07:21.544</time></a> <span class="until">to <time datetime="PT449.828S">07:29.828</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It was one pass all along. The closest distance stayed at three. All we changed was how often we looked.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One pass. Minimum distance three. Only the sampling changed.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-11-02-blog-post-2/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

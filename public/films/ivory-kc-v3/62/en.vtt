@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.596
+Two dots pass each other just once. Watch the little circle.
+
+00:00:11.596 --> 00:00:16.908
+The same pass can register zero, one, or seven.
+
+00:00:16.908 --> 00:00:22.332
+The paths never change. What exactly does the counter count?
+
+00:00:22.332 --> 00:00:28.849
+Start with two imaginary satellites drawing long arcs around Earth.
+
+00:00:28.849 --> 00:00:33.509
+Move the camera to the burgundy dot. The blue path becomes much shorter.
+
+00:00:33.509 --> 00:00:40.134
+The arrow between them is the position difference. Its length gives separation.
+
+00:00:40.134 --> 00:00:45.162
+Shift both dots by the same vector. What happens to their separation arrow?
+
+00:00:45.162 --> 00:00:51.539
+The arrow stays fixed. Shared velocity cancels in the difference too.
+
+00:00:51.539 --> 00:00:57.625
+The axes can also rotate with a nearly circular reference orbit.
+
+00:00:57.625 --> 00:01:05.095
+That rotating view underlies a local model. Start with a straight-line example.
+
+00:01:05.095 --> 00:01:10.948
+Use a teaching grid with unit squares. Distances here are unitless.
+
+00:01:10.948 --> 00:01:15.654
+The moving point begins four squares left and three up.
+
+00:01:15.654 --> 00:01:21.110
+A three-four-five triangle gives an initial separation of five.
+
+00:01:21.110 --> 00:01:27.886
+Slide right. The vertical leg stays at three as the horizontal leg shrinks.
+
+00:01:27.886 --> 00:01:33.211
+Squared distance is nine plus the square of the horizontal offset.
+
+00:01:33.211 --> 00:01:40.459
+The shortest arrow is perpendicular to the path. The nominal minimum is three.
+
+00:01:40.459 --> 00:01:45.969
+Now look along the direction of relative motion.
+
+00:01:45.969 --> 00:01:53.025
+On the encounter plane draw a disk using the sum of the two body radii.
+
+00:01:53.025 --> 00:02:00.144
+An uncertain prediction forms a cloud. What probability lies inside the disk?
+
+00:02:00.144 --> 00:02:07.243
+Here the disk has radius one. A circular Gaussian has its center two units away.
+
+00:02:07.243 --> 00:02:14.396
+Widen the cloud and the probability rises from about 1.5% to 9%.
+
+00:02:14.396 --> 00:02:21.567
+Spread it further and the share falls below 5%. The center never moved.
+
+00:02:21.567 --> 00:02:29.074
+The uncertainty model matters. There are no tracking observations for these objects.
+
+00:02:29.074 --> 00:02:35.266
+The owners may agree on the picture and still disagree about sharing the cost.
+
+00:02:35.266 --> 00:02:41.016
+Replace the satellites with two sliders. This little game has a shared target of three.
+
+00:02:41.016 --> 00:02:48.174
+Both pay the squared gap. Each also pays the square of their own contribution.
+
+00:02:48.174 --> 00:02:55.032
+Hold the second slider at zero. Move the first. Watch the two squares change.
+
+00:02:55.032 --> 00:03:01.188
+Halfway to three gives the smallest total area and the first player's best reply.
+
+00:03:01.188 --> 00:03:06.530
+If the second contributes more, the first has less ground to cover.
+
+00:03:06.530 --> 00:03:11.809
+Trace the best reply to every choice on the other slider. Then swap roles.
+
+00:03:11.809 --> 00:03:19.145
+At (1, 1), neither player can lower their cost by changing alone.
+
+00:03:19.145 --> 00:03:25.169
+That is a Nash equilibrium in this game. The total still falls short of three.
+
+00:03:25.169 --> 00:03:33.659
+Choices in a differential game affect future states and can depend on each other.
+
+00:03:33.659 --> 00:03:41.190
+The prototype's two matrix updates omit the cross terms described in the article.
+
+00:03:41.190 --> 00:03:48.406
+A positive squared-separation cost alone is smallest at zero separation.
+
+00:03:48.406 --> 00:03:54.244
+The label on a plot cannot establish an avoidance equilibrium.
+
+00:03:54.244 --> 00:04:01.363
+Pull back. Each dot has several neighbors. A change can affect several pairs.
+
+00:04:01.363 --> 00:04:07.070
+Connect every pair among ten satellites. Count each line once.
+
+00:04:07.070 --> 00:04:14.729
+Nine new lines, then eight, and so on. The total is 45.
+
+00:04:14.729 --> 00:04:21.055
+With 50 satellites there are 1,225 possible pairs.
+
+00:04:21.055 --> 00:04:29.775
+The constellation code logs each pair at every sample below 5 km.
+
+00:04:29.775 --> 00:04:35.834
+One visit inside the circle can produce a string of records.
+
+00:04:35.834 --> 00:04:41.725
+Zoom in. The two default radii sum to just 4 meters.
+
+00:04:41.725 --> 00:04:49.383
+The logging radius is 1,250 times as large. A record alone cannot establish contact.
+
+00:04:49.383 --> 00:04:55.297
+A brief visit between samples can escape the counter entirely.
+
+00:04:55.297 --> 00:05:02.427
+The project's two-satellite example uses a separate solver and sampling grid.
+
+00:05:02.427 --> 00:05:09.135
+The example takes 0.5 km as an input. Is that its computed closest distance?
+
+00:05:09.135 --> 00:05:15.813
+That input helps set initial positions. The starting separation is about 1.173 km.
+
+00:05:15.813 --> 00:05:22.935
+Left shows a two-axis projection. Right uses distance in all three dimensions.
+
+00:05:22.935 --> 00:05:29.787
+First replay the unchanged pair. There are 721 samples including the start.
+
+00:05:29.787 --> 00:05:37.013
+Replay the prototype's changes to both objects. Watch the far ends separate.
+
+00:05:37.013 --> 00:05:44.598
+Near the start both sampled minima round to 1,086 meters.
+
+00:05:44.598 --> 00:05:51.407
+In this example the two objects receive the same velocity change.
+
+00:05:51.407 --> 00:05:57.023
+Subtract the arrows. The immediate relative velocity change is zero.
+
+00:05:57.023 --> 00:06:04.220
+The curved paths can differ later. The near match tells us little about fuel efficiency.
+
+00:06:04.220 --> 00:06:10.133
+Fuel efficiency would require a comparison under shared risk and mission requirements.
+
+00:06:10.133 --> 00:06:15.715
+Return to the unchanged pair. Look between the ten-second samples.
+
+00:06:15.715 --> 00:06:22.137
+Request output every second. A new point lies a little below the previous minimum.
+
+00:06:22.137 --> 00:06:27.824
+The smallest sample is now about 1,084 meters. It is still a sampled minimum.
+
+00:06:27.824 --> 00:06:32.820
+As a separate check, apply the 5 km counting rule to this replay.
+
+00:06:32.820 --> 00:06:39.524
+The coarse grid gives 32 entries. The fine grid gives 319.
+
+00:06:39.524 --> 00:06:45.320
+Nearly ten times as many entries for the same pair simply by sampling more often.
+
+00:06:45.320 --> 00:06:52.223
+Flight assessment needs uncertainty data, other-object checks and validation.
+
+00:06:52.223 --> 00:06:59.693
+These synthetic paths cannot authorize a maneuver. Return to our first circle.
+
+00:06:59.693 --> 00:07:07.467
+Same path, same closest point. Why three different counts?
+
+00:07:07.467 --> 00:07:13.668
+Both endpoints are on the boundary. Zero samples are strictly inside.
+
+00:07:13.668 --> 00:07:16.572
+Add the midpoint. One sample lies inside.
+
+00:07:16.572 --> 00:07:21.544
+Sample every grid line. Seven points lie inside.
+
+00:07:21.544 --> 00:07:29.828
+One pass. Minimum distance three. Only the sampling changed.
+
