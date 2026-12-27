@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:12.895
+Seven bikes, six riders. Why is one still stuck after we move four bikes?
+
+00:00:12.895 --> 00:00:21.251
+Two imaginary stations have six docks each. Start with two bikes at A and five at B.
+
+00:00:21.251 --> 00:00:27.848
+Every morning trip goes right. In this puzzle, reserve a return dock first.
+
+00:00:27.848 --> 00:00:34.641
+The first rider fills the last open dock. Try sending another.
+
+00:00:34.641 --> 00:00:39.581
+A bike is waiting. The destination has nowhere to put it.
+
+00:00:39.581 --> 00:00:46.960
+The New York bike share model generates synthetic demand to study imbalances.
+
+00:00:46.960 --> 00:00:53.916
+The model generates 75 days of hourly records for 20 stations. Lay one day flat.
+
+00:00:53.916 --> 00:01:00.961
+The labels 23 and 1 are 22 ticks apart. Bend the line around a wheel.
+
+00:01:00.961 --> 00:01:07.090
+Across midnight the gap is only two hours. Encode each hour with two coordinates.
+
+00:01:07.090 --> 00:01:14.153
+Turn through a fraction of a circle, hour divided by 24. Watch the two projections.
+
+00:01:14.153 --> 00:01:22.194
+Cosine gives horizontal position and sine gives height. Recent counts also enter.
+
+00:01:22.194 --> 00:01:28.701
+Imagine 23 hourly counts of two. Hide the next count.
+
+00:01:28.701 --> 00:01:34.780
+The notebook's 24-hour mean includes the count it is trying to predict.
+
+00:01:34.780 --> 00:01:41.958
+Change the last count from 2 to 14. The average rises from 2 to 2.5.
+
+00:01:41.958 --> 00:01:50.615
+The answer has changed an input. Move the entire window back one step.
+
+00:01:50.615 --> 00:01:58.135
+Add an earlier 2. The past mean stays at 2. Forecast with information available then.
+
+00:01:58.135 --> 00:02:05.528
+The saved mean R² is 0.871. It scores each forest on its training rows.
+
+00:02:05.528 --> 00:02:12.182
+What happens next week? Hold out later days and compare with the same hour last week.
+
+00:02:12.182 --> 00:02:20.347
+Put two sites on a toy map and test the notebook's coverage calculation separately.
+
+00:02:20.347 --> 00:02:28.006
+Dots represent groups. The code tests straight-line distances in degrees.
+
+00:02:28.006 --> 00:02:35.340
+The circles show a coordinate rule. Walking distances depend on streets and crossings.
+
+00:02:35.340 --> 00:02:42.499
+The left circle reaches 30 plus 20. The right one reaches the same middle group.
+
+00:02:42.499 --> 00:02:49.121
+Add the 40 on the right. Count the middle once. Both sites reach 90 people.
+
+00:02:49.121 --> 00:02:58.848
+Compare no station, the right station alone, and both. Each station costs $200,000.
+
+00:02:58.848 --> 00:03:05.933
+The selection code picks the affordable choice with the greatest coverage.
+
+00:03:05.933 --> 00:03:12.834
+Both sites win. The summary reads coverage from the first row, which says zero.
+
+00:03:12.834 --> 00:03:19.039
+Reverse the rows. The chosen sites stay put. Reported coverage jumps to 90.
+
+00:03:19.039 --> 00:03:26.984
+The archive lists five selected sites and zero coverage. Their coordinates are absent.
+
+00:03:26.984 --> 00:03:34.365
+Our example reproduces a reporting problem. Coverage for those five sites remains unknown.
+
+00:03:34.365 --> 00:03:43.244
+Reset the morning. Two bikes at A, five at B and six requests.
+
+00:03:43.244 --> 00:03:49.693
+Before anyone rides, move one bike from B to A by truck.
+
+00:03:49.693 --> 00:03:56.597
+One move supplies a bike at the origin and frees a dock at the destination.
+
+00:03:56.597 --> 00:04:03.304
+Move m bikes across. The origin can now supply 2 + m bikes.
+
+00:04:03.304 --> 00:04:10.326
+B started with five bikes. Subtract m and count the empty docks out of six.
+
+00:04:10.326 --> 00:04:17.240
+There are 1 + m return spaces. The smallest of three numbers limits service.
+
+00:04:17.240 --> 00:04:23.169
+Count requests, bikes and return spaces. Each completed trip uses one of each.
+
+00:04:23.169 --> 00:04:29.503
+Move a second bike, then a third. The shorter rows stay one unit apart.
+
+00:04:29.503 --> 00:04:35.110
+The fourth transfer fills A. No unloading space remains there.
+
+00:04:35.110 --> 00:04:41.829
+Send riders one at a time. A moving bike is on neither rack.
+
+00:04:41.829 --> 00:04:48.078
+Add both inventories and any bike on the road. The total stays seven.
+
+00:04:48.078 --> 00:04:54.514
+Five rides finish. The sixth rider sees a bike, but every return dock is taken.
+
+00:04:54.514 --> 00:05:02.530
+Reset both racks. Now all six requests go the other way.
+
+00:05:02.530 --> 00:05:10.535
+Four can finish without a transfer. The same four morning transfers leave no return space.
+
+00:05:10.535 --> 00:05:17.565
+Compare plans on identical requests, including travel direction.
+
+00:05:17.565 --> 00:05:25.822
+The archive compares forecast counts with capacity without using initial inventory.
+
+00:05:25.822 --> 00:05:32.734
+It can add random test adjustments. A stop-count formula estimates truck distance.
+
+00:05:32.734 --> 00:05:41.633
+The saved 3.1 bikes are a fractional planning value. A truck needs whole bikes.
+
+00:05:41.633 --> 00:05:48.470
+Could a discount bring a bike back? First measure how riders respond.
+
+00:05:48.470 --> 00:05:55.634
+Demand follows a power of the price ratio. Try three exponents from the code.
+
+00:05:55.634 --> 00:06:03.281
+A lower fare raises modeled demand in all three cases. Direction is still unknown.
+
+00:06:03.281 --> 00:06:11.507
+Compare 30 single fares, one day pass and one annual pass at the saved prices.
+
+00:06:11.507 --> 00:06:18.658
+The bundles cost about $200, $22.50 and $200.
+
+00:06:18.658 --> 00:06:25.504
+The Gini index measures the spread. Zero means all three amounts are equal.
+
+00:06:25.504 --> 00:06:32.765
+The saved prices give about 0.28 across bundles with different time spans.
+
+00:06:32.765 --> 00:06:40.988
+Who never got a bike? Track failed requests by neighborhood to measure access.
+
+00:06:40.988 --> 00:06:47.100
+What would this rider have done without a bike?
+
+00:06:47.100 --> 00:06:55.054
+The model assumes 6 in 10 replace a car trip. Walking earns no car credit here.
+
+00:06:55.054 --> 00:07:03.493
+Multiply 6 by 2.3 km and 0.255 kg of CO₂ per km.
+
+00:07:03.493 --> 00:07:11.489
+If 6 in 10 rides replace car trips, gross savings are about 3.52 kg. That share matters.
+
+00:07:11.489 --> 00:07:19.269
+At the saved annual count, the gross estimate is about 303 tonnes of CO₂.
+
+00:07:19.269 --> 00:07:26.860
+The simulation covers 75 days. The annual multiplier divides by 90.
+
+00:07:26.860 --> 00:07:33.911
+Dividing by 75 raises the estimate by 20%. This checks the arithmetic.
+
+00:07:33.911 --> 00:07:40.848
+Net savings also subtract truck travel, manufacturing, maintenance and charging.
+
+00:07:40.848 --> 00:07:47.719
+Return to seven bikes and six morning requests. Test one more change.
+
+00:07:47.719 --> 00:07:54.796
+Add one dock at B and no bikes. Still transfer four to A before the rides.
+
+00:07:54.796 --> 00:08:00.161
+The three limits line up. Let the first five riders cross as before.
+
+00:08:00.161 --> 00:08:06.577
+One person waits. A still has one bike. Follow the gold mark to B.
+
+00:08:06.577 --> 00:08:11.283
+Can the last rider finally complete the trip?
+
+00:08:11.283 --> 00:08:15.782
+One dock is still open at B. She can reserve it.
+
+00:08:15.782 --> 00:08:20.581
+The last bike arrives. All six trips are complete.
+
+00:08:20.581 --> 00:08:27.012
+With four transfers, one extra return dock takes us from 5 trips to 6.
+
+00:08:27.012 --> 00:08:34.494
+Our puzzle reserves docks. Real operations also need other arrival times.
+

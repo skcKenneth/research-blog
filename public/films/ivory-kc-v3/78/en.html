@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solving NYC&#x27;s Bike-Sharing Challenge: A Comprehensive Mathematical Modeling Approach · Film transcript · Research Blog</title>
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/writing/2025-07-23-blog-post-1/#research-film">← Back to the article and film</a><a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html">繁體中文</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">Film transcript &nbsp; 78</span>
+<h1>Solving NYC&#x27;s Bike-Sharing Challenge: A Comprehensive Mathematical Modeling Approach</h1>
+<p>Read the English narration alongside the English captions. Each time range shows when the caption appears and disappears.</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">Chapters</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>Can you return it?</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT132.182S">02:12</time><span>Which row was selected?</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT214.365S">03:34</time><span>One move, two effects</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT341.633S">05:41</time><span>What does the price measure?</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT400.988S">06:40</time><span>What would the rider have done?</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT460.848S">07:40</time><span>The last dock</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>Can you return it?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-1">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">to <time datetime="PT12.895S">00:12.895</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There are seven bikes and six riders. Why would one rider still be stuck after a truck brings four bikes over?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Seven bikes, six riders. Why is one still stuck after we move four bikes?</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT12.895S">00:12.895</time></a> <span class="until">to <time datetime="PT21.251S">00:21.251</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s build two imaginary stations. Give each one six docks. Start with two bikes on the left and five on the right.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Two imaginary stations have six docks each. Start with two bikes at A and five at B.</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT21.251S">00:21.251</time></a> <span class="until">to <time datetime="PT27.848S">00:27.848</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each morning rider wants to go from left to right. For this puzzle, reserve a dock before you leave.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Every morning trip goes right. In this puzzle, reserve a return dock first.</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT27.848S">00:27.848</time></a> <span class="until">to <time datetime="PT34.641S">00:34.641</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The first rider takes a bike, crosses town and fills the last open dock. Try sending another.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The first rider fills the last open dock. Try sending another.</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT34.641S">00:34.641</time></a> <span class="until">to <time datetime="PT39.581S">00:39.581</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s a bike right here. What&#x27;s missing is a place to put it at the other end.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A bike is waiting. The destination has nowhere to put it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.581S">00:39.581</time></a> <span class="until">to <time datetime="PT46.960S">00:46.960</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The New York bike sharing project asks how to plan for that mismatch. Its notebook generates synthetic demand.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The New York bike share model generates synthetic demand to study imbalances.</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT46.960S">00:46.960</time></a> <span class="until">to <time datetime="PT53.916S">00:53.916</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It builds seventy five days of hourly records for twenty stations. Look at one day on a straight line.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The model generates 75 days of hourly records for 20 stations. Lay one day flat.</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT53.916S">00:53.916</time></a> <span class="until">to <time datetime="PT60.961S">01:00.961</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Eleven at night and one in the morning sit twenty two marks apart. Now bend that line around a wheel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The labels 23 and 1 are 22 ticks apart. Bend the line around a wheel.</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT60.961S">01:00.961</time></a> <span class="until">to <time datetime="PT67.090S">01:07.090</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Across midnight the gap is just two hours. That&#x27;s why we feed the model a pair of coordinates.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Across midnight the gap is only two hours. Encode each hour with two coordinates.</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT67.090S">01:07.090</time></a> <span class="until">to <time datetime="PT74.153S">01:14.153</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Divide the hour by twenty four and take that fraction of a full turn. Watch the two shadows of the hub&#x27;s spoke.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Turn through a fraction of a circle, hour divided by 24. Watch the two projections.</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT74.153S">01:14.153</time></a> <span class="until">to <time datetime="PT82.194S">01:22.194</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Cosine gives the horizontal position. Sine gives the vertical one. The model also uses recent trip counts.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Cosine gives horizontal position and sine gives height. Recent counts also enter.</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT82.194S">01:22.194</time></a> <span class="until">to <time datetime="PT88.701S">01:28.701</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Imagine twenty three hourly counts of two. We want to predict the next count. Hide it from the model.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Imagine 23 hourly counts of two. Hide the next count.</dd></div>
+</dl></li>
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT88.701S">01:28.701</time></a> <span class="until">to <time datetime="PT94.780S">01:34.780</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One feature in the notebook averages twenty four counts, including the very one we&#x27;re trying to predict.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The notebook&#x27;s 24-hour mean includes the count it is trying to predict.</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT94.780S">01:34.780</time></a> <span class="until">to <time datetime="PT101.958S">01:41.958</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Change just that last count from two to fourteen. The average moves from two to two and a half.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Change the last count from 2 to 14. The average rises from 2 to 2.5.</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT101.958S">01:41.958</time></a> <span class="until">to <time datetime="PT110.615S">01:50.615</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Even before we start training, the answer has changed an input. Slide the window one step into the past instead.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The answer has changed an input. Move the entire window back one step.</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT110.615S">01:50.615</time></a> <span class="until">to <time datetime="PT118.135S">01:58.135</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With another two at the far end, that earlier average stays at two. A genuine forecast only uses information available then.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add an earlier 2. The past mean stays at 2. Forecast with information available then.</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT118.135S">01:58.135</time></a> <span class="until">to <time datetime="PT125.528S">02:05.528</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The saved average R squared is about point eight seven. The notebook scores each forest on its training rows.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The saved mean R² is 0.871. It scores each forest on its training rows.</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT125.528S">02:05.528</time></a> <span class="until">to <time datetime="PT132.182S">02:12.182</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">What would it score next week? Hold later days out and compare against the same hour last week.</dd></div>
+<div><dt>English captions</dt><dd lang="en">What happens next week? Hold out later days and compare with the same hour last week.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>Which row was selected?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-2">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT132.182S">02:12.182</time></a> <span class="until">to <time datetime="PT140.347S">02:20.347</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now put two possible stations on a toy map. We can test the notebook&#x27;s coverage calculation without fitting any forecasts.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Put two sites on a toy map and test the notebook&#x27;s coverage calculation separately.</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT140.347S">02:20.347</time></a> <span class="until">to <time datetime="PT148.006S">02:28.006</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Each dot stands for a group of people. The notebook compares straight line distances in degrees to a cutoff.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Dots represent groups. The code tests straight-line distances in degrees.</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT148.006S">02:28.006</time></a> <span class="until">to <time datetime="PT155.340S">02:35.340</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those circles describe a coordinate rule. Actual walking distance would depend on the streets and crossings.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The circles show a coordinate rule. Walking distances depend on streets and crossings.</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT155.340S">02:35.340</time></a> <span class="until">to <time datetime="PT162.499S">02:42.499</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The left circle covers thirty people here and twenty in the middle. The right one reaches that same middle group.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The left circle reaches 30 plus 20. The right one reaches the same middle group.</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT162.499S">02:42.499</time></a> <span class="until">to <time datetime="PT169.121S">02:49.121</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add the forty on the right and count the overlap just once. The two sites together cover ninety people.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add the 40 on the right. Count the middle once. Both sites reach 90 people.</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT169.121S">02:49.121</time></a> <span class="until">to <time datetime="PT178.848S">02:58.848</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Here are three possible choices. Build nothing, build only the right site, or build both. Each station costs two hundred thousand dollars.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare no station, the right station alone, and both. Each station costs $200,000.</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT178.848S">02:58.848</time></a> <span class="until">to <time datetime="PT185.933S">03:05.933</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch what the selection code does with these rows. It picks the affordable choice with the greatest coverage.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The selection code picks the affordable choice with the greatest coverage.</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT185.933S">03:05.933</time></a> <span class="until">to <time datetime="PT192.834S">03:12.834</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Both sites win. But the summary takes its coverage number from the first row. That row says zero.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Both sites win. The summary reads coverage from the first row, which says zero.</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT192.834S">03:12.834</time></a> <span class="until">to <time datetime="PT199.039S">03:19.039</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Reverse the row order. The selected sites stay put. The printed number jumps to ninety.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reverse the rows. The chosen sites stay put. Reported coverage jumps to 90.</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT199.039S">03:19.039</time></a> <span class="until">to <time datetime="PT206.984S">03:26.984</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The saved summary lists five selected stations alongside zero coverage. The selected coordinates aren&#x27;t in that file.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archive lists five selected sites and zero coverage. Their coordinates are absent.</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT206.984S">03:26.984</time></a> <span class="until">to <time datetime="PT214.365S">03:34.365</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">So we can reproduce the reporting problem with our example. We can&#x27;t recover how many people those five sites reached.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Our example reproduces a reporting problem. Coverage for those five sites remains unknown.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>One move, two effects</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-3">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT214.365S">03:34.365</time></a> <span class="until">to <time datetime="PT223.244S">03:43.244</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Back to our two racks. Reset the morning. We have two bikes on the left, five on the right, and six requests.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reset the morning. Two bikes at A, five at B and six requests.</dd></div>
+</dl></li>
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT223.244S">03:43.244</time></a> <span class="until">to <time datetime="PT229.693S">03:49.693</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Before anyone rides, send the truck from right to left. Follow one bike all the way across.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Before anyone rides, move one bike from B to A by truck.</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT229.693S">03:49.693</time></a> <span class="until">to <time datetime="PT236.597S">03:56.597</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That one move does two jobs. It supplies a bike at the origin and opens a dock at the destination.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One move supplies a bike at the origin and frees a dock at the destination.</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT236.597S">03:56.597</time></a> <span class="until">to <time datetime="PT243.304S">04:03.304</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Call the number moved across the bridge m. We now have two plus m bikes available for departure.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move m bikes across. The origin can now supply 2 + m bikes.</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT243.304S">04:03.304</time></a> <span class="until">to <time datetime="PT250.326S">04:10.326</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the other end there were five parked bikes. Subtract m and count the empty spaces out of six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">B started with five bikes. Subtract m and count the empty docks out of six.</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT250.326S">04:10.326</time></a> <span class="until">to <time datetime="PT257.240S">04:17.240</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s one plus m places to return. The number served can&#x27;t exceed the smallest of three numbers.</dd></div>
+<div><dt>English captions</dt><dd lang="en">There are 1 + m return spaces. The smallest of three numbers limits service.</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT257.240S">04:17.240</time></a> <span class="until">to <time datetime="PT263.169S">04:23.169</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Count requests, available bikes and empty docks. Every successful trip uses one of each.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Count requests, bikes and return spaces. Each completed trip uses one of each.</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT263.169S">04:23.169</time></a> <span class="until">to <time datetime="PT269.503S">04:29.503</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Move a second bike. Then a third. Notice the gap between the two shorter rows never changes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Move a second bike, then a third. The shorter rows stay one unit apart.</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT269.503S">04:29.503</time></a> <span class="until">to <time datetime="PT275.110S">04:35.110</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The fourth transfer fills the left rack. The truck has run out of room to unload there.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The fourth transfer fills A. No unloading space remains there.</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT275.110S">04:35.110</time></a> <span class="until">to <time datetime="PT281.829S">04:41.829</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now send riders across, one at a time. A bike in motion belongs to neither rack.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Send riders one at a time. A moving bike is on neither rack.</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT281.829S">04:41.829</time></a> <span class="until">to <time datetime="PT288.078S">04:48.078</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At every instant, add the bikes at both ends and the one on the road. You always get seven.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add both inventories and any bike on the road. The total stays seven.</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT288.078S">04:48.078</time></a> <span class="until">to <time datetime="PT294.514S">04:54.514</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Five rides finish. The sixth rider can see a bike, but every return dock is taken.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Five rides finish. The sixth rider sees a bike, but every return dock is taken.</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT294.514S">04:54.514</time></a> <span class="until">to <time datetime="PT302.530S">05:02.530</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Now reverse the morning experiment. Suppose all six requests go the other way, starting from the original racks.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Reset both racks. Now all six requests go the other way.</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT302.530S">05:02.530</time></a> <span class="until">to <time datetime="PT310.535S">05:10.535</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Without moving bikes, four riders can finish. The same four transfers we made this morning would leave no space at their destination.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Four can finish without a transfer. The same four morning transfers leave no return space.</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT310.535S">05:10.535</time></a> <span class="until">to <time datetime="PT317.565S">05:17.565</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s why a fair comparison replays the very same requests for each plan, including the direction of travel.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare plans on identical requests, including travel direction.</dd></div>
+</dl></li>
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT317.565S">05:17.565</time></a> <span class="until">to <time datetime="PT325.822S">05:25.822</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The archived program uses a shortcut. It compares forecast trip counts to dock capacity, without reading the starting inventory.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The archive compares forecast counts with capacity without using initial inventory.</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT325.822S">05:25.822</time></a> <span class="until">to <time datetime="PT332.734S">05:32.734</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">It can even add a random test adjustment. Its truck distances come from a formula using the number of stops.</dd></div>
+<div><dt>English captions</dt><dd lang="en">It can add random test adjustments. A stop-count formula estimates truck distance.</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT332.734S">05:32.734</time></a> <span class="until">to <time datetime="PT341.633S">05:41.633</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The saved output says three point one bikes moved. That&#x27;s a fractional planning value. A truck needs whole bikes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The saved 3.1 bikes are a fractional planning value. A truck needs whole bikes.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>What does the price measure?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-4">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT341.633S">05:41.633</time></a> <span class="until">to <time datetime="PT348.470S">05:48.470</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Could a lower fare get someone to ride a bike back? First we&#x27;d need evidence of how riders respond.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Could a discount bring a bike back? First measure how riders respond.</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT348.470S">05:48.470</time></a> <span class="until">to <time datetime="PT355.634S">05:55.634</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The notebook assumes demand changes as a power of the price ratio. Try three exponents from the code.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Demand follows a power of the price ratio. Try three exponents from the code.</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT355.634S">05:55.634</time></a> <span class="until">to <time datetime="PT363.281S">06:03.281</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A cheaper trip raises modeled demand in all three cases. None of those curves tells us which way the rider goes.</dd></div>
+<div><dt>English captions</dt><dd lang="en">A lower fare raises modeled demand in all three cases. Direction is still unknown.</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT363.281S">06:03.281</time></a> <span class="until">to <time datetime="PT371.507S">06:11.507</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The program also compares three costs. Take its saved single ride price thirty times, one day pass and one annual pass.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Compare 30 single fares, one day pass and one annual pass at the saved prices.</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT371.507S">06:11.507</time></a> <span class="until">to <time datetime="PT378.658S">06:18.658</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Those bundles come to about two hundred dollars, twenty two dollars and fifty cents, and another two hundred dollars.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The bundles cost about $200, $22.50 and $200.</dd></div>
+</dl></li>
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT378.658S">06:18.658</time></a> <span class="until">to <time datetime="PT385.504S">06:25.504</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The Gini index measures how far apart those amounts are. A value of zero would mean all three were equal.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The Gini index measures the spread. Zero means all three amounts are equal.</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT385.504S">06:25.504</time></a> <span class="until">to <time datetime="PT392.765S">06:32.765</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Using the saved prices gives about point two eight. That&#x27;s a comparison of three bundles with different time spans.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The saved prices give about 0.28 across bundles with different time spans.</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT392.765S">06:32.765</time></a> <span class="until">to <time datetime="PT400.988S">06:40.988</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Where are the riders who could never get a bike? To measure access, count failed requests by neighborhood too.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Who never got a bike? Track failed requests by neighborhood to measure access.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>What would the rider have done?</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-5">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT400.988S">06:40.988</time></a> <span class="until">to <time datetime="PT407.100S">06:47.100</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One more question follows a completed ride. What would this rider have done without that bike?</dd></div>
+<div><dt>English captions</dt><dd lang="en">What would this rider have done without a bike?</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT407.100S">06:47.100</time></a> <span class="until">to <time datetime="PT415.054S">06:55.054</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The notebook assumes six rides in ten replace a car trip. A ride that replaced walking gets no car credit here.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The model assumes 6 in 10 replace a car trip. Walking earns no car credit here.</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT415.054S">06:55.054</time></a> <span class="until">to <time datetime="PT423.493S">07:03.493</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Multiply those six by two point three kilometers and by point two five five kilograms of carbon dioxide per kilometer.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Multiply 6 by 2.3 km and 0.255 kg of CO₂ per km.</dd></div>
+</dl></li>
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT423.493S">07:03.493</time></a> <span class="until">to <time datetime="PT431.489S">07:11.489</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That gives about three and a half kilograms across ten trips. Change the substitution rate and the credit changes with it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">If 6 in 10 rides replace car trips, gross savings are about 3.52 kg. That share matters.</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT431.489S">07:11.489</time></a> <span class="until">to <time datetime="PT439.269S">07:19.269</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">At the saved annual trip count, the same assumptions give roughly three hundred and three metric tons of gross savings.</dd></div>
+<div><dt>English captions</dt><dd lang="en">At the saved annual count, the gross estimate is about 303 tonnes of CO₂.</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT439.269S">07:19.269</time></a> <span class="until">to <time datetime="PT446.860S">07:26.860</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Check the calendar. The simulation covers seventy five days. The annual multiplier divides by ninety.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The simulation covers 75 days. The annual multiplier divides by 90.</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT446.860S">07:26.860</time></a> <span class="until">to <time datetime="PT453.911S">07:33.911</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Using seventy five instead would raise that estimate by a fifth. That&#x27;s a sensitivity check on the arithmetic.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Dividing by 75 raises the estimate by 20%. This checks the arithmetic.</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT453.911S">07:33.911</time></a> <span class="until">to <time datetime="PT460.848S">07:40.848</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">A net figure would also have to subtract truck travel, manufacturing, maintenance and charging.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Net savings also subtract truck travel, manufacturing, maintenance and charging.</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>The last dock</h2>
+<a class="switch" hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant.html#chapter-6">繁體中文</a>
+<a class="switch" href="#chapters">Chapters ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT460.848S">07:40.848</time></a> <span class="until">to <time datetime="PT467.719S">07:47.719</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Let&#x27;s test one last change on our racks. Keep all seven bikes and all six morning requests.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Return to seven bikes and six morning requests. Test one more change.</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT467.719S">07:47.719</time></a> <span class="until">to <time datetime="PT474.796S">07:54.796</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Add a single empty dock at the right station. No new bikes. The truck still moves four across before anyone rides.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Add one dock at B and no bikes. Still transfer four to A before the rides.</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT474.796S">07:54.796</time></a> <span class="until">to <time datetime="PT480.161S">08:00.161</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Watch the three limits line up. Now let the first five riders cross, just like before.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The three limits line up. Let the first five riders cross as before.</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT480.161S">08:00.161</time></a> <span class="until">to <time datetime="PT486.577S">08:06.577</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">One more person is waiting. There&#x27;s still one bike on the left. Follow our gold marker to the right.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One person waits. A still has one bike. Follow the gold mark to B.</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT486.577S">08:06.577</time></a> <span class="until">to <time datetime="PT491.283S">08:11.283</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">Can that last rider finally complete the trip?</dd></div>
+<div><dt>English captions</dt><dd lang="en">Can the last rider finally complete the trip?</dd></div>
+</dl></li>
+<li class="cue" id="cue-69">
+<p class="range"><a href="#cue-69"><time datetime="PT491.283S">08:11.283</time></a> <span class="until">to <time datetime="PT495.782S">08:15.782</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">There&#x27;s one open dock on the right. She can reserve it now.</dd></div>
+<div><dt>English captions</dt><dd lang="en">One dock is still open at B. She can reserve it.</dd></div>
+</dl></li>
+<li class="cue" id="cue-70">
+<p class="range"><a href="#cue-70"><time datetime="PT495.782S">08:15.782</time></a> <span class="until">to <time datetime="PT500.581S">08:20.581</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">The last bike rolls in. All six riders have made it.</dd></div>
+<div><dt>English captions</dt><dd lang="en">The last bike arrives. All six trips are complete.</dd></div>
+</dl></li>
+<li class="cue" id="cue-71">
+<p class="range"><a href="#cue-71"><time datetime="PT500.581S">08:20.581</time></a> <span class="until">to <time datetime="PT507.012S">08:27.012</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">With the same four transfers, one extra return dock took us from five completed rides to six.</dd></div>
+<div><dt>English captions</dt><dd lang="en">With four transfers, one extra return dock takes us from 5 trips to 6.</dd></div>
+</dl></li>
+<li class="cue" id="cue-72">
+<p class="range"><a href="#cue-72"><time datetime="PT507.012S">08:27.012</time></a> <span class="until">to <time datetime="PT514.494S">08:34.494</time></span></p>
+<dl>
+<div><dt>English narration</dt><dd lang="en-US">That&#x27;s our two station puzzle with reservations. A real dispatcher also needs to know when other riders arrive.</dd></div>
+<div><dt>English captions</dt><dd lang="en">Our puzzle reserves docks. Real operations also need other arrival times.</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">References</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/writing/2025-07-23-blog-post-1/#research-film">← Back to the article and film</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

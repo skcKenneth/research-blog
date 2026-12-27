@@ -1,0 +1,206 @@
+WEBVTT
+
+00:00:04.800 --> 00:00:11.988
+Watch the gold dot among 12 passengers at the pier.
+
+00:00:11.988 --> 00:00:19.149
+Four boats with 3 seats each. Why would anyone wait?
+
+00:00:19.149 --> 00:00:26.173
+The Macau study asks about demand. We invented the ferries.
+
+00:00:26.173 --> 00:00:33.431
+Count one arrival when a visitor enters Macau.
+
+00:00:33.431 --> 00:00:39.123
+Two trips by the same person count as 2 arrivals.
+
+00:00:39.123 --> 00:00:46.845
+Macau recorded 34,928,650 visitor arrivals in 2024.
+
+00:00:46.845 --> 00:00:54.169
+Just over half were same-day visits. The rest were overnight.
+
+00:00:54.169 --> 00:01:01.236
+Citywide arrivals cannot give us a pier count.
+
+00:01:01.236 --> 00:01:08.934
+The notebook generates four types of simulated visitor.
+
+00:01:08.934 --> 00:01:15.335
+The model uses preset probabilities of 40%, 30%, 20% and 10%.
+
+00:01:15.335 --> 00:01:21.594
+A sample of 10 might include 5 of the first type.
+
+00:01:21.594 --> 00:01:27.454
+A group share says nothing about arrival times.
+
+00:01:27.454 --> 00:01:35.067
+Four equally spaced departures. Three arrivals each.
+
+00:01:35.067 --> 00:01:42.281
+All 12 seats fill. Nobody misses a boat.
+
+00:01:42.281 --> 00:01:48.473
+Shift arrivals until 6 people are in the first group.
+
+00:01:48.473 --> 00:01:54.644
+The arrival counts are now 6, 4, 2 and 0.
+
+00:01:54.644 --> 00:02:00.380
+Keep the seats fixed. First come, first served.
+
+00:02:00.380 --> 00:02:06.340
+Gold is fourth. The first 3 take every seat.
+
+00:02:06.340 --> 00:02:12.050
+Three still waiting plus 4 arrivals makes 7.
+
+00:02:12.050 --> 00:02:18.289
+Gold boards the second boat. Four are left behind.
+
+00:02:18.289 --> 00:02:24.903
+Four plus 2 makes 6. The third boat leaves 3 waiting.
+
+00:02:24.903 --> 00:02:30.107
+No new arrivals. The last boat clears the queue.
+
+00:02:30.107 --> 00:02:38.735
+Same full boats. Peak queue after departure goes from 0 to 4.
+
+00:02:38.735 --> 00:02:45.948
+Stack the arrivals to get a running total.
+
+00:02:45.948 --> 00:02:53.676
+Cumulative arrivals reach 6, 10, 12 and 12.
+
+00:02:53.676 --> 00:03:00.133
+Cumulative boardings rise by 3 each time.
+
+00:03:00.133 --> 00:03:06.748
+Arrivals to date minus boardings to date gives the queue.
+
+00:03:06.748 --> 00:03:14.126
+One square per person per missed sailing. Gold gets one.
+
+00:03:14.126 --> 00:03:20.941
+3 + 4 + 3 = 10 passenger intervals of waiting.
+
+00:03:20.941 --> 00:03:28.748
+At 10 minutes per interval, the group waits 100 person-minutes.
+
+00:03:28.748 --> 00:03:35.075
+Move 1 seat from the last boat to the first.
+
+00:03:35.075 --> 00:03:41.916
+One earlier seat erases 3 squares of waiting.
+
+00:03:41.916 --> 00:03:48.383
+Seven squares remain. The largest boat needs 4 seats.
+
+00:03:48.383 --> 00:03:55.157
+Shift a seat to boat 2. Two more squares disappear.
+
+00:03:55.157 --> 00:04:01.372
+Same largest boat, less waiting. Five beats 7.
+
+00:04:01.372 --> 00:04:06.685
+Right means a larger boat. Up means more waiting.
+
+00:04:06.685 --> 00:04:12.898
+At 4 seats the lower point wins on waiting.
+
+00:04:12.898 --> 00:04:19.168
+A seat from boat 3 moves to boat 1. Two gaps shrink.
+
+00:04:19.168 --> 00:04:25.730
+Three squares remain. Can the pier handle a 5-seat boat?
+
+00:04:25.730 --> 00:04:31.605
+A hard 4-seat limit rules out the rightmost point.
+
+00:04:31.605 --> 00:04:38.175
+No remaining option wins on both measures.
+
+00:04:38.175 --> 00:04:45.732
+Test the better 4-seat plan with 3 arrivals each time.
+
+00:04:45.732 --> 00:04:52.947
+Two seats leave empty. Two people remain at the end.
+
+00:04:52.947 --> 00:04:59.739
+Two waits are unfinished. Their full length is unknown.
+
+00:04:59.739 --> 00:05:07.325
+More people arrive early after a sign goes up. Why?
+
+00:05:07.325 --> 00:05:12.496
+A festival could also shift the arrivals.
+
+00:05:12.496 --> 00:05:19.119
+Picture the same day with and without the sign.
+
+00:05:19.119 --> 00:05:25.763
+Only one of those outcomes is observable that day.
+
+00:05:25.763 --> 00:05:33.551
+Pair comparable days. Randomize the sign within each pair.
+
+00:05:33.551 --> 00:05:41.291
+Count arrivals by the first sailing in 4 invented pairs.
+
+00:05:41.291 --> 00:05:47.293
+Sign day minus usual day gives +2, +1, −1 and +2.
+
+00:05:47.293 --> 00:05:56.025
+The example averages +1. Real effects remain unknown.
+
+00:05:56.025 --> 00:06:04.062
+Check whether yesterday’s sign affects today’s arrivals.
+
+00:06:04.062 --> 00:06:11.678
+Define arrival, boarding and missed departures first.
+
+00:06:11.678 --> 00:06:20.173
+Count after departure. Seven before boarding and four after both fit.
+
+00:06:20.173 --> 00:06:27.109
+Hide later days until the forecast is fixed.
+
+00:06:27.109 --> 00:06:34.909
+Compare with a simple baseline on the same held-out days.
+
+00:06:34.909 --> 00:06:42.472
+Run a shadow schedule. Track full boats and people left.
+
+00:06:42.472 --> 00:06:49.376
+The simulated queue depends on the arrivals we assume.
+
+00:06:49.376 --> 00:06:56.328
+The notebook sets up 10,000 simulated visitors.
+
+00:06:56.328 --> 00:07:03.673
+Assumed shares cannot tell us the actual mix of visitors.
+
+00:07:03.673 --> 00:07:11.151
+The model cannot establish a real gain for an operator.
+
+00:07:11.151 --> 00:07:17.741
+A real pier needs local counts, limits and busy-day checks.
+
+00:07:17.741 --> 00:07:25.467
+Return to the fourth passenger in line.
+
+00:07:25.467 --> 00:07:31.662
+Three board. Gold is fourth and misses the first boat.
+
+00:07:31.662 --> 00:07:37.713
+Gold boards next. One square is 1 passenger interval.
+
+00:07:37.713 --> 00:07:44.486
+One earlier seat lets Gold board and saves 3 squares in all.
+
+00:07:44.486 --> 00:07:52.061
+Real queues depend on when passengers reach the pier.
+

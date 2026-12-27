@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澳門旅客與碼頭隊伍 · 動畫文字稿 · Research Blog</title>
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+
+:root {
+  color-scheme:light; --ink:#231F23; --ivory:#FBF6E9; --paper:#F4ECDD;
+  --wine:#7A1E3A; --muted:#5E5256; --line:#D7C8B8; --gold:#875607;
+  --rose:#A12B4B; --on-wine:#FFFAF0;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--ivory); line-height:1.7;
+  font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:clamp(1rem,.93rem + .25vw,1.13rem); overflow-wrap:anywhere }
+a { color:var(--wine); text-decoration-thickness:1px; text-underline-offset:.23em }
+a:hover { color:var(--rose); text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+.wrap { margin-inline:auto; width:min(68rem,100%); padding-inline:clamp(1rem,4vw,2.8rem) }
+header { background:var(--paper); border-top:.44rem solid var(--wine); border-bottom:1px solid var(--line) }
+.bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  gap:.5rem 1.25rem; padding-block:1rem }
+.bar a, .switch { display:inline-flex; align-items:center; min-height:2.75rem }
+.lead { padding-block:clamp(1.5rem,5vw,3.3rem) }
+.tag { display:inline-block; padding:.3rem .75rem; color:var(--on-wine); background:var(--wine);
+  font-weight:700; letter-spacing:.04em; font-size:.9em }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Songti TC","PMingLiU",serif;
+  text-wrap:balance; line-height:1.2; font-weight:700 }
+h1 { color:var(--wine); font-size:clamp(2.1rem,5.8vw,4.6rem); max-width:23ch; margin:.42em 0 .36em }
+h2 { font-size:clamp(1.65rem,3vw,2.35rem); margin:0 }
+p,dl,dd { margin:0 }
+.lead p { max-width:70ch; color:var(--muted) }
+ol { list-style:none; padding:0; margin:0 }
+.index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem;
+  margin-top:.7rem; border-top:1px solid var(--line) }
+.index li { border-bottom:1px solid var(--line) }
+.index a { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  gap:1rem; padding-block:.75rem; min-height:3rem }
+time { font-family:ui-monospace,Consolas,monospace; font-size:.91em; color:var(--gold);
+  white-space:nowrap; font-variant-numeric:tabular-nums }
+section { padding-top:3rem; scroll-margin-top:.5rem }
+.ch { display:flex; align-items:center; column-gap:1.1rem; row-gap:.4rem;
+  flex-wrap:wrap; padding-bottom:1.1rem; border-bottom:2px solid var(--wine) }
+.ch h2 { flex:1 1 21rem }
+.ch b { color:var(--rose); font-size:.7em; margin-right:.6em }
+.switch { font-size:.9em }
+.cue { display:grid; grid-template-columns:8.3rem minmax(0,1fr); gap:1rem;
+  padding:1.25rem 0; border-bottom:1px solid var(--line); scroll-margin-top:.6rem }
+.cue:target { background:var(--paper); outline:2px solid var(--wine); outline-offset:4px }
+.range { display:flex; align-items:flex-start; flex-direction:column; font-size:.95em }
+.range a { display:inline-block; padding:.12rem 0; color:var(--gold) }
+.range time:last-child, .until { color:var(--muted) }
+.until { font-size:.9em; white-space:nowrap }
+.range a time { color:var(--gold) }
+dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem 2rem }
+dt { font-weight:700; font-size:.87em; color:var(--wine); margin-bottom:.25rem }
+dl>div+div dt { color:var(--muted) }
+dd { line-height:1.75 }
+dd[lang="en-US"] { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:1.08em }
+footer { margin-top:2rem; border-top:.35rem solid var(--wine) }
+@media (max-width:50rem) {
+  .index,dl { grid-template-columns:minmax(0,1fr) }
+  .cue { grid-template-columns:7rem minmax(0,1fr) }
+}
+@media (max-width:35rem) {
+  .cue { grid-template-columns:minmax(0,1fr); gap:.65rem }
+  .range { flex-direction:row; align-items:baseline; gap:.65rem; flex-wrap:wrap }
+  .ch { display:block }
+  .ch a { margin-right:1rem }
+  .lead { padding-top:1.45rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body { color:#111; background:#fff; font-size:11pt }
+  .bar,.switch { display:none }
+  h1, .ch b, a, time, dt, .tag, .lead p, .range a time, .range time:last-child, dl>div+div dt { color:#111; background:none }
+  .cue { break-inside:avoid }
+  .ch,h2 { break-after:avoid }
+}
+
+</style>
+</head>
+<body id="top">
+<header><nav class="bar wrap"><a href="/research-blog/zh/writing/2025-02-23-blog-post-1/#research-film">← 返回文章及播放器</a><a class="switch" hreflang="en" lang="en" href="en.html">English</a></nav></header>
+<main class="wrap">
+<div class="lead">
+<span class="tag">動畫文字稿 &nbsp; 79</span>
+<h1>澳門旅客與碼頭隊伍</h1>
+<p>每段列出英語旁白及對應的繁體中文字幕。時間標示字幕的起點與終點。</p>
+</div>
+<nav id="chapters" aria-labelledby="chapter-title">
+<h2 id="chapter-title">章節目錄</h2>
+<ol class="index" role="list">
+<li><a href="#chapter-1"><time datetime="PT0.000S">00:00</time><span>一人可以到訪幾次？</span></a></li>
+<li><a href="#chapter-2"><time datetime="PT87.454S">01:27</time><span>最後一個船位</span></a></li>
+<li><a href="#chapter-3"><time datetime="PT208.748S">03:28</time><span>把座位調前</span></a></li>
+<li><a href="#chapter-4"><time datetime="PT299.739S">04:59</time><span>提早到達的原因</span></a></li>
+<li><a href="#chapter-5"><time datetime="PT356.025S">05:56</time><span>讓預測先旁觀</span></a></li>
+<li><a href="#chapter-6"><time datetime="PT402.472S">06:42</time><span>假設的邊界</span></a></li>
+</ol></nav>
+<section id="chapter-1" aria-labelledby="heading-1">
+<div class="ch">
+<h2 id="heading-1"><b>01</b>一人可以到訪幾次？</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-1">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-1">
+<p class="range"><a href="#cue-1"><time datetime="PT4.800S">00:04.800</time></a> <span class="until">至 <time datetime="PT11.988S">00:11.988</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">See that gold dot on the pier? Twelve passengers have come down to catch four little ferries.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">碼頭上有十二位乘客，準備乘搭四班小渡輪。</dd></div>
+</dl></li>
+<li class="cue" id="cue-2">
+<p class="range"><a href="#cue-2"><time datetime="PT11.988S">00:11.988</time></a> <span class="until">至 <time datetime="PT19.149S">00:19.149</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Each boat has three seats. That&#x27;s a seat for everybody. So why does our gold dot have to wait?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每班有三個座位。總數足夠，金點為何仍要等？</dd></div>
+</dl></li>
+<li class="cue" id="cue-3">
+<p class="range"><a href="#cue-3"><time datetime="PT19.149S">00:19.149</time></a> <span class="until">至 <time datetime="PT26.173S">00:26.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;re borrowing a question from an archived study of visitor demand in Macau. The ferries are our own example.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">問題源於澳門旅客需求研究，渡輪是教學示例。</dd></div>
+</dl></li>
+<li class="cue" id="cue-4">
+<p class="range"><a href="#cue-4"><time datetime="PT26.173S">00:26.173</time></a> <span class="until">至 <time datetime="PT33.431S">00:33.431</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">First, let&#x27;s get the counting right. Imagine one visitor crossing into Macau and going home again.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先想像一位旅客入境澳門，然後離境回家。</dd></div>
+</dl></li>
+<li class="cue" id="cue-5">
+<p class="range"><a href="#cue-5"><time datetime="PT33.431S">00:33.431</time></a> <span class="until">至 <time datetime="PT39.123S">00:39.123</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring that visitor back on another trip. One person has now made two separate visits.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同一人再來一次，便是一人、兩個到訪人次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-6">
+<p class="range"><a href="#cue-6"><time datetime="PT39.123S">00:39.123</time></a> <span class="until">至 <time datetime="PT46.845S">00:46.845</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">In twenty twenty-four, Macau recorded just under thirty-five million visitor arrivals. Here&#x27;s how that total breaks down.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">2024 年澳門錄得 34,928,650 旅客入境人次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-7">
+<p class="range"><a href="#cue-7"><time datetime="PT46.845S">00:46.845</time></a> <span class="until">至 <time datetime="PT54.169S">00:54.169</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Just over half were same-day visits. The rest included an overnight stay. Those two pieces fit exactly.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">不過夜人次略多於一半，餘下為過夜人次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-8">
+<p class="range"><a href="#cue-8"><time datetime="PT54.169S">00:54.169</time></a> <span class="until">至 <time datetime="PT61.236S">01:01.236</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">How many of those visits led to a particular pier? That citywide figure leaves the question wide open.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">全澳入境總人次無法告訴我們某個碼頭有多少乘客。</dd></div>
+</dl></li>
+<li class="cue" id="cue-9">
+<p class="range"><a href="#cue-9"><time datetime="PT61.236S">01:01.236</time></a> <span class="until">至 <time datetime="PT68.934S">01:08.934</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now look inside the research notebook. It generates artificial visitors by drawing from four possible types.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">研究筆記本從四種類別抽樣，產生模擬旅客。</dd></div>
+</dl></li>
+<li class="cue" id="cue-10">
+<p class="range"><a href="#cue-10"><time datetime="PT68.934S">01:08.934</time></a> <span class="until">至 <time datetime="PT75.335S">01:15.335</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Forty, thirty, twenty and ten percent. The programmer put those probabilities in before a single draw.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四組預設抽樣機率依次為 40%、30%、20% 和 10%。</dd></div>
+</dl></li>
+<li class="cue" id="cue-11">
+<p class="range"><a href="#cue-11"><time datetime="PT75.335S">01:15.335</time></a> <span class="until">至 <time datetime="PT81.594S">01:21.594</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Draw ten times and you might get five of the first type. The mix can change with every sample.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假設抽十次，第一類可出現五次。樣本比例會變。</dd></div>
+</dl></li>
+<li class="cue" id="cue-12">
+<p class="range"><a href="#cue-12"><time datetime="PT81.594S">01:21.594</time></a> <span class="until">至 <time datetime="PT87.454S">01:27.454</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even a good estimate of the mix would leave something out. When does each group actually turn up?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使分組比例準確，仍要知道各組何時到達。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-2" aria-labelledby="heading-2">
+<div class="ch">
+<h2 id="heading-2"><b>02</b>最後一個船位</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-2">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-13">
+<p class="range"><a href="#cue-13"><time datetime="PT87.454S">01:27.454</time></a> <span class="until">至 <time datetime="PT95.067S">01:35.067</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Back at our imaginary pier, space the four sailings evenly. Let three passengers arrive as each boat departs.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四班船等距開出，每班開出時有三人到達。</dd></div>
+</dl></li>
+<li class="cue" id="cue-14">
+<p class="range"><a href="#cue-14"><time datetime="PT95.067S">01:35.067</time></a> <span class="until">至 <time datetime="PT102.281S">01:42.281</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Every passenger steps straight aboard. All twelve seats get used, and nobody misses a departure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">十二個座位全坐滿，無人要等下一班。</dd></div>
+</dl></li>
+<li class="cue" id="cue-15">
+<p class="range"><a href="#cue-15"><time datetime="PT102.281S">01:42.281</time></a> <span class="until">至 <time datetime="PT108.473S">01:48.473</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now move three later arrivals forward. Count them with the first three, and we have six.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把首批人數增至六人，當中包括原有的三人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-16">
+<p class="range"><a href="#cue-16"><time datetime="PT108.473S">01:48.473</time></a> <span class="until">至 <time datetime="PT114.644S">01:54.644</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Four more come for the second boat, two for the third, and nobody new for the last one.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">隨後三批依次有四人、兩人和零人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-17">
+<p class="range"><a href="#cue-17"><time datetime="PT114.644S">01:54.644</time></a> <span class="until">至 <time datetime="PT120.380S">02:00.380</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;ll keep the same sailing times and seats. Everyone boards in the order they arrived.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">班次和座位數不變，所有乘客按先後次序登船。</dd></div>
+</dl></li>
+<li class="cue" id="cue-18">
+<p class="range"><a href="#cue-18"><time datetime="PT120.380S">02:00.380</time></a> <span class="until">至 <time datetime="PT126.340S">02:06.340</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here comes the first boat. The first three board. Gold is fourth, one place too far back.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首三人登船。排第四的金點剛好趕不上這班。</dd></div>
+</dl></li>
+<li class="cue" id="cue-19">
+<p class="range"><a href="#cue-19"><time datetime="PT126.340S">02:06.340</time></a> <span class="until">至 <time datetime="PT132.050S">02:12.050</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That leaves three waiting. Bring in the next four, and now there are seven on the pier.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有三人等候。再來四人，碼頭上共有七人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-20">
+<p class="range"><a href="#cue-20"><time datetime="PT132.050S">02:12.050</time></a> <span class="until">至 <time datetime="PT138.289S">02:18.289</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Gold gets the next seat. Even with three aboard this boat, four passengers are still waiting.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點先登上第二班船。三人上船後，仍有四人等候。</dd></div>
+</dl></li>
+<li class="cue" id="cue-21">
+<p class="range"><a href="#cue-21"><time datetime="PT138.289S">02:18.289</time></a> <span class="until">至 <time datetime="PT144.903S">02:24.903</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two new arrivals join those four. Boat number three takes half of that line and leaves three behind.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原有四人再加兩人。第三班船接走三人，餘下三人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-22">
+<p class="range"><a href="#cue-22"><time datetime="PT144.903S">02:24.903</time></a> <span class="until">至 <time datetime="PT150.107S">02:30.107</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Nobody new shows up for the fourth boat. It takes the last three, and the pier is clear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">末班船沒有新乘客到達，接走餘下三人，隊伍清空。</dd></div>
+</dl></li>
+<li class="cue" id="cue-23">
+<p class="range"><a href="#cue-23"><time datetime="PT150.107S">02:30.107</time></a> <span class="until">至 <time datetime="PT158.735S">02:38.735</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Same twelve passengers, same twelve occupied seats. One line never formed, and the other reached four after boarding.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同樣十二個座位全滿，開船後最長隊伍卻由零增至四人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-24">
+<p class="range"><a href="#cue-24"><time datetime="PT158.735S">02:38.735</time></a> <span class="until">至 <time datetime="PT165.948S">02:45.948</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Here&#x27;s a way to see all four departures at once. Stack each arrival on top of every earlier arrival.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把每批新到人數逐次累加，便能同時看四班船。</dd></div>
+</dl></li>
+<li class="cue" id="cue-25">
+<p class="range"><a href="#cue-25"><time datetime="PT165.948S">02:45.948</time></a> <span class="until">至 <time datetime="PT173.676S">02:53.676</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That staircase reaches six, then ten, then twelve. The final step is flat because nobody else came.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">累計到達依次為 6、10、12、12，末段持平。</dd></div>
+</dl></li>
+<li class="cue" id="cue-26">
+<p class="range"><a href="#cue-26"><time datetime="PT173.676S">02:53.676</time></a> <span class="until">至 <time datetime="PT180.133S">03:00.133</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Build another staircase from everyone who&#x27;s boarded. It climbs by three seats at every departure.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再把已登船的人數累加，每班增加三人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-27">
+<p class="range"><a href="#cue-27"><time datetime="PT180.133S">03:00.133</time></a> <span class="until">至 <time datetime="PT186.748S">03:06.748</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The gap between the two steps counts everybody who&#x27;s arrived but hasn&#x27;t managed to board yet.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">兩級之差，就是已到達而尚未登船的人數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-28">
+<p class="range"><a href="#cue-28"><time datetime="PT186.748S">03:06.748</time></a> <span class="until">至 <time datetime="PT194.126S">03:14.126</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Give every waiting passenger one little square for each sailing they miss. Gold gets exactly one square.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每人每錯過一班船便佔一格，金點剛好一格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-29">
+<p class="range"><a href="#cue-29"><time datetime="PT194.126S">03:14.126</time></a> <span class="until">至 <time datetime="PT200.941S">03:20.941</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Read down each column. Three plus four plus three gives ten passenger intervals of waiting altogether.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">三加四加三，共十格。每格是一人等一個班距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-30">
+<p class="range"><a href="#cue-30"><time datetime="PT200.941S">03:20.941</time></a> <span class="until">至 <time datetime="PT208.748S">03:28.748</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If the boats leave ten minutes apart, those ten squares represent a hundred passenger minutes across the whole group.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若班距十分鐘，合共等候一百人分鐘。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-3" aria-labelledby="heading-3">
+<div class="ch">
+<h2 id="heading-3"><b>03</b>把座位調前</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-3">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-31">
+<p class="range"><a href="#cue-31"><time datetime="PT208.748S">03:28.748</time></a> <span class="until">至 <time datetime="PT215.075S">03:35.075</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try making the first boat bigger. To keep twelve seats in all, we&#x27;ll borrow one from the last boat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把末班一個座位調到首班，總數維持十二個。</dd></div>
+</dl></li>
+<li class="cue" id="cue-32">
+<p class="range"><a href="#cue-32"><time datetime="PT215.075S">03:35.075</time></a> <span class="until">至 <time datetime="PT221.916S">03:41.916</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That one seat lifts the boarding curve at three departures. Count the three squares that just disappeared.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">累計登船曲線有三段各升一級，少了三格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-33">
+<p class="range"><a href="#cue-33"><time datetime="PT221.916S">03:41.916</time></a> <span class="until">至 <time datetime="PT228.383S">03:48.383</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Seven squares are left. The trade is that our biggest boat now has to carry four passengers.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">還有七格等候，最大一班要能載四人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-34">
+<p class="range"><a href="#cue-34"><time datetime="PT228.383S">03:48.383</time></a> <span class="until">至 <time datetime="PT235.157S">03:55.157</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Move one more seat from the last boat, this time to the second. Two more squares disappear.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">末班再調一個座位到第二班，少等兩格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-35">
+<p class="range"><a href="#cue-35"><time datetime="PT235.157S">03:55.157</time></a> <span class="until">至 <time datetime="PT241.372S">04:01.372</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We still need a boat that holds four, and the wait drops to five. That beats the previous arrangement.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">最大班仍是四座，等候降至五格，優於前一安排。</dd></div>
+</dl></li>
+<li class="cue" id="cue-36">
+<p class="range"><a href="#cue-36"><time datetime="PT241.372S">04:01.372</time></a> <span class="until">至 <time datetime="PT246.685S">04:06.685</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s plot each arrangement. Go right for a bigger boat, and go up for a longer total wait.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每個點代表一個方案，向右代表船更大，向上代表總等候更長。</dd></div>
+</dl></li>
+<li class="cue" id="cue-37">
+<p class="range"><a href="#cue-37"><time datetime="PT246.685S">04:06.685</time></a> <span class="until">至 <time datetime="PT252.898S">04:12.898</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">At four seats, the lower point wins on waiting. There&#x27;s no penalty on the other axis.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">同是四座，較低的點等候較短，另一目標無損失。</dd></div>
+</dl></li>
+<li class="cue" id="cue-38">
+<p class="range"><a href="#cue-38"><time datetime="PT252.898S">04:12.898</time></a> <span class="until">至 <time datetime="PT259.168S">04:19.168</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now move one seat from the third boat to the first. The gap shrinks for two departures.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">再把第三班一個座位調到首班，有兩段差距收窄。</dd></div>
+</dl></li>
+<li class="cue" id="cue-39">
+<p class="range"><a href="#cue-39"><time datetime="PT259.168S">04:19.168</time></a> <span class="until">至 <time datetime="PT265.730S">04:25.730</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three squares of waiting, but now we need five seats on one boat. Would that fit the pier?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">剩三格等候，卻需要一班五座船。碼頭容得下嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-40">
+<p class="range"><a href="#cue-40"><time datetime="PT265.730S">04:25.730</time></a> <span class="until">至 <time datetime="PT271.605S">04:31.605</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">If four seats is a hard limit, the point on the right is out, however attractive it looks.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若每班最多四人，最右邊的方案就不可行。</dd></div>
+</dl></li>
+<li class="cue" id="cue-41">
+<p class="range"><a href="#cue-41"><time datetime="PT271.605S">04:31.605</time></a> <span class="until">至 <time datetime="PT278.175S">04:38.175</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Among our remaining choices, the smallest boat and the shortest wait belong to two different arrangements.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有的方案需要較小的船，有的方案總等候較短。</dd></div>
+</dl></li>
+<li class="cue" id="cue-42">
+<p class="range"><a href="#cue-42"><time datetime="PT278.175S">04:38.175</time></a> <span class="until">至 <time datetime="PT285.732S">04:45.732</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">There&#x27;s another catch. Take the better four-seat plan and bring back the steady stream of three arrivals per boat.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">改用等候五格的方案，試試每班都來三人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-43">
+<p class="range"><a href="#cue-43"><time datetime="PT285.732S">04:45.732</time></a> <span class="until">至 <time datetime="PT292.947S">04:52.947</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Two seats leave empty early on. By the last departure, two people are stranded, even with twelve seats scheduled.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">前兩班各空一座。雖然共十二座，末班後仍有兩人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-44">
+<p class="range"><a href="#cue-44"><time datetime="PT292.947S">04:52.947</time></a> <span class="until">至 <time datetime="PT299.739S">04:59.739</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We can&#x27;t call that a short wait. The clock on those two people is still running when our example ends.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這兩人還在等，不能把截斷的等候當作完整結果。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-4" aria-labelledby="heading-4">
+<div class="ch">
+<h2 id="heading-4"><b>04</b>提早到達的原因</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-4">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-45">
+<p class="range"><a href="#cue-45"><time datetime="PT299.739S">04:59.739</time></a> <span class="until">至 <time datetime="PT307.325S">05:07.325</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Suppose somebody puts up a sign with the sailing times. More people arrive early. Did the sign cause that?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">掛出船期告示後，更多人提早到達。是告示的作用嗎？</dd></div>
+</dl></li>
+<li class="cue" id="cue-46">
+<p class="range"><a href="#cue-46"><time datetime="PT307.325S">05:07.325</time></a> <span class="until">至 <time datetime="PT312.496S">05:12.496</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A festival could have brought the whole crowd in earlier, even if the sign had never gone up.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">即使沒有告示，節慶也可能令整批人提早到達。</dd></div>
+</dl></li>
+<li class="cue" id="cue-47">
+<p class="range"><a href="#cue-47"><time datetime="PT312.496S">05:12.496</time></a> <span class="until">至 <time datetime="PT319.119S">05:19.119</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Imagine a fork in the day. On one branch there&#x27;s a sign, and on the other there&#x27;s the usual service.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">假想同一天有兩條分支，一邊加設告示，另一邊維持原狀。</dd></div>
+</dl></li>
+<li class="cue" id="cue-48">
+<p class="range"><a href="#cue-48"><time datetime="PT319.119S">05:19.119</time></a> <span class="until">至 <time datetime="PT325.763S">05:25.763</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">We&#x27;d love to subtract those two early arrival counts. But we can only observe one branch for that day.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">想比較兩種情況的早到人數，但同一天只看得到其中一種。</dd></div>
+</dl></li>
+<li class="cue" id="cue-49">
+<p class="range"><a href="#cue-49"><time datetime="PT325.763S">05:25.763</time></a> <span class="until">至 <time datetime="PT333.551S">05:33.551</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Instead, pair up comparable days in advance. Toss a coin within each pair to choose the day with the sign.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">事先配對相近的日子，每對隨機選一天設告示。</dd></div>
+</dl></li>
+<li class="cue" id="cue-50">
+<p class="range"><a href="#cue-50"><time datetime="PT333.551S">05:33.551</time></a> <span class="until">至 <time datetime="PT341.291S">05:41.291</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For practice, take four made-up pairs. Count arrivals by the first sailing in each case, using the same cutoff.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">以四對假設日子示範，統一計算首班開出時的到達人數。</dd></div>
+</dl></li>
+<li class="cue" id="cue-51">
+<p class="range"><a href="#cue-51"><time datetime="PT341.291S">05:41.291</time></a> <span class="until">至 <time datetime="PT347.293S">05:47.293</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Subtract the usual day from the sign day. The differences are two, one, minus one and two.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">有告示日減平常日，差值依次為 2、1、−1、2 人。</dd></div>
+</dl></li>
+<li class="cue" id="cue-52">
+<p class="range"><a href="#cue-52"><time datetime="PT347.293S">05:47.293</time></a> <span class="until">至 <time datetime="PT356.025S">05:56.025</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That averages one extra arrival by departure time. Four invented pairs tell us nothing about precision in Macau.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">平均多一人提早到達。四對假設資料無法反映澳門實況。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-5" aria-labelledby="heading-5">
+<div class="ch">
+<h2 id="heading-5"><b>05</b>讓預測先旁觀</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-5">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-53">
+<p class="range"><a href="#cue-53"><time datetime="PT356.025S">05:56.025</time></a> <span class="until">至 <time datetime="PT364.062S">06:04.062</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Even a real trial could go wrong if yesterday&#x27;s sign changes today&#x27;s behavior. Watch for carryover between days.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">若昨天的告示改變今天的行為，就要處理跨日影響。</dd></div>
+</dl></li>
+<li class="cue" id="cue-54">
+<p class="range"><a href="#cue-54"><time datetime="PT364.062S">06:04.062</time></a> <span class="until">至 <time datetime="PT371.678S">06:11.678</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">So before testing a change, line up the records. What counts as arriving, boarding, or missing a sailing?</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">先統一記錄，清楚界定到達、登船與錯過班次。</dd></div>
+</dl></li>
+<li class="cue" id="cue-55">
+<p class="range"><a href="#cue-55"><time datetime="PT371.678S">06:11.678</time></a> <span class="until">至 <time datetime="PT380.173S">06:20.173</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Record queues after each departure. Otherwise seven people before boarding and four afterward might look like conflicting counts.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">每次開船後點算等候人數。登船前七人，開船後四人，並無矛盾。</dd></div>
+</dl></li>
+<li class="cue" id="cue-56">
+<p class="range"><a href="#cue-56"><time datetime="PT380.173S">06:20.173</time></a> <span class="until">至 <time datetime="PT387.109S">06:27.109</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For a forecast, cover up the later days. Work from the earlier ones and commit to a prediction.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">預測時先封存較後日期，只用早期資料作出預測。</dd></div>
+</dl></li>
+<li class="cue" id="cue-57">
+<p class="range"><a href="#cue-57"><time datetime="PT387.109S">06:27.109</time></a> <span class="until">至 <time datetime="PT394.909S">06:34.909</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Now uncover those days, one at a time. Compare your prediction with an ordinary baseline on the very same dates.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">逐日揭開留出的資料，同日比較預測與簡單基準。</dd></div>
+</dl></li>
+<li class="cue" id="cue-58">
+<p class="range"><a href="#cue-58"><time datetime="PT394.909S">06:34.909</time></a> <span class="until">至 <time datetime="PT402.472S">06:42.472</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Try a dry run alongside the real schedule. Keep track of full boats and anyone left on the pier.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">新方案先在旁模擬，記下滿載班次與滯留人數。</dd></div>
+</dl></li>
+</ol></section>
+<section id="chapter-6" aria-labelledby="heading-6">
+<div class="ch">
+<h2 id="heading-6"><b>06</b>假設的邊界</h2>
+<a class="switch" hreflang="en" lang="en" href="en.html#chapter-6">English</a>
+<a class="switch" href="#chapters">章節目錄 ↑</a>
+</div>
+<ol role="list">
+<li class="cue" id="cue-59">
+<p class="range"><a href="#cue-59"><time datetime="PT402.472S">06:42.472</time></a> <span class="until">至 <time datetime="PT409.376S">06:49.376</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A simulated queue still depends on the arrival pattern we fed it. That&#x27;s worth remembering in the original study.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">模擬的等候人數取決於假設的到達模式。原研究也有這項限制。</dd></div>
+</dl></li>
+<li class="cue" id="cue-60">
+<p class="range"><a href="#cue-60"><time datetime="PT409.376S">06:49.376</time></a> <span class="until">至 <time datetime="PT416.328S">06:56.328</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Open the archived notebook again. Its main run sets up ten thousand artificial visitors on a grid.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">原型主程式在網格上設定一萬名模擬旅客。</dd></div>
+</dl></li>
+<li class="cue" id="cue-61">
+<p class="range"><a href="#cue-61"><time datetime="PT416.328S">06:56.328</time></a> <span class="until">至 <time datetime="PT423.673S">07:03.673</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">The four probabilities tell us how the model assigns types. They don&#x27;t measure the visitors who crossed the border.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">四個機率規定如何抽樣，無法量出實際入境旅客的組成。</dd></div>
+</dl></li>
+<li class="cue" id="cue-62">
+<p class="range"><a href="#cue-62"><time datetime="PT423.673S">07:03.673</time></a> <span class="until">至 <time datetime="PT431.151S">07:11.151</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">A search can compare many plans inside that invented world. Its output cannot establish a real gain for an operator.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">搜尋可在模擬中比較方案，無法證明營運商的實際收益。</dd></div>
+</dl></li>
+<li class="cue" id="cue-63">
+<p class="range"><a href="#cue-63"><time datetime="PT431.151S">07:11.151</time></a> <span class="until">至 <time datetime="PT437.741S">07:17.741</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">For the pier we&#x27;d still need local passenger counts, actual boat limits and a check on busy days.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">要研究真實碼頭，還需當地客流、實際載客上限和繁忙日驗證。</dd></div>
+</dl></li>
+<li class="cue" id="cue-64">
+<p class="range"><a href="#cue-64"><time datetime="PT437.741S">07:17.741</time></a> <span class="until">至 <time datetime="PT445.467S">07:25.467</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Let&#x27;s go back to our gold dot, fourth in line. Follow it through the first two departures once more.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">回到排第四的金點，再看前兩班船怎樣接走乘客。</dd></div>
+</dl></li>
+<li class="cue" id="cue-65">
+<p class="range"><a href="#cue-65"><time datetime="PT445.467S">07:25.467</time></a> <span class="until">至 <time datetime="PT451.662S">07:31.662</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Three people board. Gold is fourth in line, so there goes the first boat without our passenger.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">首班只接走三人，金點排第四，剛好錯過這班船。</dd></div>
+</dl></li>
+<li class="cue" id="cue-66">
+<p class="range"><a href="#cue-66"><time datetime="PT451.662S">07:31.662</time></a> <span class="until">至 <time datetime="PT457.713S">07:37.713</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Gold boards the second boat. That little square stands for one passenger waiting one interval.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">金點登上第二班。那一格代表一人等了一個班距。</dd></div>
+</dl></li>
+<li class="cue" id="cue-67">
+<p class="range"><a href="#cue-67"><time datetime="PT457.713S">07:37.713</time></a> <span class="until">至 <time datetime="PT464.486S">07:44.486</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">Bring one seat forward from the last boat. Gold boards right away, and the whole line saves three squares.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">把末班一個座位調到首班，金點即時登船，全隊少等三格。</dd></div>
+</dl></li>
+<li class="cue" id="cue-68">
+<p class="range"><a href="#cue-68"><time datetime="PT464.486S">07:44.486</time></a> <span class="until">至 <time datetime="PT472.061S">07:52.061</time></span></p>
+<dl>
+<div><dt>英語旁白</dt><dd lang="en-US">That works here because of when people arrive. To measure a real queue, start by counting arrivals at each sailing.</dd></div>
+<div><dt>繁體中文字幕</dt><dd lang="zh-Hant">這是示例碼頭的結果。要知道真實等候，得先知道每班有多少人到達。</dd></div>
+</dl></li>
+</ol></section>
+<p><a href="sources.html">參考文獻</a></p></main>
+<footer><div class="bar wrap"><a href="/research-blog/zh/writing/2025-02-23-blog-post-1/#research-film">← 返回文章及播放器</a><a href="#top">回到頁首 ↑</a></div></footer>
+</body>
+</html>
