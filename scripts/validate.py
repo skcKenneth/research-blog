@@ -8,7 +8,7 @@ out=ROOT/'dist'
 site=(ROOT/'site.txt').read_text().strip()
 base='' if site=='hub' else '/'+site
 origin='https://skckenneth.github.io'
-known={'junior-math','senior-math','jae-math','research-blog','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er','gallery','modeling-class'}
+known={'junior-math','senior-math','jae-math','research-blog','research-radar','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er','gallery','modeling-class'}
 def need(ok,why):
  if not ok:raise RuntimeError(why)
 def read(p):return (out/p).read_text('utf8')
@@ -22,6 +22,9 @@ if site!='hub':
  for locale in ('zh','en'): print('Public search previews:',locale,emit(site,out,locale))
 files={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
 for p in ('index.html','zh/index.html','search/index.html','zh/search/index.html'):need(p in files,p)
+if site=='research-blog':
+ for lang in ('','zh/'):
+  need(read(lang+'index.html').count('<a class="kc-entry" href="/research-radar/'+lang+'">')==1,'Radar reading link '+lang)
 links=0; redirects=0;sitemap=[];htmlCount=0
 for p in sorted(files):
  need(not (out/p).is_symlink() and not re.search(r'(^|/)(?:\.git|\.env|\.dev\.vars|node_modules|\.aws|_private|\.wrangler|\.ssh)(?:[./]|$)',p),p)
