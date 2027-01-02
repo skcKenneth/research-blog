@@ -1,0 +1,137 @@
+"""Dimensionless insulated rod. Exact semidiscrete heat kernel; exponential midpoint quadrature."""
+from pathlib import Path
+from functools import lru_cache
+import numpy as np
+from scipy.fft import dct
+from scipy.optimize import least_squares
+from scipy.linalg import block_diag
+import json
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'results'
+OUT.mkdir(exist_ok=True)
+TIME=np.arange(101)/100
+H=np.array([0.,.5,1,1,1,1,1,.5,0])
+SCALES=np.array([.6,.2])
+CASES={'both':(.75,.75),'heat':(.75,0.),'cool':(0.,.75),'flat':(.75,.75),'dip':(.75,.75),'null':(0.,0.)}
+LAMBDAS=10.**np.arange(-8,3)
+def conv(x):
+    if isinstance(x,np.ndarray):return x.tolist()
+    if isinstance(x,np.generic):return x.item()
+    raise TypeError(str(type(x)))
+def save(path,d,pretty=False):
+    Path(path).write_text(json.dumps(d,default=conv,allow_nan=False,ensure_ascii=False,indent=2 if pretty else None,separators=(',',':')),encoding='utf-8')
+def truth(scenario):
+    a,b=CASES[scenario] if isinstance(scenario,str) else scenario
+    c=np.r_[a*H[1:-1],b*H[1:-1]]
+    if scenario=='dip': c[3]=.25
+    return c
+def knots(t):
+    return np.maximum(0,1-np.abs(np.asarray(t)[:,None]*8-np.arange(1,8)))
+def basis(t,model):
+    v=knots(t)
+    return (v@H[1:-1])[:,None] if model=='amp' else v
+def inputs(theta,t=TIME):
+    d=np.reshape(theta,(2,-1))
+    ab=d@basis(t,'amp' if d.shape[1]==1 else 'curve').T
+    return np.array([[1],[.3]])+np.array([[.6],[-.2]])*ab
+def pos(offset):
+    return (35+offset,65+offset)
+def noise_for(seed):
+    return np.random.default_rng(seed).standard_normal((2,100)) if seed else np.zeros((2,100))
+@lru_cache(maxsize=16)
+def heat_kernel(nx,nt,points):
+    # Reflecting ghost nodes, centred Laplacian. DCT-I endpoint weights.
+    x=np.arange(nx+1)/nx
+    g=np.exp(-.5*((x-.5)/.1)**2)
+    c=dct(g,type=1)/(nx)
+    c[[0,-1]]*=.5
+    k=np.arange(nx+1)
+    rates=4*.04*nx**2*np.sin(k*np.pi/(2*nx))**2
+    w=np.full(nx+1,1/nt)
+    w[1:]=-np.expm1(-rates[1:]/nt)/rates[1:]
+    decay=np.exp(-rates[:,None]*np.arange(nt)/nt)
+    return (np.cos(np.outer(np.asarray(points)/100,k*np.pi))*(c*w))@decay
+@lru_cache(maxsize=12)
+def kernel(nx,nt,points):
+    assert nt%100==nt%8==0
+    lag=(np.arange(1,101)*(nt//100))[:,None]-np.arange(nt)[None,:]-1
+    k=heat_kernel(nx,nt,points)
+    return np.ascontiguousarray(np.where(lag>=0,k[:,lag],0).reshape(-1,nt))
+@lru_cache(maxsize=16)
+def design(nt,model):
+    t=np.arange(nt+1)/nt
+    v=basis(t,model)
+    mid=.5*(v[:-1]+v[1:])
+    # q=.3-.2 B. L, R are derivatives of integral q at midpoints and sample endpoints.
+    z=np.vstack([np.zeros(v.shape[1]),np.cumsum(mid,axis=0)])/nt
+    return .6*mid,-.2*(z[:-1]+(.375*v[:-1]+.125*v[1:])/nt),-.2*z[nt//100::nt//100],(np.arange(nt)+.5)*(.3/nt)
+class Rod:
+    def __init__(self,points,nx=100,nt=400,model='curve'):
+        self.points=tuple(points)
+        self.K=kernel(nx,nt,self.points)
+        self.M,self.L,self.R,self.q0=design(nt,model)
+        self.d=self.M.shape[1]
+    def eval(self,theta,derivative=False):
+        a,b=theta[:self.d],theta[self.d:]
+        em=np.exp(self.q0+self.L@b)
+        f=1+self.M@a
+        h=f*em
+        w=np.exp(-.3*TIME[1:]-self.R@b)
+        if not derivative:
+            return (1+(self.K@h).reshape(-1,100))*w
+        p=self.K@np.column_stack([h,em[:,None]*self.M,h[:,None]*self.L])
+        u=(1+p[:,0].reshape(-1,100))*w
+        j=p[:,1:].reshape(-1,100,2*self.d)*w[None,:,None]
+        j[:,:,self.d:]-=u[:,:,None]*self.R[None,:,:]
+        return u,j.reshape(-1,2*self.d)
+    def predict_many(self,theta):
+        a,b=theta[:,:self.d],theta[:,self.d:]
+        h=(1+self.M@a.T)*np.exp(self.q0[:,None]+self.L@b.T)
+        w=np.exp(-.3*TIME[1:,None]-self.R@b.T)
+        return ((1+(self.K@h).reshape(-1,100,len(a)))*w).transpose(2,0,1)
+@lru_cache(maxsize=32)
+def observed_clean(case,offset,nx=400,nt=1600):
+    return Rod(pos(offset),nx,nt).eval(truth(case))
+def observe(case,offset,noise,seed):
+    return observed_clean(case,offset)+noise*.01*noise_for(seed)
+D2=np.diff(np.eye(9),n=2,axis=0)[:,1:-1]*64.
+ROUGH=block_diag(D2,D2)/np.sqrt(14)
+def rms(x,axis=None):
+    return np.sqrt(np.mean(np.square(x),axis=axis))
+def error(theta,ref):
+    # Uniform observation-time RMS, s=0.01,...,1.
+    return rms((inputs(theta)[:,1:]-inputs(ref)[:,1:])/SCALES[:,None],axis=1)
+def fit(rd,y,noise,lam,mode='pair',start=None):
+    d=rd.d
+    assert not (d==1 and lam)
+    sd=noise*.01 or 1.
+    if mode=='mean':y=y.mean(axis=0,keepdims=True);sd/=np.sqrt(2)
+    if mode=='single':y=y[:1]
+    scale=1/(sd*np.sqrt(100 if mode=='single' else 200))
+    pen=ROUGH*np.sqrt(lam) if lam else None
+    cache=[None,None,None]
+    def both(z):
+        if cache[0] is None or not np.array_equal(z,cache[0]):
+            pred,j=rd.eval(z,True)
+            if mode=='mean':
+                pred=pred.mean(axis=0,keepdims=True);j=j.reshape(2,100,-1).mean(axis=0)
+            if mode=='single':pred=pred[:1];j=j[:100]
+            r=(pred-y).ravel()*scale
+            j=j*scale
+            if lam:r=np.concatenate([r,pen@z]);j=np.vstack([j,pen])
+            cache[:]=[z.copy(),r,j]
+        return cache
+    res=least_squares(lambda z:both(z)[1],np.zeros(2*d) if start is None else start,
+            jac=lambda z:both(z)[2],bounds=(-1.,1.),max_nfev=200,ftol=1e-8,xtol=1e-8,gtol=1e-8)
+    return res
+def sensitivity(rd,theta,sd=.02):
+    # L2 metric of linear splines by exact interval integration.
+    v=basis(np.arange(9)/8,'amp' if rd.d==1 else 'curve')
+    gram=(2*v[:-1].T@v[:-1]+2*v[1:].T@v[1:]+v[:-1].T@v[1:]+v[1:].T@v[:-1])/48.
+    chol=np.linalg.cholesky(block_diag(gram,gram))
+    j=rd.eval(theta,True)[1]
+    J=np.linalg.solve(chol,j.T).T/sd
+    _,s,Vt=np.linalg.svd(J,full_matrices=False)
+    return dict(singular=s,min=s[-1],condition=s[0]/s[-1],weak=np.linalg.solve(chol.T,Vt[-1]))
+def fresh(record):
+    return {k:(round(float(x),12) if isinstance(x,(float,np.floating)) else x) for k,x in record.items()}

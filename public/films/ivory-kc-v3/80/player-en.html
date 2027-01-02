@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Thermometers, How Many Clues? From Symmetry to an Inverse Heat Problem</title><link rel="icon" href="/research-blog/favicon.ico?v=kc20261220" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="/research-blog/favicon-32x32.png?v=kc20261220" sizes="32x32" type="image/png"><link rel="icon" href="/research-blog/favicon.svg?v=kc20261220" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/research-blog/apple-touch-icon.png?v=kc20261220" sizes="180x180"><link rel="stylesheet" href="/research-blog/films/ivory-kc-v3/80/reader.css"><script defer src="/research-blog/films/ivory-kc-v3/80/reader.js"></script><script defer src="/research-blog/films/ivory-kc-v3/80/lab.js"></script><style>html,body{margin:0;background:#f7f5ee}body{overflow-x:hidden}</style></head>
+<body><main id="tt" lang="en"><div id="tt-player"><section class="movie wrap" id="research-film" aria-label="Full film">
+  <div class="screen">
+   <video id="video" controls preload="metadata" playsinline poster="/research-blog/films/ivory-kc-v3/80/poster.jpg" aria-label="Two Thermometers, How Many Clues?">
+    <source src="/research-blog/films/ivory-kc-v3/80/thermometers.mp4" type="video/mp4">
+    <track label="繁體中文" kind="subtitles" srclang="zh-Hant" data-vtt="zh" >
+    <track label="English" kind="subtitles" srclang="en" data-vtt="en" default>
+    <track label="繁中 + English" kind="subtitles" srclang="mul" data-vtt="both">
+   </video>
+   <div id="caption-bar" aria-hidden="true" hidden></div>
+   <div id="film-notice" role="status" hidden></div>
+   <div class="film-toolbar"><label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 10a2 2 0 1 0 0 4m7-4a2 2 0 1 0 0 4"/></svg><span>Subtitles</span>
+     <select id="captions"><option value="zh" >繁中</option><option value="en" selected>English</option><option value="both">繁中 + English</option><option value="off">Off</option></select>
+   </label><a href="/research-blog/films/ivory-kc-v3/80/en.html" target="_blank" rel="noopener">Transcript</a><a class="download" href="/research-blog/films/ivory-kc-v3/80/thermometers.mp4" download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16v4h16v-4M12 3v12l-5-5m5 5 5-5"/></svg>MP4</a></div>
+  </div>
+  <div class="screen-nav">
+   <div class="movie-title"><h3>Film chapters</h3><span id="duration"></span></div>
+   <div id="scenes"><button data-watch="0" type="button"><span class="no">01</span><span>Mirror readings</span><time></time></button><button data-watch="1" type="button"><span class="no">02</span><span>Two equations</span><time></time></button><button data-watch="2" type="button"><span class="no">03</span><span>Sensitivity to error</span><time></time></button><button data-watch="3" type="button"><span class="no">04</span><span>The heat equation</span><time></time></button><button data-watch="4" type="button"><span class="no">05</span><span>I · Two amplitudes</span><time></time></button><button data-watch="5" type="button"><span class="no">06</span><span>II · Two curves</span><time></time></button><button data-watch="6" type="button"><span class="no">07</span><span>Back to the rod</span><time></time></button></div>
+   <a class="to-lab" href="#lab" data-pause>Pause and try it<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16l-6-6m6 6-6 6"/></svg></a>
+  </div>
+ </section><div class="wrap tt-jump"><a href="/research-blog/films/ivory-kc-v3/80/figures/field-en.html" target="_blank" rel="noopener">Explore the temperature field ↗</a><a target="_blank" rel="noopener" href="/research-blog/writing/two-thermometers/">Read the study ↗</a></div><section id="lab" class="lab" tabindex="-1" aria-labelledby="lab-title">
+  <div class="lab-heading"><div><div class="eyebrow">INTERACTIVE EXPERIMENT  /  SIMULATED DATA</div><h3 id="lab-title">Move both probes. What changes?</h3></div><button class="plain" id="lab-reset"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5v5h5M4 10a8 8 0 1 1 1.5 7"/></svg>Reset</button></div>
+  <p class="lab-intro">Predict which placement will separate the two changes more clearly. Each pair stays still during a run.</p>
+  <div id="lab-status" role="status">Loading runs…</div>
+  <div id="lab-body" hidden>
+    <div class="lab-modes" role="group" aria-label="Experiment series">
+      <button type="button" id="lab-main" aria-pressed="true">Main cases</button>
+      <button type="button" id="lab-dip" aria-pressed="false">Dip test</button>
+    </div>
+    <div class="lab-dial">
+      <div class="lab-rod"><svg class="rod mini" viewBox="0 16 580 282" role="img" aria-label="A 100 cm rod with two probes 30 cm apart and a central heater. Schematic positions only.">
+ <defs>
+  <linearGradient id="metal-lab" x2="0" y2="1"><stop stop-color="#fbf6e9"/><stop offset=".48" stop-color="#d0d2cc"/><stop offset="1" stop-color="#a6ada5"/></linearGradient>
+  <linearGradient id="warm-lab"><stop offset="0" stop-color="#c68736" stop-opacity="0"/><stop offset=".5" stop-color="#d07829" stop-opacity=".81"/><stop offset="1" stop-color="#c68736" stop-opacity="0"/></linearGradient>
+  <pattern id="etch-lab" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6l6-6" stroke="#755731" stroke-width="1.5" opacity=".48"/></pattern>
+ </defs>
+ <g text-anchor="middle" font-size="20">
+   <path d="M290 55v212" fill="none" stroke="#7e7258" stroke-dasharray="4 5" stroke-width="1.3"/>
+   <path d="M290 131h-75m75 0h75" stroke="#7e7258" stroke-dasharray="3 4" class="reference"/>
+   <g fill="none" stroke="#33534a" stroke-width="1.5"><rect x="40" y="174" width="500" height="25" rx="3" fill="url(#metal-lab)"/>
+   <rect x="121" y="175" width="338" height="23" fill="url(#warm-lab)" stroke="none"/></g>
+   <g stroke="#6c746e"><path d="M40 209v12" stroke-width="1.4"/><path d="M50 209v5" stroke-width="0.85"/><path d="M60 209v5" stroke-width="0.85"/><path d="M70 209v5" stroke-width="0.85"/><path d="M80 209v5" stroke-width="0.85"/><path d="M90 209v12" stroke-width="1.4"/><path d="M100 209v5" stroke-width="0.85"/><path d="M110 209v5" stroke-width="0.85"/><path d="M120 209v5" stroke-width="0.85"/><path d="M130 209v5" stroke-width="0.85"/><path d="M140 209v12" stroke-width="1.4"/><path d="M150 209v5" stroke-width="0.85"/><path d="M160 209v5" stroke-width="0.85"/><path d="M170 209v5" stroke-width="0.85"/><path d="M180 209v5" stroke-width="0.85"/><path d="M190 209v12" stroke-width="1.4"/><path d="M200 209v5" stroke-width="0.85"/><path d="M210 209v5" stroke-width="0.85"/><path d="M220 209v5" stroke-width="0.85"/><path d="M230 209v5" stroke-width="0.85"/><path d="M240 209v12" stroke-width="1.4"/><path d="M250 209v5" stroke-width="0.85"/><path d="M260 209v5" stroke-width="0.85"/><path d="M270 209v5" stroke-width="0.85"/><path d="M280 209v5" stroke-width="0.85"/><path d="M290 209v12" stroke-width="1.4"/><path d="M300 209v5" stroke-width="0.85"/><path d="M310 209v5" stroke-width="0.85"/><path d="M320 209v5" stroke-width="0.85"/><path d="M330 209v5" stroke-width="0.85"/><path d="M340 209v12" stroke-width="1.4"/><path d="M350 209v5" stroke-width="0.85"/><path d="M360 209v5" stroke-width="0.85"/><path d="M370 209v5" stroke-width="0.85"/><path d="M380 209v5" stroke-width="0.85"/><path d="M390 209v12" stroke-width="1.4"/><path d="M400 209v5" stroke-width="0.85"/><path d="M410 209v5" stroke-width="0.85"/><path d="M420 209v5" stroke-width="0.85"/><path d="M430 209v5" stroke-width="0.85"/><path d="M440 209v12" stroke-width="1.4"/><path d="M450 209v5" stroke-width="0.85"/><path d="M460 209v5" stroke-width="0.85"/><path d="M470 209v5" stroke-width="0.85"/><path d="M480 209v5" stroke-width="0.85"/><path d="M490 209v12" stroke-width="1.4"/><path d="M500 209v5" stroke-width="0.85"/><path d="M510 209v5" stroke-width="0.85"/><path d="M520 209v5" stroke-width="0.85"/><path d="M530 209v5" stroke-width="0.85"/><path d="M540 209v12" stroke-width="1.4"/></g>
+   <rect x="262" y="182" width="56" height="16" fill="url(#etch-lab)"/>
+   <g fill="#444940" font-family="Georgia,serif"><text x="40" y="245">0</text><text x="290" y="245" stroke="#f7f5ee" stroke-width="9" paint-order="stroke">50</text><text x="540" y="245">100</text></g>
+   <g class="span"><path d="M-75 63H75M-75 59v8M75 59v8" fill="none" stroke="#515b53"/>
+   <text x="0" y="90" font-size="18" fill="#414d46">30 cm</text></g>
+   <g class="probe p-a" style="--color:#7A1E3A">
+   <path d="M-6 155v-76Q-6 70 0 70Q6 70 6 79v76a10 10 0 1 1 -12 0Z" fill="#fffdf7" stroke="#7A1E3A" stroke-width="2.6"/>
+   <circle cx="0" cy="163" r="5.4" fill="#7A1E3A"/><path d="M0 162V101" class="mercury" stroke="#7A1E3A" stroke-width="4" stroke-linecap="round"/>
+   <path d="M10 86h10m-10 12h6m-6 12h10m-10 12h6m-6 12h10" stroke="#7A1E3A" stroke-width="1.6"/>
+   <text x="0" y="46" fill="#7A1E3A" font-weight="700" class="read-a">35 cm</text>
+ </g><g class="probe p-b" style="--color:#166963">
+   <path d="M-6 155v-76Q-6 70 0 70Q6 70 6 79v76a10 10 0 1 1 -12 0Z" fill="#fffdf7" stroke="#166963" stroke-width="2.6"/>
+   <circle cx="0" cy="163" r="5.4" fill="#166963"/><path d="M0 162V101" class="mercury" stroke="#166963" stroke-width="4" stroke-linecap="round"/>
+   <path d="M10 86h10m-10 12h6m-6 12h10m-10 12h6m-6 12h10" stroke="#166963" stroke-width="1.6"/>
+   <text x="0" y="46" fill="#166963" font-weight="700" class="read-b">65 cm</text>
+ </g>
+   <text x="290" y="286" fill="#735025" font-size="19">Central heater</text>
+ </g>
+ </svg></div>
+      <div class="placements" role="group" aria-label="Probe positions">
+      <button type="button" data-shift="0" aria-pressed="true"><span>Symmetric</span> 35 / 65 cm</button><button type="button" data-shift="5" aria-pressed="false"><span>+5 cm</span> 40 / 70 cm</button><button type="button" data-shift="15" aria-pressed="false"><span>+15 cm</span> 50 / 80 cm</button></div>
+    </div>
+    <div class="lab-selectors">
+      <label class="lab-field">Physical change<select id="lab-scenario"><option value="both">Both change</option><option value="heat">More heating only</option><option value="cool">Less cooling only</option><option value="dip">Heating dips</option><option value="flat">No dip</option></select></label>
+      <label class="lab-field">Noise SD<select id="lab-noise"><option value="0">Noise-free</option><option value="0.5">0.5%</option><option value="2">2%</option></select></label>
+      <label class="lab-field">Unknowns<select id="lab-model"><option value="amp">Two amplitudes</option><option value="curve">Two curves</option></select></label>
+      <label class="lab-field lab-check"><input type="checkbox" id="lab-raw"><span>No penalty (λ = 0)</span></label>
+    </div>
+    <p class="lab-explain" id="lab-explain"></p>
+    <div class="lab-observation">
+      <div class="legend"><strong>Temperature excess ratio u</strong><span class="left-key" id="legend-a"></span><span class="right-key" id="legend-b"></span></div>
+      <div id="lab-observed"></div>
+      <label for="lab-time" class="time-caption"><span>Sample time s</span><output id="lab-clock"></output></label>
+      <input id="lab-time" type="range" min="1" max="100" value="50" step="1">
+      <div class="time-readout" id="lab-readout" aria-live="polite"></div>
+    </div>
+    <div class="lab-predict">
+      <p id="lab-prompt"></p>
+      <button id="lab-reveal" class="filled" type="button" aria-controls="lab-answer" aria-expanded="false">Reveal truth and fit</button>
+    </div>
+    <div id="lab-answer" hidden>
+      <div class="legend"><span class="truth-key">Truth</span><span class="fit-key">Fit</span></div>
+      <div id="lab-fits"></div>
+      <div id="lab-scores"></div>
+      <p id="lab-summary" class="lab-explain"></p>
+    </div>
+    <div class="lab-foot"><span id="lab-sample"></span><a href="#research-film" data-resume>Back to film<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20V4l6 6m-6-6-6 6"/></svg></a></div>
+  </div>
+</section></div></main></body></html>

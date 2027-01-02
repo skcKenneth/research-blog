@@ -1,0 +1,252 @@
+1
+00:00:04,800 --> 00:00:09,791
+One probe sits at 35 cm on a one-meter rod.
+
+2
+00:00:09,931 --> 00:00:15,942
+It sits 15 cm left of the midpoint at 50.
+
+3
+00:00:16,082 --> 00:00:20,289
+Where does its mirror image land?
+
+4
+00:00:20,429 --> 00:00:27,720
+At 65 cm. Uniform start, heated center, insulated ends.
+
+5
+00:00:27,860 --> 00:00:32,886
+Can you predict the second trace?
+
+6
+00:00:33,915 --> 00:00:39,063
+With symmetry and no noise, the traces coincide.
+
+7
+00:00:39,203 --> 00:00:44,752
+Early and late readings can give different clues.
+
+8
+00:00:44,892 --> 00:00:50,257
+Did heating grow stronger, or did cooling slow down?
+
+9
+00:00:50,806 --> 00:00:57,155
+Which pairs of numbers add up to 10?
+
+10
+00:00:57,295 --> 00:01:02,775
+Every point works, including (4, 6) and (5, 5).
+
+11
+00:01:02,915 --> 00:01:08,610
+Double both numbers. Their sum is 20. Does that help?
+
+12
+00:01:08,750 --> 00:01:12,715
+The lines coincide. It's the same clue twice.
+
+13
+00:01:12,855 --> 00:01:19,212
+With x + 2y = 15, the lines meet at (5, 5).
+
+14
+00:01:19,351 --> 00:01:24,872
+Raise 15 by 0.1. The second number grows by 0.1.
+
+15
+00:01:25,012 --> 00:01:31,040
+Pivot the second line about (5, 5) until nearly parallel.
+
+16
+00:01:31,180 --> 00:01:37,292
+Add 0.1 again. The intersection jumps to (3, 7).
+
+17
+00:01:38,002 --> 00:01:43,194
+Measurement error turns each line into a narrow strip.
+
+18
+00:01:43,334 --> 00:01:49,608
+A later reading may rule out some of the overlap.
+
+19
+00:01:49,748 --> 00:01:56,618
+As the two points approach, the slope approaches a derivative.
+
+20
+00:01:56,758 --> 00:02:02,037
+Vary heating alone. The response gives a partial derivative.
+
+21
+00:02:02,177 --> 00:02:08,106
+Vary cooling alone. Together the responses give the sensitivities.
+
+22
+00:02:08,246 --> 00:02:14,805
+Stack one row per reading into a sensitivity matrix.
+
+23
+00:02:14,945 --> 00:02:21,252
+Least squares minimizes the sum of squared discrepancies.
+
+24
+00:02:21,391 --> 00:02:28,504
+A circle of small changes maps to an ellipse of responses.
+
+25
+00:02:28,644 --> 00:02:36,067
+The short axis is weakest. The axis ratio gives the condition number.
+
+26
+00:02:36,497 --> 00:02:41,847
+Where do those responses come from? Examine a thin slice.
+
+27
+00:02:41,987 --> 00:02:47,353
+Count the heat entering and leaving the slice.
+
+28
+00:02:47,493 --> 00:02:54,139
+Steeper temperature slopes drive stronger heat flow.
+
+29
+00:02:54,279 --> 00:03:00,177
+The difference in slopes leads to the spatial second derivative.
+
+30
+00:03:00,317 --> 00:03:06,155
+Use the initial temperature gap as the unit. Time spans 0 to 1.
+
+31
+00:03:06,295 --> 00:03:12,306
+The heater's shape stays fixed. Its strength changes with time.
+
+32
+00:03:12,446 --> 00:03:19,249
+Weaker cooling along the rod retains more heat.
+
+33
+00:03:19,389 --> 00:03:27,389
+Recovering the inputs from temperatures is the inverse problem.
+
+34
+00:03:27,529 --> 00:03:32,309
+The preprint pairs a midpoint reading with a weighted integral.
+
+35
+00:03:32,449 --> 00:03:38,057
+What can we recover using two ordinary thermometers?
+
+36
+00:03:38,437 --> 00:03:46,546
+Both changes follow the same ramp, plateau and decline.
+
+37
+00:03:46,686 --> 00:03:52,791
+Two amplitudes set the extra heating and the reduction in cooling.
+
+38
+00:03:52,931 --> 00:04:00,845
+Positive a raises heating. Positive b weakens cooling.
+
+39
+00:04:00,985 --> 00:04:07,804
+Each candidate pair predicts two temperature traces.
+
+40
+00:04:07,944 --> 00:04:15,187
+Compare 100 readings per probe. The contours show the mismatch.
+
+41
+00:04:15,327 --> 00:04:21,472
+Move both probes 5 cm right. Keep them 30 cm apart.
+
+42
+00:04:21,612 --> 00:04:29,340
+Replay with the same inputs and noise. Only the positions change.
+
+43
+00:04:29,480 --> 00:04:36,209
+The true amplitudes were both 0.75. Compare the estimates.
+
+44
+00:04:36,589 --> 00:04:43,281
+Change just one input. Does the fit invent a change in the other?
+
+45
+00:04:43,831 --> 00:04:50,202
+Keep the same readings. Remove the hint about shape.
+
+46
+00:04:50,342 --> 00:04:56,753
+Give each curve its own points and join them with straight lines.
+
+47
+00:04:56,893 --> 00:05:03,904
+Seven free points per curve give 14 unknowns instead of 2.
+
+48
+00:05:04,044 --> 00:05:10,195
+First, fit the noisy readings as closely as possible.
+
+49
+00:05:10,335 --> 00:05:17,261
+Penalize sharp bends using changes in slope.
+
+50
+00:05:17,401 --> 00:05:24,202
+We calibrated the regularization on separate simulations.
+
+51
+00:05:24,342 --> 00:05:31,175
+In a separate test, add a brief dip halfway through heating.
+
+52
+00:05:31,315 --> 00:05:38,269
+On A, flag a dip over 0.25 below the two neighbors’ mean.
+
+53
+00:05:38,719 --> 00:05:44,681
+Remove the dip and keep the noise. Any detection is a false alarm.
+
+54
+00:05:44,821 --> 00:05:53,032
+Each layout missed all 30 dips. No false alarms in 30 controls.
+
+55
+00:05:53,582 --> 00:06:01,857
+30 pairs. Noise SD is 2% of the initial temperature gap.
+
+56
+00:06:01,997 --> 00:06:08,880
+Scale each input’s root mean square error by its reference value.
+
+57
+00:06:09,019 --> 00:06:15,299
+The score is the larger scaled error. Lower is better.
+
+58
+00:06:15,439 --> 00:06:21,700
+Shifted minus symmetric. Values below zero favor the move.
+
+59
+00:06:21,840 --> 00:06:29,235
+Only 8 of 30 improved. The interval for the mean lies above zero.
+
+60
+00:06:29,985 --> 00:06:37,247
+With the shapes known, the same move reduced the mean score.
+
+61
+00:06:37,387 --> 00:06:44,316
+At 15 cm, the regularized mean score was still slightly higher.
+
+62
+00:06:44,456 --> 00:06:52,002
+Removing the penalty reversed the ranking for the 5 cm shift.
+
+63
+00:06:52,142 --> 00:06:58,851
+Breaking symmetry added a clue. Its value depended on our assumptions.
+

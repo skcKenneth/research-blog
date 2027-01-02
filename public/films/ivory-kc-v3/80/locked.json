@@ -1,0 +1,43 @@
+{
+  "model":"6fbd32b67f15cae02639969df8f2e60aadcb26e93a344f336ab6d6f82037cb66",
+  "protocol":"0e657c545d89799e4d5f7fcd94129e936d43b1ad42c464980c691c8dceeb41c5",
+  "calibration":"df5f87e2973fe9f53c42454b4f331a01c9e8956df71b9bffa92532c074410d23",
+  "run":"ca445e6d00efdf813c13dd1c0464958bfa521dd56fac883cb7fc338735669de1",
+  "selected":{
+    "0.5":0.001,
+    "2":0.001
+  },
+  "score":"max(rms((fhat-f)/0.6),rms((qhat-q)/0.2)), 100 right endpoints",
+  "lambda_choice":"minimum mean max score over independent calibration seeds and offsets, smallest lambda on ties",
+  "primary":"curve,both,noise=2%,score at 5cm minus score at 0cm, mean over all 30 matched seeds",
+  "seeds":{
+    "calib":[
+      1001,
+      1010
+    ],
+    "test":[
+      2001,
+      2030
+    ],
+    "dip":[
+      3001,
+      3030
+    ],
+    "boot":4001
+  },
+  "bootstrap":10000,
+  "noise":[
+    0.5,
+    2
+  ],
+  "offsets":[
+    0,
+    5,
+    15
+  ],
+  "scenarios":[
+    "both",
+    "heat",
+    "cool"
+  ]
+}
